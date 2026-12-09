@@ -3,15 +3,26 @@
 Site statique (HTML + CSS, aucun script, aucune ressource externe) publié par
 GitHub Pages.
 
-- `index.html` : page en anglais ;
-- `fr/index.html` : page en français ;
-- `assets/style.css` : styles (thème clair et sombre selon l'appareil) ;
+- `index.html` (anglais) et `fr/index.html` (français) : page d'accueil,
+  **générée** par `outils/construire-accueil.py` (textes dans `T["en"]` et `T["fr"]`) ;
+- `outils/commun.py` : en-tête, pied de page et libellés partagés par les deux scripts ;
+- `assets/style.css` : styles (accueil toujours sombre, documentation claire ou
+  sombre selon l'appareil) ;
 - `assets/fonts/` : police Inter (licence SIL OFL, voir `LICENCE-Inter-OFL.txt`) ;
 - `assets/img/en/`, `assets/img/fr/` : captures de l'interface (WebP),
   prises sur une démo locale (4 conteneurs, données factices, jeton masqué) ;
 - `assets/img/og.png` : image d'aperçu pour les réseaux sociaux ;
 - `docs/` (anglais) et `fr/docs/` (français) : la documentation, **générée**
   depuis `docs/` du dépôt mirador-stack (ne pas modifier à la main).
+
+## Modifier l'accueil
+
+Changer les textes dans `outils/construire-accueil.py` (anglais et français
+côte à côte), puis :
+
+```bash
+cd outils && python3 construire-accueil.py
+```
 
 ## Mettre à jour la documentation
 

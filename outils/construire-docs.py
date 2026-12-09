@@ -21,7 +21,7 @@ import sys
 from markdown_it import MarkdownIt
 from mdit_py_plugins.anchors import anchors_plugin
 
-DEPOT = "https://github.com/prohand/mirador-stack"
+from commun import DEPOT, entete, pied
 
 # Pages publiées, dans l'ordre du menu : (français, anglais), chemins dans
 # docs/, puis la description de l'index dans chaque langue.
@@ -137,32 +137,23 @@ def titres_des_liens(corps, titres, sortie):
     return re.sub(r'<a href="([^"]+)">([^<]+)</a>', remplacer, corps)
 
 
-def gabarit(langue, titre, menu, corps, autre_lien, racine, source):
+def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./"):
     t = TEXTES[langue]
+    lien_en, lien_fr = (ici, autre_lien) if langue == "en" else (autre_lien, ici)
     return f"""<!DOCTYPE html>
 <html lang="{langue}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)} — mirador-stack</title>
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#07080B">
 <link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{t['autre_code']}" href="{autre_lien}">
 <link rel="stylesheet" href="{racine}assets/style.css">
 </head>
 <body class="page-doc">
 <a class="saut" href="#contenu">{t['saut']}</a>
-<header class="entete">
-  <div class="conteneur">
-    <a class="marque" href="{racine}{'' if langue == 'en' else 'fr/'}"><img src="{racine}assets/icon.svg" alt="" width="28" height="28">mirador</a>
-    <nav aria-label="Main">
-      <a href="{racine}{'' if langue == 'en' else 'fr/'}">{t['fonctions']}</a>
-      <a class="toujours" href="./">{t['titre']}</a>
-      <a class="gh" href="{DEPOT}">GitHub</a>
-      <a class="langue" href="{autre_lien}" hreflang="{t['autre_code']}" lang="{t['autre_code']}">{t['autre']}</a>
-    </nav>
-  </div>
-</header>
+{entete(langue, racine, lien_en, lien_fr, doc=True)}
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="{t['menu']}">
     <a class="doc-menu-titre" href="./">{t['titre']}</a>
@@ -173,12 +164,7 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source):
     <p class="doc-source">{source}</p>
   </main>
 </div>
-<footer>
-  <div class="conteneur">
-    <span>mirador-stack · GPL-3.0-or-later</span>
-    <span><a href="{DEPOT}">GitHub</a> · <a href="{autre_lien}" hreflang="{t['autre_code']}" lang="{t['autre_code']}">{t['autre']}</a></span>
-  </div>
-</footer>
+{pied(langue, racine)}
 </body>
 </html>
 """
@@ -228,7 +214,7 @@ def main():
             corps = titres_des_liens(corps, titres_html, dossier_sortie(langue))
             autre = f"{autre_dossier}/{nom_html(jumelle[p])}"
             source = f'<a href="{DEPOT}/blob/main/docs/{p}">{TEXTES[langue]["source"]}</a>'
-            page = gabarit(langue, premier_titre(textes[p]), menu(p), corps, autre, racine, source)
+            page = gabarit(langue, premier_titre(textes[p]), menu(p), corps, autre, racine, source, nom_html(p))
             with open(os.path.join(sortie, nom_html(p)), "w", encoding="utf-8") as f:
                 f.write(page)
 

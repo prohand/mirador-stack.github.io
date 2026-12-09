@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""En-tête et pied de page communs à l'accueil et à la documentation."""
+
+DEPOT = "https://github.com/prohand/mirador-stack"
+
+GITHUB_SVG = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 '
+              '2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5'
+              '.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-'
+              '3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 '
+              '2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 '
+              '.21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>')
+
+MOTS = {
+    "en": {
+        "fonctions": "Features", "agents": "Agents", "securite": "Security", "dimensionnement": "Sizing",
+        "demarrer": "Get started", "docs": "Docs", "accueil": "Home", "menu": "Main",
+        "slogan": "Lightweight, self-hosted monitoring for Linux and Windows. Free software.",
+        "produit": "Product", "documentation": "Documentation", "projet": "Project",
+        "d_demarrage": "Quick start", "d_agents": "Installing agents", "d_interface": "Web interface", "d_sauvegarde": "Backup and restore",
+        "p_source": "Source code", "p_versions": "Releases", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Issues",
+        "mentions": "Free software under the GNU GPL v3 or later.",
+        "ancres": {"fonctions": "features", "agents": "agents", "securite": "security", "dimensionnement": "sizing", "demarrer": "start"},
+        "pages": {"demarrage": "quickstart", "agents": "agents", "interface": "web-interface", "sauvegarde": "backup-restore"},
+    },
+    "fr": {
+        "fonctions": "Fonctions", "agents": "Agents", "securite": "Sécurité", "dimensionnement": "Dimensionnement",
+        "demarrer": "Démarrer", "docs": "Documentation", "accueil": "Accueil", "menu": "Menu principal",
+        "slogan": "Supervision légère et auto-hébergée pour Linux et Windows. Logiciel libre.",
+        "produit": "Produit", "documentation": "Documentation", "projet": "Projet",
+        "d_demarrage": "Démarrage rapide", "d_agents": "Installer les agents", "d_interface": "Interface web", "d_sauvegarde": "Sauvegarde et restauration",
+        "p_source": "Code source", "p_versions": "Versions", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Signaler un problème",
+        "mentions": "Logiciel libre sous licence GNU GPL v3 ou ultérieure.",
+        "ancres": {"fonctions": "fonctions", "agents": "agents", "securite": "securite", "dimensionnement": "dimensionnement", "demarrer": "demarrer"},
+        "pages": {"demarrage": "demarrage-rapide", "agents": "agents", "interface": "interface-web", "sauvegarde": "sauvegarde-restauration"},
+    },
+}
+
+
+def accueil(langue, racine):
+    """Chemin de la page d'accueil dans la langue voulue."""
+    return racine + ("" if langue == "en" else "fr/") or "./"
+
+
+def docs(langue, racine):
+    return racine + ("docs/" if langue == "en" else "fr/docs/")
+
+
+def entete(langue, racine, lien_en, lien_fr, doc=False):
+    """racine : chemin vers la racine du site (« », « ../ »…).
+    lien_en / lien_fr : la même page dans chaque langue."""
+    m = MOTS[langue]
+    a = "" if not doc else accueil(langue, racine)
+    liens = "".join(f'<a href="{a}#{m["ancres"][k]}">{m[k]}</a>'
+                    for k in ("fonctions", "agents", "securite", "dimensionnement", "demarrer"))
+    courant = ' aria-current="page"' if doc else ""
+    return f"""<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="{accueil(langue, racine)}"><img src="{racine}assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
+    <nav aria-label="{m['menu']}">{liens}<a class="toujours" href="{docs(langue, racine)}"{courant}>{m['docs']}</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="{lien_en}" hreflang="en" lang="en"{' aria-current="true"' if langue == 'en' else ''}>EN</a>
+        <a href="{lien_fr}" hreflang="fr" lang="fr"{' aria-current="true"' if langue == 'fr' else ''}>FR</a>
+      </div>
+      <a class="bouton-gh" href="{DEPOT}">{GITHUB_SVG}<span>GitHub</span></a>
+    </div>
+  </div>
+</header>"""
+
+
+def pied(langue, racine):
+    m = MOTS[langue]
+    d = docs(langue, racine)
+    a = accueil(langue, racine)
+    p = m["pages"]
+    return f"""<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="{a}"><img src="{racine}assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
+        <p>{m['slogan']}</p>
+      </div>
+      <div>
+        <h4>{m['produit']}</h4>
+        <ul>
+          <li><a href="{a}#{m['ancres']['fonctions']}">{m['fonctions']}</a></li>
+          <li><a href="{a}#{m['ancres']['agents']}">{m['agents']}</a></li>
+          <li><a href="{a}#{m['ancres']['securite']}">{m['securite']}</a></li>
+          <li><a href="{a}#{m['ancres']['dimensionnement']}">{m['dimensionnement']}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{m['documentation']}</h4>
+        <ul>
+          <li><a href="{d}{p['demarrage']}.html">{m['d_demarrage']}</a></li>
+          <li><a href="{d}{p['agents']}.html">{m['d_agents']}</a></li>
+          <li><a href="{d}{p['interface']}.html">{m['d_interface']}</a></li>
+          <li><a href="{d}{p['sauvegarde']}.html">{m['d_sauvegarde']}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{m['projet']}</h4>
+        <ul>
+          <li><a href="{DEPOT}">{m['p_source']}</a></li>
+          <li><a href="{DEPOT}/releases">{m['p_versions']}</a></li>
+          <li><a href="{DEPOT}/issues">{m['p_tickets']}</a></li>
+          <li><a href="{DEPOT}/blob/main/LICENSE">{m['p_licence']}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mentions"><span>© mirador-stack · {m['mentions']}</span><span>EN · FR</span></div>
+  </div>
+</footer>"""
