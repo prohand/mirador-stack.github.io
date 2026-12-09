@@ -1,7 +1,9 @@
 # Site de présentation de mirador-stack
 
-Site statique (HTML + CSS, aucun script, aucune ressource externe) publié par
-GitHub Pages.
+Site statique (HTML + CSS, aucune ressource externe) publié par
+GitHub Pages. Un seul petit script (`outils/commun.py`) : l'accueil anglais
+renvoie vers `/fr/` si le navigateur préfère le français ; un clic sur EN ou
+FR mémorise le choix (localStorage, aucun cookie).
 
 - `index.html` (anglais) et `fr/index.html` (français) : page d'accueil,
   **générée** par `outils/construire-accueil.py` (textes dans `T["en"]` et `T["fr"]`) ;

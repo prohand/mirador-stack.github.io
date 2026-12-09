@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var c=localStorage.getItem('mirador-langue'),l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(c?c==='fr':/^fr\b/i.test(l))location.replace('fr/'+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mirador-stack — lightweight, self-hosted monitoring for Linux and Windows</title>
 <meta name="description" content="Metrics, logs, alerts, notifications and dashboards in one small Go server. Agents that open no port. Self-hosted, free software (GPL-3.0).">
@@ -254,5 +255,6 @@
     <div class="mentions"><span>© mirador-stack · Free software under the GNU GPL v3 or later.</span><span>EN · FR</span></div>
   </div>
 </footer>
+<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})})</script>
 </body>
 </html>

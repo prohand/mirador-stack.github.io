@@ -9,7 +9,7 @@ structure. Modifier les textes ici, puis relancer le script.
 """
 import os
 
-from commun import DEPOT, GITHUB_SVG, MOTS, docs, entete, pied
+from commun import DEPOT, GITHUB_SVG, MOTS, SCRIPT_REDIRECTION, docs, entete, pied
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://prohand.github.io/mirador-stack.github.io/"
@@ -223,6 +223,7 @@ def page(langue):
 <html lang="{langue}">
 <head>
 <meta charset="utf-8">
+{SCRIPT_REDIRECTION if langue == 'en' else ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t['titre']}</title>
 <meta name="description" content="{t['description']}">
