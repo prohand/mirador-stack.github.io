@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mirador-stack — supervision légère et auto-hébergée pour Linux et Windows</title>
+<meta name="description" content="Métriques, logs, alertes, notifications et tableaux de bord dans un petit serveur Go. Des agents qui n'ouvrent aucun port. Auto-hébergé, libre (GPL-3.0).">
+<meta property="og:title" content="mirador-stack — supervision légère et auto-hébergée">
+<meta property="og:description" content="Métriques, logs, alertes et tableaux de bord dans un seul petit serveur. Des agents qui n'ouvrent aucun port.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="alternate" hreflang="fr" href="./">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="./"><img src="../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Menu principal">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#agents">Agents</a>
+      <a href="#securite">Sécurité</a>
+      <a href="#dimensionnement">Dimensionnement</a>
+      <a href="#demarrer">Démarrer</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="bandeau">
+  <div class="conteneur">
+    <span class="etiquette">Logiciel libre · GPL-3.0 · auto-hébergé</span>
+    <h1>Toute la supervision dans <em>un seul petit serveur</em></h1>
+    <p class="sous">Métriques, logs, alertes, notifications et tableaux de bord pour vos machines Linux et Windows, dans un seul binaire Go. Les agents envoient en HTTPS et n'ouvrent jamais de port.</p>
+    <div class="boutons">
+      <a class="bouton plein" href="#demarrer">Démarrer</a>
+      <a class="bouton vide" href="https://github.com/prohand/mirador-stack"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Voir sur GitHub</a>
+    </div>
+    <div class="chiffres">
+      <div><strong>&lt; 256 Mio</strong>de mémoire serveur, 50 machines</div>
+      <div><strong>&lt; 30 Mio</strong>par agent</div>
+      <div><strong>0</strong>port ouvert par les agents</div>
+      <div><strong>5 → 1 500</strong>machines</div>
+    </div>
+    <div class="cadre"><div class="barre"><span></span><span></span><span></span></div>
+      <img src="../assets/img/fr/overview.webp" alt="Vue d'ensemble de mirador : machines, alertes et ressources d'un coup d'œil" width="1440" height="900">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <div class="titre-section">
+      <span class="sur-titre">Pourquoi mirador</span>
+      <h2>Un serveur au lieu de cinq</h2>
+      <p>Une supervision classique demande une base de séries temporelles, un stockage de logs, un outil de tableaux de bord, un moteur d'alertes et un routeur d'alertes. mirador fait tout dans un seul processus, avec une consommation mémoire facile à prévoir.</p>
+    </div>
+    <div class="pourquoi">
+      <div><strong>1 binaire</strong><p>Stockage compatible Prometheus (PromQL), stockage des logs, alertes, notifications et interface web, en Go.</p></div>
+      <div><strong>0 port ouvert</strong><p>Les agents ne font qu'envoyer en HTTPS. Ils n'écoutent jamais et n'exécutent aucune commande : leur configuration à distance est typée et vérifiée.</p></div>
+      <div><strong>Signé</strong><p>Les mises à jour de l'agent et du serveur sont signées en Ed25519. La clé privée ne touche jamais le serveur.</p></div>
+      <div><strong>2FA toujours</strong><p>La double authentification est obligatoire. Mots de passe Argon2id, CSP stricte, secrets et sauvegardes chiffrés, journal d'audit.</p></div>
+    </div>
+    <div class="schema" aria-label="Architecture">
+      <div class="noeud">mirador-agent<small>Linux · Windows</small></div>
+      <div class="fleche">envoi HTTPS</div>
+      <div class="noeud fort"><strong>mirador-server</strong><small>métriques · logs · alertes · notifications</small></div>
+      <div class="fleche">2FA</div>
+      <div class="noeud">Interface web<small>Français · English</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="fonctions">
+  <div class="conteneur">
+    <div class="vitrine">
+      <div class="texte">
+        <span class="sur-titre">Machines</span>
+        <h2>Tout sur une machine, sur une seule page</h2>
+        <p class="doux">CPU, mémoire, disques, réseau, services, conteneurs, mises à jour en attente, certificats et logs, avec les alertes qui la concernent.</p>
+        <ul>
+          <li>Modèles de surveillance prêts à l'emploi, appliqués selon ce que fait tourner chaque machine</li>
+          <li>Vue en direct et historique, de 15 minutes à plusieurs mois</li>
+          <li>Sites, types et groupes pour organiser un parc</li>
+        </ul>
+      </div>
+      <div class="capture"><img src="../assets/img/fr/machine.webp" alt="Page d'une machine avec les graphiques CPU, mémoire, disque et réseau" loading="lazy" width="1440" height="900"></div>
+    </div>
+
+    <div class="vitrine inverse">
+      <div class="texte">
+        <span class="sur-titre">Logs</span>
+        <h2>Les logs à côté des métriques</h2>
+        <p class="doux">journald, Docker et les journaux d'événements Windows arrivent avec les métriques. Le syslog des équipements réseau passe par le collecteur du LAN.</p>
+        <ul>
+          <li>Recherche par machine, niveau, unité ou texte</li>
+          <li>Nouveaux messages signalés (« vu pour la première fois »)</li>
+          <li>Secrets masqués sur la machine, avant l'envoi</li>
+        </ul>
+      </div>
+      <div class="capture"><img src="../assets/img/fr/logs.webp" alt="Recherche dans les logs avec niveaux et sources" loading="lazy" width="1440" height="900"></div>
+    </div>
+
+    <div class="vitrine">
+      <div class="texte">
+        <span class="sur-titre">Alertes</span>
+        <h2>Des alertes qui ne réveillent pas pour rien</h2>
+        <p class="doux">Règles en PromQL avec silences, fenêtres de maintenance, dépendances et regroupement. Commencez en <strong>mode ombre</strong> : tout est calculé, rien n'est envoyé, jusqu'à ce que vous ayez confiance.</p>
+        <ul>
+          <li>Import des règles Prometheus et vmalert existantes</li>
+          <li>E-mail, Telegram, ntfy, Gotify, Discord, Slack, Microsoft Teams, Matrix, Pushover, webhooks, Olvid, notifications web</li>
+          <li>Acquitter, mettre en silence ou passer la main depuis l'alerte</li>
+        </ul>
+      </div>
+      <div class="capture"><img src="../assets/img/fr/alerts.webp" alt="Liste des alertes avec gravité et machines" loading="lazy" width="1440" height="900"></div>
+    </div>
+
+    <div class="vitrine inverse">
+      <div class="texte">
+        <span class="sur-titre">Tableaux de bord</span>
+        <h2>Des tableaux de bord modifiables dans le navigateur</h2>
+        <p class="doux">Tableaux fournis pour les serveurs, les conteneurs et le parc, et les vôtres, avec une aide qui explique le PromQL pendant la saisie.</p>
+        <ul>
+          <li>Mode écran mural</li>
+          <li>Bande passante par adresse (NetFlow), carte des flux bloqués</li>
+          <li>Modules au choix : Docker, SNMP, UniFi, gestion des adresses IP</li>
+        </ul>
+      </div>
+      <div class="capture"><img src="../assets/img/fr/dashboard.webp" alt="Tableau de bord avec les graphiques d'un groupe de serveurs" loading="lazy" width="1440" height="900"></div>
+    </div>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="conteneur">
+    <div class="titre-section">
+      <span class="sur-titre">Agents</span>
+      <h2>Une commande par machine, ou un jeton pour mille</h2>
+      <p>Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune.</p>
+    </div>
+    <div class="grille deux">
+      <div class="carte">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div>
+        <h3>Linux</h3>
+        <p>Toute distribution avec systemd : Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Mises à jour en attente lues avec apt, dnf ou zypper. SELinux pris en charge.</p>
+        <div class="plateformes"><span class="pastille">amd64</span><span class="pastille">arm64</span><span class="pastille">armv7 (Raspberry Pi)</span></div>
+<pre><code>curl -fsSL https://mirador.exemple.fr/api/agent/v1/install -o install.sh
+MIRADOR_JETON=… bash install.sh --serveur https://mirador.exemple.fr</code></pre>
+      </div>
+      <div class="carte">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></svg></div>
+        <h3>Windows</h3>
+        <p>Windows Server 2016 à 2025, Windows 10 et 11, en service sous un compte virtuel sans droits d'administrateur. Une commande PowerShell, ou un paquet MSI pour GPO et Intune.</p>
+        <div class="plateformes"><span class="pastille">amd64</span><span class="pastille">arm64</span><span class="pastille">MSI</span></div>
+<pre><code>msiexec /i mirador-agent-windows-amd64.msi /qn ^
+  SERVEUR=https://mirador.exemple.fr JETON=…</code></pre>
+      </div>
+    </div>
+    <div class="vitrine" style="margin-top:56px">
+      <div class="texte">
+        <h3>Ajouter des machines depuis l'interface</h3>
+        <p class="doux">L'interface écrit les commandes pour vous : Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les machines attendent ensuite dans <em>À approuver</em> ; approuvez-les une par une ou toutes d'un coup.</p>
+        <ul>
+          <li>Autorité de certification d'entreprise prise en charge (<code>--ca</code>)</li>
+          <li>Scripts d'installation en français ou en anglais</li>
+          <li>Mises à jour automatiques signées sous Linux</li>
+        </ul>
+      </div>
+      <div class="capture"><img src="../assets/img/fr/add-machine.webp" alt="Ajouter une machine : commandes pour Linux, Windows et le paquet MSI" loading="lazy" width="1440" height="900"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="securite">
+  <div class="conteneur">
+    <div class="titre-section centre">
+      <span class="sur-titre">Sécurité</span>
+      <h2>Sûr par défaut, pas en option</h2>
+      <p>Le choix sûr est le choix par défaut. Rien à durcir après l'installation.</p>
+    </div>
+    <div class="grille">
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>2FA obligatoire</h3><p>TOTP ou clés d'accès (passkeys) pour chaque compte, mots de passe Argon2id, blocage après échecs, rôles lecture seule et administrateur.</p></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Des agents qui ne font que parler</h3><p>Aucun port en écoute, aucun shell à distance, aucun script dans la configuration. Jetons par machine, hachés et révocables, liables à une adresse.</p></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></div><h3>Mises à jour signées</h3><p>Signatures Ed25519 pour les agents et le serveur. Utilisez la clé du projet, ou compilez et signez tout avec la vôtre.</p></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Chiffré au repos</h3><p>Secrets et sauvegardes chiffrés. Les sauvegardes se font seules, et la restauration est documentée pas à pas.</p></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/></svg></div><h3>Interface stricte</h3><p>CSP stricte sans script en ligne, protection CSRF, journal d'audit de chaque changement, aucune ressource externe.</p></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg></div><h3>Vérifié en CI</h3><p>Tests avec détection des accès concurrents, fuzzing, gosec, govulncheck et contrôle des licences, sous Linux et sur un vrai Windows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dimensionnement">
+  <div class="conteneur">
+    <div class="titre-section">
+      <span class="sur-titre">Dimensionnement</span>
+      <h2>Du homelab au parc d'entreprise</h2>
+      <p>Mesuré avec des agents simulés (600 séries toutes les 30 s et des lignes de logs par machine, plus de 70 règles d'alerte), sans aucune erreur.</p>
+    </div>
+    <div class="defile">
+      <table class="tableau">
+        <thead><tr><th>Machines</th><th>Mémoire (max)</th><th>CPU (moyenne)</th><th>Écrit sur disque</th><th>Conteneur conseillé</th></tr></thead>
+        <tbody>
+          <tr><td>50</td><td>157 Mo</td><td>~1 % d'un cœur</td><td>~1,6 Go / jour</td><td>300 Mo, 1 CPU (par défaut)</td></tr>
+          <tr><td>200</td><td>397 Mo</td><td>4 %</td><td>~7 Go / jour</td><td>768 Mo, 1 CPU</td></tr>
+          <tr><td>500</td><td>838 Mo</td><td>11 %</td><td>~13 Go / jour</td><td>1,5 Go, 1 CPU</td></tr>
+          <tr><td>1 500</td><td>2,2 Go</td><td>32 %</td><td>~39 Go / jour</td><td>4 Go, 2 CPU</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doux" style="font-size:.9rem;margin-top:14px">Une organisation par serveur (pas de mode multi-client). Agents : moins de 30 Mio de mémoire et bien moins de 1 % d'un cœur.</p>
+  </div>
+</section>
+
+<section class="alt" id="demarrer">
+  <div class="conteneur">
+    <div class="titre-section">
+      <span class="sur-titre">Démarrer</span>
+      <h2>En service en dix minutes</h2>
+      <p>Il faut un hôte Linux avec Docker, un nom DNS qui pointe dessus, et les ports 443 et 9440 ouverts. mirador obtient son propre certificat, ou se place derrière votre proxy inverse (Caddy, Traefik, nginx).</p>
+    </div>
+<pre><code>git clone https://github.com/prohand/mirador-stack.git
+cd mirador-stack/deploy/demarrage-rapide
+cp .env.exemple .env                    <span class="c"># MIRADOR_IMAGE (version), TZ</span>
+nano server.conf                        <span class="c"># MIRADOR_TLS_AUTO=votre.nom.dns</span>
+mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle
+sudo chown 65532:65532 secrets/mirador_cle server.conf
+sudo chmod 0400 secrets/mirador_cle server.conf
+docker compose up -d
+docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_   <span class="c"># jeton à usage unique</span></code></pre>
+    <div class="etapes">
+      <div><h3>Créer le premier compte</h3><p>Ouvrez <code>/first-admin</code> avec le jeton à usage unique, choisissez un mot de passe et réglez la 2FA.</p></div>
+      <div><h3>Suivre l'assistant</h3><p>Langue, fuseau horaire et modules utilisés. Tout le reste est masqué.</p></div>
+      <div><h3>Ajouter vos machines</h3><p><em>Machines › Ajouter</em> donne la commande à coller. Approuvez, et les données arrivent.</p></div>
+    </div>
+    <p style="margin-top:32px"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/demarrage-rapide.md">Guide de démarrage complet ›</a> · <a href="https://github.com/prohand/mirador-stack/blob/main/docs/agents.md">Installer les agents ›</a> · <a href="https://github.com/prohand/mirador-stack/blob/main/docs/distribution.md">Version officielle ou la vôtre ›</a></p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="conteneur">
+    <h2>Un logiciel libre, pour de bon</h2>
+    <p>mirador-stack est publié sous licence GNU GPL v3 ou ultérieure. Utilisez-le, étudiez-le, modifiez-le et partagez-le.</p>
+    <div class="boutons">
+      <a class="bouton plein" href="https://github.com/prohand/mirador-stack">Code source</a>
+      <a class="bouton vide" href="https://github.com/prohand/mirador-stack/releases">Versions</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="https://github.com/prohand/mirador-stack/tree/main/docs">Documentation</a> · <a href="../" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>
