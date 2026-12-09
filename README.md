@@ -35,6 +35,15 @@ pip install markdown-it-py mdit-py-plugins
 python3 outils/construire-docs.py ../mirador-stack
 ```
 
+Le même script refait la page **Nouveautés** (`fr/docs/nouveautes.html`,
+`docs/whats-new.html`) d'après les versions publiées sur GitHub (API
+publique, sans compte ; `GITHUB_TOKEN` facultatif ; `--versions fichier.json`
+pour une réponse déjà téléchargée). GitHub injoignable : la page existante
+est gardée. Les textes de chaque pull request, en français et en anglais,
+sont dans `outils/nouveautes.json` (sans entrée : titre de la PR, en
+français ; `null` : ligne cachée). Après une nouvelle version : ajouter sa
+PR dans ce fichier, puis relancer le script.
+
 Pages publiées et ordre du menu : liste `PAGES` en tête du script. Les
 guides propres à une installation (migration, Olvid, Pangolin) et le cahier
 des charges restent seulement dans le dépôt : leurs liens mènent à GitHub.

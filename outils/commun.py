@@ -17,10 +17,11 @@ MOTS = {
         "slogan": "Lightweight, self-hosted monitoring for Linux and Windows. Free software.",
         "produit": "Product", "documentation": "Documentation", "projet": "Project",
         "d_demarrage": "Quick start", "d_agents": "Installing agents", "d_interface": "Web interface", "d_sauvegarde": "Backup and restore",
-        "p_source": "Source code", "p_versions": "Releases", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Issues",
+        "p_source": "Source code", "p_versions": "Releases", "p_nouveautes": "What's new", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Issues",
         "mentions": "Free software under the GNU GPL v3 or later.",
         "ancres": {"fonctions": "features", "agents": "agents", "securite": "security", "dimensionnement": "sizing", "demarrer": "start"},
-        "pages": {"demarrage": "quickstart", "agents": "agents", "interface": "web-interface", "sauvegarde": "backup-restore"},
+        "pages": {"demarrage": "quickstart", "agents": "agents", "interface": "web-interface", "sauvegarde": "backup-restore",
+                  "nouveautes": "whats-new"},
     },
     "fr": {
         "fonctions": "Fonctions", "agents": "Agents", "securite": "Sécurité", "dimensionnement": "Dimensionnement",
@@ -28,10 +29,11 @@ MOTS = {
         "slogan": "Supervision légère et auto-hébergée pour Linux et Windows. Logiciel libre.",
         "produit": "Produit", "documentation": "Documentation", "projet": "Projet",
         "d_demarrage": "Démarrage rapide", "d_agents": "Installer les agents", "d_interface": "Interface web", "d_sauvegarde": "Sauvegarde et restauration",
-        "p_source": "Code source", "p_versions": "Versions", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Signaler un problème",
+        "p_source": "Code source", "p_versions": "Versions", "p_nouveautes": "Nouveautés", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Signaler un problème",
         "mentions": "Logiciel libre sous licence GNU GPL v3 ou ultérieure.",
         "ancres": {"fonctions": "fonctions", "agents": "agents", "securite": "securite", "dimensionnement": "dimensionnement", "demarrer": "demarrer"},
-        "pages": {"demarrage": "demarrage-rapide", "agents": "agents", "interface": "interface-web", "sauvegarde": "sauvegarde-restauration"},
+        "pages": {"demarrage": "demarrage-rapide", "agents": "agents", "interface": "interface-web", "sauvegarde": "sauvegarde-restauration",
+                  "nouveautes": "nouveautes"},
     },
 }
 
@@ -114,6 +116,7 @@ def pied(langue, racine):
       <div>
         <h4>{m['projet']}</h4>
         <ul>
+          <li><a href="{d}{p['nouveautes']}.html">{m['p_nouveautes']}</a></li>
           <li><a href="{DEPOT}">{m['p_source']}</a></li>
           <li><a href="{DEPOT}/releases">{m['p_versions']}</a></li>
           <li><a href="{DEPOT}/issues">{m['p_tickets']}</a></li>

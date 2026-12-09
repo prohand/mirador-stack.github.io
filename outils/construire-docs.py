@@ -2,7 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Pages de documentation du site, tirées de docs/ du dépôt mirador-stack.
 
-Usage : python3 outils/construire-docs.py CHEMIN/VERS/mirador-stack
+Usage : python3 outils/construire-docs.py CHEMIN/VERS/mirador-stack [--versions FICHIER.json]
+
+Écrit aussi la page « Nouveautés » (fr/docs/nouveautes.html, docs/whats-new.html)
+d'après les versions GitHub (outils/nouveautes.py) : lues sur l'API publique,
+ou dans FICHIER.json (réponse de l'API déjà téléchargée). GitHub injoignable :
+la page existante est gardée.
 
 Écrit docs/*.html (anglais) et fr/docs/*.html (français). Seules les pages
 pour les utilisateurs sont publiées (pas le cahier des charges, ni les guides
@@ -12,15 +17,16 @@ restent sur le site ; les autres liens relatifs vont au dépôt sur GitHub.
 Dépendances : markdown-it-py et mdit-py-plugins (rendu CommonMark, comme
 GitHub) : pip install markdown-it-py mdit-py-plugins
 """
+import argparse
 import html
 import os
 import posixpath
 import re
-import sys
 
 from markdown_it import MarkdownIt
 from mdit_py_plugins.anchors import anchors_plugin
 
+import nouveautes
 from commun import DEPOT, entete, pied
 
 # Pages publiées, dans l'ordre du menu : (français, anglais), chemins dans
@@ -57,6 +63,12 @@ PAGES = [
      "Interface en français et en anglais : comment les textes sont traduits.",
      "French and English interface: how the texts are translated."),
 ]
+
+# Page « Nouveautés » (hors docs/ du dépôt) : nom du fichier et description.
+NOUVEAUTES = {
+    "fr": ("nouveautes.html", "Ce qui change à chaque version publiée."),
+    "en": ("whats-new.html", "What changes in each published release."),
+}
 
 TEXTES = {
     "fr": {
@@ -171,9 +183,13 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./"):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    depot = sys.argv[1]
+    arguments = argparse.ArgumentParser(usage=__doc__)
+    arguments.add_argument("depot")
+    arguments.add_argument("--versions", help="réponse de l'API GitHub des versions, déjà téléchargée")
+    a = arguments.parse_args()
+    depot = a.depot
+    versions = nouveautes.lire(a.versions)
+    textes_pr = nouveautes.textes_pr()
     site = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     md = moteur()
 
@@ -201,11 +217,16 @@ def main():
         pages = [p[rang] for p in PAGES]
         description = {p[rang]: p[2 + rang] for p in PAGES}
 
+        fichier_nouv, description_nouv = NOUVEAUTES[langue]
+        titre_nouv = nouveautes.TEXTES[langue]["titre"]
+
         def menu(courante):
             lignes = []
             for p in pages:
                 classe = ' aria-current="page"' if p == courante else ""
                 lignes.append(f'<a href="{nom_html(p)}"{classe}>{html.escape(premier_titre(textes[p]))}</a>')
+            classe = ' aria-current="page"' if courante == fichier_nouv else ""
+            lignes.append(f'<a href="{fichier_nouv}"{classe}>{titre_nouv}</a>')
             return "\n    ".join(lignes)
 
         for p in pages:
@@ -223,7 +244,8 @@ def main():
             f'<a class="doc-carte" href="{nom_html(p)}"><strong>{html.escape(premier_titre(textes[p]))}</strong>'
             f'<span>{html.escape(description[p])}</span></a>'
             for p in pages
-        )
+        ) + (f'\n<a class="doc-carte" href="{fichier_nouv}"><strong>{titre_nouv}</strong>'
+             f'<span>{description_nouv}</span></a>')
         corps = (f'<h1>{TEXTES[langue]["titre"]}</h1>\n<p class="doux">{TEXTES[langue]["intro"]}</p>\n'
                  f'<div class="doc-cartes">\n{cartes}\n</div>')
         source = f'<a href="{DEPOT}/tree/main/docs{"/en" if langue == "en" else ""}">{TEXTES[langue]["depot"]}</a>'
@@ -231,6 +253,16 @@ def main():
         with open(os.path.join(sortie, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)
         print(f"{langue} : {len(pages)} pages + index → {dossier_sortie(langue)}/")
+
+        # Nouveautés (versions GitHub).
+        if versions is not None:
+            autre = f"{autre_dossier}/{NOUVEAUTES[TEXTES[langue]['autre_code']][0]}"
+            source = f'<a href="{DEPOT}/releases">{nouveautes.TEXTES[langue]["toutes"]}</a>'
+            page = gabarit(langue, titre_nouv, menu(fichier_nouv), nouveautes.corps(versions, langue, textes_pr),
+                           autre, racine, source, fichier_nouv)
+            with open(os.path.join(sortie, fichier_nouv), "w", encoding="utf-8") as f:
+                f.write(page)
+            print(f"{langue} : {fichier_nouv} ({len(versions)} versions)")
 
 
 if __name__ == "__main__":
