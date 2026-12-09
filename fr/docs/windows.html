@@ -76,13 +76,16 @@ service) et le jeton dans <code>C:\ProgramData\mirador-agent\donnees\</code>
 <p>Options : <code>-Nom</code> (nom de la machine, par défaut le nom de l'ordinateur en
 minuscules), <code>-Site</code>, <code>-Environnement</code>, <code>-SansLogs</code>, <code>-SansMetriques</code>,
 <code>-Binaire FICHIER</code> (installer un fichier déjà téléchargé), <code>-Sha256 EMPREINTE</code> (refuser un binaire d'une autre empreinte).</p>
+<p><a id="tls12"></a></p>
 <h3 id="anciens-windows-et-tls-13">Anciens Windows et TLS 1.3</h3>
 <p>Quand mirador-server gère lui-même le HTTPS, il n'accepte <strong>que TLS 1.3</strong>
 par défaut. PowerShell sous Windows Server 2016/2019 et Windows 10 ne sait
 pas faire de TLS 1.3 : le téléchargement échoue. Solutions :</p>
 <ul>
-<li><strong>le plus simple</strong> : ajouter <code>MIRADOR_TLS_12=oui</code> dans <code>server.conf</code> et
-redémarrer le serveur : TLS 1.2 est alors accepté aussi, avec des suites
+<li><strong>le plus simple</strong> : cocher <strong>Sécurité › Accès › Accepter TLS 1.2</strong> dans
+l'interface (appliqué tout de suite, sans redémarrage), ou ajouter
+<code>MIRADOR_TLS_12=oui</code> dans <code>server.conf</code> et redémarrer le serveur (la case
+est alors cochée et grisée) : TLS 1.2 est alors accepté aussi, avec des suites
 sûres seulement (échange de clé ECDHE, AES-GCM ou ChaCha20) ; TLS 1.3
 reste préféré pour tout client qui le connaît. Vaut pour les deux écoutes
 (agents et interface) ;</li>

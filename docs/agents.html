@@ -181,6 +181,38 @@ arrivals are just spread out.</p>
 one like Let's Encrypt), give its certificate (PEM) to the agent: <code>--ca</code>
 (Linux), <code>-Ca</code> (PowerShell), <code>CA=</code> (MSI). It is <strong>added</strong> to the system's
 authorities; only authority certificates are accepted.</p>
+<p><a id="changer-adresse"></a></p>
+<h2 id="changing-the-server-address">Changing the server address</h2>
+<p>The server address is in each machine's local file (<code>MIRADOR_SERVEUR</code>): the
+server cannot change it remotely (by design). The token stays in place: no
+re-enrolment.</p>
+<ol>
+<li>Make the new address reachable <strong>in addition to</strong> the old one (DNS,
+proxy); in mirador, Settings › Interface: interface address and
+ingestion address.</li>
+<li>Switch the machines:
+<ul>
+<li>Linux: <code>sed -i 's|^MIRADOR_SERVEUR=.*|MIRADOR_SERVEUR=https://new.address|' /etc/mirador-agent/agent.conf</code>
+then <code>systemctl restart mirador-agent</code> (collector:
+<code>/etc/mirador-collector/collector.conf</code>, <code>mirador-collector</code>);</li>
+<li>Windows: the <code>MIRADOR_SERVEUR=</code> line of
+<code>C:\ProgramData\mirador-agent\agent.conf</code> (UTF-8 without BOM), then
+<code>Restart-Service mirador-agent</code>;</li>
+<li>at scale: playbook
+<a href="https://github.com/prohand/mirador-stack/blob/main/deploy/ansible/mirador-changer-serveur.yml"><code>mirador-changer-serveur.yml</code></a>
+(Linux and Windows, agents and collectors; Ansible or Semaphore). From
+each machine it checks that the new address answers before touching
+it, changes only the <code>MIRADOR_SERVEUR</code> line, keeps a copy on Linux and
+restarts the service. Variables: <code>mirador_serveur</code> (required),
+<code>mirador_ancien_serveur</code> (recommended), <code>mirador_hotes</code>, <code>mirador_lot</code>.
+Try check mode (<code>--check</code>) first.</li>
+</ul>
+</li>
+<li>Check in Machines that all are seen within the last minute, then remove
+the old address.</li>
+</ol>
+<p>Interface under a new name: passkeys (bound to the name), trusted devices
+and Web Push notifications have to be set up again.</p>
 <h2 id="common-problems">Common problems</h2>
 <table>
 <thead>
@@ -208,7 +240,7 @@ authorities; only authority certificates are accepted.</p>
 </tr>
 <tr>
 <td>PowerShell: download fails (Windows Server 2016/2019, Windows 10)</td>
-<td>server in TLS 1.3 only: <code>MIRADOR_TLS_12=oui</code> in <code>server.conf</code>, or use the MSI</td>
+<td>server in TLS 1.3 only: tick Security › Access › Accept TLS 1.2 (or <code>MIRADOR_TLS_12=oui</code> in <code>server.conf</code>), or use the MSI</td>
 </tr>
 </tbody>
 </table>
