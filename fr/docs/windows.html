@@ -30,6 +30,7 @@
     <a href="demarrage-rapide.html">Démarrage rapide</a>
     <a href="agents.html">Installer les agents</a>
     <a href="windows.html" aria-current="page">Agent Windows</a>
+    <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
     <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
@@ -51,7 +52,7 @@ serveur, et envoie seulement en HTTPS.</p>
 <li>Un seul groupe de processeurs (64 processeurs logiques au plus).</li>
 </ul>
 <h2 id="installation-une-commande">Installation (une commande)</h2>
-<p>Dans mirador : <em>Machines › Ajouter › Machine Linux ou Windows</em>, créer la
+<p>Dans mirador : <em>Machines › Ajouter › Machine Linux, Windows ou FreeBSD</em>, créer la
 commande d'installation, puis sur la machine Windows, dans <strong>PowerShell en
 administrateur</strong>, coller la commande Windows affichée. Elle ressemble à :</p>
 <pre><code class="language-powershell">$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing https://mirador.example.org/api/agent/v1/install/windows -OutFile mirador-agent-install.ps1

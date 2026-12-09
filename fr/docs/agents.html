@@ -30,6 +30,7 @@
     <a href="demarrage-rapide.html">Démarrage rapide</a>
     <a href="agents.html" aria-current="page">Installer les agents</a>
     <a href="windows.html">Agent Windows</a>
+    <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
     <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
@@ -46,7 +47,7 @@ mirador-server, en HTTPS. Il <strong>n'ouvre aucun port</strong> et <strong>n'ex
 ordre</strong> reçu du serveur. English: <a href="../../docs/agents.html">Installing agents</a>.</p>
 <h2 id="le-principe">Le principe</h2>
 <ol>
-<li>Dans mirador : <em>Machines › Ajouter › Machine Linux ou Windows</em>. On choisit
+<li>Dans mirador : <em>Machines › Ajouter › Machine Linux, Windows ou FreeBSD</em>. On choisit
 (facultatif) le nom, le site, le type et le groupe, puis <strong>Créer la
 commande d'installation</strong> : un <strong>jeton d'enrôlement</strong> est créé.</li>
 <li>On colle la commande affichée sur la machine (root sous Linux,
@@ -94,6 +95,10 @@ MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://
 <td>autorité de certification interne (PEM), si le certificat du serveur vient d'une PKI d'entreprise ; copiée dans <code>/etc/mirador-agent/ca.pem</code></td>
 </tr>
 <tr>
+<td><code>--proxy URL</code></td>
+<td>proxy HTTP(S) sortant (<code>http://hôte:port</code>, <code>https://</code>, <code>socks5://</code>, ou <code>direct</code>) : voir <a href="#proxy">Proxy sortant</a></td>
+</tr>
+<tr>
 <td><code>--langue fr|en</code></td>
 <td>langue des messages (défaut : celle du système)</td>
 </tr>
@@ -123,6 +128,10 @@ Le cache est tenu à jour par le système (tâches <code>apt</code>, <code>dnf-m
 <p>Sous SELinux « enforcing » (RHEL, Rocky, Alma, Fedora), le script étiquette
 les dossiers des binaires (<code>bin_t</code>), sinon systemd refuse de lancer l'agent.
 L'étiquette est retirée à la désinstallation.</p>
+<h2 id="freebsd">FreeBSD</h2>
+<p>FreeBSD 14 et 15, amd64 et arm64 : copier la commande FreeBSD affichée par
+l'interface dans un shell root (sh ou csh). Service rc.d, compte sans
+droits, pas de mise à jour automatique. Détails : <a href="freebsd.html">Agent FreeBSD</a>.</p>
 <h2 id="windows">Windows</h2>
 <p>Windows Server 2016 à 2025, Windows 10 et 11, 64 bits. Détails :
 <a href="windows.html">Agent Windows</a>.</p>
@@ -147,8 +156,8 @@ MSI</strong>) ou depuis la page des versions (<code>mirador-agent-VERSION-window
 <pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org JETON=mirador_enrol_…
 </code></pre>
 <p>Propriétés : <code>SERVEUR</code>, <code>JETON</code>, <code>NOM</code>, <code>SITE</code>, <code>ENV</code>, <code>CA</code> (fichier PEM),
-<code>SANSLOGS=1</code>, <code>SANSMETRIQUES=1</code>. Le jeton n'est jamais écrit dans le journal
-de msiexec.</p>
+<code>PROXY</code> (proxy sortant), <code>SANSLOGS=1</code>, <code>SANSMETRIQUES=1</code>. Ni le jeton ni le
+proxy ne sont écrits dans le journal de msiexec.</p>
 <p><strong>GPO</strong> (installation de logiciel, qui ne passe pas de propriétés) : poser à
 côté du MSI, sur le même partage, un fichier <code>mirador-deploiement.conf</code>
 (l'interface affiche son contenu) :</p>
@@ -157,12 +166,23 @@ MIRADOR_JETON=mirador_enrol_…
 </code></pre>
 <p>Clés possibles : <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
 <code>MIRADOR_SITE</code>, <code>MIRADOR_ENV</code>, <code>MIRADOR_CA</code> (nom d'un fichier PEM posé à
-côté), <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.</p>
+côté), <code>MIRADOR_PROXY</code>, <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.</p>
 <p><strong>Mise à jour</strong> : déployer le MSI de la nouvelle version, sans propriété :
 la configuration est gardée. <strong>Retrait</strong> : désinstaller le produit
 « mirador-agent » (la configuration reste dans <code>C:\ProgramData\mirador-agent</code>).</p>
 <p>Le MSI n'est pas signé (Authenticode) : comparer son empreinte avec
 <code>SHA256SUMS</code> de la version.</p>
+<p>Une <strong>réparation</strong> du MSI ne change jamais la configuration (même avec
+<code>SERVEUR=…</code>) : pour changer d'adresse, voir
+<a href="#changer-adresse">Changer l'adresse du serveur</a>. Un dossier
+<code>C:\ProgramData\mirador-agent</code> créé d'avance par un utilisateur (pas par un
+administrateur) est mis de côté (<code>mirador-agent.suspect-…</code>) et l'agent part
+d'un dossier neuf.</p>
+<p><strong>Jeton fuité</strong> (partage GPO lisible par tous les ordinateurs du domaine,
+ligne de commande <code>msiexec</code> gardée par l'audit Windows ou l'EDR…) :
+<em>Machines › Ajouter une machine › Jetons en cours › Révoquer</em> (ou
+<code>mirador-server jetons</code> puis <code>revoquer-jeton NUMÉRO</code>). Les machines déjà en
+attente restent à approuver ou refuser.</p>
 <h3 id="linux--ansible-salt-scripts">Linux : Ansible, Salt, scripts</h3>
 <p>Le même jeton de déploiement sert pour toutes les machines :</p>
 <pre><code class="language-yaml">- name: Installer mirador-agent
@@ -185,6 +205,53 @@ perdu, l'arrivée est seulement étalée.</p>
 certificat (PEM) à l'agent : <code>--ca</code> (Linux), <code>-Ca</code> (PowerShell), <code>CA=</code>
 (MSI). Elle <strong>s'ajoute</strong> aux autorités du système ; seuls des certificats
 d'autorité sont acceptés.</p>
+<p><a id="proxy"></a></p>
+<h2 id="proxy-sortant">Proxy sortant</h2>
+<p>Pour une machine qui ne sort vers Internet que par un proxy d'entreprise.</p>
+<p><strong>À l'installation</strong> : <em>Machines › Ajouter › Options › Proxy HTTP(S)</em>. Le
+proxy est ajouté aux commandes affichées (téléchargement compris) : <code>--proxy</code>
+(Linux, collecteur), <code>-Proxy</code> (PowerShell), <code>PROXY=</code> (MSI), <code>MIRADOR_PROXY=</code>
+(fichier de la GPO). Il est gardé dans <code>agent.conf</code> (<code>MIRADOR_PROXY</code>).</p>
+<p><strong>Ensuite, dans l'interface</strong> : <em>Réglages › Configuration des agents › Proxy
+HTTP(S) vers ce serveur</em>, pour toutes les machines, un groupe ou une
+machine. Si le serveur reste injoignable par ce proxy pendant 5 minutes,
+l'agent revient seul à son réglage local (une faute de frappe ne coupe
+jamais une machine) et l'écrit dans son journal.</p>
+<p>Valeurs :</p>
+<table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http://hôte:port</code></td>
+<td>proxy HTTP (tunnel <code>CONNECT</code> : le HTTPS reste de bout en bout)</td>
+</tr>
+<tr>
+<td><code>https://hôte:port</code>, <code>socks5://hôte:port</code></td>
+<td>proxy en HTTPS, ou SOCKS5</td>
+</tr>
+<tr>
+<td><code>direct</code></td>
+<td>jamais de proxy, même si <code>HTTPS_PROXY</code> est défini</td>
+</tr>
+<tr>
+<td>vide</td>
+<td>variables <code>HTTPS_PROXY</code> / <code>NO_PROXY</code> du service (défaut)</td>
+</tr>
+</tbody>
+</table>
+<p>Un proxy <strong>avec mot de passe</strong> (<code>http://compte:mot-de-passe@hôte:port</code>) se
+règle seulement dans <code>agent.conf</code> (Linux : <code>--proxy</code>, droits 0640 ;
+Windows : <code>-Proxy</code> ou <code>PROXY=</code>) : jamais dans l'interface (il serait gardé
+en clair en base et envoyé à chaque machine). Les proxys NTLM / Kerberos ne
+sont pas pris en charge : demander une exception sans authentification pour
+l'adresse du serveur.</p>
+<p>Sous Windows, le service ne voit ni le proxy de l'utilisateur ni celui de
+WinHTTP (<code>netsh winhttp</code>) : c'est ce réglage qui compte.</p>
 <p><a id="changer-adresse"></a></p>
 <h2 id="changer-ladresse-du-serveur">Changer l'adresse du serveur</h2>
 <p>L'adresse du serveur est dans le fichier local de chaque machine
@@ -212,8 +279,12 @@ sous Linux et redémarre le service. Variables : <code>mirador_serveur</code>
 <code>mirador_lot</code>. Essayer d'abord en mode vérification (<code>--check</code>).</li>
 </ul>
 </li>
-<li>Vérifier dans Machines que toutes sont vues depuis moins d'une minute,
-puis retirer l'ancienne adresse.</li>
+<li>Vérifier dans Machines que toutes sont vues depuis moins d'une minute
+et que la colonne <strong>Adresse utilisée</strong> montre la nouvelle adresse, puis
+retirer l'ancienne. Une machine qui appelle encore une autre adresse que
+l'adresse d'ingestion réglée porte la pastille « autre adresse » et est
+listée dans un bandeau en haut de la page (à ignorer si ce nom est voulu,
+par exemple une adresse interne au réseau local).</li>
 </ol>
 <p>Interface sous un autre nom : les passkeys (liées au nom), les appareils de
 confiance et les notifications Web Push sont à refaire.</p>

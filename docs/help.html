@@ -30,6 +30,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="agents.html">Installing agents</a>
     <a href="windows.html">Windows agent</a>
+    <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html">mirador-server web interface</a>
     <a href="help.html" aria-current="page">Detailed interface help</a>
     <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
@@ -173,6 +174,34 @@ local access only. Or an API key (UniFi OS).</p>
 <p>Passwords and API key: encrypted on the server, never shown again.</p>
 </li>
 </ul>
+<p><a id="exporteurs"></a></p>
+<h2 id="collector-prometheus-exporters">Collector: Prometheus exporters</h2>
+<p>Collector page › Collection tab › <strong>Prometheus exporters</strong> › &quot;+ Read an
+exporter&quot;.</p>
+<ul>
+<li><strong>Device</strong>: the machine the series are stored under (attach it to the
+collector first).</li>
+<li><strong>Name (job)</strong>: e.g. <code>node</code>, <code>nut</code>, <code>app</code>. Reserved: <code>snmp</code>, <code>unifi</code>,
+<code>leazone</code>, <code>sondes</code>, <code>certificats</code>, <code>netflow</code>, <code>syslog</code>,
+<code>mirador-agent</code>, <code>mirador-collector</code>.</li>
+<li><strong>Address</strong>: LAN only, <code>http://</code> or <code>https://</code>, with the path (often
+<code>/metrics</code>). No redirect, no proxy.</li>
+<li><strong>Interval</strong>: 15 s to 10 min (1 min by default).</li>
+<li><strong>Keep</strong>: regular expression on the series name, to keep only part of
+them (e.g. <code>node_(cpu|memory|filesystem)_.*</code>).</li>
+<li><strong>Token</strong>: sent as <code>Authorization: Bearer</code>, https only. Encrypted on the
+server, never shown again.</li>
+<li><strong>Fingerprint</strong>: self-made certificate (same command as for UniFi).</li>
+</ul>
+<p>Limits: 20 exporters per collector, 2,000 series per exporter (the rest
+is &quot;cut&quot;), 8 labels per series, 8 MiB page at most. The exporter's <code>up</code>
+and <code>mirador_…</code> series are ignored; its <code>instance</code>, <code>job</code>, <code>site</code>…
+labels become <code>exported_…</code>.</p>
+<p>Added series: <code>up</code> (1 read, 0 failed), <code>mirador_exporteur_series</code>,
+<code>mirador_exporteur_series_coupees</code>, <code>mirador_exporteur_duree_secondes</code>,
+<code>mirador_releve_erreur{motif}</code> on failure.</p>
+<p>A collector with <code>MIRADOR_SONDES=non</code> in its local file reads no exporter
+(same rule as probes).</p>
 <p><a id="modele-listes"></a></p>
 <h2 id="custom-templates-lists-to-test">Custom templates: lists to test</h2>
 <ul>
