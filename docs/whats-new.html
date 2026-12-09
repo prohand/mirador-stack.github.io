@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s new — mirador-stack</title>
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/docs/nouveautes.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a class="toujours" href="../docs/" aria-current="page">Docs</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="whats-new.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/nouveautes.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="quickstart.html">Quick start</a>
+    <a href="agents.html">Installing agents</a>
+    <a href="windows.html">Windows agent</a>
+    <a href="web-interface.html">mirador-server web interface</a>
+    <a href="help.html">Detailed interface help</a>
+    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
+    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
+    <a href="distribution.html">Official build or your own build</a>
+    <a href="translation.html">Translation (French / English)</a>
+    <a href="whats-new.html" aria-current="page">What's new</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1>What's new</h1>
+<p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.7">0.7 releases</h2>
+<h3 id="v0.7.1">0.7.1 <small class="doux">· December 9, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.1">Files and notes</a></small></h3>
+<ul>
+<li>“Accept TLS 1.2” can be set in the interface (Security › Access), no restart needed; Ansible / Semaphore playbook to change the server address across the fleet <a class="doux" href="https://github.com/prohand/mirador-stack/pull/141">#141</a></li>
+</ul>
+<h3 id="v0.7.0">0.7.0 <small class="doux">· December 9, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.0">Files and notes</a></small></h3>
+<ul>
+<li>mirador for everyone: neutral defaults and a first-run wizard, Windows agent and MSI package (GPO, Intune), every Linux distribution (dnf, zypper), ARMv7, documentation in English and French <a class="doux" href="https://github.com/prohand/mirador-stack/pull/139">#139</a></li>
+<li>Docker image: Windows agent files included <a class="doux" href="https://github.com/prohand/mirador-stack/pull/140">#140</a></li>
+</ul>
+<h2 id="v0.6">0.6 releases</h2>
+<h3 id="v0.6.52">0.6.52 <small class="doux">· December 8, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.52">Files and notes</a></small></h3>
+<ul>
+<li>IPAM: Leazone fallback, name priority, manually entered names, manually created VLANs <a class="doux" href="https://github.com/prohand/mirador-stack/pull/138">#138</a></li>
+</ul>
+<h3 id="v0.6.51">0.6.51 <small class="doux">· December 8, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.51">Files and notes</a></small></h3>
+<ul>
+<li>IPAM: UniFi clients; Health page: UniFi figures and Leazone row <a class="doux" href="https://github.com/prohand/mirador-stack/pull/137">#137</a></li>
+</ul>
+<h3 id="v0.6.50">0.6.50 <small class="doux">· December 8, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.50">Files and notes</a></small></h3>
+<ul>
+<li>IPAM: network neighbours, DHCP leases (Leazone), ping scan, “unknown device” alert <a class="doux" href="https://github.com/prohand/mirador-stack/pull/136">#136</a></li>
+</ul>
+<h3 id="v0.6.49">0.6.49 <small class="doux">· December 8, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.49">Files and notes</a></small></h3>
+<ul>
+<li>Fix: the interface could freeze on the fleet list <a class="doux" href="https://github.com/prohand/mirador-stack/pull/135">#135</a></li>
+</ul>
+<h3 id="v0.6.48">0.6.48 <small class="doux">· December 8, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.48">Files and notes</a></small></h3>
+<ul>
+<li>English interface; IPAM (first part); Explorer page; machine deletion; vmalert removed (alerts evaluated by the server); agent heartbeat <a class="doux" href="https://github.com/prohand/mirador-stack/pull/134">#134</a></li>
+</ul>
+<h3 id="v0.6.47">0.6.47 <small class="doux">· December 8, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.47">Files and notes</a></small></h3>
+<ul>
+<li>Deleted or renamed machine: its alerts close at once <a class="doux" href="https://github.com/prohand/mirador-stack/pull/133">#133</a></li>
+</ul>
+<h3 id="v0.6.46">0.6.46 <small class="doux">· December 7, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.46">Files and notes</a></small></h3>
+<ul>
+<li>Machine page: (IPv4) / (IPv6) after the address, clearer message for refusals from a private address <a class="doux" href="https://github.com/prohand/mirador-stack/pull/132">#132</a></li>
+</ul>
+<h3 id="v0.6.45">0.6.45 <small class="doux">· December 6, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.45">Files and notes</a></small></h3>
+<ul>
+<li>Olvid: “Check” button without false errors, plain-language cause, compose file check <a class="doux" href="https://github.com/prohand/mirador-stack/pull/131">#131</a></li>
+</ul>
+<h3 id="v0.6.44">0.6.44 <small class="doux">· December 4, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.44">Files and notes</a></small></h3>
+<ul>
+<li>Health: “Server probes” shows where probes run <a class="doux" href="https://github.com/prohand/mirador-stack/pull/130">#130</a></li>
+</ul>
+<h3 id="v0.6.43">0.6.43 <small class="doux">· December 4, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.43">Files and notes</a></small></h3>
+<ul>
+<li>Dependency updates</li>
+</ul>
+<h3 id="v0.6.42">0.6.42 <small class="doux">· December 4, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.42">Files and notes</a></small></h3>
+<ul>
+<li>“All” dashboards; Health: Agents tile, CPU outside the interface <a class="doux" href="https://github.com/prohand/mirador-stack/pull/126">#126</a></li>
+<li>Dependency updates</li>
+</ul>
+<h3 id="v0.6.41">0.6.41 <small class="doux">· December 4, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.41">Files and notes</a></small></h3>
+<ul>
+<li>Explorer page: free PromQL queries for administrators, opt-in <a class="doux" href="https://github.com/prohand/mirador-stack/pull/125">#125</a></li>
+</ul>
+<h3 id="v0.6.40">0.6.40 <small class="doux">· December 4, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.40">Files and notes</a></small></h3>
+<ul>
+<li>Alerts: a deleted probe closes its alert at once <a class="doux" href="https://github.com/prohand/mirador-stack/pull/124">#124</a></li>
+</ul>
+<h3 id="v0.6.39">0.6.39 <small class="doux">· November 30, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.39">Files and notes</a></small></h3>
+<ul>
+<li>Bandwidth: hourly pre-computation (fast 24 h and 7-day views on a large fleet) <a class="doux" href="https://github.com/prohand/mirador-stack/pull/121">#121</a></li>
+<li>Dependency updates</li>
+</ul>
+<h3 id="v0.6.38">0.6.38 <small class="doux">· November 30, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.38">Files and notes</a></small></h3>
+<ul>
+<li>“Chart” link to network charts <a class="doux" href="https://github.com/prohand/mirador-stack/pull/117">#117</a></li>
+<li>Server: NetFlow key removed for an old collector <a class="doux" href="https://github.com/prohand/mirador-stack/pull/119">#119</a></li>
+<li>Bandwidth: “Live” and “15 min” period <a class="doux" href="https://github.com/prohand/mirador-stack/pull/120">#120</a></li>
+</ul>
+<h3 id="v0.6.37">0.6.37 <small class="doux">· November 30, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.37">Files and notes</a></small></h3>
+<ul>
+<li>Bandwidth page (Docker, OPNsense NetFlow), slow-disk alert, bounded server memory <a class="doux" href="https://github.com/prohand/mirador-stack/pull/116">#116</a></li>
+</ul>
+<h3 id="v0.6.36">0.6.36 <small class="doux">· November 29, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.36">Files and notes</a></small></h3>
+<ul>
+<li>Robustness: no more silently lost data, quiet hours for notifications, new agent measurements <a class="doux" href="https://github.com/prohand/mirador-stack/pull/115">#115</a></li>
+</ul>
+<h3 id="v0.6.35">0.6.35 <small class="doux">· November 28, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.35">Files and notes</a></small></h3>
+<ul>
+<li>Security review: 1 high, 6 medium and 19 low findings fixed <a class="doux" href="https://github.com/prohand/mirador-stack/pull/111">#111</a></li>
+</ul>
+<h3 id="v0.6.34">0.6.34 <small class="doux">· November 27, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.34">Files and notes</a></small></h3>
+<ul>
+<li>Performance, bug and interface review <a class="doux" href="https://github.com/prohand/mirador-stack/pull/110">#110</a></li>
+</ul>
+<h3 id="v0.6.33">0.6.33 <small class="doux">· November 27, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.33">Files and notes</a></small></h3>
+<ul>
+<li>Known SSH addresses: list in Settings › Security, per range and per machine <a class="doux" href="https://github.com/prohand/mirador-stack/pull/108">#108</a></li>
+</ul>
+<h3 id="v0.6.32">0.6.32 <small class="doux">· November 27, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.32">Files and notes</a></small></h3>
+<ul>
+<li>Seven improvements: SSH, ports, blocklist, weekly summary, domain names, forecasts, “What to do” <a class="doux" href="https://github.com/prohand/mirador-stack/pull/107">#107</a></li>
+</ul>
+<h3 id="v0.6.31">0.6.31 <small class="doux">· November 27, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.31">Files and notes</a></small></h3>
+<ul>
+<li>Blocked flows: rankings and sources per view <a class="doux" href="https://github.com/prohand/mirador-stack/pull/106">#106</a></li>
+</ul>
+<h3 id="v0.6.30">0.6.30 <small class="doux">· November 27, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.30">Files and notes</a></small></h3>
+<ul>
+<li>Large fleets (up to 1,500 machines); blocked flows: rankings, firewall choice <a class="doux" href="https://github.com/prohand/mirador-stack/pull/105">#105</a></li>
+</ul>
+<h3 id="v0.6.29">0.6.29 <small class="doux">· November 27, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.29">Files and notes</a></small></h3>
+<ul>
+<li>Blocked flows: per-machine firewall, outbound flows, redesigned map and “My network” <a class="doux" href="https://github.com/prohand/mirador-stack/pull/104">#104</a></li>
+</ul>
+<h3 id="v0.6.28">0.6.28 <small class="doux">· November 26, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.28">Files and notes</a></small></h3>
+<ul>
+<li>Blocked flows: map in dashboards, “OPNsense sources” box <a class="doux" href="https://github.com/prohand/mirador-stack/pull/103">#103</a></li>
+</ul>
+<h3 id="v0.6.27">0.6.27 <small class="doux">· November 26, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.27">Files and notes</a></small></h3>
+<ul>
+<li>Blocked flows: live map, world view and “My network” <a class="doux" href="https://github.com/prohand/mirador-stack/pull/102">#102</a></li>
+</ul>
+<h3 id="v0.6.26">0.6.26 <small class="doux">· November 26, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.26">Files and notes</a></small></h3>
+<ul>
+<li>Dashboard cards as key figures; server compute time per part <a class="doux" href="https://github.com/prohand/mirador-stack/pull/101">#101</a></li>
+</ul>
+<h3 id="v0.6.25">0.6.25 <small class="doux">· November 26, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.25">Files and notes</a></small></h3>
+<ul>
+<li>New dashboard layout, long charts up to now, “Allow this address” button <a class="doux" href="https://github.com/prohand/mirador-stack/pull/100">#100</a></li>
+</ul>
+<h3 id="v0.6.24">0.6.24 <small class="doux">· November 25, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.24">Files and notes</a></small></h3>
+<ul>
+<li>To check: disk link to the Disks row <a class="doux" href="https://github.com/prohand/mirador-stack/pull/99">#99</a></li>
+</ul>
+<h3 id="v0.6.23">0.6.23 <small class="doux">· November 25, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.23">Files and notes</a></small></h3>
+<ul>
+<li>“To check”: reason and correct links <a class="doux" href="https://github.com/prohand/mirador-stack/pull/98">#98</a></li>
+</ul>
+<h3 id="v0.6.22">0.6.22 <small class="doux">· November 25, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.22">Files and notes</a></small></h3>
+<ul>
+<li>Agent: a stuck connection to the server is renewed automatically <a class="doux" href="https://github.com/prohand/mirador-stack/pull/97">#97</a></li>
+</ul>
+<h3 id="v0.6.21">0.6.21 <small class="doux">· November 25, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.21">Files and notes</a></small></h3>
+<ul>
+<li>Downloadable backup; “Do not monitor” a VM without a scheduled backup <a class="doux" href="https://github.com/prohand/mirador-stack/pull/96">#96</a></li>
+</ul>
+<h3 id="v0.6.20">0.6.20 <small class="doux">· November 25, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.20">Files and notes</a></small></h3>
+<ul>
+<li>Docker relay limited to 64 MiB of memory <a class="doux" href="https://github.com/prohand/mirador-stack/pull/95">#95</a></li>
+</ul>
+<h3 id="v0.6.19">0.6.19 <small class="doux">· November 25, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.19">Files and notes</a></small></h3>
+<ul>
+<li>“Check now”, immediate return to normal, “All good” banner, accurate package updates <a class="doux" href="https://github.com/prohand/mirador-stack/pull/94">#94</a></li>
+</ul>
+<h3 id="v0.6.18">0.6.18 <small class="doux">· November 24, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.18">Files and notes</a></small></h3>
+<ul>
+<li>Install script: Docker relay on its own fixed-address network <a class="doux" href="https://github.com/prohand/mirador-stack/pull/93">#93</a></li>
+</ul>
+<h3 id="v0.6.17">0.6.17 <small class="doux">· November 24, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.17">Files and notes</a></small></h3>
+<ul>
+<li>Agent in a container: host hardware ignored <a class="doux" href="https://github.com/prohand/mirador-stack/pull/92">#92</a></li>
+</ul>
+<h3 id="v0.6.16">0.6.16 <small class="doux">· November 23, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.16">Files and notes</a></small></h3>
+<ul>
+<li>Agent and root helper: clearer display <a class="doux" href="https://github.com/prohand/mirador-stack/pull/91">#91</a></li>
+</ul>
+<h3 id="v0.6.15">0.6.15 <small class="doux">· November 23, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.15">Files and notes</a></small></h3>
+<ul>
+<li>Containers: new layout; application icon <a class="doux" href="https://github.com/prohand/mirador-stack/pull/90">#90</a></li>
+</ul>
+<h3 id="v0.6.14">0.6.14 <small class="doux">· November 23, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.14">Files and notes</a></small></h3>
+<ul>
+<li>Applications redone, mirador Health, page for a machine without agent <a class="doux" href="https://github.com/prohand/mirador-stack/pull/89">#89</a></li>
+</ul>
+<h3 id="v0.6.13">0.6.13 <small class="doux">· November 23, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.13">Files and notes</a></small></h3>
+<ul>
+<li>mirador Health, live collector, processes seen by the root helper <a class="doux" href="https://github.com/prohand/mirador-stack/pull/88">#88</a></li>
+</ul>
+<h3 id="v0.6.12">0.6.12 <small class="doux">· November 22, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.12">Files and notes</a></small></h3>
+<ul>
+<li>Token status, device gauges, collector Machine tab <a class="doux" href="https://github.com/prohand/mirador-stack/pull/87">#87</a></li>
+</ul>
+<h3 id="v0.6.11">0.6.11 <small class="doux">· November 22, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.11">Files and notes</a></small></h3>
+<ul>
+<li>Fixes: duplicates, device tiles, OPNsense dashboard, 2FA fields <a class="doux" href="https://github.com/prohand/mirador-stack/pull/86">#86</a></li>
+</ul>
+<h3 id="v0.6.10">0.6.10 <small class="doux">· November 22, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.10">Files and notes</a></small></h3>
+<ul>
+<li>Collector: its own measurements kept even with a different local name <a class="doux" href="https://github.com/prohand/mirador-stack/pull/85">#85</a></li>
+</ul>
+<h3 id="v0.6.9">0.6.9 <small class="doux">· November 22, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.9">Files and notes</a></small></h3>
+<ul>
+<li>New collector, Machines and overview pages <a class="doux" href="https://github.com/prohand/mirador-stack/pull/83">#83</a></li>
+</ul>
+<h3 id="v0.6.8">0.6.8 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.8">Files and notes</a></small></h3>
+<ul>
+<li>Collector reviewed and tested in real conditions, in-place restart <a class="doux" href="https://github.com/prohand/mirador-stack/pull/82">#82</a></li>
+</ul>
+<h3 id="v0.6.7">0.6.7 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.7">Files and notes</a></small></h3>
+<ul>
+<li>Interface review, server memory, agent and server leaks fixed <a class="doux" href="https://github.com/prohand/mirador-stack/pull/81">#81</a></li>
+</ul>
+<h3 id="v0.6.6">0.6.6 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.6">Files and notes</a></small></h3>
+<ul>
+<li>Agent and collector review (30 fixes), limited rollback, administration mode <a class="doux" href="https://github.com/prohand/mirador-stack/pull/80">#80</a></li>
+</ul>
+<h3 id="v0.6.5">0.6.5 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.5">Files and notes</a></small></h3>
+<ul>
+<li>Probes on phones: clearer “Check now” <a class="doux" href="https://github.com/prohand/mirador-stack/pull/79">#79</a></li>
+</ul>
+<h3 id="v0.6.4">0.6.4 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.4">Files and notes</a></small></h3>
+<ul>
+<li>Renamable sites, types and groups, “Check now” for probes, audit log, Agent updates page <a class="doux" href="https://github.com/prohand/mirador-stack/pull/78">#78</a></li>
+</ul>
+<h3 id="v0.6.3">0.6.3 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.3">Files and notes</a></small></h3>
+<ul>
+<li>Settings reworked; update page without errors during restart <a class="doux" href="https://github.com/prohand/mirador-stack/pull/77">#77</a></li>
+</ul>
+<h3 id="v0.6.2">0.6.2 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.2">Files and notes</a></small></h3>
+<ul>
+<li>Phones: forms stay valid when a session resumes <a class="doux" href="https://github.com/prohand/mirador-stack/pull/76">#76</a></li>
+</ul>
+<h3 id="v0.6.1">0.6.1 <small class="doux">· November 21, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.1">Files and notes</a></small></h3>
+<ul>
+<li>Data retention: page reworked <a class="doux" href="https://github.com/prohand/mirador-stack/pull/75">#75</a></li>
+</ul>
+<h3 id="v0.6.0">0.6.0 <small class="doux">· November 20, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.0">Files and notes</a></small></h3>
+<ul>
+<li>Live “Right now”, display, server update from the interface <a class="doux" href="https://github.com/prohand/mirador-stack/pull/74">#74</a></li>
+</ul>
+<h2 id="v0.5">0.5 releases</h2>
+<h3 id="v0.5.0">0.5.0 <small class="doux">· November 20, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.5.0">Files and notes</a></small></h3>
+<ul>
+<li>Scheduled tasks: next run and “See the error” <a class="doux" href="https://github.com/prohand/mirador-stack/pull/66">#66</a></li>
+<li>Scheduled tasks: history, anomalies, forgotten VMs, Proxmox Backup Server details <a class="doux" href="https://github.com/prohand/mirador-stack/pull/67">#67</a></li>
+<li>Alerts on phones: tabs, history, cards <a class="doux" href="https://github.com/prohand/mirador-stack/pull/68">#68</a></li>
+<li>“Live” on a machine page, top processes <a class="doux" href="https://github.com/prohand/mirador-stack/pull/69">#69</a></li>
+<li>Outages seen at once, with their likely cause <a class="doux" href="https://github.com/prohand/mirador-stack/pull/70">#70</a></li>
+<li>Pushed live logs; disk buffer and lighter sending in the agent <a class="doux" href="https://github.com/prohand/mirador-stack/pull/71">#71</a></li>
+</ul>
+<p class="doux">Releases 0.2.8 to 0.4.3 (November 11, 2026 – November 20, 2026): early releases, before release notes were published. Details are in the <a href="https://github.com/prohand/mirador-stack/commits/main">repository history</a>.</p>
+<p><a href="https://github.com/prohand/mirador-stack/releases">All releases on GitHub ›</a></p>
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/releases">All releases on GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
+        <p>Lightweight, self-hosted monitoring for Linux and Windows. Free software.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../#agents">Agents</a></li>
+          <li><a href="../#security">Security</a></li>
+          <li><a href="../#sizing">Sizing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="../docs/quickstart.html">Quick start</a></li>
+          <li><a href="../docs/agents.html">Installing agents</a></li>
+          <li><a href="../docs/web-interface.html">Web interface</a></li>
+          <li><a href="../docs/backup-restore.html">Backup and restore</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Issues</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mentions"><span>© mirador-stack · Free software under the GNU GPL v3 or later.</span><span>EN · FR</span></div>
+  </div>
+</footer>
+<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})})</script>
+</body>
+</html>
