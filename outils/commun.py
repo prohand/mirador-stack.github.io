@@ -68,6 +68,19 @@ def entete(langue, racine, lien_en, lien_fr, doc=False):
 </header>"""
 
 
+# Langue selon le navigateur (seul script du site, quelques lignes, sans cookie).
+# - Accueil anglais (racine du site) : on passe sur /fr/ si le visiteur a
+#   choisi FR, ou, sans choix, si son navigateur préfère le français.
+# - Un clic sur EN ou FR mémorise le choix (localStorage), qui l'emporte
+#   ensuite sur la langue du navigateur.
+CLE_LANGUE = "mirador-langue"
+SCRIPT_REDIRECTION = ("<script>try{var c=localStorage.getItem('" + CLE_LANGUE + "'),"
+                      "l=(navigator.languages&&navigator.languages[0])||navigator.language||'';"
+                      "if(c?c==='fr':/^fr\\b/i.test(l))location.replace('fr/'+location.hash)}catch(e){}</script>")
+SCRIPT_CHOIX = ("<script>document.querySelectorAll('a[hreflang]').forEach(function(a){"
+                "a.addEventListener('click',function(){try{localStorage.setItem('" + CLE_LANGUE + "',a.hreflang)}catch(e){}})})</script>")
+
+
 def pied(langue, racine):
     m = MOTS[langue]
     d = docs(langue, racine)
@@ -110,4 +123,5 @@ def pied(langue, racine):
     </div>
     <div class="mentions"><span>© mirador-stack · {m['mentions']}</span><span>EN · FR</span></div>
   </div>
-</footer>"""
+</footer>
+""" + SCRIPT_CHOIX
