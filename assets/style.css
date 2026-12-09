@@ -300,6 +300,9 @@ footer { border-top: 1px solid var(--trait); padding: 56px 0 40px; font-size: .9
 .prose h3 { font-size: 1.15rem; margin: 34px 0 10px; }
 .prose h4 { font-size: 1rem; margin: 26px 0 8px; }
 .prose h2, .prose h3, .prose h4 { scroll-margin-top: 88px; }
+/* Ancres posées avant un titre (<a id> des docs) : même marge sous l'en-tête collant. */
+.prose a[id]:empty { display: block; scroll-margin-top: 88px; }
+.prose p:has(> a[id]:empty:only-child) { margin: 0; }
 .prose p, .prose ul, .prose ol { margin: 0 0 16px; }
 .prose li { margin: 4px 0; }
 .prose li > ul, .prose li > ol { margin: 4px 0; }

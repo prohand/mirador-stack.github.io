@@ -127,8 +127,9 @@ and add <code>MIRADOR_TLS_AUTO_ACME=https://…/directory</code>.</li>
 <code>MIRADOR_TLS_CERTIFICAT</code> and <code>MIRADOR_TLS_CLE</code>, and mount the files
 read-only in <code>docker-compose.yml</code> (readable by user 65532).</li>
 <li><strong>Old Windows machines</strong> (Server 2016/2019, Windows 10): the server
-accepts TLS 1.3 only; add <code>MIRADOR_TLS_12=oui</code> to also accept TLS 1.2
-(strong suites only), see <a href="windows.html">Windows agent</a>.</li>
+accepts TLS 1.3 only; tick Security › Access › Accept TLS 1.2 in the
+interface (or <code>MIRADOR_TLS_12=oui</code> in <code>server.conf</code>) to also accept
+TLS 1.2 (strong suites only), see <a href="windows.html">Windows agent</a>.</li>
 <li>Internal CA: install its certificate on each machine before the agent
 (<code>/usr/local/share/ca-certificates/</code> then <code>update-ca-certificates</code> on
 Debian / Ubuntu).</li>
