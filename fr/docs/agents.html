@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer les agents — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../../docs/agents.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../../fr/">Présentation</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../../docs/agents.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="demarrage-rapide.html">Démarrage rapide</a>
+    <a href="agents.html" aria-current="page">Installer les agents</a>
+    <a href="windows.html">Agent Windows</a>
+    <a href="interface-web.html">Interface web de mirador-server</a>
+    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
+    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
+    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
+    <a href="distribution.html">Version officielle ou votre propre version</a>
+    <a href="traduction.html">Traduction (français / anglais)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="installer-les-agents">Installer les agents</h1>
+<p><code>mirador-agent</code> envoie les mesures et les journaux d'une machine à
+mirador-server, en HTTPS. Il <strong>n'ouvre aucun port</strong> et <strong>n'exécute aucun
+ordre</strong> reçu du serveur. English: <a href="../../docs/agents.html">Installing agents</a>.</p>
+<h2 id="le-principe">Le principe</h2>
+<ol>
+<li>Dans mirador : <em>Machines › Ajouter › Machine Linux ou Windows</em>. On choisit
+(facultatif) le nom, le site, le type et le groupe, puis <strong>Créer la
+commande d'installation</strong> : un <strong>jeton d'enrôlement</strong> est créé.</li>
+<li>On colle la commande affichée sur la machine (root sous Linux,
+administrateur sous Windows).</li>
+<li>La machine apparaît dans <em>Machines › À approuver</em> : on l'approuve. Elle
+reçoit alors son token et commence à envoyer.</li>
+</ol>
+<p>Le jeton est à usage unique et expire (1 h, 24 h ou 7 jours). Il n'est
+affiché qu'une fois. Pour beaucoup de machines, voir
+<a href="#installation-en-masse">Installation en masse</a>.</p>
+<h2 id="linux">Linux</h2>
+<p>Toute distribution <strong>avec systemd</strong> : Debian, Ubuntu, RHEL, Rocky, Alma,
+Fedora, openSUSE, Arch… Processeurs : amd64, arm64 et <strong>armv7</strong> (Raspberry
+Pi en système 32 bits).</p>
+<pre><code class="language-sh">curl -fsSL https://mirador.example.org/api/agent/v1/install -o mirador-agent-install.sh
+MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org
+</code></pre>
+<p>Options utiles (liste complète : en-tête du script) :</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--nom NOM</code></td>
+<td>nom de la machine (défaut : nom d'hôte court ; un nom trop banal comme <code>localhost</code> est refusé)</td>
+</tr>
+<tr>
+<td><code>--site S</code>, <code>--env T</code></td>
+<td>site et type proposés (l'interface décide à l'approbation)</td>
+</tr>
+<tr>
+<td><code>--sans-logs</code>, <code>--sans-metriques</code></td>
+<td>n'envoyer que les métriques, ou que les journaux</td>
+</tr>
+<tr>
+<td><code>--auto-update</code></td>
+<td>mises à jour signées installées seules</td>
+</tr>
+<tr>
+<td><code>--ca FICHIER</code></td>
+<td>autorité de certification interne (PEM), si le certificat du serveur vient d'une PKI d'entreprise ; copiée dans <code>/etc/mirador-agent/ca.pem</code></td>
+</tr>
+<tr>
+<td><code>--langue fr|en</code></td>
+<td>langue des messages (défaut : celle du système)</td>
+</tr>
+<tr>
+<td><code>--direct</code></td>
+<td>ancien mode sans mirador-server (VictoriaMetrics / VictoriaLogs derrière un proxy) ; voir <a href="https://github.com/prohand/mirador-stack/blob/main/docs/migration/README.md">migration</a></td>
+</tr>
+<tr>
+<td><code>--desinstaller</code></td>
+<td>retirer l'agent (la machine reste à supprimer dans l'interface)</td>
+</tr>
+</tbody>
+</table>
+<p>Ce que fait le script : utilisateur système <code>mirador-agent</code> sans droits root,
+binaire dans <code>/var/lib/mirador-agent/bin</code>, configuration dans
+<code>/etc/mirador-agent</code>, service systemd durci, petit assistant root (toutes
+les 15 min) pour les mesures réservées à root.</p>
+<h3 id="mises-à-jour-en-attente">Mises à jour en attente</h3>
+<p>L'agent compte les paquets à mettre à jour avec l'outil de la machine :
+<code>apt</code> (Debian, Ubuntu), <code>dnf</code> (RHEL, Rocky, Alma, Fedora) ou <code>zypper</code>
+(openSUSE). Il les lance <strong>sans root</strong>, sur le cache local, toutes les 6 h.
+Le cache est tenu à jour par le système (tâches <code>apt</code>, <code>dnf-makecache</code>,
+<code>zypper</code>) : rien à faire.</p>
+<p>Avec <code>dnf</code> 5 ou <code>zypper</code>, la limite mémoire du service passe de 150 à
+300 Mo (ces outils prennent ~150 Mo quelques secondes).</p>
+<h3 id="selinux">SELinux</h3>
+<p>Sous SELinux « enforcing » (RHEL, Rocky, Alma, Fedora), le script étiquette
+les dossiers des binaires (<code>bin_t</code>), sinon systemd refuse de lancer l'agent.
+L'étiquette est retirée à la désinstallation.</p>
+<h2 id="windows">Windows</h2>
+<p>Windows Server 2016 à 2025, Windows 10 et 11, 64 bits. Détails :
+<a href="windows.html">Agent Windows</a>.</p>
+<p><strong>Une machine</strong> : copier la commande Windows affichée par l'interface dans
+PowerShell en administrateur.</p>
+<p><strong>Beaucoup de machines</strong> : paquet MSI (GPO, Intune, <code>msiexec</code>), voir
+ci-dessous.</p>
+<h2 id="installation-en-masse">Installation en masse</h2>
+<h3 id="jeton-de-déploiement">Jeton de déploiement</h3>
+<p>Dans <em>Machines › Ajouter</em>, ouvrir <strong>Options</strong> et mettre <strong>Machines</strong> à plus
+de 1 (jusqu'à 10 000) ; durée jusqu'à <strong>30 jours</strong>. Le même jeton sert alors
+à ce nombre de machines. Sans nom imposé : chaque machine garde son nom
+d'hôte. Chaque machine reste <strong>à approuver</strong> (bouton « Approuver les N » dans
+<em>Machines</em>, au-dessus des machines en attente).</p>
+<p>En ligne de commande sur le serveur :</p>
+<pre><code class="language-sh">mirador-server jeton -machines 200 -duree 720h -site siege -groupe postes
+</code></pre>
+<h3 id="windows--paquet-msi">Windows : paquet MSI</h3>
+<p>Télécharger le MSI depuis <em>Machines › Ajouter</em> (bouton <strong>Télécharger le
+MSI</strong>) ou depuis la page des versions (<code>mirador-agent-VERSION-windows-amd64.msi</code>).</p>
+<p><strong>Intune ou msiexec</strong> (silencieux) :</p>
+<pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org JETON=mirador_enrol_…
+</code></pre>
+<p>Propriétés : <code>SERVEUR</code>, <code>JETON</code>, <code>NOM</code>, <code>SITE</code>, <code>ENV</code>, <code>CA</code> (fichier PEM),
+<code>SANSLOGS=1</code>, <code>SANSMETRIQUES=1</code>. Le jeton n'est jamais écrit dans le journal
+de msiexec.</p>
+<p><strong>GPO</strong> (installation de logiciel, qui ne passe pas de propriétés) : poser à
+côté du MSI, sur le même partage, un fichier <code>mirador-deploiement.conf</code>
+(l'interface affiche son contenu) :</p>
+<pre><code class="language-ini">MIRADOR_SERVEUR=https://mirador.example.org
+MIRADOR_JETON=mirador_enrol_…
+</code></pre>
+<p>Clés possibles : <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
+<code>MIRADOR_SITE</code>, <code>MIRADOR_ENV</code>, <code>MIRADOR_CA</code> (nom d'un fichier PEM posé à
+côté), <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.</p>
+<p><strong>Mise à jour</strong> : déployer le MSI de la nouvelle version, sans propriété :
+la configuration est gardée. <strong>Retrait</strong> : désinstaller le produit
+« mirador-agent » (la configuration reste dans <code>C:\ProgramData\mirador-agent</code>).</p>
+<p>Le MSI n'est pas signé (Authenticode) : comparer son empreinte avec
+<code>SHA256SUMS</code> de la version.</p>
+<h3 id="linux--ansible-salt-scripts">Linux : Ansible, Salt, scripts</h3>
+<p>Le même jeton de déploiement sert pour toutes les machines :</p>
+<pre><code class="language-yaml">- name: Installer mirador-agent
+  ansible.builtin.shell: |
+    curl -fsSL https://mirador.example.org/api/agent/v1/install -o /tmp/mirador-agent-install.sh
+    bash /tmp/mirador-agent-install.sh --serveur https://mirador.example.org
+  environment:
+    MIRADOR_JETON: &quot;{{ mirador_jeton }}&quot;
+  args:
+    creates: /etc/mirador-agent/agent.conf
+  no_log: true
+</code></pre>
+<h3 id="beaucoup-de-machines-derrière-une-même-adresse-nat">Beaucoup de machines derrière une même adresse (NAT)</h3>
+<p>Le serveur limite les demandes par adresse : 20 d'affilée, puis une par
+seconde. Une machine refusée réessaie seule (de 30 s à 5 min) : rien n'est
+perdu, l'arrivée est seulement étalée.</p>
+<h2 id="autorité-de-certification-interne">Autorité de certification interne</h2>
+<p>Si le certificat du serveur est signé par une autorité de l'entreprise
+(et non par une autorité publique comme Let's Encrypt), donner son
+certificat (PEM) à l'agent : <code>--ca</code> (Linux), <code>-Ca</code> (PowerShell), <code>CA=</code>
+(MSI). Elle <strong>s'ajoute</strong> aux autorités du système ; seuls des certificats
+d'autorité sont acceptés.</p>
+<h2 id="problèmes-courants">Problèmes courants</h2>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« jeton d'enrôlement invalide, déjà utilisé ou expiré »</td>
+<td>jeton consommé ou expiré : en créer un autre</td>
+</tr>
+<tr>
+<td>« nom déjà utilisé par une autre machine »</td>
+<td>choisir un autre nom (<code>--nom</code>, <code>NOM=</code>)</td>
+</tr>
+<tr>
+<td>La machine n'apparaît pas dans <em>À approuver</em></td>
+<td>le serveur est-il joignable en HTTPS depuis la machine ? <code>journalctl -u mirador-agent</code> (Linux), <code>C:\ProgramData\mirador-agent\donnees\agent.log</code> (Windows)</td>
+</tr>
+<tr>
+<td><code>x509: certificate signed by unknown authority</code></td>
+<td>autorité interne : option <code>--ca</code></td>
+</tr>
+<tr>
+<td>PowerShell : téléchargement impossible (Windows Server 2016/2019, Windows 10)</td>
+<td>serveur en TLS 1.3 seul : <code>MIRADOR_TLS_12=oui</code> dans <code>server.conf</code>, ou le MSI</td>
+</tr>
+</tbody>
+</table>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/agents.md">Source de cette page sur GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../../docs/agents.html" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mirador-server derrière un proxy inverse — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../../docs/reverse-proxy.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../../fr/">Présentation</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../../docs/reverse-proxy.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="demarrage-rapide.html">Démarrage rapide</a>
+    <a href="agents.html">Installer les agents</a>
+    <a href="windows.html">Agent Windows</a>
+    <a href="interface-web.html">Interface web de mirador-server</a>
+    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
+    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
+    <a href="proxy-inverse.html" aria-current="page">mirador-server derrière un proxy inverse</a>
+    <a href="distribution.html">Version officielle ou votre propre version</a>
+    <a href="traduction.html">Traduction (français / anglais)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="mirador-server-derrière-un-proxy-inverse">mirador-server derrière un proxy inverse</h1>
+<p>Le proxy fait le HTTPS ; mirador écoute en clair sur le réseau Docker, sans
+port publié. Deux noms (ou deux ports) <strong>séparés</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Usage</th>
+<th>Exemple</th>
+<th>Vers</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td><code>mirador.example.org</code></td>
+<td><code>mirador-server:9441</code></td>
+<td>tout</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td><code>agents.mirador.example.org</code></td>
+<td><code>mirador-server:9440</code></td>
+<td>seulement <code>/api/agent/</code> et <code>/sante</code></td>
+</tr>
+</tbody>
+</table>
+<p>Règles communes :</p>
+<ul>
+<li><code>MIRADOR_PROXY</code> (fichier <code>server.conf</code>) = <strong>adresse du proxy vue depuis
+le conteneur</strong> (ou un petit réseau qui ne contient que lui). mirador ne
+croit <code>X-Forwarded-For</code> que venant de là ; l'interface refuse tout accès
+direct (403 « accès direct refusé »). Si toute l'interface répond 403, la
+valeur est fausse : le journal donne l'adresse vue (<code>connexion directe refusée</code>, <code>ip=…</code>).</li>
+<li>Le proxy doit transmettre <code>Host</code> (contrôle d'origine des formulaires) et
+poser <code>X-Forwarded-For</code> avec l'adresse réelle du client.</li>
+<li>Taille des requêtes : 8 Mo pour les agents, 32 Mo pour
+<code>/updates/publish</code> (interface), 2 Mo ailleurs suffisent.</li>
+<li>Délai de lecture : 600 s pour les agents (téléchargement des mises à jour).</li>
+</ul>
+<h2 id="caddy">Caddy</h2>
+<p>Prêt à l'emploi : <code>deploy/demarrage-rapide/avec-caddy/</code> (compose, Caddyfile,
+server.conf). Caddy obtient les certificats seul (ports 80 et 443).</p>
+<pre><code class="language-bash">cd deploy/demarrage-rapide/avec-caddy
+cp .env.exemple .env      # MIRADOR_IMAGE, MIRADOR_DOMAINE, MIRADOR_DOMAINE_AGENTS, TZ
+mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle
+sudo chown 65532:65532 secrets/mirador_cle server.conf
+sudo chmod 0400 secrets/mirador_cle server.conf
+docker compose up -d
+</code></pre>
+<p>Le sous-réseau <code>172.31.250.0/29</code> doit être libre ; sinon le changer dans
+<code>docker-compose.yml</code> <strong>et</strong> <code>MIRADOR_PROXY</code>.</p>
+<p>Caddy déjà en place ailleurs : reprendre les deux blocs du <code>Caddyfile</code>, et
+mettre son adresse dans <code>MIRADOR_PROXY</code>.</p>
+<h2 id="traefik">Traefik</h2>
+<p>mirador et Traefik sur un réseau Docker dédié (ex. <code>proxy</code>, sous-réseau
+<code>172.31.251.0/29</code>, Traefik en <code>172.31.251.2</code>) ; <code>MIRADOR_PROXY=172.31.251.2</code>.</p>
+<p>Étiquettes du service <code>mirador-server</code> (à ajouter au compose) :</p>
+<pre><code class="language-yaml">    labels:
+      traefik.enable: &quot;true&quot;
+      # Interface
+      traefik.http.routers.mirador.rule: Host(`mirador.example.org`)
+      traefik.http.routers.mirador.entrypoints: websecure
+      traefik.http.routers.mirador.tls.certresolver: letsencrypt
+      traefik.http.routers.mirador.service: mirador
+      traefik.http.services.mirador.loadbalancer.server.port: &quot;9441&quot;
+      # Agents : seulement leur API
+      traefik.http.routers.mirador-agents.rule: Host(`agents.mirador.example.org`) &amp;&amp; (PathPrefix(`/api/agent/`) || Path(`/sante`))
+      traefik.http.routers.mirador-agents.entrypoints: websecure
+      traefik.http.routers.mirador-agents.tls.certresolver: letsencrypt
+      traefik.http.routers.mirador-agents.service: mirador-agents
+      traefik.http.services.mirador-agents.loadbalancer.server.port: &quot;9440&quot;
+</code></pre>
+<ul>
+<li><code>certresolver</code> : le nom du résolveur ACME de <strong>votre</strong> Traefik.</li>
+<li>Traefik transmet <code>Host</code> et <code>X-Forwarded-For</code> par défaut.</li>
+</ul>
+<h2 id="nginx">nginx</h2>
+<p>Vhost de l'interface : <a href="interface-web.html#2-nginx-vhost-de-la-console">interface-web.md § 2</a>.
+Vhost des agents : <a href="https://github.com/prohand/mirador-stack/blob/main/docs/migration/installation-en-parallele.md#3-bis-vhost-d%C3%A9di%C3%A9-choix-du-1011">migration/installation-en-parallele.md § 3 bis</a>.
+Dans ces exemples, mirador est joint par son adresse fixe (<code>172.30.0.20</code>)
+et <code>MIRADOR_PROXY</code> est la passerelle du réseau Docker (nginx sur l'hôte).</p>
+<h2 id="pangolin-tunnel-sans-port-ouvert-chez-vous">Pangolin (tunnel, sans port ouvert chez vous)</h2>
+<p>Guide complet : <a href="https://github.com/prohand/mirador-stack/blob/main/docs/pangolin.md">pangolin.md</a>.</p>
+<h2 id="vérifier">Vérifier</h2>
+<pre><code class="language-bash">curl -s https://mirador.example.org/sante                       # {&quot;etat&quot;:&quot;ok&quot;}
+curl -s -o /dev/null -w '%{http_code}\n' -X POST https://agents.mirador.example.org/api/agent/v1/metrics   # 401
+curl -s -o /dev/null -w '%{http_code}\n' https://agents.mirador.example.org/login                         # 404
+</code></pre>
+<p>401 sans token : la requête atteint bien mirador. 404 sur <code>/login</code> côté
+agents : l'interface n'y est pas exposée.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/proxy-inverse.md">Source de cette page sur GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../../docs/reverse-proxy.html" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauvegarde et restauration de mirador-server — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../../docs/backup-restore.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../../fr/">Présentation</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../../docs/backup-restore.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="demarrage-rapide.html">Démarrage rapide</a>
+    <a href="agents.html">Installer les agents</a>
+    <a href="windows.html">Agent Windows</a>
+    <a href="interface-web.html">Interface web de mirador-server</a>
+    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
+    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="sauvegarde-restauration.html" aria-current="page">Sauvegarde et restauration de mirador-server</a>
+    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
+    <a href="distribution.html">Version officielle ou votre propre version</a>
+    <a href="traduction.html">Traduction (français / anglais)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="sauvegarde-et-restauration-de-mirador-server">Sauvegarde et restauration de mirador-server</h1>
+<p><code>MS</code> = <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>
+(voir <code>docs/administration-serveur.md</code>).</p>
+<h2 id="ce-qui-est-sauvegardé">Ce qui est sauvegardé</h2>
+<table>
+<thead>
+<tr>
+<th>Contenu</th>
+<th>Quand</th>
+<th>Taille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration : base SQLite (machines, tokens hachés, réglages, audit…), binaires de l'agent publiés, fichier de démarrage (pour mémoire)</td>
+<td>toujours</td>
+<td>quelques Mo</td>
+</tr>
+<tr>
+<td>Métriques (instantané cohérent)</td>
+<td>option <code>metriques</code></td>
+<td>~1 à 1,5 Go pour 7 jours</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>option <code>logs</code></td>
+<td>~1 Go pour 30 jours</td>
+</tr>
+</tbody>
+</table>
+<p>L'archive est <strong>chiffrée</strong> avec la clé des secrets du serveur
+(<code>/run/secrets/mirador_cle</code>). La clé n'est jamais dans l'archive.</p>
+<blockquote>
+<p><strong>Gardez une copie de la clé des secrets hors du VPS</strong> (gestionnaire de mots
+de passe, clé USB). Sans elle, aucune archive ne peut être restaurée, et les
+secrets de la base (SFTP, S3, plus tard les canaux de notification) sont
+illisibles.</p>
+</blockquote>
+<h2 id="réglages">Réglages</h2>
+<p>Par défaut : une sauvegarde de la configuration chaque nuit à 02:43 (UTC), 14
+archives gardées dans le volume (<code>/var/lib/mirador/archives</code>).</p>
+<p>Pour changer (les secrets sont donnés en clair et chiffrés à l'enregistrement ;
+<code>&quot;***&quot;</code> garde le secret déjà enregistré) :</p>
+<pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf sauvegarde-reglages - &lt;&lt;'EOF'
+{
+  &quot;actif&quot;: true,
+  &quot;heure&quot;: &quot;02:43&quot;,
+  &quot;conserver&quot;: 14,
+  &quot;metriques&quot;: false,
+  &quot;logs&quot;: false,
+  &quot;sftp&quot;: {
+    &quot;hote&quot;: &quot;sauvegardes.example.org:22&quot;,
+    &quot;utilisateur&quot;: &quot;mirador&quot;,
+    &quot;dossier&quot;: &quot;/srv/sauvegardes/mirador&quot;,
+    &quot;empreinte_hote&quot;: &quot;SHA256:…&quot;,
+    &quot;cle_ssh&quot;: &quot;-----BEGIN OPENSSH PRIVATE KEY-----\n…\n-----END OPENSSH PRIVATE KEY-----\n&quot;
+  }
+}
+EOF
+</code></pre>
+<ul>
+<li><code>empreinte_hote</code> est <strong>obligatoire</strong> : sur le serveur SFTP,
+<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. Une autre empreinte =
+connexion refusée (faux serveur).</li>
+<li>La clé SSH : une clé dédiée, sans phrase de passe
+(<code>ssh-keygen -t ed25519 -N &quot;&quot; -f mirador-sauvegarde</code>), autorisée seulement sur
+le compte de sauvegarde.</li>
+<li>Mirador garde aussi <code>conserver</code> archives sur le serveur SFTP.</li>
+</ul>
+<p>Pour S3 (Scaleway, OVH, AWS…), à la place de <code>sftp</code> ou en plus :</p>
+<pre><code class="language-json">&quot;s3&quot;: {
+  &quot;adresse&quot;: &quot;https://s3.fr-par.scw.cloud&quot;,
+  &quot;region&quot;: &quot;fr-par&quot;,
+  &quot;seau&quot;: &quot;mes-sauvegardes&quot;,
+  &quot;prefixe&quot;: &quot;mirador/&quot;,
+  &quot;cle_acces&quot;: &quot;SCW…&quot;,
+  &quot;secret&quot;: &quot;…&quot;,
+  &quot;style_hote&quot;: false
+}
+</code></pre>
+<ul>
+<li>Mirador <strong>n'efface rien</strong> sur S3 : donnez-lui une clé qui peut seulement
+<strong>écrire</strong> (même un serveur compromis ne pourra pas détruire les
+sauvegardes), et réglez la durée de conservation par une <strong>règle de cycle de
+vie</strong> du compartiment (ex. expiration après 30 jours).</li>
+<li>Un envoi S3 est limité à 5 Gio : au-delà (métriques et logs inclus sur une
+longue période), utilisez SFTP.</li>
+</ul>
+<p>Voir les réglages (secrets masqués), l'historique et les archives :</p>
+<pre><code class="language-bash">MS sauvegardes
+</code></pre>
+<p>Une destination distante en échec fait échouer la sauvegarde (l'archive
+locale est gardée) : l'historique montre l'erreur, et l'alerte « sauvegarde
+en échec ou trop ancienne » (étape 4) préviendra.</p>
+<p>Depuis la 0.6.36 :</p>
+<ul>
+<li><strong>Place libre vérifiée avant de commencer</strong> : la sauvegarde est refusée
+(« place insuffisante… ») s'il reste moins que la dernière archive × 1,2
+plus 10 % du disque. L'alerte de sauvegarde en échec prévient.</li>
+<li><strong>Rétention avant l'archive</strong> : les plus vieilles archives sont retirées
+avant d'écrire la nouvelle (jamais la dernière), donc jamais plus de
+<code>conserver</code> archives sur le disque, même pendant la sauvegarde.</li>
+<li><strong>SFTP</strong> : la taille du fichier envoyé est comparée à l'archive locale
+avant de le renommer ; sinon l'envoi est en échec et le fichier provisoire
+est effacé.</li>
+<li><strong>Copies « avant migration »</strong> (<code>/var/lib/mirador/sauvegardes</code>) : seules
+les 3 plus récentes sont gardées.</li>
+</ul>
+<h2 id="sauvegarder-maintenant">Sauvegarder maintenant</h2>
+<pre><code class="language-bash">MS sauvegarder
+MS sauvegarder -metriques -logs
+</code></pre>
+<p>La sauvegarde est faite par le serveur en marche (copie cohérente, sans
+arrêt). Débit mesuré : ~280 Mo/s, soit quelques secondes même avec métriques
+et logs.</p>
+<p>Récupérer une archive locale sur le VPS (elle reste chiffrée) :</p>
+<pre><code class="language-bash">docker cp mirador-server:/var/lib/mirador/archives/mirador-20261110-024300.sauvegarde .
+</code></pre>
+<h2 id="vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</h2>
+<pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf verifier-sauvegarde - &lt; mirador-20261110-024300.sauvegarde
+</code></pre>
+<p>Déchiffre tout, contrôle chaque empreinte, puis efface la copie de travail.</p>
+<h2 id="restaurer">Restaurer</h2>
+<p>La restauration se fait <strong>toujours dans un volume vide</strong> : elle ne remplace
+jamais des données existantes.</p>
+<p>Sur une machine neuve (ou après la perte du VPS) :</p>
+<ol>
+<li>
+<p>Remettre <code>docker-compose.yml</code>, <code>config/server.conf</code> et <strong>la même clé des
+secrets</strong> (fichier du secret <code>mirador_cle</code>).</p>
+</li>
+<li>
+<p>Copier l'archive sur la machine.</p>
+</li>
+<li>
+<p>Restaurer <strong>avant</strong> le premier démarrage (le volume est encore vide).
+L'archive passe par l'entrée standard (<code>-T</code>) : pas de dossier à monter ni
+de droits de fichier à régler :</p>
+<pre><code class="language-bash">docker compose run --rm -T mirador-server restaurer - &lt; mirador-20261110-024300.sauvegarde
+</code></pre>
+</li>
+<li>
+<p>Démarrer :</p>
+<pre><code class="language-bash">docker compose up -d
+</code></pre>
+</li>
+</ol>
+<p>Sur la même machine (données abîmées) : arrêter (<code>docker compose down</code>),
+changer le nom du volume dans <code>docker-compose.yml</code> (ex. <code>mirador-donnees-2</code> :
+l'ancien est gardé tant que vous ne le supprimez pas), puis étapes 3 et 4.</p>
+<p>Après la restauration :</p>
+<ul>
+<li>les agents continuent avec leur token (rien à refaire sur les machines) ;</li>
+<li>le fichier de démarrage d'origine est dans
+<code>/var/lib/mirador/restauration/server.conf</code>, pour comparaison ;</li>
+<li>une archive d'une version plus récente du serveur est refusée : mettre le
+serveur à jour d'abord.</li>
+</ul>
+<h2 id="ce-que-la-ci-vérifie-à-chaque-envoi">Ce que la CI vérifie à chaque envoi</h2>
+<p>Test <code>TestSauvegardeRestauration</code> : un serveur reçoit des données (machine,
+token, configuration, métriques, logs) ; sauvegarde à chaud par la commande ;
+arrêt ; vérification ; restauration sur une instance vide ; redémarrage ; le
+token marche, la configuration, les métriques et les logs sont retrouvés ; une
+autre clé et un dossier non vide sont refusés.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/sauvegarde-restauration.md">Source de cette page sur GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../../docs/backup-restore.html" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>

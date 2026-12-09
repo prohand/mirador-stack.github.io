@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Official build or your own build — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/docs/distribution.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../">Overview</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../fr/docs/distribution.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="quickstart.html">Quick start</a>
+    <a href="agents.html">Installing agents</a>
+    <a href="windows.html">Windows agent</a>
+    <a href="web-interface.html">mirador-server web interface</a>
+    <a href="help.html">Detailed interface help</a>
+    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
+    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
+    <a href="distribution.html" aria-current="page">Official build or your own build</a>
+    <a href="translation.html">Translation (French / English)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="official-build-or-your-own-build">Official build or your own build</h1>
+<p>Two ways to get mirador. They do not mix: an installation only trusts the
+public keys set in its interface.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1. Official build</th>
+<th>2a. Your GitHub fork</th>
+<th>2b. Without GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server image</td>
+<td><code>ghcr.io/prohand/mirador-server:X.Y.Z</code></td>
+<td><code>ghcr.io/YOU/mirador-server:X.Y.Z</code></td>
+<td><code>docker build</code> at home</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>Releases of <code>prohand/mirador-stack</code></td>
+<td>Releases of your fork</td>
+<td><code>make agent</code></td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>project key (CI)</td>
+<td><strong>your</strong> key (your fork's CI)</td>
+<td><strong>your</strong> key, on your workstation</td>
+</tr>
+<tr>
+<td>Updates from the interface</td>
+<td>yes</td>
+<td>yes (set the repository)</td>
+<td>agents: yes (manual upload); server: by hand</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-official-build">1. Official build</h2>
+<ol>
+<li><code>.env</code>: <code>MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:X.Y.Z</code> (fixed
+version, see the repository's Releases page).</li>
+<li>Project public key: file <code>mirador-cle-publique.txt</code> of the Release.
+Check its fingerprint against the one published below, then paste it in
+<em>Agent updates › Public signing key</em>.</li>
+<li>New versions: <em>Agent updates › Import from GitHub</em>
+(<code>vX.Y.Z</code>); server: <em>Settings › Server update</em>, or change the version
+then <code>docker compose pull &amp;&amp; docker compose up -d</code>.</li>
+</ol>
+<p>Fingerprint of the official key: <em>to be published by the maintainer</em> (shown
+by the interface once pasted, and by <code>mirador-release cle</code>).</p>
+<h2 id="2a-your-github-fork-your-own-signing-ci">2a. Your GitHub fork (your own signing CI)</h2>
+<ol>
+<li>Fork the repository.</li>
+<li>Create your key on a trusted workstation: <code>mirador-release cle</code> →
+<code>cle-mirador.json</code> (encrypted with a passphrase) and the <strong>public</strong> key.
+Keep a copy elsewhere: a lost key cannot be recovered.</li>
+<li>In the fork, <em>Settings › Environments</em>: environment <code>signature</code> (tags
+<code>v*</code> only), secrets <code>MIRADOR_CLE_SIGNATURE</code> (content of
+<code>cle-mirador.json</code>) and <code>MIRADOR_PHRASE</code>.</li>
+<li>Publish a version: <em>Actions › Release › Run workflow</em>. Image
+<code>ghcr.io/YOU/mirador-server</code>, signed binaries and <code>mirador-cle-publique.txt</code>
+in the Release.</li>
+<li>Interface: <em>Agent updates</em> › <strong>GitHub repository</strong> = <code>YOU/mirador-stack</code>,
+and your public key.</li>
+<li>Server updates from the interface:
+<code>installer-maj-serveur.sh --depot YOU/mirador-stack …</code>.</li>
+</ol>
+<p>A private repository gives private images: <code>docker login ghcr.io</code> with a
+token limited to <code>read:packages</code>.</p>
+<h2 id="2b-without-github">2b. Without GitHub</h2>
+<p>On a machine with Go and Docker, from a copy of the repository:</p>
+<pre><code class="language-bash"># Server (image)
+docker build -f deploy/serveur/Dockerfile --build-arg VERSION=1.2.3 -t mirador-server:1.2.3 .
+# Agents and signing tool
+make agent release VERSION=1.2.3
+</code></pre>
+<p><code>.env</code>: <code>MIRADOR_IMAGE=mirador-server:1.2.3</code> (or your internal registry).</p>
+<p>Sign the agents on your workstation (never on the server):</p>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 cle            # once
+dist/mirador-release-linux-amd64 signer -cle cle-mirador.json -version 1.2.3 -arch amd64 dist/mirador-agent-linux-amd64
+</code></pre>
+<p>Then in the interface: public key (<em>Agent updates › Public signing key</em>)
+and <em>Publish a version manually</em> (binary + manifest).</p>
+<p>The built image embeds the agent of the same version: new machines install
+it straight from the server, without GitHub.</p>
+<h2 id="what-never-changes">What never changes</h2>
+<ul>
+<li>The private key <strong>never</strong> goes to the server; the server only verifies.</li>
+<li>An agent refuses a version whose signature matches no key in
+<code>/etc/mirador-agent/cles-publiques.txt</code> (written by the install script).</li>
+</ul>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/distribution.md">Source of this page on GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../fr/docs/distribution.html" hreflang="fr" lang="fr">Français</a></span>
+  </div>
+</footer>
+</body>
+</html>

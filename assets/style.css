@@ -46,7 +46,7 @@ code, pre { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consol
 .entete nav a { color: var(--nuit-doux); font-size: .93rem; font-weight: 500; }
 .entete nav a:hover { color: #fff; text-decoration: none; }
 .entete nav .langue { border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 3px 11px; font-size: .82rem; }
-@media (max-width: 760px) { .entete nav a:not(.langue):not(.gh) { display: none; } }
+@media (max-width: 760px) { .entete nav a:not(.langue):not(.gh):not(.toujours) { display: none; } }
 
 /* --- Bandeau ------------------------------------------------------------- */
 .bandeau {
@@ -147,3 +147,44 @@ pre .c { color: #7D879F; }
 footer { background: var(--nuit); color: var(--nuit-doux); padding: 34px 0; font-size: .9rem; border-top: 1px solid rgba(255,255,255,.06); }
 footer .conteneur { display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 footer a { color: var(--nuit-texte); }
+
+/* --- Documentation (outils/construire-docs.py) ---------------------------- */
+.doc { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding: 48px 0 80px; }
+.doc-menu { position: sticky; top: 88px; align-self: start; display: flex; flex-direction: column; gap: 2px; font-size: .93rem; max-height: calc(100vh - 110px); overflow: auto; }
+.doc-menu a { color: var(--doux); padding: 6px 10px; border-radius: 8px; }
+.doc-menu a:hover { background: var(--accent-fond); color: var(--accent-texte); text-decoration: none; }
+.doc-menu a[aria-current] { background: var(--accent-fond); color: var(--accent-texte); font-weight: 600; }
+.doc-menu .doc-menu-titre { color: var(--pale); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+@media (max-width: 900px) {
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 28px; }
+  .doc-menu { display: none; } /* sur téléphone : l'index (lien « Documentation » de l'en-tête) */
+}
+.prose { max-width: 780px; font-size: 16px; }
+.prose h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 20px; }
+.prose h2 { font-size: 1.5rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--bord); }
+.prose h3 { font-size: 1.15rem; margin: 32px 0 8px; }
+.prose h4 { font-size: 1rem; margin: 24px 0 6px; }
+.prose h2, .prose h3, .prose h4 { scroll-margin-top: 84px; }
+.prose p, .prose ul, .prose ol { margin: 0 0 14px; }
+.prose li { margin: 3px 0; }
+.prose li > ul, .prose li > ol { margin: 4px 0; }
+.prose pre { margin: 0 0 18px; font-size: .84rem; }
+.prose pre code { background: none; color: inherit; padding: 0; }
+.prose blockquote { margin: 0 0 18px; padding: 12px 18px; border-left: 3px solid var(--accent); background: var(--accent-fond); border-radius: 0 10px 10px 0; }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: .9rem; display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+.prose th { font-weight: 600; background: var(--carte); }
+.prose hr { border: 0; border-top: 1px solid var(--bord); margin: 32px 0; }
+.prose img { border-radius: 10px; border: 1px solid var(--bord); }
+.doc-source { margin-top: 48px; font-size: .88rem; color: var(--pale); }
+.doc-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 28px; }
+.doc-carte { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); color: var(--texte); }
+.doc-carte:hover { border-color: var(--accent); text-decoration: none; }
+.doc-carte span { color: var(--doux); font-size: .88rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.prose { overflow-wrap: break-word; }
+.prose :not(pre) > code { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .entete nav { gap: 14px; }
+  .page-doc .entete nav .gh { display: none; }
+}

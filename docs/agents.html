@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing agents — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/docs/agents.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../">Overview</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../fr/docs/agents.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="quickstart.html">Quick start</a>
+    <a href="agents.html" aria-current="page">Installing agents</a>
+    <a href="windows.html">Windows agent</a>
+    <a href="web-interface.html">mirador-server web interface</a>
+    <a href="help.html">Detailed interface help</a>
+    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
+    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
+    <a href="distribution.html">Official build or your own build</a>
+    <a href="translation.html">Translation (French / English)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="installing-agents">Installing agents</h1>
+<p><code>mirador-agent</code> sends a machine's metrics and logs to mirador-server, over
+HTTPS. It <strong>opens no port</strong> and <strong>runs no command</strong> received from the
+server. Français : <a href="../fr/docs/agents.html">Installer les agents</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>In mirador: <em>Machines › Add › Linux or Windows machine</em>. Optionally pick
+the name, site, type and group, then <strong>Create the install command</strong>: an
+<strong>enrolment token</strong> is created.</li>
+<li>Paste the command shown on the machine (as root on Linux, as
+administrator on Windows).</li>
+<li>The machine shows up in <em>Machines › To approve</em>: approve it. It then
+gets its own token and starts sending.</li>
+</ol>
+<p>The token is single-use and expires (1 h, 24 h or 7 days). It is shown only
+once. For many machines, see <a href="#mass-installation">Mass installation</a>.</p>
+<h2 id="linux">Linux</h2>
+<p>Any distribution <strong>with systemd</strong>: Debian, Ubuntu, RHEL, Rocky, Alma,
+Fedora, openSUSE, Arch… CPUs: amd64, arm64 and <strong>armv7</strong> (Raspberry Pi on a
+32-bit system).</p>
+<pre><code class="language-sh">curl -fsSL https://mirador.example.org/api/agent/v1/install -o mirador-agent-install.sh
+MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org
+</code></pre>
+<p>Useful options (full list: header of the script):</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--nom NAME</code></td>
+<td>machine name (default: short hostname; a name that is too common, such as <code>localhost</code>, is refused)</td>
+</tr>
+<tr>
+<td><code>--site S</code>, <code>--env T</code></td>
+<td>proposed site and type (the interface decides at approval)</td>
+</tr>
+<tr>
+<td><code>--sans-logs</code>, <code>--sans-metriques</code></td>
+<td>send only metrics, or only logs</td>
+</tr>
+<tr>
+<td><code>--auto-update</code></td>
+<td>signed updates installed automatically</td>
+</tr>
+<tr>
+<td><code>--ca FILE</code></td>
+<td>internal certificate authority (PEM), when the server certificate comes from a company PKI; copied to <code>/etc/mirador-agent/ca.pem</code></td>
+</tr>
+<tr>
+<td><code>--langue fr|en</code></td>
+<td>language of the messages (default: the system's)</td>
+</tr>
+<tr>
+<td><code>--direct</code></td>
+<td>old mode without mirador-server (VictoriaMetrics / VictoriaLogs behind a proxy)</td>
+</tr>
+<tr>
+<td><code>--desinstaller</code></td>
+<td>remove the agent (then delete the machine in the interface)</td>
+</tr>
+</tbody>
+</table>
+<p>What the script does: <code>mirador-agent</code> system user without root rights,
+binary in <code>/var/lib/mirador-agent/bin</code>, configuration in
+<code>/etc/mirador-agent</code>, hardened systemd service, small root helper (every
+15 min) for the measurements that need root.</p>
+<h3 id="pending-updates">Pending updates</h3>
+<p>The agent counts the packages to update with the machine's own tool: <code>apt</code>
+(Debian, Ubuntu), <code>dnf</code> (RHEL, Rocky, Alma, Fedora) or <code>zypper</code> (openSUSE).
+It runs them <strong>without root</strong>, on the local cache, every 6 h. The system
+keeps the cache up to date (<code>apt</code>, <code>dnf-makecache</code>, <code>zypper</code> jobs): nothing
+to do.</p>
+<p>With <code>dnf</code> 5 or <code>zypper</code>, the memory limit of the service goes from 150 to
+300 MB (these tools take ~150 MB for a few seconds).</p>
+<h3 id="selinux">SELinux</h3>
+<p>With SELinux &quot;enforcing&quot; (RHEL, Rocky, Alma, Fedora), the script labels the
+binary folders (<code>bin_t</code>); otherwise systemd refuses to start the agent. The
+label is removed on uninstall.</p>
+<h2 id="windows">Windows</h2>
+<p>Windows Server 2016 to 2025, Windows 10 and 11, 64-bit. Details:
+<a href="windows.html">Windows agent</a>.</p>
+<p><strong>One machine</strong>: paste the Windows command shown by the interface into
+PowerShell as administrator.</p>
+<p><strong>Many machines</strong>: MSI package (GPO, Intune, <code>msiexec</code>), see below.</p>
+<h2 id="mass-installation">Mass installation</h2>
+<h3 id="deployment-token">Deployment token</h3>
+<p>In <em>Machines › Add</em>, open <strong>Options</strong> and set <strong>Machines</strong> above 1 (up to
+10,000); validity up to <strong>30 days</strong>. The same token then works for that
+number of machines. No name is imposed: each machine keeps its hostname.
+Each machine still has <strong>to be approved</strong> (button &quot;Approve the N&quot; in
+<em>Machines</em>, above the pending machines).</p>
+<p>From the command line on the server:</p>
+<pre><code class="language-sh">mirador-server jeton -machines 200 -duree 720h -site hq -groupe desktops
+</code></pre>
+<h3 id="windows-msi-package">Windows: MSI package</h3>
+<p>Download the MSI from <em>Machines › Add</em> (<strong>Download the MSI</strong> button) or from
+the releases page (<code>mirador-agent-VERSION-windows-amd64.msi</code>).</p>
+<p><strong>Intune or msiexec</strong> (silent):</p>
+<pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org JETON=mirador_enrol_…
+</code></pre>
+<p>Properties: <code>SERVEUR</code> (server), <code>JETON</code> (token), <code>NOM</code> (name), <code>SITE</code>,
+<code>ENV</code>, <code>CA</code> (PEM file), <code>SANSLOGS=1</code> (no logs), <code>SANSMETRIQUES=1</code> (no
+metrics). The token is never written to the msiexec log.</p>
+<p><strong>GPO</strong> (software installation, which passes no properties): put a
+<code>mirador-deploiement.conf</code> file next to the MSI, on the same share (the
+interface shows its content):</p>
+<pre><code class="language-ini">MIRADOR_SERVEUR=https://mirador.example.org
+MIRADOR_JETON=mirador_enrol_…
+</code></pre>
+<p>Possible keys: <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
+<code>MIRADOR_SITE</code>, <code>MIRADOR_ENV</code>, <code>MIRADOR_CA</code> (name of a PEM file next to the
+MSI), <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.</p>
+<p><strong>Update</strong>: deploy the MSI of the new version, without properties: the
+configuration is kept. <strong>Removal</strong>: uninstall the &quot;mirador-agent&quot; product
+(the configuration stays in <code>C:\ProgramData\mirador-agent</code>).</p>
+<p>The MSI is not signed (Authenticode): compare its hash with the release's
+<code>SHA256SUMS</code>.</p>
+<h3 id="linux-ansible-salt-scripts">Linux: Ansible, Salt, scripts</h3>
+<p>The same deployment token works for all machines:</p>
+<pre><code class="language-yaml">- name: Install mirador-agent
+  ansible.builtin.shell: |
+    curl -fsSL https://mirador.example.org/api/agent/v1/install -o /tmp/mirador-agent-install.sh
+    bash /tmp/mirador-agent-install.sh --serveur https://mirador.example.org
+  environment:
+    MIRADOR_JETON: &quot;{{ mirador_token }}&quot;
+  args:
+    creates: /etc/mirador-agent/agent.conf
+  no_log: true
+</code></pre>
+<h3 id="many-machines-behind-one-address-nat">Many machines behind one address (NAT)</h3>
+<p>The server limits requests per address: 20 in a row, then one per second.
+A refused machine retries on its own (30 s to 5 min): nothing is lost, the
+arrivals are just spread out.</p>
+<h2 id="internal-certificate-authority">Internal certificate authority</h2>
+<p>If the server certificate is signed by a company authority (not a public
+one like Let's Encrypt), give its certificate (PEM) to the agent: <code>--ca</code>
+(Linux), <code>-Ca</code> (PowerShell), <code>CA=</code> (MSI). It is <strong>added</strong> to the system's
+authorities; only authority certificates are accepted.</p>
+<h2 id="common-problems">Common problems</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;jeton d'enrôlement invalide, déjà utilisé ou expiré&quot; (invalid, used or expired token)</td>
+<td>token used up or expired: create another one</td>
+</tr>
+<tr>
+<td>&quot;nom déjà utilisé par une autre machine&quot; (name already used)</td>
+<td>pick another name (<code>--nom</code>, <code>NOM=</code>)</td>
+</tr>
+<tr>
+<td>The machine does not show up in <em>To approve</em></td>
+<td>can the machine reach the server over HTTPS? <code>journalctl -u mirador-agent</code> (Linux), <code>C:\ProgramData\mirador-agent\donnees\agent.log</code> (Windows)</td>
+</tr>
+<tr>
+<td><code>x509: certificate signed by unknown authority</code></td>
+<td>internal authority: <code>--ca</code> option</td>
+</tr>
+<tr>
+<td>PowerShell: download fails (Windows Server 2016/2019, Windows 10)</td>
+<td>server in TLS 1.3 only: <code>MIRADOR_TLS_12=oui</code> in <code>server.conf</code>, or use the MSI</td>
+</tr>
+</tbody>
+</table>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/agents.md">Source of this page on GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../fr/docs/agents.html" hreflang="fr" lang="fr">Français</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version officielle ou votre propre version — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../../docs/distribution.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../../fr/">Présentation</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../../docs/distribution.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="demarrage-rapide.html">Démarrage rapide</a>
+    <a href="agents.html">Installer les agents</a>
+    <a href="windows.html">Agent Windows</a>
+    <a href="interface-web.html">Interface web de mirador-server</a>
+    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
+    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
+    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
+    <a href="distribution.html" aria-current="page">Version officielle ou votre propre version</a>
+    <a href="traduction.html">Traduction (français / anglais)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="version-officielle-ou-votre-propre-version">Version officielle ou votre propre version</h1>
+<p>Deux façons d'obtenir mirador. Elles ne se mélangent pas : une installation
+ne fait confiance qu'aux clés publiques réglées dans son interface.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1. Version officielle</th>
+<th>2a. Votre fork GitHub</th>
+<th>2b. Sans GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image du serveur</td>
+<td><code>ghcr.io/prohand/mirador-server:X.Y.Z</code></td>
+<td><code>ghcr.io/VOUS/mirador-server:X.Y.Z</code></td>
+<td><code>docker build</code> chez vous</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>Releases de <code>prohand/mirador-stack</code></td>
+<td>Releases de votre fork</td>
+<td><code>make agent</code></td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>clé du projet (CI)</td>
+<td><strong>votre</strong> clé (CI de votre fork)</td>
+<td><strong>votre</strong> clé, sur votre poste</td>
+</tr>
+<tr>
+<td>Mises à jour depuis l'interface</td>
+<td>oui</td>
+<td>oui (régler le dépôt)</td>
+<td>agents : oui (publication à la main) ; serveur : à la main</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-version-officielle">1. Version officielle</h2>
+<ol>
+<li><code>.env</code> : <code>MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:X.Y.Z</code> (version
+figée, voir la page Releases du dépôt).</li>
+<li>Clé publique du projet : fichier <code>mirador-cle-publique.txt</code> de la
+Release. Vérifier son empreinte avec celle publiée ci-dessous, puis la
+coller dans <em>Mises à jour des agents › Clé publique de signature</em>.</li>
+<li>Nouvelles versions : <em>Mises à jour des agents › Importer une version
+signée depuis GitHub</em> (<code>vX.Y.Z</code>) ; serveur : <em>Réglages › Mise à jour du
+serveur</em> ou <code>docker compose pull &amp;&amp; docker compose up -d</code> après avoir
+changé la version.</li>
+</ol>
+<p>Empreinte de la clé officielle : <em>à publier par le mainteneur</em> (affichée
+par l'interface après collage, et par <code>mirador-release cle</code>).</p>
+<h2 id="2a-votre-fork-github-ci-de-signature-à-vous">2a. Votre fork GitHub (CI de signature à vous)</h2>
+<ol>
+<li>Forker le dépôt.</li>
+<li>Créer votre clé sur un poste de confiance :
+<code>mirador-release cle</code> → <code>cle-mirador.json</code> (chiffré par une phrase) et la
+clé <strong>publique</strong>. Garder une copie hors du poste : une clé perdue ne se
+retrouve pas.</li>
+<li>Dans le fork, <em>Settings › Environments</em> : environnement <code>signature</code>
+(tags <code>v*</code> seulement), secrets <code>MIRADOR_CLE_SIGNATURE</code> (contenu de
+<code>cle-mirador.json</code>) et <code>MIRADOR_PHRASE</code>. Détail :
+<a href="administration-serveur.html#une-seule-fois--la-cl%C3%A9">administration-serveur.md › Une seule fois : la clé</a>.</li>
+<li>Publier une version : <em>Actions › Release › Run workflow</em>. Image
+<code>ghcr.io/VOUS/mirador-server</code>, binaires signés et <code>mirador-cle-publique.txt</code>
+dans la Release.</li>
+<li>Interface : <em>Mises à jour des agents</em> › <strong>Dépôt GitHub</strong> = <code>VOUS/mirador-stack</code>,
+et votre clé publique.</li>
+<li>Mise à jour du serveur depuis l'interface :
+<code>installer-maj-serveur.sh --depot VOUS/mirador-stack …</code>.</li>
+</ol>
+<p>Un dépôt privé donne des images privées : <code>docker login ghcr.io</code> avec un
+jeton limité à <code>read:packages</code>.</p>
+<h2 id="2b-sans-github">2b. Sans GitHub</h2>
+<p>Sur une machine avec Go et Docker, depuis une copie du dépôt :</p>
+<pre><code class="language-bash"># Serveur (image)
+docker build -f deploy/serveur/Dockerfile --build-arg VERSION=1.2.3 -t mirador-server:1.2.3 .
+# Agents et outil de signature
+make agent release VERSION=1.2.3
+</code></pre>
+<p><code>.env</code> : <code>MIRADOR_IMAGE=mirador-server:1.2.3</code> (ou votre registre interne).</p>
+<p>Signature des agents, sur votre poste (jamais sur le serveur) :</p>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 cle            # une seule fois
+dist/mirador-release-linux-amd64 signer -cle cle-mirador.json -version 1.2.3 -arch amd64 dist/mirador-agent-linux-amd64
+</code></pre>
+<p>Puis, dans l'interface : clé publique (<em>Mises à jour des agents › Clé
+publique de signature</em>) et <em>Publier une version à la main</em> (binaire +
+manifeste). Détail : <a href="administration-serveur.html#sans-github-%C3%A0-la-main">administration-serveur.md › Sans GitHub</a>.</p>
+<p>L'image construite embarque l'agent de la même version : les nouvelles
+machines l'installent directement depuis le serveur, sans GitHub.</p>
+<h2 id="ce-qui-ne-change-pas">Ce qui ne change pas</h2>
+<ul>
+<li>La clé privée ne va <strong>jamais</strong> sur le serveur ; le serveur vérifie
+seulement.</li>
+<li>Un agent refuse une version dont la signature ne correspond pas à une clé
+de <code>/etc/mirador-agent/cles-publiques.txt</code> (posé par le script
+d'installation).</li>
+</ul>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/distribution.md">Source de cette page sur GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../../docs/distribution.html" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>

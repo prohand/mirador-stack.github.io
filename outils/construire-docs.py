@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Pages de documentation du site, tirées de docs/ du dépôt mirador-stack.
+
+Usage : python3 outils/construire-docs.py CHEMIN/VERS/mirador-stack
+
+Écrit docs/*.html (anglais) et fr/docs/*.html (français). Seules les pages
+pour les utilisateurs sont publiées (pas le cahier des charges, ni les guides
+de migration propres à une installation). Les liens vers une page publiée
+restent sur le site ; les autres liens relatifs vont au dépôt sur GitHub.
+
+Dépendances : markdown-it-py et mdit-py-plugins (rendu CommonMark, comme
+GitHub) : pip install markdown-it-py mdit-py-plugins
+"""
+import html
+import os
+import posixpath
+import re
+import sys
+
+from markdown_it import MarkdownIt
+from mdit_py_plugins.anchors import anchors_plugin
+
+DEPOT = "https://github.com/prohand/mirador-stack"
+
+# Pages publiées, dans l'ordre du menu : (français, anglais), chemins dans
+# docs/, puis la description de l'index dans chaque langue.
+PAGES = [
+    ("demarrage-rapide.md", "en/quickstart.md",
+     "Installer mirador-server avec Docker et HTTPS intégré, en dix minutes environ.",
+     "Install mirador-server with Docker and built-in HTTPS, in about ten minutes."),
+    ("agents.md", "en/agents.md",
+     "Installer l'agent sous Linux et Windows, une machine ou un parc entier (Ansible, GPO, Intune).",
+     "Install the agent on Linux and Windows, one machine or a whole fleet (Ansible, GPO, Intune)."),
+    ("windows.md", "en/windows.md",
+     "L'agent Windows : service, compte virtuel, paquet MSI, ce qui est mesuré.",
+     "The Windows agent: service, virtual account, MSI package, what is measured."),
+    ("interface-web.md", "en/web-interface.md",
+     "Tour de l'interface : vue d'ensemble, machines, alertes, logs, tableaux de bord, réglages.",
+     "Tour of the interface: overview, machines, alerts, logs, dashboards, settings."),
+    ("aide.md", "en/help.md",
+     "L'aide détaillée derrière chaque lien « En savoir plus » de l'interface.",
+     "The detailed help behind each \u201cLearn more\u201d link of the interface."),
+    ("administration-serveur.md", "en/server-administration.md",
+     "Commandes d'administration du serveur : comptes, jetons, clés, maintenance.",
+     "Server administration commands: accounts, tokens, keys, maintenance."),
+    ("sauvegarde-restauration.md", "en/backup-restore.md",
+     "Sauvegardes automatiques chiffrées et restauration pas à pas.",
+     "Automatic encrypted backups and step-by-step restore."),
+    ("proxy-inverse.md", "en/reverse-proxy.md",
+     "Placer mirador derrière Caddy, Traefik, nginx ou un autre proxy inverse.",
+     "Put mirador behind Caddy, Traefik, nginx or another reverse proxy."),
+    ("distribution.md", "en/distribution.md",
+     "Version officielle signée par le projet, ou votre propre version signée avec votre clé.",
+     "Official build signed by the project, or your own build signed with your key."),
+    ("traduction.md", "en/translation.md",
+     "Interface en français et en anglais : comment les textes sont traduits.",
+     "French and English interface: how the texts are translated."),
+]
+
+TEXTES = {
+    "fr": {
+        "titre": "Documentation", "accueil": "Accueil", "autre": "English", "autre_code": "en",
+        "intro": "Installer, utiliser et administrer mirador-stack. Ces pages sont aussi dans le dépôt, dossier docs/.",
+        "source": "Source de cette page sur GitHub", "menu": "Pages de la documentation",
+        "saut": "Aller au contenu", "fonctions": "Présentation", "depot": "Ces pages dans le dépôt GitHub",
+    },
+    "en": {
+        "titre": "Documentation", "accueil": "Home", "autre": "Français", "autre_code": "fr",
+        "intro": "Install, use and run mirador-stack. These pages are also in the repository, under docs/.",
+        "source": "Source of this page on GitHub", "menu": "Documentation pages",
+        "saut": "Skip to content", "fonctions": "Overview", "depot": "These pages in the GitHub repository",
+    },
+}
+
+
+def ancre(texte):
+    """Ancre à la manière de GitHub : minuscules, ponctuation retirée,
+    chaque espace devient un tiret (les accents restent)."""
+    texte = texte.strip().lower()
+    texte = re.sub(r"[^\w\- ]", "", texte)
+    return texte.replace(" ", "-")
+
+
+def moteur():
+    md = MarkdownIt("commonmark", {"html": True, "linkify": False, "typographer": False})
+    md.enable(["table", "strikethrough"])
+    md.use(anchors_plugin, min_level=1, max_level=4, slug_func=ancre, permalinkSymbol="#")
+    return md
+
+
+def nom_html(chemin_doc):
+    """docs/en/help.md → help.html ; docs/aide.md → aide.html."""
+    return posixpath.splitext(posixpath.basename(chemin_doc))[0] + ".html"
+
+
+def dossier_sortie(langue):
+    return "docs" if langue == "en" else "fr/docs"
+
+
+def premier_titre(texte):
+    m = re.search(r"^# (.+)$", texte, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def reecrire_liens(corps, chemin_doc, publiees, langue):
+    """Liens relatifs : page publiée → page du site ; sinon → GitHub."""
+    ici = posixpath.dirname("docs/" + chemin_doc)
+    sortie = dossier_sortie(langue)
+
+    def remplacer(m):
+        attr, valeur = m.group(1), html.unescape(m.group(2))
+        if re.match(r"^([a-z]+:|#|//)", valeur):
+            return m.group(0)
+        cible, _, frag = valeur.partition("#")
+        chemin = posixpath.normpath(posixpath.join(ici, cible)) if cible else "docs/" + chemin_doc
+        if chemin in publiees:
+            l2, fichier = publiees[chemin]
+            dest = posixpath.relpath(posixpath.join(dossier_sortie(l2), fichier), sortie)
+        else:
+            sorte = "tree" if not posixpath.splitext(chemin)[1] else "blob"
+            if attr == "src":
+                sorte = "raw"
+            dest = f"{DEPOT}/{sorte}/main/{chemin}"
+        if frag:
+            dest += "#" + frag
+        return f'{attr}="{html.escape(dest, quote=True)}"'
+
+    return re.sub(r'\b(href|src)="([^"]*)"', remplacer, corps)
+
+
+def titres_des_liens(corps, titres, sortie):
+    """<a href="agents.html">../agents.md</a> → titre de la page visée."""
+    def remplacer(m):
+        fichier = posixpath.normpath(posixpath.join(sortie, m.group(1).split("#")[0]))
+        return m.group(0).replace(">" + m.group(2) + "<", ">" + html.escape(titres.get(fichier, m.group(2))) + "<") if m.group(2).endswith(".md") else m.group(0)
+    return re.sub(r'<a href="([^"]+)">([^<]+)</a>', remplacer, corps)
+
+
+def gabarit(langue, titre, menu, corps, autre_lien, racine, source):
+    t = TEXTES[langue]
+    return f"""<!DOCTYPE html>
+<html lang="{langue}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(titre)} — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="{t['autre_code']}" href="{autre_lien}">
+<link rel="stylesheet" href="{racine}assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">{t['saut']}</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="{racine}{'' if langue == 'en' else 'fr/'}"><img src="{racine}assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="{racine}{'' if langue == 'en' else 'fr/'}">{t['fonctions']}</a>
+      <a class="toujours" href="./">{t['titre']}</a>
+      <a class="gh" href="{DEPOT}">GitHub</a>
+      <a class="langue" href="{autre_lien}" hreflang="{t['autre_code']}" lang="{t['autre_code']}">{t['autre']}</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="{t['menu']}">
+    <a class="doc-menu-titre" href="./">{t['titre']}</a>
+    {menu}
+  </nav>
+  <main id="contenu" class="prose">
+{corps}
+    <p class="doc-source">{source}</p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="{DEPOT}">GitHub</a> · <a href="{autre_lien}" hreflang="{t['autre_code']}" lang="{t['autre_code']}">{t['autre']}</a></span>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    depot = sys.argv[1]
+    site = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    md = moteur()
+
+    # Chemin dans le dépôt → (langue, fichier html), et page jumelle.
+    publiees, jumelle = {}, {}
+    for fr, en, _, _ in PAGES:
+        publiees["docs/" + fr] = ("fr", nom_html(fr))
+        publiees["docs/" + en] = ("en", nom_html(en))
+        jumelle[fr], jumelle[en] = en, fr
+
+    textes = {}
+    for fr, en, _, _ in PAGES:
+        for p in (fr, en):
+            with open(os.path.join(depot, "docs", p), encoding="utf-8") as f:
+                textes[p] = f.read()
+
+    # Fichier html → titre, pour les liens dont le texte est un nom de fichier.
+    titres_html = {posixpath.join(dossier_sortie(publiees["docs/" + p][0]), nom_html(p)): premier_titre(t)
+                   for p, t in textes.items()}
+    for langue, rang in (("fr", 0), ("en", 1)):
+        sortie = os.path.join(site, dossier_sortie(langue))
+        os.makedirs(sortie, exist_ok=True)
+        racine = "../" if langue == "en" else "../../"
+        autre_dossier = posixpath.relpath(dossier_sortie(TEXTES[langue]["autre_code"]), dossier_sortie(langue))
+        pages = [p[rang] for p in PAGES]
+        description = {p[rang]: p[2 + rang] for p in PAGES}
+
+        def menu(courante):
+            lignes = []
+            for p in pages:
+                classe = ' aria-current="page"' if p == courante else ""
+                lignes.append(f'<a href="{nom_html(p)}"{classe}>{html.escape(premier_titre(textes[p]))}</a>')
+            return "\n    ".join(lignes)
+
+        for p in pages:
+            corps = md.render(textes[p])
+            corps = reecrire_liens(corps, p, publiees, langue)
+            corps = titres_des_liens(corps, titres_html, dossier_sortie(langue))
+            autre = f"{autre_dossier}/{nom_html(jumelle[p])}"
+            source = f'<a href="{DEPOT}/blob/main/docs/{p}">{TEXTES[langue]["source"]}</a>'
+            page = gabarit(langue, premier_titre(textes[p]), menu(p), corps, autre, racine, source)
+            with open(os.path.join(sortie, nom_html(p)), "w", encoding="utf-8") as f:
+                f.write(page)
+
+        # Index : titre et premier paragraphe de chaque page.
+        cartes = "\n".join(
+            f'<a class="doc-carte" href="{nom_html(p)}"><strong>{html.escape(premier_titre(textes[p]))}</strong>'
+            f'<span>{html.escape(description[p])}</span></a>'
+            for p in pages
+        )
+        corps = (f'<h1>{TEXTES[langue]["titre"]}</h1>\n<p class="doux">{TEXTES[langue]["intro"]}</p>\n'
+                 f'<div class="doc-cartes">\n{cartes}\n</div>')
+        source = f'<a href="{DEPOT}/tree/main/docs{"/en" if langue == "en" else ""}">{TEXTES[langue]["depot"]}</a>'
+        page = gabarit(langue, TEXTES[langue]["titre"], menu(None), corps, f"{autre_dossier}/", racine, source)
+        with open(os.path.join(sortie, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+        print(f"{langue} : {len(pages)} pages + index → {dossier_sortie(langue)}/")
+
+
+if __name__ == "__main__":
+    main()

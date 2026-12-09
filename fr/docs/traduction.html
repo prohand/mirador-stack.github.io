@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traduction (français / anglais) — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../../docs/translation.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../../fr/">Présentation</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../../docs/translation.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="demarrage-rapide.html">Démarrage rapide</a>
+    <a href="agents.html">Installer les agents</a>
+    <a href="windows.html">Agent Windows</a>
+    <a href="interface-web.html">Interface web de mirador-server</a>
+    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
+    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
+    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
+    <a href="distribution.html">Version officielle ou votre propre version</a>
+    <a href="traduction.html" aria-current="page">Traduction (français / anglais)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="traduction-français--anglais">Traduction (français / anglais)</h1>
+<p>Interface en français et en anglais (demande du 08/12, SPEC § 159).</p>
+<h2 id="qui-choisit-la-langue">Qui choisit la langue</h2>
+<ul>
+<li><strong>Interface</strong> : chaque compte, dans « Mon compte › Langue ». Par défaut,
+la langue du navigateur (anglais si le navigateur préfère l'anglais au
+français), sinon le français. La page de connexion a un lien
+« English / Français » (gardé dans un cookie <code>mirador_langue</code>).</li>
+<li><strong>Messages envoyés</strong> (Telegram, e-mails, ntfy…), résumé de la semaine et
+page de statut publique : un réglage à part, « Réglages › Interface ›
+Langue des messages » (français par défaut).</li>
+<li>Les <strong>journaux du serveur</strong> (logs) restent en français : CrowdSec lit
+« console : échec de connexion ».</li>
+</ul>
+<h2 id="principe">Principe</h2>
+<p>Le texte français reste écrit tel quel dans les gabarits et le code : il
+sert de <strong>clé</strong>. Le catalogue anglais est dans <code>internal/i18n/en/*.json</code>
+(<code>{&quot;texte français&quot;: &quot;English text&quot;}</code>). Un texte sans traduction reste en
+français (jamais de page vide).</p>
+<h2 id="écrire-un-texte">Écrire un texte</h2>
+<table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gabarit, texte fixe</td>
+<td><code>{{t &quot;Enregistrer&quot;}}</code></td>
+</tr>
+<tr>
+<td>Gabarit, avec des valeurs</td>
+<td><code>{{tf &quot;%d machine(s) muette(s)&quot; .N}}</code> (accordé tout seul)</td>
+</tr>
+<tr>
+<td>Gabarit, accord seul</td>
+<td><code>{{.N}} {{accord .N &quot;alerte(s)&quot;}}</code> (la clé <code>&quot;alerte(s)&quot;</code> est au catalogue)</td>
+</tr>
+<tr>
+<td>Gabarit, texte venu du code</td>
+<td><code>{{t .Titre}}</code> (traduit si la phrase est au catalogue)</td>
+</tr>
+<tr>
+<td>Gabarit, attribut</td>
+<td><code>title=&quot;{{t &quot;Supprimer&quot;}}&quot;</code>, <code>placeholder=&quot;{{t &quot;Chercher&quot;}}&quot;</code></td>
+</tr>
+<tr>
+<td>Code Go de l'interface</td>
+<td><code>q.T(&quot;texte&quot;)</code>, <code>q.Tf(&quot;%d règle(s)&quot;, n)</code></td>
+</tr>
+<tr>
+<td>Message de retour / erreur</td>
+<td>rien à faire : <code>c.retour</code>, <code>c.flash</code> et les erreurs passent par <code>i18n.Message</code> ; il suffit que la phrase (ou son modèle avec <code>%d</code>, <code>%s</code>, <code>%q</code>) soit au catalogue</td>
+</tr>
+<tr>
+<td>Code Go sans requête</td>
+<td><code>i18n.T(l, &quot;texte&quot;)</code>, <code>i18n.Tf(l, …)</code> avec la langue passée en paramètre</td>
+</tr>
+<tr>
+<td>Valeur mise en forme</td>
+<td><code>q.V(depuis(ms))</code> en Go ; dans les gabarits, <code>depuisMs</code>, <code>duree</code>, <code>taille</code>, <code>nombre</code>… écrivent déjà à l'anglaise</td>
+</tr>
+<tr>
+<td>Script (<code>statique/*.js</code>)</td>
+<td><code>T(&quot;texte&quot;)</code>, traduction dans <code>internal/i18n/en/js.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Les accords : <code>(s)</code>, <code>(es)</code>, <code>(x)</code> dans la clé française comme dans la
+traduction anglaise (<code>&quot;%d adresse(s)&quot;</code> → <code>&quot;%d address(es)&quot;</code>). En anglais,
+le pluriel commence à 0 (« 0 machines »).</p>
+<p>Un modèle avec plusieurs valeurs peut changer leur ordre en anglais :
+<code>&quot;%s : %d adresse(s) sur %s&quot;</code> → <code>&quot;%[3]s: %[2]d address(es) of %[1]s&quot;</code>.</p>
+<h2 id="ce-qui-ne-se-traduit-pas">Ce qui ne se traduit pas</h2>
+<p>Noms des machines, des règles écrites par l'utilisateur, notes, lignes de
+logs, noms de métriques et d'étiquettes, codes d'audit (<code>reglages_ipam</code>),
+noms des champs de formulaire et des paramètres d'adresse, classes CSS,
+valeurs en base, messages des journaux du serveur (<code>slog</code>).</p>
+<h2 id="vérifications">Vérifications</h2>
+<p><code>go test ./internal/server/console/ -run 'TestGabaritsSansTexteNonTraduit|TestClesTraduites'</code> :</p>
+<ul>
+<li>aucun texte visible d'un gabarit sans <code>{{t}}</code> ;</li>
+<li>chaque clé utilisée (gabarits, <code>q.T</code>, <code>i18n.T</code>, messages de retour,
+erreurs, <code>T()</code> des scripts) a sa traduction ;</li>
+<li>une même phrase traduite de deux façons différentes est refusée.</li>
+</ul>
+<p>Une ligne de Go dont le texte n'est jamais montré (erreur interne) peut
+porter le commentaire <code>// i18n:non</code>.</p>
+<p>Diagnostic de tout le site en anglais (données de démonstration, liste des
+morceaux qui ressemblent à du français) :
+<code>I18N_RESTE=1 go test -run TestResteDuFrancais -v ./internal/server/console/</code>.</p>
+<h2 id="bon-à-savoir">Bon à savoir</h2>
+<ul>
+<li>Un mot français peut n'avoir qu'<strong>une</strong> traduction (« Tableau » =
+« Table » ; le tableau de bord du menu de recherche a sa clé à part
+dans <code>mirador.js</code>). Pour deux sens, écrire deux phrases françaises
+différentes.</li>
+<li><code>{{t}}</code>, <code>{{tf}}</code>, <code>{{accord}}</code> rendent un texte prêt pour la page (seuls
+<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code> échappés) : l'apostrophe reste telle quelle, comme avant.
+Une fonction de gabarit qui attend une chaîne et reçoit <code>(t &quot;…&quot;)</code> doit
+passer par <code>texteBrut</code>.</li>
+<li><code>{{t &quot;texte fixe&quot;}}</code> est remplacé par sa traduction à la lecture des
+gabarits (<code>preTraduire</code>) : même rendu, moins de mémoire.</li>
+<li><code>{{message .X}}</code> / <code>{{valeur .X}}</code> : comme <code>t</code> / la mise en forme, mais
+rendent une simple chaîne (rien ne change en français).</li>
+<li>Une phrase avec des valeurs se traduit par modèle (<code>&quot;%s : %d&quot;</code>) : le
+modèle qui a le plus de texte fixe gagne. Éviter les modèles trop
+vagues (<code>&quot;%s %s&quot;</code>).</li>
+</ul>
+<h2 id="lexique-pour-garder-les-mêmes-mots-partout">Lexique (pour garder les mêmes mots partout)</h2>
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Anglais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>parc</td>
+<td>fleet</td>
+</tr>
+<tr>
+<td>machine</td>
+<td>machine</td>
+</tr>
+<tr>
+<td>agent / collecteur</td>
+<td>agent / collector</td>
+</tr>
+<tr>
+<td>sonde</td>
+<td>probe</td>
+</tr>
+<tr>
+<td>alerte / règle</td>
+<td>alert / rule</td>
+</tr>
+<tr>
+<td>gravité : critique, avertissement, info</td>
+<td>severity: critical, warning, info</td>
+</tr>
+<tr>
+<td>silence / sourdine</td>
+<td>silence / mute</td>
+</tr>
+<tr>
+<td>maintenance</td>
+<td>maintenance</td>
+</tr>
+<tr>
+<td>acquitter</td>
+<td>acknowledge</td>
+</tr>
+<tr>
+<td>à regarder</td>
+<td>needs attention</td>
+</tr>
+<tr>
+<td>tableau (de bord) / panneau</td>
+<td>dashboard / panel</td>
+</tr>
+<tr>
+<td>modèle</td>
+<td>template</td>
+</tr>
+<tr>
+<td>élément</td>
+<td>item</td>
+</tr>
+<tr>
+<td>tâche planifiée</td>
+<td>scheduled task</td>
+</tr>
+<tr>
+<td>réglages</td>
+<td>settings</td>
+</tr>
+<tr>
+<td>Mon compte</td>
+<td>My account</td>
+</tr>
+<tr>
+<td>Vue d'ensemble</td>
+<td>Overview</td>
+</tr>
+<tr>
+<td>Santé de mirador</td>
+<td>mirador health</td>
+</tr>
+<tr>
+<td>journal d'audit</td>
+<td>audit log</td>
+</tr>
+<tr>
+<td>sauvegarde</td>
+<td>backup</td>
+</tr>
+<tr>
+<td>conservation (des données)</td>
+<td>(data) retention</td>
+</tr>
+<tr>
+<td>mise à jour</td>
+<td>update</td>
+</tr>
+<tr>
+<td>flux bloqués</td>
+<td>blocked flows</td>
+</tr>
+<tr>
+<td>bande passante</td>
+<td>bandwidth</td>
+</tr>
+<tr>
+<td>coupure</td>
+<td>outage</td>
+</tr>
+<tr>
+<td>disponibilité</td>
+<td>uptime</td>
+</tr>
+<tr>
+<td>envoi (d'un message)</td>
+<td>delivery</td>
+</tr>
+<tr>
+<td>en attente (d'approbation)</td>
+<td>pending (approval)</td>
+</tr>
+<tr>
+<td>approuver</td>
+<td>approve</td>
+</tr>
+<tr>
+<td>jeton</td>
+<td>token</td>
+</tr>
+<tr>
+<td>mode administration</td>
+<td>admin mode</td>
+</tr>
+<tr>
+<td>mode ombre</td>
+<td>shadow mode</td>
+</tr>
+<tr>
+<td>écran mural</td>
+<td>wall display</td>
+</tr>
+<tr>
+<td>site / groupe / étiquette</td>
+<td>site / group / label</td>
+</tr>
+<tr>
+<td>sous-réseau</td>
+<td>subnet</td>
+</tr>
+<tr>
+<td>codes de secours</td>
+<td>recovery codes</td>
+</tr>
+<tr>
+<td>double authentification (2FA)</td>
+<td>two-factor authentication (2FA)</td>
+</tr>
+<tr>
+<td>muette (machine)</td>
+<td>silent</td>
+</tr>
+<tr>
+<td>en ligne / hors ligne</td>
+<td>online / offline</td>
+</tr>
+<tr>
+<td>Enregistrer / Annuler / Supprimer / Modifier / Ajouter</td>
+<td>Save / Cancel / Delete / Edit / Add</td>
+</tr>
+</tbody>
+</table>
+<p>Style anglais : phrases courtes, majuscule au premier mot seulement
+(« Scheduled tasks »), pas d'espace avant « : », guillemets droits &quot; &quot;.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/traduction.md">Source de cette page sur GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../../docs/translation.html" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>

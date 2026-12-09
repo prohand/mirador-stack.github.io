@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mirador-server web interface — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/docs/interface-web.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../">Overview</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../fr/docs/interface-web.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="quickstart.html">Quick start</a>
+    <a href="agents.html">Installing agents</a>
+    <a href="windows.html">Windows agent</a>
+    <a href="web-interface.html" aria-current="page">mirador-server web interface</a>
+    <a href="help.html">Detailed interface help</a>
+    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
+    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
+    <a href="distribution.html">Official build or your own build</a>
+    <a href="translation.html">Translation (French / English)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="mirador-server-web-interface">mirador-server web interface</h1>
+<p>Reference: SPEC § 18. Nothing here is applied automatically: you run the
+commands yourself.</p>
+<h2 id="1-first-administrator">1. First administrator</h2>
+<ul>
+<li>
+<p>No account exists at the start. At startup, the server writes a
+<strong>single-use token</strong> to its log:</p>
+<pre><code class="language-bash">docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_
+</code></pre>
+</li>
+<li>
+<p>Open <code>https://CONSOLE/first-admin</code>, paste the token, choose a name and
+a password (at least 12 characters).</p>
+</li>
+<li>
+<p>Log in: <strong>2FA is mandatory</strong>; scan the QR code with an app (Aegis,
+FreeOTP…) and enter a code.</p>
+</li>
+<li>
+<p>The token works only once; it changes at each restart as long as no
+account exists.</p>
+</li>
+</ul>
+<h2 id="2-nginx-console-vhost">2. nginx (console vhost)</h2>
+<p>A vhost <strong>dedicated</strong> to the interface (port 9441). The agents stay on the
+ingestion vhost (<code>location /api/agent/</code> → 9440): do not put <code>/api/agent/</code>
+here.</p>
+<p><code>/etc/nginx/conf.d/02-mirador.conf</code> (<code>http</code> context):</p>
+<pre><code class="language-nginx">limit_req_zone $binary_remote_addr zone=mirador_connexion:1m rate=10r/m;
+</code></pre>
+<p><code>/etc/nginx/sites-available/CONSOLE</code> (replace CONSOLE with the chosen name):</p>
+<pre><code class="language-nginx">server {
+  listen 80;
+  listen [::]:80;
+  server_name CONSOLE;
+  location /.well-known/acme-challenge/ { root /var/www/html; }
+  location / { return 301 https://$host$request_uri; }
+}
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name CONSOLE;
+
+  ssl_certificate     /etc/letsencrypt/live/CONSOLE/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/CONSOLE/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_session_cache shared:TLSmirador:2m;
+
+  server_tokens off;
+  # mirador already sets CSP, X-Frame-Options, nosniff, Referrer-Policy.
+  add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
+  add_header X-Robots-Tag &quot;noindex, nofollow, noarchive&quot; always;
+
+  # Address filtering (adapt it): allow / deny, geo, etc.
+
+  client_max_body_size 2m;
+  proxy_http_version 1.1;
+  proxy_set_header   Host $host;                   # origin check (CSRF)
+  proxy_set_header   X-Forwarded-For $remote_addr;  # real client address
+  proxy_set_header   X-Forwarded-Proto $scheme;
+  proxy_set_header   Connection &quot;&quot;;
+
+  location = /login      { limit_req zone=mirador_connexion burst=5 nodelay; proxy_pass http://172.30.0.20:9441; }
+  location = /login/code { limit_req zone=mirador_connexion burst=5 nodelay; proxy_pass http://172.30.0.20:9441; }
+  location = /updates/publish { client_max_body_size 32m; proxy_pass http://172.30.0.20:9441; }
+  location / { proxy_pass http://172.30.0.20:9441; }
+}
+</code></pre>
+<ul>
+<li><code>Host $host</code> is <strong>required</strong>: without it, forms may be refused
+(&quot;request refused (origin)&quot;) on an old browser.</li>
+<li><code>MIRADOR_PROXY</code> (startup file) = gateway of the <code>obs</code> network
+(<code>docker network inspect obs --format '{{(index .IPAM.Config 0).Gateway}}'</code>);
+otherwise all clients seem to come from nginx (lockout shared by all).</li>
+<li>With <code>MIRADOR_PROXY</code> (and without TLS done by mirador), the interface
+only answers nginx and the machine itself (healthcheck): another
+container on the <code>obs</code> network gets &quot;403 accès direct refusé&quot; (direct
+access refused). If the whole interface answers 403, <code>MIRADOR_PROXY</code> is
+wrong: the server log gives the address seen (&quot;connexion directe
+refusée&quot;, ip=…).</li>
+</ul>
+<p>Check:</p>
+<pre><code class="language-bash">curl -sI https://CONSOLE/connexion | grep -iE '^HTTP|content-security|x-frame|strict-transport'
+curl -s https://CONSOLE/sante     # {&quot;etat&quot;:&quot;ok&quot;}
+</code></pre>
+<h2 id="3-roles-and-sensitive-actions">3. Roles and sensitive actions</h2>
+<ul>
+<li><strong>admin</strong>: everything; <strong>read-only</strong>: viewing only.</li>
+<li>The <strong>2FA code is asked for again</strong> for: accounts, security, enrolment
+tokens and tokens, deleting machines or rules, agent updates, reducing
+retention, notification and backup settings, configuration import.
+Since 16 Nov, also for: ingestion address, rules (edit, disable,
+import), maintenance windows, inhibitions, dependencies, silences
+longer than 24 h, export with encrypted secrets.
+Since 28 Nov, also for: scheduled tasks (create a task to report, &quot;New
+address&quot;, &quot;Stop tracking&quot;, &quot;Do not monitor&quot; a VM), public status page
+(enabling it or saving it while enabled, &quot;New address&quot;; disabling it
+does not ask).</li>
+<li><strong>Always a code entered again</strong>, even in admin mode: accounts
+(&quot;Users&quot;, password, 2FA, passkeys, recovery codes), security settings,
+import of the &quot;securite&quot; part, &quot;Close all others&quot; (sessions), adding a
+known SSH address (Settings › Security; &quot;It's me&quot; on an alert follows
+admin mode).</li>
+<li><strong>Admin mode</strong>: after a correct code, no more code for a few minutes
+(except the &quot;always&quot; list above). If the mode is closed, a dialog asks
+for the code when sending; you can also open it in &quot;My account&quot;.</li>
+<li><strong>Users</strong> (admin): &quot;Clear 2FA&quot; also asks for a new password (temporary,
+to give to the person), like <code>utilisateur-secours</code>. &quot;Change password&quot;
+also clears the account's passkeys and recovery codes (box ticked by
+default).</li>
+<li>Changing a channel's address (ntfy, e-mail, Olvid, UniFi, SNMP) requires
+<strong>entering its secret again</strong>.</li>
+<li>Changing the <strong>address list</strong> or <strong>your own role</strong>: must be confirmed
+within 2 minutes (red banner at the top), otherwise the old value comes
+back.</li>
+</ul>
+<h2 id="4-crowdsec">4. CrowdSec</h2>
+<p>Each failure is written to the server log, in a fixed format:</p>
+<pre><code class="language-json">{&quot;level&quot;:&quot;WARN&quot;,&quot;msg&quot;:&quot;console : échec de connexion&quot;,&quot;ip&quot;:&quot;203.0.113.9&quot;,&quot;utilisateur&quot;:&quot;admin&quot;,&quot;raison&quot;:&quot;mot de passe faux&quot;}
+</code></pre>
+<p>Text entered in the &quot;Name&quot; field that does not look like an account name
+is written as <code>&quot;utilisateur&quot;:&quot;(invalide)&quot;</code> (a password typed in the wrong
+place does not go into the log).</p>
+<p>Security messages (main notification channel, at most 1 per hour and per
+subject):</p>
+<ul>
+<li>wrong 2FA code after a correct password;</li>
+<li>account locked;</li>
+<li>successful login from a new address (also at the first login after a
+server restart).</li>
+</ul>
+<p>Progressive lockout: each new lock of the same address or the same
+account lasts twice as long (15 min, 30 min, 1 h… 24 h at most).
+Lift everything: <code>utilisateur-secours</code> (§ 5).</p>
+<p>Ready-made files (to review and adapt): <code>deploy/crowdsec/mirador-logs.yaml</code>
+(parser) and <code>deploy/crowdsec/mirador-bf.yaml</code> (scenario). Acquisition:</p>
+<pre><code class="language-yaml"># /etc/crowdsec/acquis.d/mirador.yaml
+source: docker
+container_name:
+  - mirador-server
+labels:
+  type: mirador
+</code></pre>
+<h2 id="5-recovery-you-can-no-longer-log-in">5. Recovery (you can no longer log in)</h2>
+<pre><code class="language-bash"># 2FA lost or password forgotten: temporary password, 2FA erased
+docker exec mirador-server /mirador-server -config /etc/mirador/server.conf utilisateur-secours admin
+# wrong address list
+docker exec mirador-server /mirador-server -config /etc/mirador/server.conf console-ips-vider
+# accounts
+docker exec mirador-server /mirador-server -config /etc/mirador/server.conf utilisateurs
+</code></pre>
+<p>Takes effect within 10 s, without a restart. A server restart closes all
+sessions (they are in memory).</p>
+<h2 id="6-pages">6. Pages</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>machines, silent machines, alerts, channels, backup, storage, fleet status (refreshed every minute, paused if the tab is hidden); machine table with bars, sorting, filter, hideable columns, alerts and items &quot;to review&quot; (§ 10)</td>
+</tr>
+<tr>
+<td>Machines</td>
+<td>enrolment token (optional name, site, type, group), approval (name can be fixed), labels, renaming (history of the old name attached to the new one in graphs and logs), addresses, token, target version, deletion; machine graphs; foldable Packages and Services blocks (open by default if there is a problem); details on click on the &quot;Right now&quot; tiles (CPU per core, memory, disks, network)</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>published versions, global version, time window, publishing (signed manifest + binary)</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>all Docker containers of the fleet, problems first (counter in the menu); machine and status filters; &quot;Logs&quot; button; &quot;Since&quot; and the package list need an up-to-date agent (SPEC § 42)</td>
+</tr>
+<tr>
+<td>Alerts</td>
+<td>current, history, details, acknowledgement, one-click silence; silences, maintenance windows, inhibitions, dependencies; sent messages; site outages (summary of data catch-up, SPEC § 39). When all machines of a site go silent at the same time: a single &quot;Site X unreachable&quot; message and a banner</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>list and health, templates, form, test over 24 h, YAML import / export, changes</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>bounded search, repeats folded, top list; blocked flows</td>
+</tr>
+<tr>
+<td>Dashboards</td>
+<td>Linux servers, Proxmox, OPNsense, Synology, UniFi, Certificates (converted from Grafana dashboards), and those created here; all editable (§ 9)</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>notifications, (Olvid), retention, backups, sites / types / configuration groups, interface (GeoIP: download on demand, erased if unticked), export / import; same names and same order in the tabs and the cards. At the bottom, &quot;Elsewhere in mirador&quot;: the settings stored with what they relate to (agent configuration and updates in Machines, silences in Alerts, users, security, audit)</td>
+</tr>
+<tr>
+<td>Agent configuration</td>
+<td>tab in Machines: default → group → machine</td>
+</tr>
+<tr>
+<td>Users, Security, Audit</td>
+<td>accounts, sessions, lockout, address list, audit log</td>
+</tr>
+</tbody>
+</table>
+<p>Theme: <strong>Day / Night / Auto</strong> at the bottom of the menu (Auto follows the
+computer or the phone). The choice is kept in each user's account; the
+theme in Settings › Interface is used for accounts that have chosen
+nothing.</p>
+<p>Help: <strong>With help / Without help</strong>, just above (kept in the account).
+&quot;Without help&quot; hides the help texts under the fields; warnings stay.
+The detailed help is in <a href="help.html"><code>help.md</code></a> (&quot;Learn more&quot; links).</p>
+<h2 id="7-olvid-from-the-interface">7. Olvid from the interface</h2>
+<ol>
+<li>Settings › Notifications › Olvid › <strong>setup assistant</strong>
+(<a href="https://github.com/prohand/mirador-stack/blob/main/docs/olvid.md">olvid.md</a> § 0, French): start the daemon (<code>olvid</code>
+profile of the compose file), paste its admin key; mirador creates the
+bot and turns Olvid on. The &quot;Olvid&quot; tab only appears once Olvid is
+turned on.</li>
+<li>Settings › Olvid: in the Olvid app on the phone, <em>add a contact</em> and
+scan the bot's QR code.</li>
+<li>The request appears in &quot;Pending invitations&quot;: <strong>Accept</strong>, then
+exchange the 4-digit codes (the one shown here, to enter on the phone;
+the one on the phone, to enter here).</li>
+<li>Choose the discussion that receives the alerts (2FA code), then &quot;Test
+Olvid&quot; in Settings › Notifications.</li>
+</ol>
+<h2 id="8-geoip">8. GeoIP</h2>
+<ul>
+<li>Automatic: the server downloads the DB-IP database every month (first
+try 5 min after startup). It must be able to reach
+<code>https://download.db-ip.com</code> outbound.</li>
+<li>Status and disabling: Settings › Interface.</li>
+</ul>
+<h2 id="9-editing-dashboards-admins">9. Editing dashboards (admins)</h2>
+<ul>
+<li><strong>Dashboards</strong> › &quot;Manage dashboards&quot;: create, duplicate, export (JSON),
+import (Grafana export or mirador dashboard), delete (2FA code).</li>
+<li>The 6 <strong>built-in</strong> dashboards are offered (at the bottom of the
+Dashboards page): &quot;Preview&quot; then &quot;Install&quot;. Once installed, they can be
+edited and deleted like the others; &quot;Restore the original&quot; puts back
+the shipped version; a deleted built-in dashboard is offered again.</li>
+<li>In a dashboard, &quot;Edit this dashboard&quot;:
+<ul>
+<li><strong>drag and drop</strong> the panels (also from one row to another) and the
+rows by their ⠿ handle; saved on drop;</li>
+<li><strong>width</strong> of each panel: auto, ¼, ⅓, ½, ⅔, ¾, full;</li>
+<li>rows: add, rename, fold, delete;</li>
+<li>queries: <strong>ready-made query</strong> (list by theme, including
+temperatures), <strong>assistant without PromQL</strong> (metric, calculation,
+grouping, filter), and under each query a <strong>live check</strong> (error,
+explanation in plain language, clickable labels for the legend,
+suggested unit);</li>
+<li>panel: type (line, number, bars, table), PromQL queries, unit, color
+thresholds, texts instead of values, columns; <strong>Preview</strong> button
+before saving;</li>
+<li>properties: title, description, period, filters.</li>
+</ul>
+</li>
+<li>Every change is checked (restricted PromQL language) and written to the
+audit log. Two tabs open: the second change is refused (&quot;the dashboard
+changed in the meantime&quot;).</li>
+<li>On a phone, drag and drop is not guaranteed: use a computer for the
+layout.</li>
+</ul>
+<h2 id="10-choosing-what-is-monitored-on-each-machine">10. Choosing what is monitored on each machine</h2>
+<p>On a machine's page, &quot;To monitor on this machine&quot; block (SPEC § 19).</p>
+<ul>
+<li><strong>Detected, to review</strong>: what the agent found and is not monitored yet
+(fans, ZFS pools, software RAID, new services). Choose &quot;Monitor&quot;,
+&quot;Ignore&quot; or leave &quot;Later&quot;.</li>
+<li><strong>Monitored</strong>: what the machine sends. A red dot flags a problem.
+&quot;Remove&quot; stops sending (and so the related alerts); the history stays.</li>
+<li><strong>Ignored or not present</strong>: &quot;Restore&quot; puts back the default value.</li>
+<li>Type the <strong>2FA code</strong>, then &quot;Save choices&quot; (or &quot;Monitor all&quot; /
+&quot;Ignore all&quot;). The machine applies the choice at its next request
+(5 min at most); the agent restarts by itself.</li>
+<li>&quot;Apply to: the whole group&quot; saves the choice for all machines of the
+configuration group. Services stay per machine.</li>
+<li><strong>systemd services</strong>: by default, all services started at boot are
+tracked automatically. With &quot;New services: suggest them to me before
+monitoring them&quot;, those tracked today stay tracked, and each new
+service appears in &quot;to review&quot;.</li>
+<li>An agent that is too old shows a message: the new settings are greyed
+out until it is updated; the rest works.</li>
+<li>Removing &quot;SMART disks&quot;, &quot;Firewall&quot; or &quot;Certificates&quot; stops sending, not
+the machine's root helper. To stop it too: <code>MIRADOR_SMART=non</code>
+(or <code>MIRADOR_PAREFEU=non</code>) in <code>/etc/mirador-agent/agent.conf</code>.</li>
+<li><strong>Item by item</strong> (SPEC § 21, recent agent):
+<ul>
+<li>&quot;System: disks, interfaces, mounts&quot;: keep or remove a specific disk,
+network interface or mount point; &quot;Restore&quot; puts it back;</li>
+<li>&quot;Certificates&quot;: the list of certificates found, with the days left;
+keep or remove each one. &quot;Add paths&quot;: one per line, for example
+<code>/etc/nginx/ssl/*.crt</code>. Rules: under <code>/etc</code>, <code>/opt</code>, <code>/srv</code>,
+<code>/var/lib</code> or <code>/usr/local</code>, name ending in <code>.pem</code>, <code>.crt</code>, <code>.cer</code> or
+<code>.cert</code>, never a private key, 3 wildcards at most, 20 paths.
+Read at the next run of the root helper (15 min at most);</li>
+<li>a machine can refuse the paths coming from the interface:
+<code>MIRADOR_CERTIFICATS_DISTANTS=non</code> in its local file.</li>
+</ul>
+</li>
+<li><strong>&quot;To review&quot; signal</strong>: orange counter on &quot;Machines&quot; in the menu
+(number of machines concerned), &quot;To review&quot; column in the machine list
+and the overview, badge next to the machine name.</li>
+</ul>
+<p>Overview:</p>
+<ul>
+<li>a click on &quot;Machine&quot;, &quot;Status&quot;, &quot;CPU&quot;, &quot;Memory&quot;, &quot;Disk&quot;, &quot;Alerts&quot;,
+&quot;To review&quot; or &quot;Seen&quot; sorts; a second click reverses; a third goes back
+to the order by severity;</li>
+<li>&quot;Show&quot; keeps only the machines that need attention (critical, silent
+or warning), a single severity, or those that have items to review;</li>
+<li>&quot;Filter&quot; searches in the name, site, type and group;</li>
+<li>&quot;Columns&quot; hides columns; sorting and columns are kept in the browser.</li>
+</ul>
+<h2 id="11-recovery-codes-and-passkeys-my-account">11. Recovery codes and passkeys (&quot;My account&quot;)</h2>
+<p>SPEC § 20.</p>
+<p><strong>Recovery codes</strong> (2FA phone lost):</p>
+<ul>
+<li>&quot;My account&quot; › &quot;Recovery codes&quot; › 2FA code › &quot;Create 10 new codes&quot;.
+They are shown <strong>only once</strong>: store them in the password manager or on
+paper.</li>
+<li>At login, after the password: &quot;Lost phone? Use a recovery code&quot;. A code
+works only once.</li>
+<li>Once logged in: &quot;Two-factor authentication&quot; › &quot;Lost phone&quot; to set up a
+new 2FA with another recovery code.</li>
+<li>Each use sends a message on the notification channel.</li>
+<li>No code left, no phone: <code>utilisateur-secours NOM</code> on the server
+(<code>docs/en/server-administration.md</code>).</li>
+</ul>
+<p><strong>Passkeys</strong>:</p>
+<ul>
+<li>&quot;My account&quot; › &quot;Passkeys&quot; › name + 2FA code › &quot;Continue&quot;, then
+&quot;Create the passkey on this device&quot;.</li>
+<li>At login, two ways:
+<ul>
+<li>password, then &quot;Use a passkey&quot; instead of the code;</li>
+<li>&quot;Log in with a passkey&quot;, without a password: the device then asks for
+its PIN code, fingerprint or face.</li>
+</ul>
+</li>
+<li>To forbid passkey-only login: &quot;Security&quot; › untick &quot;Allow login with a
+passkey alone&quot;.</li>
+<li>You must open the interface by its <strong>domain name over HTTPS</strong> (not by
+an IP address). nginx must pass the <code>Host</code> header (already the case
+with the configuration in § 2).</li>
+<li>A passkey only works under the domain where it was created: if the
+interface domain changes, you must create it again.</li>
+<li>The 2FA code is still asked for sensitive actions.</li>
+</ul>
+<h2 id="12-shortcuts-and-binding-the-token-to-the-machine">12. Shortcuts and binding the token to the machine</h2>
+<ul>
+<li><strong>Ctrl+K</strong> (or &quot;Go to…&quot; in the menu): go to a machine, a dashboard or a
+page by typing a few letters.</li>
+<li><strong>Series filter</strong>: on a graph with 6 series or more, the &quot;Filter
+series…&quot; field keeps only those whose name contains the text.</li>
+<li><strong>Bind the token to the machine</strong> (machine page › &quot;Edit the
+machine&quot;): the token is then refused if it is copied to another
+machine. Unbind it before reinstalling or cloning the machine, or going
+back to an older agent. If a bound machine goes silent after a
+reinstall: &quot;Unbind&quot;, wait a minute, &quot;Bind&quot;.</li>
+</ul>
+<h2 id="13-on-a-phone-and-as-an-app">13. On a phone, and as an app</h2>
+<p>Install mirador on the home screen (nothing to install on the server):</p>
+<ul>
+<li><strong>iPhone / iPad</strong> (Safari): Share › &quot;Add to Home Screen&quot;.</li>
+<li><strong>Android</strong> (Chrome): menu ⋮ › &quot;Install app&quot;.</li>
+</ul>
+<p>A long press on the icon offers Alerts, Machines and Logs (Android).</p>
+<p>On a phone:</p>
+<ul>
+<li>bottom bar: Home, Alerts, Machines, Logs, and &quot;More&quot; for the whole
+menu; the magnifier at the top opens &quot;Go to…&quot;;</li>
+<li>tables become cards; on a machine's page, only the first section is
+open on the first visit (what you open is remembered);</li>
+<li>touching a graph shows the values at that moment; the period is chosen
+with the 1 h, 6 h, 24 h… buttons; PNG and CSV exports stay on large
+screens.</li>
+</ul>
+<p>Login:</p>
+<ul>
+<li>the <strong>passkey</strong> is offered first (one gesture);</li>
+<li>a link received by Telegram or e-mail opens the right page directly; if
+the session has ended, you get there after logging in.</li>
+</ul>
+<p>Sessions stay short (30 min without activity by default, Settings ›
+Security). There is no offline mode.</p>
+<h3 id="notifications-and-icon-badge">Notifications and icon badge</h3>
+<ol>
+<li>An administrator turns on the channel in Settings › Notifications ›
+<strong>Application</strong> (&quot;Also receive alerts as notifications on the
+devices, in addition to Telegram&quot; box ticked: the devices also receive
+what Telegram receives).</li>
+<li>Each person, on their phone: &quot;My account&quot; › <strong>Notifications on this
+device</strong> › Enable, then &quot;Send a test notification&quot;.</li>
+</ol>
+<p>On iPhone: only from the app installed on the home screen. Touching a
+notification opens the alert. Details, firewall and troubleshooting:
+<code>docs/en/help.md</code> (&quot;Notifications: app&quot;).</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/web-interface.md">Source of this page on GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../fr/docs/interface-web.html" hreflang="fr" lang="fr">Français</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démarrage rapide — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../../docs/quickstart.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../../fr/">Présentation</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../../docs/quickstart.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="demarrage-rapide.html" aria-current="page">Démarrage rapide</a>
+    <a href="agents.html">Installer les agents</a>
+    <a href="windows.html">Agent Windows</a>
+    <a href="interface-web.html">Interface web de mirador-server</a>
+    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
+    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
+    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
+    <a href="distribution.html">Version officielle ou votre propre version</a>
+    <a href="traduction.html">Traduction (français / anglais)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="démarrage-rapide">Démarrage rapide</h1>
+<p>mirador-server seul, avec <strong>HTTPS intégré</strong> (Let's Encrypt). Environ 10
+minutes. Fichiers : <code>deploy/demarrage-rapide/</code>.</p>
+<p>Autres installations :</p>
+<ul>
+<li>derrière Caddy, Traefik, nginx ou Pangolin : <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a> ;</li>
+<li>votre propre version et votre clé de signature : <a href="distribution.html">Version officielle ou votre propre version</a> ;</li>
+<li>réseau local seulement, sans nom public : votre certificat (PKI
+d'entreprise) ou une autorité ACME interne, voir <a href="#6-r%C3%A9seau-local-seulement-ou-pki-dentreprise">§ 6</a> ;</li>
+<li>à côté d'une supervision existante : <a href="https://github.com/prohand/mirador-stack/blob/main/docs/migration/README.md">migration/</a>.</li>
+</ul>
+<h2 id="1-ce-quil-faut">1. Ce qu'il faut</h2>
+<ul>
+<li>Une machine Linux avec Docker et Docker Compose (x86-64 ou arm64).</li>
+<li>Un nom DNS qui pointe dessus, ex. <code>mirador.example.org</code>.</li>
+<li>Ports ouverts depuis les machines et depuis votre poste :
+<ul>
+<li><strong>443</strong> : interface web, et vérification du certificat par Let's Encrypt ;</li>
+<li><strong>9440</strong> : agents.</li>
+</ul>
+</li>
+<li>Mémoire : 300 Mo jusqu'à ~50 machines ; au-delà, voir le README (Limites).</li>
+</ul>
+<h2 id="2-fichiers">2. Fichiers</h2>
+<pre><code class="language-bash">git clone https://github.com/prohand/mirador-stack.git
+cd mirador-stack/deploy/demarrage-rapide
+cp .env.exemple .env
+</code></pre>
+<p>Dans <code>.env</code> :</p>
+<ul>
+<li><code>MIRADOR_IMAGE</code> : l'image du serveur avec une <strong>version figée</strong>, ex.
+<code>ghcr.io/prohand/mirador-server:1.2.3</code> (voir la page Releases) ;</li>
+<li><code>TZ</code> : votre fuseau, ex. <code>Europe/Paris</code>.</li>
+</ul>
+<p>Dans <code>server.conf</code> : <code>MIRADOR_TLS_AUTO=</code> votre nom DNS.</p>
+<h2 id="3-clé-secrète">3. Clé secrète</h2>
+<pre><code class="language-bash">mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle
+sudo chown 65532:65532 secrets/mirador_cle server.conf
+sudo chmod 0400 secrets/mirador_cle server.conf
+</code></pre>
+<p>Le serveur tourne en utilisateur 65532 (pas root) : il doit pouvoir lire
+les deux fichiers.</p>
+<blockquote>
+<p><strong>Copiez tout de suite <code>secrets/mirador_cle</code> en lieu sûr</strong> (gestionnaire
+de mots de passe). Elle chiffre les secrets enregistrés et les
+sauvegardes : sans elle, aucune sauvegarde ne se restaure.</p>
+</blockquote>
+<h2 id="4-démarrage">4. Démarrage</h2>
+<pre><code class="language-bash">docker compose up -d
+sleep 30 &amp;&amp; docker compose ps
+</code></pre>
+<p>Attendu : <code>healthy</code>. Le premier démarrage obtient le certificat (quelques
+secondes). Sinon :</p>
+<pre><code class="language-bash">docker compose logs --tail 30 mirador-server
+</code></pre>
+<ul>
+<li><code>certificat TLS automatique indisponible</code> : le nom DNS ne pointe pas ici,
+ou le port 443 n'est pas joignable depuis Internet.</li>
+<li><code>permission denied</code> sur <code>server.conf</code> ou <code>mirador_cle</code> : refaire l'étape 3.</li>
+</ul>
+<h2 id="5-premier-compte-et-assistant">5. Premier compte et assistant</h2>
+<pre><code class="language-bash">docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_
+</code></pre>
+<p>Ouvrir <code>https://mirador.example.org/first-admin</code>, coller le jeton, choisir
+un nom et un mot de passe (12 caractères au moins), puis régler la 2FA avec
+une application (Aegis, FreeOTP, 1Password…).</p>
+<p>L'<strong>assistant de premier démarrage</strong> s'ouvre :</p>
+<ol>
+<li>langue et fuseau ;</li>
+<li>adresses : l'interface (<code>https://mirador.example.org</code>) et les agents
+(<code>https://mirador.example.org:9440</code>) ;</li>
+<li>ce que vous utilisez (Docker, SNMP, UniFi, bande passante, adresses
+IP…) : le reste est masqué des menus, et peut être réaffiché
+(<em>Réglages › Interface › Modules affichés</em>) ;</li>
+<li>alertes prêtes à l'emploi (conseillé) ;</li>
+<li>la suite : ajouter une machine, ou régler les notifications.</li>
+</ol>
+<p>Les alertes démarrent en <strong>mode ombre</strong> : elles sont calculées et listées,
+rien n'est envoyé. À couper une fois un canal de notification vérifié
+(<em>Réglages › Notifications</em>).</p>
+<h2 id="6-réseau-local-seulement-ou-pki-dentreprise">6. Réseau local seulement, ou PKI d'entreprise</h2>
+<p>Les agents n'acceptent que du HTTPS avec un certificat de confiance
+(magasin du système).</p>
+<ul>
+<li><strong>Autorité ACME interne</strong> (step-ca, Smallstep…) : garder
+<code>MIRADOR_TLS_AUTO</code> et ajouter <code>MIRADOR_TLS_AUTO_ACME=https://…/directory</code>.</li>
+<li><strong>Fichiers de certificat</strong> : retirer <code>MIRADOR_TLS_AUTO</code>, régler
+<code>MIRADOR_TLS_CERTIFICAT</code> et <code>MIRADOR_TLS_CLE</code>, et monter les fichiers en
+lecture seule dans <code>docker-compose.yml</code> (lisibles par l'utilisateur 65532).</li>
+<li><strong>Anciens Windows</strong> (Server 2016/2019, Windows 10) : le serveur n'accepte
+que TLS 1.3 ; ajouter <code>MIRADOR_TLS_12=oui</code> pour accepter aussi TLS 1.2
+(suites sûres seulement), voir <a href="windows.html">Agent Windows</a>.</li>
+<li>Autorité interne : installer son certificat sur chaque machine avant
+l'agent (<code>/usr/local/share/ca-certificates/</code> puis
+<code>update-ca-certificates</code> sur Debian / Ubuntu).</li>
+</ul>
+<h2 id="7-ajouter-des-machines">7. Ajouter des machines</h2>
+<p><em>Machines › Ajouter une machine</em> : la page donne deux lignes à coller en
+root sur la machine. L'agent se télécharge depuis le serveur, vérifie son
+empreinte, puis demande à être approuvé : <em>Machines › À approuver</em>
+(bouton <strong>Approuver</strong>).</p>
+<p>Beaucoup de machines (jeton de déploiement, MSI par GPO ou Intune, Ansible) :
+<a href="agents.html#installation-en-masse">Installer les agents</a>.</p>
+<h2 id="8-mises-à-jour-et-sauvegardes">8. Mises à jour et sauvegardes</h2>
+<ul>
+<li>Serveur : changer la version dans <code>.env</code>, puis <code>docker compose up -d</code>. Ou
+depuis l'interface, avec le petit service <code>mirador-maj-serveur</code> sur l'hôte
+(<em>Réglages › Mise à jour du serveur</em>, voir
+<a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>).</li>
+<li>Agents : <em>Mises à jour des agents</em> dans l'interface (versions signées).</li>
+<li>Sauvegardes : quotidiennes, chiffrées, dans le volume des données. Les
+copier hors de la machine (<em>Réglages › Sauvegardes</em> ;
+<a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>).</li>
+</ul>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/demarrage-rapide.md">Source de cette page sur GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../../docs/quickstart.html" hreflang="en" lang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>

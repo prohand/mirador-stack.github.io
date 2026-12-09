@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administering mirador-server (until the web interface is ready) — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/docs/administration-serveur.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../">Overview</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../fr/docs/administration-serveur.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="quickstart.html">Quick start</a>
+    <a href="agents.html">Installing agents</a>
+    <a href="windows.html">Windows agent</a>
+    <a href="web-interface.html">mirador-server web interface</a>
+    <a href="help.html">Detailed interface help</a>
+    <a href="server-administration.html" aria-current="page">Administering mirador-server (until the web interface is ready)</a>
+    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
+    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
+    <a href="distribution.html">Official build or your own build</a>
+    <a href="translation.html">Translation (French / English)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="administering-mirador-server-until-the-web-interface-is-ready">Administering mirador-server (until the web interface is ready)</h1>
+<p>All commands run inside the container (nothing to install):</p>
+<pre><code class="language-bash">docker exec mirador-server /mirador-server -config /etc/mirador/server.conf aide
+</code></pre>
+<p>Below, <code>MS</code> stands for <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>.
+Options go <strong>before</strong> the machine name. Each action is written to the
+audit log (never the tokens or enrolment tokens).</p>
+<h2 id="fleet-size-specmd--141">Fleet size (SPEC.md § 141)</h2>
+<p>Nothing to set: mirador counts the approved machines, adds a 20 % margin
+and adjusts its limits on its own, without a restart (every 5 minutes). For
+about thirty machines, these are the usual limits.</p>
+<ul>
+<li><strong>Settings › Data retention › Fleet size</strong>: number of machines seen,
+size used, limits, recommended container memory and disk (warning if the
+container memory limit is too tight). Optional field &quot;Plan for more
+machines&quot; before a large batch of new machines (empty = automatic).</li>
+<li>What follows from it:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Machines</th>
+<th>Max series</th>
+<th>Target memory (GOMEMLIMIT)</th>
+<th>Decoded / small / binary requests</th>
+<th>Log buffers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>up to 33</td>
+<td>40,000</td>
+<td>230 MiB</td>
+<td>4 / 16 / 2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>50</td>
+<td>60,000</td>
+<td>255 MiB</td>
+<td>4 / 16 / 2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>200</td>
+<td>240,000</td>
+<td>780 MiB</td>
+<td>4 / 20 / 2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>500</td>
+<td>600,000</td>
+<td>1.8 GiB</td>
+<td>10 / 50 / 2</td>
+<td>11</td>
+</tr>
+<tr>
+<td>1,500</td>
+<td>1,800,000</td>
+<td>5.2 GiB</td>
+<td>30 / 150 / 5</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Container memory: <strong>1.5 times</strong> the target memory (Docker hard limit,
+<code>mem_limit</code> in the compose file), so ~345 MiB recommended for a small fleet (300 MiB is enough: alert
+only below 1.25 times the target memory), ~380 MiB
+for 50 machines, ~8 GB
+for 1,500. If <code>GOMEMLIMIT</code> is given to the container, mirador keeps it.</li>
+<li>Disk (estimate, to be checked by measurement): ~73 MB per machine with
+the default durations. 50 machines ≈ 4 GB; 500 ≈ 37 GB; 1,500 ≈ 110 GB.
+Raise the size limits on the same page.</li>
+</ul>
+<h2 id="machines">Machines</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List machines (status, version, last received, addresses)</td>
+<td><code>MS machines</code></td>
+</tr>
+<tr>
+<td>Enrolment token (single use, 24 h by default)</td>
+<td><code>MS jeton</code> or <code>MS jeton -duree 2h</code></td>
+</tr>
+<tr>
+<td>Approve a waiting machine</td>
+<td><code>MS approuver NOM</code> (token limited to the request's address) or <code>MS approuver -sans-ip NOM</code></td>
+</tr>
+<tr>
+<td>Refuse a machine</td>
+<td><code>MS refuser NOM</code></td>
+</tr>
+<tr>
+<td>Cut off a machine's access</td>
+<td><code>MS revoquer NOM</code> (takes effect within 60 s)</td>
+</tr>
+<tr>
+<td>Token without enrolment (manual install)</td>
+<td><code>MS token NOM</code> (shown only once; older ones are revoked)</td>
+</tr>
+<tr>
+<td>Allowed addresses for the token</td>
+<td><code>MS ips NOM &quot;203.0.113.7, 2001:db8:1:2::/64&quot;</code>; <code>MS ips NOM &quot;&quot;</code> = all</td>
+</tr>
+<tr>
+<td>Site, environment, group</td>
+<td><code>MS etiquettes -site bureau -env vm -groupe dns NOM</code></td>
+</tr>
+</tbody>
+</table>
+<p>A machine that changes address gets 403 errors: it keeps its data and
+retries. <code>MS machines</code> shows its new address (&quot;DERNIÈRE IP&quot;, last IP); you
+only need to fix the list with <code>MS ips</code>.</p>
+<h2 id="lan-collector-mirador-collector">LAN collector (mirador-collector)</h2>
+<p>The collector reads devices that have no agent (Synology, UniFi,
+printer…) from the LAN (SPEC.md § 23.13). Part 3 of step 6: it installs,
+enrols, receives its configuration and its updates; the data (syslog,
+SNMP, probes, UniFi) comes with parts 4 to 6.</p>
+<ol>
+<li>Machines › <strong>+ Add a machine</strong> › <strong>LAN collector</strong>, name (e.g.
+<code>collecteur-lan</code>), &quot;Create the install command&quot;.</li>
+<li>On a Debian/Ubuntu machine on the LAN (an LXC container is enough), as
+root: paste the command shown (<code>…/install/collecteur</code>, then
+<code>MIRADOR_JETON=… bash mirador-collector-install.sh --serveur …</code>).</li>
+<li>Approve it in Machines › To approve (&quot;Collector&quot; badge afterwards).</li>
+<li>Collector page › <strong>Devices collected</strong>: attach the devices, or create
+them from Machines › + Add a machine › Agentless device › <em>Collected
+by</em>. The collector is only allowed to send data for them.</li>
+</ol>
+<p>Server unreachable (0.6.36): like the agent, the collector keeps on disk
+what no longer fits in memory (<code>/var/lib/mirador-collector/tampon</code>,
+20 MiB at most, <code>MIRADOR_TAMPON_DISQUE</code> to change it), syslog included,
+and sends it again after a restart. Certificate probes run 8 at a time
+(a network that is down no longer delays the others).</p>
+<p>Syslog TLS (part 4):</p>
+<ol>
+<li><strong>Settings › Certificates</strong> › <em>DNS account and Let's Encrypt</em> (once
+for all collectors):
+DNS provider (deSEC, Cloudflare, OVHcloud, Gandi, Infomaniak or CSC), zone
+(e.g. <code>exemple.org</code>) and API credentials, with the least rights needed:
+<ul>
+<li>deSEC: token with a rule on <code>_acme-challenge.&lt;certificate name&gt;</code>;</li>
+<li>Cloudflare: token &quot;Zone › DNS › Edit&quot; on this zone only;</li>
+<li>OVHcloud: keys created on the API's <code>createToken</code> page, rights
+GET/POST/DELETE on <code>/domain/zone/&lt;zone&gt;/*</code>;</li>
+<li>Gandi: personal access token limited to the domain;</li>
+<li>Infomaniak: token <code>domain:read</code> and <code>dns:write</code>;</li>
+<li>CSC (Domain Manager): API key and Bearer token, rights GET <code>/zones</code>
+and POST <code>/zones/edits</code> on the zone; without manual approval of
+changes. Slow publication: allow up to 20 min.
+First try recommended with Let's Encrypt's <em>staging</em> directory.
+<em>Maximum wait for DNS publication</em>: the server checks by itself that
+the record is published (the zone's DNS servers, outgoing port 53) and
+only waits as long as needed; this setting is only a maximum.</li>
+</ul>
+</li>
+<li>Collector page › <em>Syslog TLS</em>: private listen address of the collector
+(e.g. <code>192.168.1.10:6514</code>), certificate name (e.g.
+<code>syslog.lan.exemple.org</code>, which must point to this address: LAN DNS or
+A record), senders &quot;device address&quot;.</li>
+<li>The collector sends its request, the server gets the certificate (1 to
+5 min), the collector starts listening. The <strong>step-by-step progress</strong>
+(DNS account, request received, current Let's Encrypt step, certificate
+obtained, listening) is shown on the collector page and in Settings ›
+Certificates; the page reloads by itself while a step is moving. On each
+device: syslog over TCP + TLS to the certificate name and the chosen
+port.</li>
+</ol>
+<p>SNMP v3 and probes (part 5), on the collector page: choose the device
+(attached), its address, the preset (<em>synology</em> or <em>standard</em>), the SNMP
+v3 user and its two passwords (DSM: Control Panel › Terminal &amp; SNMP ›
+SNMP v3, SHA authentication and AES encryption). Probes: one line
+&quot;address:port device&quot; per HTTPS service on the LAN.</p>
+<p>Follow-up on the collector: <code>journalctl -u mirador-collector -f</code>.
+Uninstall: <code>bash mirador-collector-install.sh --desinstaller</code>.</p>
+<p>Signature checked on reinstall (review of 28 Nov): if a public key is
+already known (<code>--cle-publique</code>, or
+<code>/etc/mirador-collector/cles-publiques.txt</code> from a previous install), the
+script uses <code>openssl</code> 3 to check, <strong>before running the binary</strong>, the
+signed manifest sent with it (signature, product, architecture,
+fingerprint, size), then runs <code>-version</code> under the <code>mirador-collector</code>
+account (never as root). Refused if: wrong signature, unsigned &quot;embedded&quot;
+binary (publish the signed version of the collector first), openssl
+missing or &lt; 3.0, version older than the installed one (unless
+<code>--accepter-version-ancienne</code>). <code>--sans-verification-signature</code> skips the
+check (not recommended).</p>
+<p>Network listening limited by systemd (review of 28 Nov): the collector
+can only listen over TCP on a port from 1024 to 65535 (the syslog port
+chosen in the interface); any UDP listening or listening on a port &lt; 1024
+is refused by the kernel (<code>SocketBindDeny</code>, systemd 249 or newer; ignored
+otherwise). Check: <code>systemctl show mirador-collector -p SocketBindDeny</code>.</p>
+<p>Process companion (0.6.13 and later): the
+<code>mirador-collector-processus</code> service reads the processes of the
+collector's machine (name, CPU, memory, account; never the command lines)
+for the &quot;Machine&quot; page and the &quot;probable cause&quot; of alerts. It has no
+network, runs under the <code>mirador-processus</code> account and runs from
+<code>/usr/local/libexec/mirador-collector-processus</code>, placed there by root:
+the collector, which listens on the LAN, can neither replace it nor
+control it. It is installed (and updated) by the install script: run it
+again once after updating the collector to 0.6.13.
+Check: <code>systemctl status mirador-collector-processus</code>.</p>
+<h2 id="opnsense-telegraf-to-mirador">OPNsense (Telegraf) to mirador</h2>
+<p>OPNsense has no agent: it sends its metrics with Telegraf (plugin
+<code>os-telegraf</code>), in InfluxDB v2 format. mirador receives them directly
+(SPEC.md § 23.9), under the same names as today (<code>cpu_usage_idle</code>,
+<code>pf_entries</code>…, label <code>host</code>): the &quot;OPNsense&quot; dashboard and the imported
+rules work as they are.</p>
+<ol>
+<li>
+<p>A machine and its token (shown only once). In the interface:
+Machines › + Add a machine › &quot;Agentless device&quot; (name, site, type,
+group, allowed address, 2FA code); the page then shows the token and
+the Telegraf settings. Or on the command line:</p>
+<pre><code class="language-bash">MS token opnsense
+MS ips opnsense &quot;ADRESSE-PUBLIQUE-DU-PARE-FEU&quot;
+MS etiquettes -site bureau -env firewall opnsense
+</code></pre>
+<p>Device already created (for example attached to a collector for its
+syslog and its certificate): machine page › Settings › <em>Edit the
+machine</em> › <em>Token</em> › <strong>New token</strong> (shown only once). Both work
+together: Telegraf sends with this token, the collector keeps the
+syslog and the certificate probe.</p>
+</li>
+<li>
+<p>In OPNsense, Services › Telegraf › Output, <strong>InfluxDB v2</strong> output:</p>
+<ul>
+<li>URL: <code>https://ADRESSE-INGESTION/api/agent/v1/influx</code> (Telegraf adds
+<code>/api/v2/write</code> itself);</li>
+<li>Token: the one from step 1;</li>
+<li>Organization and Bucket: any value (ignored by mirador).</li>
+</ul>
+</li>
+<li>
+<p>Check: <code>MS machines</code> (last received for <code>opnsense</code>), then the
+&quot;OPNsense&quot; dashboard. The machine page also shows this dashboard,
+filtered on the <code>host</code> label sent by Telegraf (0.6.11 and later).</p>
+</li>
+</ol>
+<p>The machine name (<code>instance</code>) is set by the token; the <code>host</code> label sent
+by Telegraf is kept. Invalid lines are ignored and counted; compressed
+body (gzip) accepted; 4 MiB at most after decompression.
+During the parallel-run period, only one InfluxDB v2 output is possible
+in the OPNsense interface: switching to mirador stops sending to
+VictoriaMetrics (rule <code>OpnsenseMuet</code> of the old stack).</p>
+<h2 id="blocked-flows-live-map-specmd--135">Blocked flows: live map (SPEC.md § 135)</h2>
+<p>Dashboards page › <em>Blocked flows</em>: inbound flows coming from the Internet
+and blocked by the firewalls, live, on a world map and on &quot;My network&quot;
+(country → firewall → ports), over 1 h to 30 days.</p>
+<p>Two sources, nothing more to install:</p>
+<ul>
+<li><strong>iptables on the machines</strong>: kernel lines (<code>IN=… OUT= SRC=… DPT=…</code>)
+already read by the agent from the journal. The block rule only needs
+to log (<code>LOG</code> target with a prefix, e.g. <code>DROP_IN: </code>). Also kept in the
+logs.</li>
+<li><strong>OPNsense</strong>: the collector reads the <code>filterlog</code> lines received over
+syslog, keeps only inbound blocks coming from a public address and
+sends counts every 10 s. The lines themselves are not kept (unless
+&quot;Keep filterlog&quot; is ticked in the syslog setting).</li>
+</ul>
+<p>To check in OPNsense (once):</p>
+<ol>
+<li>System › Settings › Logging › <strong>Remote</strong>, syslog destination to the
+collector:
+<ul>
+<li><strong>Applications</strong>: the <code>filterlog</code> entry (&quot;filter&quot;); &quot;firewall&quot;
+alone only sends the service's log (aliases, reloads);</li>
+<li><strong>Levels</strong>: with <strong>info</strong> (blocks are at info level; from &quot;notice&quot;
+upwards, nothing arrives);</li>
+<li>Save, then <strong>Apply</strong>.
+Finding of 27 Nov: without these two settings, no <code>filterlog</code> line
+arrived (<code>refus</code> counter &quot;filterlog&quot; at 0).</li>
+</ul>
+</li>
+<li>Firewall › Rules › WAN: the block rule (or the default block:
+Firewall › Settings › Logging, &quot;Log packets blocked by the default
+rule&quot;) has <strong>logging ticked</strong>.</li>
+<li>After 1 minute: Blocked flows page, &quot;Blocked by&quot; must show the
+firewall device. On the collector page, the series
+<code>mirador_collecteur_flux_bloques_total</code> goes up.</li>
+</ol>
+<p>Setting for each machine (SPEC.md § 136): machine page › Settings ›
+<strong>Firewall</strong>: automatic reading or only some prefixes (or no reading),
+inbound and outbound, lines kept or not in Logs (not by default). The
+block shows what the root helper found (iptables, nftables, ufw,
+firewalld; logging rules and their rate limit) and, if a rule is missing,
+the command to copy. mirador never changes the firewall. Overview:
+&quot;Sources&quot; table at the bottom of the Blocked flows page.</p>
+<p>Countries: GeoIP database (Settings › Interface). &quot;Country of your
+firewalls&quot; (same place, FR by default) sets the arrival point of the lines
+on the map. Retention: 30 days (addresses: 7 days), in <code>flux.db</code> next to
+the main database (not in backups: these are only counters).</p>
+<h2 id="monitoring-templates">Monitoring templates</h2>
+<p>A template (Linux, Physical machine, Docker, Proxmox VE, Certificates, ZFS,
+Software RAID, Web server, Backup, TCP ports, Processes, Reachability) applies in one go what needs to be monitored, with its alerts
+and thresholds (SPEC.md § 24).</p>
+<ul>
+<li>Machine page, &quot;Monitoring templates&quot; block: one box per template
+(&quot;★ detected&quot; = found by the agent), a single &quot;Save&quot;;
+&quot;Settings…&quot; sets the thresholds for this machine (empty field = group
+or template value) and its lists.</li>
+<li>Lists (Web server, Backup, TCP ports, Processes, Reachability): one
+value per line (address, host:port, file, name…), each tested by the
+machine's agent every minute. Per group in Machines › Templates, per
+machine in &quot;Settings…&quot; (the machine's list replaces the group's).
+&quot;To fill in&quot; badge if there is nothing to test. For an address:
+<code>non-verifie</code> (self-made certificate) and <code>contient=texte</code> after the
+address. No secrets in the lists: they appear in the metrics. Refusal
+on a machine: <code>MIRADOR_CHECKS=non</code> in
+<code>/etc/mirador-agent/agent.conf</code>. Refusal of <code>contient=</code> only:
+<code>MIRADOR_CHECKS_CONTIENT=non</code>. A new or changed <code>contient=</code> is taken
+at most once per hour (the old one stays in service meanwhile).
+Link-local addresses (169.254.x.x, fe80::, hosting provider metadata)
+are always refused.</li>
+<li>Masking of secrets in logs: &quot;passwords&quot;, &quot;tokens&quot;, &quot;API keys&quot; and
+&quot;Authorization / Cookie&quot; always stay active, even if the server sends
+an empty list. Only <code>MIRADOR_MASQUAGE_PLANCHER=non</code> in <code>agent.conf</code>
+makes them optional.</li>
+<li>Collector: <code>MIRADOR_SONDES=non</code> in <code>/etc/mirador-collector/collector.conf</code>
+refuses all probes requested by the server. Loopback (127.0.0.1, ::1)
+and link-local are refused for the collector's probes; SNMP, UniFi and
+certificates only reach private addresses (checked at connection time,
+even for a DNS name).</li>
+<li>Machines › Templates: templates × groups table (all machines in a
+group get its templates), automatic application of detected templates
+(off by default), expected services and thresholds per group.</li>
+<li>Admin mode: after a correct 2FA code, no more code for 10 min (banner
+at the top, &quot;Leave&quot; to close it), except for account security.</li>
+<li>When a template has a rule equivalent to an imported rule (e.g.
+<code>LinuxDisqueFaible</code> and <code>DisqueFaible</code>), the imported rule goes silent
+for the machines that carry the template and keeps running for the
+others.</li>
+<li>A setting made by hand (Agent configuration, or &quot;To monitor&quot; on the
+machine) always wins over a template.</li>
+<li>Custom templates (Machines › Templates, &quot;Custom templates&quot;):
+&quot;New template&quot;, &quot;Duplicate&quot; a built-in template (rules renamed
+&quot;…Perso&quot;), &quot;Export as JSON&quot; / &quot;Import&quot; to move a template from one
+server to another. A built-in template cannot be changed: duplicate it.
+Do not put a template and its copy on the same machines (duplicate
+alerts). Deletion is possible once it is removed from all machines and
+all groups.</li>
+</ul>
+<h2 id="agent-configuration">Agent configuration</h2>
+<p>JSON document with only the settings to change (same names as the
+agent's remote configuration, SPEC § 6.7). Scopes: <code>defaut</code>,
+<code>groupe:NOM</code>, <code>machine:NOM</code>; the most specific wins, setting by setting.</p>
+<pre><code class="language-bash">echo '{&quot;intervalle&quot;:&quot;60s&quot;,&quot;logs_debit&quot;:100}' | docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf config defaut -
+MS voir-config srv-test-mirador
+echo '{}' | docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf config defaut -
+</code></pre>
+<p>An unknown or out-of-range setting is refused right away. The agent
+fetches its configuration every 5 min and restarts cleanly to apply it.</p>
+<h2 id="signed-agent-updates">Signed agent updates</h2>
+<p>Versions are <strong>signed by GitHub CI</strong> at each <code>vX.Y.Z</code> tag
+(SPEC § 18.26) and imported from the interface. The server never has the
+private key: it only checks the signature.</p>
+<h3 id="once-only-the-key">Once only: the key</h3>
+<ol>
+<li>On the Windows PC (or any trusted workstation):
+<code>mirador-release-windows-amd64.exe cle</code> → creates <code>cle-mirador.json</code>
+(encrypted with a passphrase) and shows the <strong>public</strong> key and its
+fingerprint. Keep a copy of <code>cle-mirador.json</code> and of the passphrase
+off the PC: a lost key cannot be recovered.</li>
+<li>GitHub, repository › <strong>Settings › Environments › New environment</strong>:
+<code>signature</code>.
+<ul>
+<li><strong>Deployment branches and tags</strong> → <em>Selected branches and tags</em> →
+<strong>Add deployment branch or tag rule</strong> → <em>Tag</em> → <code>v*</code>.</li>
+<li><strong>Environment secrets</strong>:
+<ul>
+<li><code>MIRADOR_CLE_SIGNATURE</code> = the whole content of <code>cle-mirador.json</code>;</li>
+<li><code>MIRADOR_PHRASE</code> = the passphrase.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Interface: <strong>Agent updates › Public signing key</strong>: paste the public
+key (2FA code); check the fingerprint.</li>
+</ol>
+<p>Machines installed afterwards receive the key (root-owned file
+<code>/etc/mirador-agent/cles-publiques.txt</code>). Those installed <strong>before</strong>: run
+the script again once (it keeps everything else):</p>
+<pre><code class="language-bash">sudo bash mirador-agent-install.sh --serveur https://VOTRE-VHOST-INGESTION --mirador \
+  --cle-publique CLE_PUBLIQUE --auto-update
+</code></pre>
+<h3 id="for-each-version">For each version</h3>
+<ol>
+<li>
+<p>Publish the version, either way:</p>
+<ul>
+<li><strong>button</strong>: GitHub › <em>Actions</em> › <em>Release</em> › <em>Run workflow</em> (branch
+<code>main</code>), enter the version (e.g. <code>0.6.0</code>); the workflow checks that
+it is newer than the latest one and sets the tag <code>v0.6.0</code>;</li>
+<li><strong>tag</strong>: set the tag <code>vX.Y.Z</code> on <code>main</code> (GitHub › Releases › Draft a
+new release).</li>
+</ul>
+<p>The <em>Release</em> workflow checks that CI passed on this commit (without
+running it again; documentation-only commit: first run <em>Actions</em> ›
+<em>CI</em> › <em>Run workflow</em> on <code>main</code>), then publishes the server image
+(<code>:X.Y.Z</code> and <code>:latest</code>) <strong>and</strong> the GitHub Release: signed agent and
+collector (<code>.manifeste.json</code>), server without Docker, signing tool,
+<code>SHA256SUMS</code>, and notes written from the pull requests.</p>
+<p>Once, for the button: <em>Settings</em> › <em>Environments</em> › <em>signature</em> ›
+<em>Deployment branches and tags</em>: add the <code>main</code> branch (in addition to
+the <code>v*</code> tags), otherwise signing is refused when the release starts
+from the button.</p>
+</li>
+<li>
+<p>Interface: <strong>Agent updates › Import a signed version from GitHub</strong>:
+enter <code>vX.Y.Z</code>, 2FA code, <strong>Import</strong>. The server downloads, checks the
+signature and the fingerprint, then publishes.</p>
+</li>
+<li>
+<p>Assign the version, first to one machine to try it, then to all
+(see below).</p>
+</li>
+</ol>
+<p>Fork: set your own repository (&quot;Change repository&quot;) and your own key;
+without the secrets, its CI publishes the agent unsigned.</p>
+<h3 id="without-github-by-hand">Without GitHub (by hand)</h3>
+<ol>
+<li>
+<p>Sign on the PC:</p>
+<pre><code class="language-bash">mirador-release-windows-amd64.exe signer -cle cle-mirador.json -version 1.2.0 -arch amd64 mirador-agent-linux-amd64
+</code></pre>
+</li>
+<li>
+<p>Publish the binary and its manifest in the interface (Publish a
+version manually), or on the VPS:</p>
+<pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf \
+  publier &quot;$(cat mirador-agent-linux-amd64.manifeste.json)&quot; - &lt; mirador-agent-linux-amd64
+</code></pre>
+</li>
+</ol>
+<h3 id="root-helper">Root helper</h3>
+<p>The root helper (certificates, SMART, firewall) updates <strong>itself</strong> from
+the signed and confirmed agent version, when automatic updates are on: it
+checks the signature again itself with the key in
+<code>/etc/mirador-agent/cles-publiques.txt</code> (SPEC § 22.5). To forbid this on
+a machine: <code>MIRADOR_MAJ_RACINE=non</code> in <code>/etc/mirador-agent/agent.conf</code>
+(or <code>--sans-maj-racine</code> at install); it then only changes when the install
+script is run again.</p>
+<h3 id="changing-the-key">Changing the key</h3>
+<p>Set <strong>both</strong> keys in the interface (the current one and the new one),
+run the script again with <code>--cle-publique ANCIENNE,NOUVELLE</code> on each
+machine, replace the GitHub secrets with the new key, then remove the old
+one. A key placed on a machine never changes without this option: even a
+hacked server cannot put its own key there.</p>
+<h3 id="assigning-a-version">Assigning a version</h3>
+<p>First to one machine to try it (machine page › Agent version), then to
+all (Agent updates › Version for all machines). On the command line:</p>
+<pre><code class="language-bash">MS cible -machine srv-test-mirador 1.2.0
+MS cible 1.2.0
+</code></pre>
+<p>Only agents installed with <code>--auto-update</code> update themselves. Each one
+checks the signature and the fingerprint, and refuses an older version
+(unless the manifest is signed with <code>-retour-autorise</code>, valid for 7 days
+after signing: after that, sign it again). It tests the new version
+(<code>-self-test</code>) before switching. If it cannot reach the server within
+10 minutes, it goes back to the old version and does not retry this one;
+<code>MS machines</code> shows the failure.</p>
+<p>Machine page › &quot;Update&quot; block (SPEC § 44):</p>
+<ul>
+<li><strong>Retry the update</strong> (after a failure) or <strong>Update now</strong> (assigned
+version not yet installed): the agent checks right away, without
+waiting for the time window (ignored for 24 h for this machine), with
+the same checks (signature, self-test, automatic rollback). 2FA code or
+admin mode; written to the audit log.</li>
+<li>An agent older than this feature does not retry a failed version on its
+own: once, on the machine, <code>sudo rm /var/lib/mirador-agent/bin/echec.json</code>
+(collector: <code>/var/lib/mirador-collector/bin/echec.json</code>), then the button.</li>
+</ul>
+<p>Versions kept on the server (each version weighs ~8 MB per architecture,
+and backups copy them): the target, the versions installed or being
+tried on a machine, the 2 most recent (setting &quot;Recent versions kept&quot;,
+1 to 10) and those imported less than 24 h ago, for the fleet's
+architectures only. The others are deleted at startup and then every day
+(log: &quot;versions de l'agent supprimées&quot;); they can be imported again from
+GitHub. Import only takes the fleet's architectures (&quot;all architectures&quot;
+box for the rest). &quot;Delete&quot; button: refused for a version in use.</p>
+<h2 id="updating-the-server-from-the-interface">Updating the server from the interface</h2>
+<p><em>Settings › Server update</em> (SPEC § 102). The server does not change its
+own image: it drops a request that is handled by <code>mirador-maj-serveur</code>, a
+small service on the VPS (root, outside Docker, no open port). This
+service:</p>
+<ul>
+<li>refuses a badly formed version or one that is not newer than the
+installed one;</li>
+<li>checks the image signature (same key as the agents) and downloads it by
+its signed digest;</li>
+<li>stops the server, copies its database to <code>/var/lib/mirador-maj-serveur/</code>
+(3 copies kept), changes the image in the compose <code>.env</code>, restarts;</li>
+<li>goes back on its own to the old image and the database copy if the new
+version has not started within 3 minutes;</li>
+<li>after a success, tidies up the images: <code>:X.Y.Z</code> tag on the new image
+and on the previous one (kept for a manual rollback), removal of the
+<code>:latest</code> tag and of older images (never an image used by a
+container). A tool that watches images (Arcane, Watchtower…) then sees
+the real version instead of announcing an update already done.</li>
+</ul>
+<p>What the update <strong>never</strong> changes: the <code>docker-compose.yml</code>.
+A service added later to the reference compose file
+(<code>deploy/serveur/docker-compose.yml</code>, for example <code>mirador-olvid</code>) must be
+copied by hand into the one on the VPS; to check:
+<code>docker compose --profile olvid config --services</code>.</p>
+<p>The interface is down for one to two minutes. The progress is shown on
+the page (and the request is written to the audit log). 2FA code required,
+even in admin mode.</p>
+<p>By default, only with the button. &quot;Nightly update&quot; block: turn it on if
+you want, with the hour (interface time zone). The server then requests
+the latest version by itself during that hour; a version already tried
+at night is not requested again (if it failed, it waits for the button).</p>
+<h3 id="installation-once">Installation (once)</h3>
+<p>The very first version that contains this service (0.6.0) is still
+installed by hand (<code>docker pull</code> then restart). After that, on the VPS, in
+the folder of the <code>docker-compose.yml</code>:</p>
+<ol>
+<li>
+<p>In <code>docker-compose.yml</code>, service <code>mirador-server</code>: the line
+<code>image: ${MIRADOR_IMAGE}</code> and the two volumes
+<code>./maj:/var/lib/mirador-maj</code> and <code>./maj-etat:/var/lib/mirador-maj-etat:ro</code>
+(see <code>deploy/serveur/docker-compose.yml</code>).</p>
+</li>
+<li>
+<p>The script, with the running version and the public key (<em>Agent
+updates › Public key</em>). The exact address of the script, pinned to the
+version's commit (<code>…/mirador-stack/&lt;commit&gt;/deploy/…</code>), is in the
+Release notes; the tag address below also works, but a tag can be
+moved. The script is short: read it before running it.</p>
+<pre><code class="language-bash">curl -fsSLO https://raw.githubusercontent.com/prohand/mirador-stack/v0.6.0/deploy/serveur/installer-maj-serveur.sh
+</code></pre>
+<pre><code class="language-bash">sudo sh installer-maj-serveur.sh --version 0.6.0 --cle-publique 'CLE_PUBLIQUE'
+</code></pre>
+<p>It installs the binary after checking its fingerprint <strong>and its
+signature</strong> (manifest <code>mirador-maj-serveur-X.Y.Z-linux-ARCH.manifeste.json</code> from the
+Release, key <code>--cle-publique</code>, OpenSSL 3 required: Debian 12, Ubuntu
+22.04 or newer), creates <code>maj/</code> (for the server, owner 65532) and
+<code>maj-etat/</code> (root), writes <code>/etc/mirador-maj-serveur.conf</code>, adds
+<code>MIRADOR_VERSION</code> and <code>MIRADOR_IMAGE</code> to the <code>.env</code>, writes the
+systemd units itself (nothing is downloaded for them), enables
+<code>mirador-maj-serveur.path</code>, then checks everything.</p>
+<p>Signature missing or wrong: nothing is installed. Versions published
+before mirador-maj-serveur was signed have no manifest: first update
+the server by hand (<code>docker pull</code>), or add <code>--sans-signature</code> (not
+recommended: only the fingerprint, taken from the same Release, is
+then checked).</p>
+</li>
+<li>
+<p>Restart the server so that it sees the folders:</p>
+<pre><code class="language-bash">docker compose up -d
+</code></pre>
+</li>
+<li>
+<p>Check (to do again after a change):</p>
+<pre><code class="language-bash">sudo mirador-maj-serveur verifier -config /etc/mirador-maj-serveur.conf
+</code></pre>
+</li>
+</ol>
+<p>The service settings (folder, image, repository, key fingerprint) and the
+points to fix are shown in <em>Settings › Server update</em>. They can only be
+changed on the VPS (<code>/etc/mirador-maj-serveur.conf</code>, written by the
+script), on purpose: they drive a root service.</p>
+<p>If something goes wrong: <code>journalctl -u mirador-maj-serveur</code> (full
+progress); the database from before each update stays in
+<code>/var/lib/mirador-maj-serveur/avant-VERSION-DATE/</code>.</p>
+<p>Turn off: <code>MIRADOR_MAJ_DEMANDE=non</code> in <code>server.conf</code>, or
+<code>systemctl disable --now mirador-maj-serveur.path</code>.</p>
+<h2 id="backups">Backups</h2>
+<p>See <code>docs/en/backup-restore.md</code> (settings, SFTP, S3, restore).</p>
+<h2 id="alerts">Alerts</h2>
+<p>Rules are in the database and re-read by the server within 10 s after a
+change. mirador rules (OOM, backups, clock, server disk…) are added at
+first startup.</p>
+<ol>
+<li>
+<p>Import the current vmalert rules, through standard input
+(<code>MSI</code> = <code>docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf</code>, with <code>-i</code>) — dry run first:</p>
+<pre><code class="language-bash">MSI regles-importer -essai - &lt; /opt/obs/rules/system.yml
+MSI regles-importer - &lt; /opt/obs/rules/system.yml
+MSI regles-importer - &lt; /opt/obs/rules/equipements.yml
+</code></pre>
+<p>The report classifies each rule: <code>exact</code> (same expression), <code>approché</code>
+(adapted, see the note), <code>impossible</code> (not imported, or imported
+disabled). <code>-desactivees</code> imports everything disabled.</p>
+</li>
+<li>
+<p>View:</p>
+<pre><code class="language-bash">MS regles                  # list, severity, enabled or not
+MS etat-regles             # duration, results and errors of each rule
+MS alertes-en-cours        # active and pending
+MS alertes -limite 100     # history
+</code></pre>
+</li>
+<li>
+<p>Change: export, edit the YAML, import again (only changed rules are
+saved, with an audit line):</p>
+<pre><code class="language-bash">MS regles-exporter &gt; regles.yml
+MSI regles-importer - &lt; regles.yml
+MS regle-desactiver TemperatureElevee
+MS regle-activer TemperatureElevee
+MS regle-supprimer TemperatureElevee
+</code></pre>
+</li>
+</ol>
+<p>A deleted rule that was a mirador rule does not come back at restart. The
+language is PromQL (the one of vmalert), with <code>lag()</code> added; details and
+limits: SPEC.md § 17.1.</p>
+<h2 id="silencing-and-notifications">Silencing and notifications</h2>
+<p>By default, mirador is in <strong>shadow mode</strong>: it computes everything and
+writes in the history what it would have sent, without sending anything.</p>
+<pre><code class="language-bash">MS envois                       # what was sent (or would have been sent in shadow mode)
+MS mode actif                   # send for real (channels: part 3)
+MS mode ombre
+</code></pre>
+<p>Silences (label selector, as in the rules):</p>
+<pre><code class="language-bash">MS silence -pendant 3h -commentaire &quot;migration&quot; '{instance=&quot;pve1&quot;}'
+MS silence -debut &quot;2026-11-12 22:00&quot; -pendant 1h '{alertname=&quot;CpuEleve&quot;}'
+MS silences
+MS silence-annuler 4
+</code></pre>
+<p>Maintenance windows (machine, group or selector; one-off or recurring):</p>
+<pre><code class="language-bash">MS maintenance -debut &quot;2026-11-12 22:00&quot; -pendant 2h machine:pve1
+MS maintenance -jours dim -heure 03:00 -pendant 2h groupe:proxmox
+MS maintenances
+MS maintenance-supprimer 2
+</code></pre>
+<p>Inhibitions and dependencies (already set: those from alertmanager.yml,
+and &quot;devices via=collector → miradorcollector&quot;):</p>
+<pre><code class="language-bash">MS inhibitions
+MS dependances
+MS dependance groupe:vms pve1                 # the VMs depend on Proxmox
+MS dependance-supprimer 1
+</code></pre>
+<p>Acknowledgement (stops the reminders; the number is in <code>MS alertes</code>):</p>
+<pre><code class="language-bash">MS acquitter -commentaire &quot;je regarde&quot; 12
+</code></pre>
+<p>Settings (grouping, waits, reminders, link to the interface, time zone):</p>
+<pre><code class="language-bash">MS notif &gt; notif.json                         # edit, then:
+MSI notif-reglages - &lt; notif.json
+</code></pre>
+<p><strong>Quiet hours</strong> (0.6.36): from 10 pm to 7 am by default, warnings and
+info messages go out <strong>silently</strong>; critical ones always make a sound.
+Nothing is delayed. Settings › Notifications › &quot;When to notify&quot;, or in
+the JSON: <code>&quot;heures_calmes&quot;: {&quot;actif&quot;: true, &quot;debut&quot;: &quot;22:00&quot;, &quot;fin&quot;: &quot;07:00&quot;}</code>
+(time in the messages' time zone). To go back to an older server version:
+remove this key first (the old server refuses a field it does not know).</p>
+<p><strong>Server disk failure</strong> (0.6.36): if writes of metrics or logs have been
+failing without a break for 3 min (disk full, read-only file system…),
+<code>/sante</code> answers 503 with the reason and the <strong>heartbeat stops</strong>: the
+external service (HetrixTools…) then warns you. The agents keep their
+data (503 response) and send it again after the repair. Series:
+<code>mirador_ecritures_echec_total{base}</code>,
+<code>mirador_logs_lignes_perdues_total</code>, <code>mirador_logs_blocs_abimes_total</code>.</p>
+<h2 id="notification-channels">Notification channels</h2>
+<ol>
+<li>
+<p>Show the settings, save them to a file, add the channel:</p>
+<pre><code class="language-bash">MS notif &gt; notif.json
+</code></pre>
+<p>In <code>&quot;canaux&quot;</code>, add for example (the token is the one of the current
+bot, the <code>chat</code> the one of the Telegram group):</p>
+<pre><code class="language-json">&quot;telegram&quot;: {&quot;actif&quot;: true, &quot;jeton&quot;: &quot;123456789:ABC…&quot;, &quot;chat&quot;: &quot;-100…&quot;,
+             &quot;acquitter&quot;: true, &quot;acquitteurs&quot;: []},
+&quot;heartbeat&quot;: {&quot;actif&quot;: true, &quot;url&quot;: &quot;https://…hetrixtools…&quot;, &quot;intervalle&quot;: &quot;1m&quot;}
+</code></pre>
+<p>For the heartbeat, create a <strong>new</strong> HetrixTools monitor for mirador
+(the Alertmanager one stays for the old stack).</p>
+</li>
+<li>
+<p>Save (secrets are encrypted; afterwards <code>notif</code> shows <code>***</code>, and you
+can send the file back with <code>***</code> to keep a secret):</p>
+<pre><code class="language-bash">MSI notif-reglages - &lt; notif.json
+rm notif.json        # it contained the secrets in clear text
+</code></pre>
+</li>
+<li>
+<p>Test, then check the state:</p>
+<pre><code class="language-bash">MS notif-tester telegram
+MS notif-etat           # channels, down or not, queue, heartbeat
+MS envois               # history
+</code></pre>
+</li>
+</ol>
+<p>&quot;Acknowledge&quot; button: with <code>&quot;acquitter&quot;: true</code>, each Telegram alert has a
+button; a press stops the reminders (written as &quot;telegram:ID&quot; in the
+history). <code>&quot;acquitteurs&quot;: [123456789]</code> limits the button to these
+Telegram accounts (empty = any group member). The bot only reads presses
+on its buttons, never the group's messages. The chat must be the numeric
+ID of the group (<code>-100…</code>).</p>
+<p>Backup channel and swapping: <code>&quot;principal&quot;: &quot;telegram&quot;, &quot;secours&quot;: &quot;ntfy&quot;</code>;
+to swap, exchange the two values and send the file again.
+<code>&quot;tous&quot;: [&quot;critical&quot;]</code> sends critical alerts on all active channels.
+An ntfy or SMTP server on the local network needs <code>&quot;reseau_prive&quot;: true</code>.</p>
+<p>The mode stays <strong>shadow</strong> until <code>MS mode actif</code> has been run (refused if
+the main channel is not configured).</p>
+<h2 id="comparison-with-vmalert">Comparison with vmalert</h2>
+<p>Removed on 8 Dec (SPEC § 161): the old monitoring has been stopped since
+24 Nov. The commands <code>vmalert-reglages</code> and <code>comparer-vmalert</code> no longer
+exist; the table of differences and the setting are erased on update.</p>
+<h2 id="web-interface-fallback">Web interface (fallback)</h2>
+<p>The interface replaces most of these commands (<code>docs/en/web-interface.md</code>).
+If you can no longer log in:</p>
+<ul>
+<li><code>utilisateurs</code>: list of accounts;</li>
+<li><code>utilisateur-secours NOM</code>: temporary password (shown once), 2FA
+erased, account re-enabled;</li>
+<li><code>console-ips-vider</code>: empties the interface's allowed address list.</li>
+</ul>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/server-administration.md">Source of this page on GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../fr/docs/administration-serveur.html" hreflang="fr" lang="fr">Français</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -9,7 +9,22 @@ GitHub Pages.
 - `assets/fonts/` : police Inter (licence SIL OFL, voir `LICENCE-Inter-OFL.txt`) ;
 - `assets/img/en/`, `assets/img/fr/` : captures de l'interface (WebP),
   prises sur une démo locale (4 conteneurs, données factices, jeton masqué) ;
-- `assets/img/og.png` : image d'aperçu pour les réseaux sociaux.
+- `assets/img/og.png` : image d'aperçu pour les réseaux sociaux ;
+- `docs/` (anglais) et `fr/docs/` (français) : la documentation, **générée**
+  depuis `docs/` du dépôt mirador-stack (ne pas modifier à la main).
+
+## Mettre à jour la documentation
+
+Après un changement dans `docs/` de mirador-stack :
+
+```bash
+pip install markdown-it-py mdit-py-plugins
+python3 outils/construire-docs.py ../mirador-stack
+```
+
+Pages publiées et ordre du menu : liste `PAGES` en tête du script. Les
+guides propres à une installation (migration, Olvid, Pangolin) et le cahier
+des charges restent seulement dans le dépôt : leurs liens mènent à GitHub.
 
 ## Publier
 

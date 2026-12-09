@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detailed interface help — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/docs/aide.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../">Overview</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../fr/docs/aide.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="quickstart.html">Quick start</a>
+    <a href="agents.html">Installing agents</a>
+    <a href="windows.html">Windows agent</a>
+    <a href="web-interface.html">mirador-server web interface</a>
+    <a href="help.html" aria-current="page">Detailed interface help</a>
+    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
+    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
+    <a href="distribution.html">Official build or your own build</a>
+    <a href="translation.html">Translation (French / English)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="detailed-interface-help">Detailed interface help</h1>
+<p>The help texts in the interface fit on one line (SPEC § 26). The details
+are here: each &quot;Learn more ›&quot; link in the interface points to a section of
+this page.</p>
+<p><a id="securite-mode-admin"></a></p>
+<h2 id="security-admin-mode">Security: admin mode</h2>
+<ul>
+<li>After a correct 2FA code, the code is no longer asked for during the set
+time (1 min to 1 h, default 10 min).</li>
+<li><code>0</code> turns the mode off: the code is asked for on every sensitive action.</li>
+<li>Account security (passwords, 2FA, passkeys, users) <strong>always</strong> asks for
+the code, even in admin mode.</li>
+<li>These also <strong>always</strong> ask for the code: &quot;Close all others&quot; (sessions)
+and adding a known SSH address by hand.</li>
+<li>It also opens at login (the second factor has just been given).</li>
+<li>A banner at the top of the page shows the end time; &quot;Leave&quot; ends it
+right away.</li>
+</ul>
+<p><a id="securite-adresses"></a></p>
+<h2 id="security-allowed-addresses">Security: allowed addresses</h2>
+<ul>
+<li>Empty = all addresses. Otherwise: addresses or prefixes separated by
+commas (e.g. <code>192.168.1.0/24, 2001:db8::/32</code>).</li>
+<li>A change must be <strong>confirmed within 2 minutes</strong> (banner at the top of
+the page), otherwise the old list comes back: you cannot lock yourself
+out by mistake.</li>
+</ul>
+<p><a id="conservation-plafonds"></a></p>
+<h2 id="data-retention">Data retention</h2>
+<ul>
+<li>Durations: <code>7d</code>, <code>30d</code>, <code>720h</code>, <code>1y</code>…</li>
+<li>Limit reached: the oldest data goes first (whole blocks or files, by a
+background task).</li>
+<li>Audit log and alert history: in the database, purged once a day, with
+no size limit (a few MiB per year).</li>
+<li>Only one duration per data type: a duration per group, per machine or
+per log type is not possible with the current storage engines (one
+retention per database, SPEC § 18.6).</li>
+</ul>
+<p><a id="installation-agent"></a></p>
+<h2 id="install-an-agent">Install an agent</h2>
+<ul>
+<li>Address used by the script: the <strong>ingestion</strong> address (agents' vhost,
+set in Settings › Interface), not the interface address.</li>
+<li>The script downloads the agent binary (amd64 or arm64, detected) with
+the token and checks its fingerprint.</li>
+<li>The token works only once and expires. Passed through the
+<code>MIRADOR_JETON</code> variable, it does not show in the process list; the
+space at the start of the line keeps it out of the bash history.</li>
+<li>The machine must be allowed in the ingestion vhost (nginx).</li>
+<li>Without curl: <code>wget -O mirador-agent-install.sh …</code>. Offline:
+<code>--binaire FICHIER</code>.</li>
+<li>Automatic updates: option <code>--auto-update</code> (kept on the machine);
+without it, run the script again to change version.</li>
+<li>Metrics and logs are then set per machine, per group or for all:
+Machines › Agent configuration (&quot;Machine metrics&quot;, &quot;Journal logs&quot;,
+&quot;Docker logs&quot;).</li>
+</ul>
+<p><a id="machines-en-attente"></a></p>
+<h2 id="machines-waiting-for-approval">Machines waiting for approval</h2>
+<ul>
+<li>One row per machine, oldest request first. Name, site, type and group
+can be fixed on the row before <strong>Approve</strong>.</li>
+<li>Approving gives the machine a token: always <strong>one at a time</strong>.</li>
+<li>More than 5 requests: &quot;Show the other N&quot; link.</li>
+<li>Two orange badges, only <strong>hints</strong> (nothing is blocked):
+<ul>
+<li><strong>name to change?</strong>: the name comes from the machine and it is too
+common (<code>debian</code>, <code>ubuntu</code>, <code>localhost</code>, <code>raspberrypi</code>, <code>pve</code>,
+<code>vps-…</code>, <code>ip-…</code>…). An alert &quot;debian is not responding&quot; would not say
+which machine it is, and a second <code>debian</code> would be refused.</li>
+<li><strong>unknown address</strong>: no approved machine has been seen on this
+network (same /24 in IPv4, same /64 in IPv6). Normal for a new
+hosting provider; if you were not expecting a machine, refuse it (the
+token may have leaked). Nothing is flagged for the very first machine.</li>
+</ul>
+</li>
+</ul>
+<p><a id="cle-publique"></a></p>
+<h2 id="updates-public-signing-key">Updates: public signing key</h2>
+<ul>
+<li><strong>Public</strong> key shown by <code>mirador-release cle</code> on your workstation; the
+private key never leaves it.</li>
+<li>The install script fetches it from the server and writes it on the
+machine in a root-owned file (<code>/etc/mirador-agent/cles-publiques.txt</code>)
+that the agent cannot change.</li>
+<li>Changing it in the interface does <strong>not</strong> affect machines already
+installed: for them, run the script again with <code>--cle-publique</code>.</li>
+<li>Two keys at most: the current one and the next one (to change keys).</li>
+</ul>
+<p><a id="collecte-machine"></a></p>
+<h2 id="machine-what-is-collected">Machine: what is collected</h2>
+<ul>
+<li>CPU and memory are always sent with &quot;System&quot;.</li>
+<li>Never listed: virtual disks (loop, ram, dm-…), internal interfaces
+(docker, veth, lo…) and system mounts. Setting: Machines › Agent
+configuration.</li>
+<li>The choices go into the agent's typed configuration, applied at its
+next request (5 min at most); no command is sent.</li>
+<li>&quot;Remove&quot; stops sending, and so the related alerts; the history stays.
+Each change is written to the audit log.</li>
+</ul>
+<p><a id="certificats-agent"></a></p>
+<h2 id="machine-monitored-certificates">Machine: monitored certificates</h2>
+<ul>
+<li>Always looked for (local files on the machine):
+<code>/etc/letsencrypt/live/*/cert.pem</code>, <code>/etc/ssl/local/*.crt</code>,
+<code>/etc/ssl/local/*.pem</code>, <code>/etc/pve/local/pveproxy-ssl.pem</code>,
+<code>/etc/proxmox-backup/proxy.pem</code>.</li>
+<li>Added paths: under <code>/etc</code>, <code>/opt</code>, <code>/srv</code>, <code>/var/lib</code> or
+<code>/usr/local</code>; name ending in <code>.pem</code>, <code>.crt</code>, <code>.cer</code> or <code>.cert</code>; never a
+private key; 3 <code>*</code> wildcards at most; 20 paths.</li>
+<li>Read at the next run of the root helper (15 min at most).</li>
+<li>A machine can refuse these paths with
+<code>MIRADOR_CERTIFICATS_DISTANTS=non</code> in its local file.</li>
+</ul>
+<p><a id="unifi"></a></p>
+<h2 id="collector-unifi-controller">Collector: UniFi controller</h2>
+<ul>
+<li>
+<p><strong>Read-only</strong> local account: UniFi › Admins › add, role &quot;View Only&quot;,
+local access only. Or an API key (UniFi OS).</p>
+</li>
+<li>
+<p>Certificate fingerprint (self-made certificate), from the collector:</p>
+<pre><code class="language-bash">openssl s_client -connect IP:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -fingerprint -sha256
+</code></pre>
+<p>The &quot;:&quot; are removed automatically.</p>
+</li>
+<li>
+<p>Passwords and API key: encrypted on the server, never shown again.</p>
+</li>
+</ul>
+<p><a id="modele-listes"></a></p>
+<h2 id="custom-templates-lists-to-test">Custom templates: lists to test</h2>
+<ul>
+<li>Each list is then filled per group or per machine, one value per line.</li>
+<li>Each line becomes an agent test, labelled <code>modele=&quot;&lt;nom&gt;&quot;</code>.</li>
+<li>Several fields on one line: separate them with &quot;|&quot;.</li>
+</ul>
+<p><a id="modele-regles"></a></p>
+<h2 id="custom-templates-rules">Custom templates: rules</h2>
+<ul>
+<li>PromQL expression (same reader as the &quot;Rules&quot; page).</li>
+<li>Test metrics: <code>mirador_check_ok</code>, <code>mirador_check_duree_secondes</code>,
+<code>mirador_check_http_code</code>… with the label <code>modele=&quot;…&quot;</code>.</li>
+<li>&quot;Replaces&quot;: name of an imported rule that goes silent on the
+template's machines (avoids duplicate alerts).</li>
+</ul>
+<p><a id="heartbeat"></a></p>
+<h2 id="notifications-heartbeat">Notifications: heartbeat</h2>
+<ul>
+<li>A simple GET to the set address, at each interval.</li>
+<li>Independent of the channels: it stops if the server can no longer
+evaluate its rules, and the external service then warns you.</li>
+<li>Service on your local network (Uptime Kuma…): tick &quot;Allow … on a
+private address&quot; higher up on the page.</li>
+</ul>
+<p><a id="panneau-requetes"></a></p>
+<h2 id="dashboards-panel-queries">Dashboards: panel queries</h2>
+<ul>
+<li>An empty line is ignored; saving adds two free lines (12 queries at
+most).</li>
+<li>Variables: <code>$__rate_interval</code>, and the dashboard filters
+(<code>instance=~&quot;$instance&quot;</code>).</li>
+<li>Legend: <code>{{instance}}</code>, <code>{{device}}</code>…</li>
+</ul>
+<p><a id="application"></a></p>
+<h2 id="notifications-app-push">Notifications: app (push)</h2>
+<ul>
+<li><strong>What it is</strong>: alerts arrive as notifications on the phone or the
+browser, and the app icon shows the number of current alerts (badge).</li>
+<li><strong>Two settings</strong> (Settings › Notifications › Application):
+<ul>
+<li><em>Active</em>: the channel exists; it can be chosen as main or backup
+channel;</li>
+<li><em>Also receive alerts as notifications on the devices, in addition to
+Telegram</em> (the name of the main channel is shown): when another
+channel carries the message, the devices receive it too. These extra
+notifications do not count for the failover.</li>
+</ul>
+</li>
+<li><strong>Each person subscribes their devices</strong> in &quot;My account&quot; ›
+Notifications on this device (2FA code or admin mode). Ten devices at
+most per account.</li>
+<li><strong>iPhone, iPad</strong>: first add mirador to the home screen (Share › Add to
+Home Screen), then turn it on from the app (iOS 16.4 or newer).</li>
+<li><strong>Which way the message goes</strong>: through the browser's push service
+(Google, Apple, Mozilla, Microsoft). It is encrypted for the device:
+this service cannot read it. It knows the interface address and the
+time of sending.</li>
+<li><strong>The server must be able to reach out over HTTPS</strong> to
+<code>fcm.googleapis.com</code>, <code>*.push.apple.com</code>, <code>*.push.services.mozilla.com</code>
+and <code>*.notify.windows.com</code> (server firewall).</li>
+<li><strong>Badge</strong>: updated at each notification, and each time the app is
+opened. Without notifications (shadow mode, &quot;Also receive alerts…&quot; box
+unticked), it only changes when the app is opened.</li>
+<li><strong>A device no longer receives anything</strong>: &quot;Send a test notification&quot;;
+otherwise remove it and subscribe it again. A subscription refused by
+the service (app uninstalled) is deleted automatically.</li>
+<li><strong>Server restored without its database, or secrets key changed</strong>: the
+notification key changes, all devices must subscribe again.</li>
+</ul>
+<p><a id="modeles"></a></p>
+<h2 id="notifications-message-templates">Notifications: message templates</h2>
+<ul>
+<li><strong>Where</strong>: Settings › Notifications › &quot;Edit templates&quot;.</li>
+<li><strong>One template per type</strong>: alert, resolution, reminder, escalation,
+site unreachable; for all channels or for one only (the channel's
+template comes before the &quot;all&quot; one).</li>
+<li><strong>Syntax</strong>: Go templates. <code>{{.Nb}}</code> shows a value;
+<code>{{range .Alertes}}…{{end}}</code> repeats for each alert;
+<code>{{if .Machine}}…{{end}}</code> shows only if the value exists.</li>
+<li><strong>Title</strong>: separate for ntfy, e-mail (subject), phone, Gotify and the
+webhook JSON; on the first line (bold on Telegram) elsewhere.</li>
+<li><strong>Plain text</strong>: no HTML tags; emojis are typed as they are.</li>
+<li><strong>Preview</strong>: shows the sample message without saving anything.
+&quot;Save and send a test&quot; sends the sample alerts on the chosen channel.</li>
+<li><strong>On error</strong>: an unreadable template is refused when saving; if it
+still fails when sending, the message goes out with mirador's
+formatting (no alert lost).
+<a id="statut"></a></li>
+</ul>
+<h2 id="public-status-page">Public status page</h2>
+<ul>
+<li><strong>Where</strong>: Settings › Interface › Public status page.</li>
+<li><strong>What it shows</strong>: the chosen title, the current state of each ticked
+application (Operational, Degraded, Down), its uptime over 90 days
+(one bar per day) and the incidents of the last 14 days.</li>
+<li><strong>What it never shows</strong>: machine names, IP addresses, alert messages,
+logs.</li>
+<li><strong>Access</strong>: the secret address <code>/status/&lt;jeton&gt;</code> is enough (no
+account), even outside the allowed address list. &quot;New address&quot; makes
+the old one unusable. Unticking &quot;Enabled&quot; turns the page off.</li>
+<li><strong>Uptime</strong>: computed from the history of &quot;Application down&quot; alerts
+(a &quot;degraded&quot; period counts as up, but colors the day orange).</li>
+</ul>
+<p><a id="changements"></a></p>
+<h2 id="changes">Changes</h2>
+<ul>
+<li><strong>What it is</strong>: a block on a machine's page (SPEC § 47): what has
+changed over 7 days:
+<ul>
+<li>packages installed or updated (read from <code>/var/log/dpkg.log</code> by the
+agent);</li>
+<li>reboots and kernel;</li>
+<li>agent version;</li>
+<li>containers recreated or restarted by hand;</li>
+<li>settings made in mirador for the machine.</li>
+</ul>
+</li>
+<li><strong>Display</strong>: the 5 most recent; the others folded (&quot;N older&quot;).
+Identical changes on the same day are grouped (×N). A long detail
+(list of packages) unfolds with a click.</li>
+<li><strong>On the graphs</strong>: dotted lines (hover for the name).</li>
+<li>Open by default if there has been a change in the last 24 h.</li>
+</ul>
+<p><a id="sondes"></a></p>
+<h2 id="probes">Probes</h2>
+<ul>
+<li><strong>What it is</strong>: a regular test of a service, as a user would do it
+(SPEC § 48):
+<ul>
+<li><em>HTTP(S)</em>: does the page answer with the right code (200 to 399 by
+default), and does it contain the expected text;</li>
+<li><em>TCP</em>: is the port open (SSH, database…);</li>
+<li><em>Ping</em>: does the machine answer;</li>
+<li><em>DNS</em>: does the DNS server answer for a name (and with the right
+address).</li>
+</ul>
+</li>
+<li><strong>Run from</strong>:
+<ul>
+<li>a <em>collector</em>: LAN services (Home Assistant, NAS, internet box…);</li>
+<li>the <em>mirador server</em>: view from outside (Nextcloud, public site…).
+Local and private addresses refused.</li>
+</ul>
+</li>
+<li><strong>Alerts provided</strong>: <em>SondeEnEchec</em> (two failed tests in a row),
+<em>SondeLente</em> (slower than the threshold for 5 min). The reason for a
+failure is on the Probes page.</li>
+<li><strong>Ping from a collector</strong>: the collector, without privileges, pings
+thanks to the <code>net.ipv4.ping_group_range</code> setting, which must contain
+its group. The install script sets it (file
+<code>/etc/sysctl.d/60-mirador-collector-ping.conf</code>, applied again at each
+collector start: an LXC container does not apply it on its own).
+Error &quot;ping impossible sans droits&quot; (ping not possible without
+privileges) on a collector already installed: run the install script
+again, or as root on the collector:
+<code>G=$(id -g mirador-collector)</code>, then
+<code>echo &quot;net.ipv4.ping_group_range = $G $G&quot; &gt; /etc/sysctl.d/60-mirador-collector-ping.conf</code>,
+then <code>sysctl -p /etc/sysctl.d/60-mirador-collector-ping.conf</code> (if
+<code>sysctl net.ipv4.ping_group_range</code> shows <code>1 0</code>, the range is empty).</li>
+<li><strong>Edit, rename</strong>: &quot;Edit&quot; link (Probes page, Probes block of the
+machine) or the probe's page. The new name follows in the applications
+and labels; the metrics history starts again under the new name.</li>
+<li><strong>Old collector</strong>: it does not know probes; they are removed from its
+configuration until it is updated.</li>
+<li><strong>From a machine's page</strong> (<em>Probes</em> block, SPEC § 60):
+<ul>
+<li><em>Turn on ping</em>: run from the collector of the machine's site, chosen
+by default; if the machine has no site, choose the site (the
+collector) in the list; tick one or more addresses given by the agent
+(the default route one first), or type others (separated by commas):
+one ping per address;</li>
+<li><em>Suggested probes</em>: the agent lists the open ports and tries each one
+once, locally, to see whether it speaks HTTPS, HTTP or SSH; tick and
+<em>Save the probes</em>; unticking a probe already created for the machine
+removes it (same for a ping);</li>
+<li>HTTPS by IP address: certificate not verified (it cannot match an
+address); to verify the certificate: &quot;Edit&quot; (probe's page), target
+the site's name and untick &quot;Do not verify&quot;;</li>
+<li>an old agent (before 0.3.9) does not give its addresses: ping is
+still possible by typing the address.</li>
+</ul>
+</li>
+</ul>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../fr/docs/aide.html" hreflang="fr" lang="fr">Français</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backing up and restoring mirador-server — mirador-stack</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/docs/sauvegarde-restauration.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">mirador</a>
+    <nav aria-label="Main">
+      <a href="../">Overview</a>
+      <a class="toujours" href="./">Documentation</a>
+      <a class="gh" href="https://github.com/prohand/mirador-stack">GitHub</a>
+      <a class="langue" href="../fr/docs/sauvegarde-restauration.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="quickstart.html">Quick start</a>
+    <a href="agents.html">Installing agents</a>
+    <a href="windows.html">Windows agent</a>
+    <a href="web-interface.html">mirador-server web interface</a>
+    <a href="help.html">Detailed interface help</a>
+    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="backup-restore.html" aria-current="page">Backing up and restoring mirador-server</a>
+    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
+    <a href="distribution.html">Official build or your own build</a>
+    <a href="translation.html">Translation (French / English)</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="backing-up-and-restoring-mirador-server">Backing up and restoring mirador-server</h1>
+<p><code>MS</code> = <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>
+(see <code>docs/en/server-administration.md</code>).</p>
+<h2 id="what-is-backed-up">What is backed up</h2>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>When</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration: SQLite database (machines, hashed tokens, settings, audit…), published agent binaries, startup file (for reference)</td>
+<td>always</td>
+<td>a few MB</td>
+</tr>
+<tr>
+<td>Metrics (consistent snapshot)</td>
+<td>option <code>metriques</code></td>
+<td>~1 to 1.5 GB for 7 days</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>option <code>logs</code></td>
+<td>~1 GB for 30 days</td>
+</tr>
+</tbody>
+</table>
+<p>The archive is <strong>encrypted</strong> with the server's secrets key
+(<code>/run/secrets/mirador_cle</code>). The key is never in the archive.</p>
+<blockquote>
+<p><strong>Keep a copy of the secrets key off the VPS</strong> (password manager, USB
+stick). Without it, no archive can be restored, and the secrets in the
+database (SFTP, S3, later the notification channels) cannot be read.</p>
+</blockquote>
+<h2 id="settings">Settings</h2>
+<p>By default: a backup of the configuration every night at 02:43 (UTC), 14
+archives kept in the volume (<code>/var/lib/mirador/archives</code>).</p>
+<p>To change this (secrets are given in clear text and encrypted when saved;
+<code>&quot;***&quot;</code> keeps the secret already saved):</p>
+<pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf sauvegarde-reglages - &lt;&lt;'EOF'
+{
+  &quot;actif&quot;: true,
+  &quot;heure&quot;: &quot;02:43&quot;,
+  &quot;conserver&quot;: 14,
+  &quot;metriques&quot;: false,
+  &quot;logs&quot;: false,
+  &quot;sftp&quot;: {
+    &quot;hote&quot;: &quot;sauvegardes.example.org:22&quot;,
+    &quot;utilisateur&quot;: &quot;mirador&quot;,
+    &quot;dossier&quot;: &quot;/srv/sauvegardes/mirador&quot;,
+    &quot;empreinte_hote&quot;: &quot;SHA256:…&quot;,
+    &quot;cle_ssh&quot;: &quot;-----BEGIN OPENSSH PRIVATE KEY-----\n…\n-----END OPENSSH PRIVATE KEY-----\n&quot;
+  }
+}
+EOF
+</code></pre>
+<ul>
+<li><code>empreinte_hote</code> is <strong>required</strong>: on the SFTP server,
+<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. A different
+fingerprint = connection refused (fake server).</li>
+<li>The SSH key: a dedicated key, without a passphrase
+(<code>ssh-keygen -t ed25519 -N &quot;&quot; -f mirador-sauvegarde</code>), allowed only on
+the backup account.</li>
+<li>Mirador also keeps <code>conserver</code> archives on the SFTP server.</li>
+</ul>
+<p>For S3 (Scaleway, OVH, AWS…), instead of <code>sftp</code> or in addition:</p>
+<pre><code class="language-json">&quot;s3&quot;: {
+  &quot;adresse&quot;: &quot;https://s3.fr-par.scw.cloud&quot;,
+  &quot;region&quot;: &quot;fr-par&quot;,
+  &quot;seau&quot;: &quot;mes-sauvegardes&quot;,
+  &quot;prefixe&quot;: &quot;mirador/&quot;,
+  &quot;cle_acces&quot;: &quot;SCW…&quot;,
+  &quot;secret&quot;: &quot;…&quot;,
+  &quot;style_hote&quot;: false
+}
+</code></pre>
+<ul>
+<li>Mirador <strong>deletes nothing</strong> on S3: give it a key that can only
+<strong>write</strong> (even a compromised server will not be able to destroy the
+backups), and set the retention period with a <strong>lifecycle rule</strong> on the
+bucket (e.g. expiry after 30 days).</li>
+<li>An S3 upload is limited to 5 GiB: above that (metrics and logs
+included over a long period), use SFTP.</li>
+</ul>
+<p>See the settings (secrets hidden), the history and the archives:</p>
+<pre><code class="language-bash">MS sauvegardes
+</code></pre>
+<p>A failing remote destination makes the backup fail (the local archive is
+kept): the history shows the error, and the &quot;backup failed or too old&quot;
+alert (step 4) will warn you.</p>
+<p>Since 0.6.36:</p>
+<ul>
+<li><strong>Free space checked before starting</strong>: the backup is refused
+(&quot;place insuffisante…&quot;, not enough space) if less than the last archive
+× 1.2 plus 10 % of the disk is left. The failed backup alert warns you.</li>
+<li><strong>Retention before the archive</strong>: the oldest archives are removed
+before writing the new one (never the last one), so never more than
+<code>conserver</code> archives on the disk, even during the backup.</li>
+<li><strong>SFTP</strong>: the size of the uploaded file is compared with the local
+archive before renaming it; otherwise the upload fails and the
+temporary file is deleted.</li>
+<li><strong>&quot;Before migration&quot; copies</strong> (<code>/var/lib/mirador/sauvegardes</code>): only
+the 3 most recent are kept.</li>
+</ul>
+<h2 id="back-up-now">Back up now</h2>
+<pre><code class="language-bash">MS sauvegarder
+MS sauvegarder -metriques -logs
+</code></pre>
+<p>The backup is made by the running server (consistent copy, no
+downtime). Measured throughput: ~280 MB/s, so a few seconds even with
+metrics and logs.</p>
+<p>Get a local archive on the VPS (it stays encrypted):</p>
+<pre><code class="language-bash">docker cp mirador-server:/var/lib/mirador/archives/mirador-20261110-024300.sauvegarde .
+</code></pre>
+<h2 id="check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</h2>
+<pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf verifier-sauvegarde - &lt; mirador-20261110-024300.sauvegarde
+</code></pre>
+<p>Decrypts everything, checks each fingerprint, then deletes the working
+copy.</p>
+<h2 id="restore">Restore</h2>
+<p>Restoring is <strong>always done into an empty volume</strong>: it never replaces
+existing data.</p>
+<p>On a new machine (or after losing the VPS):</p>
+<ol>
+<li>
+<p>Put back <code>docker-compose.yml</code>, <code>config/server.conf</code> and <strong>the same
+secrets key</strong> (file of the <code>mirador_cle</code> secret).</p>
+</li>
+<li>
+<p>Copy the archive to the machine.</p>
+</li>
+<li>
+<p>Restore <strong>before</strong> the first start (the volume is still empty).
+The archive goes through standard input (<code>-T</code>): no folder to mount
+and no file permissions to set:</p>
+<pre><code class="language-bash">docker compose run --rm -T mirador-server restaurer - &lt; mirador-20261110-024300.sauvegarde
+</code></pre>
+</li>
+<li>
+<p>Start:</p>
+<pre><code class="language-bash">docker compose up -d
+</code></pre>
+</li>
+</ol>
+<p>On the same machine (damaged data): stop (<code>docker compose down</code>), change
+the volume name in <code>docker-compose.yml</code> (e.g. <code>mirador-donnees-2</code>: the
+old one is kept until you delete it), then steps 3 and 4.</p>
+<p>After restoring:</p>
+<ul>
+<li>the agents carry on with their token (nothing to redo on the machines);</li>
+<li>the original startup file is in
+<code>/var/lib/mirador/restauration/server.conf</code>, for comparison;</li>
+<li>an archive from a newer server version is refused: update the server
+first.</li>
+</ul>
+<h2 id="what-ci-checks-on-each-push">What CI checks on each push</h2>
+<p>Test <code>TestSauvegardeRestauration</code>: a server receives data (machine,
+token, configuration, metrics, logs); hot backup with the command; stop;
+check; restore into an empty instance; restart; the token works, the
+configuration, metrics and logs are found again; another key and a
+non-empty folder are refused.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/backup-restore.md">Source of this page on GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <span>mirador-stack · GPL-3.0-or-later</span>
+    <span><a href="https://github.com/prohand/mirador-stack">GitHub</a> · <a href="../fr/docs/sauvegarde-restauration.html" hreflang="fr" lang="fr">Français</a></span>
+  </div>
+</footer>
+</body>
+</html>
