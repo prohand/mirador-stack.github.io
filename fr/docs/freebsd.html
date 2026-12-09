@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent FreeBSD — mirador-stack</title>
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../../docs/freebsd.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/#agents">Agents</a><a href="../../fr/#securite">Sécurité</a><a href="../../fr/#dimensionnement">Dimensionnement</a><a href="../../fr/#demarrer">Démarrer</a><a class="toujours" href="../../fr/docs/" aria-current="page">Documentation</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/freebsd.html" hreflang="en" lang="en">EN</a>
+        <a href="freebsd.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <a class="doc-menu-titre" href="./">Documentation</a>
+    <a href="demarrage-rapide.html">Démarrage rapide</a>
+    <a href="agents.html">Installer les agents</a>
+    <a href="windows.html">Agent Windows</a>
+    <a href="freebsd.html" aria-current="page">Agent FreeBSD</a>
+    <a href="interface-web.html">Interface web de mirador-server</a>
+    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
+    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
+    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
+    <a href="distribution.html">Version officielle ou votre propre version</a>
+    <a href="traduction.html">Traduction (français / anglais)</a>
+    <a href="nouveautes.html">Nouveautés</a>
+  </nav>
+  <main id="contenu" class="prose">
+<h1 id="agent-freebsd">Agent FreeBSD</h1>
+<p><code>mirador-agent</code> tourne aussi sous FreeBSD, comme service rc.d. Mêmes règles
+que sous Linux : il <strong>n'ouvre aucun port</strong>, <strong>n'exécute aucun ordre</strong> reçu
+du serveur, tourne sous un compte sans droits et envoie seulement en HTTPS.</p>
+<h2 id="systèmes-pris-en-charge">Systèmes pris en charge</h2>
+<ul>
+<li>FreeBSD 14 et 15 (essayés à chaque changement de l'agent : 14.5 et 15.1,
+dans une vraie VM de la CI) ; 13 devrait marcher, sans essai.</li>
+<li>amd64 et arm64. Pas d'ARMv7 32 bits.</li>
+<li>Machine physique, VM ou jail avec son propre réseau (VNET).</li>
+</ul>
+<h2 id="installation-une-commande">Installation (une commande)</h2>
+<p>Dans mirador : <em>Machines › Ajouter › Machine Linux, Windows ou FreeBSD</em>,
+créer la commande d'installation, puis sur la machine FreeBSD, <strong>en root</strong>
+(sh ou csh), coller la commande FreeBSD affichée. Elle ressemble à :</p>
+<pre><code class="language-sh">curl -fsSL https://mirador.example.org/api/agent/v1/install/freebsd -o mirador-agent-install-freebsd.sh
+env MIRADOR_JETON=mirador_enrol_… sh mirador-agent-install-freebsd.sh --serveur https://mirador.example.org
+</code></pre>
+<p>Puis approuver la machine dans <em>Machines › À approuver</em>.</p>
+<p><code>curl</code> est nécessaire (<code>pkg install curl</code>) : <code>fetch</code>, l'outil du système de
+base, ne sait pas envoyer le jeton dans un en-tête (le mettre dans l'adresse
+le ferait apparaître dans les journaux du serveur).</p>
+<p>Le script :</p>
+<ol>
+<li>télécharge <code>mirador-agent</code> (FreeBSD, amd64 ou arm64) depuis votre
+serveur, le jeton dans un en-tête, et vérifie son empreinte SHA-256 ;</li>
+<li>crée le compte système <code>mirador-agent</code> (sans mot de passe ni shell) ;</li>
+<li>copie le binaire dans <code>/usr/local/sbin/mirador-agent</code> (root : l'agent ne
+peut pas le modifier) ;</li>
+<li>écrit <code>/usr/local/etc/mirador-agent/agent.conf</code> (root, lisible par
+l'agent) et le jeton dans <code>/var/db/mirador-agent/</code> (agent seulement) ;</li>
+<li>vérifie la configuration sous le compte de l'agent ;</li>
+<li>écrit le service <code>/usr/local/etc/rc.d/mirador_agent</code>, l'active
+(<code>sysrc mirador_agent_enable=YES</code>) et le démarre.</li>
+</ol>
+<p>Options : <code>--nom</code>, <code>--site</code>, <code>--env</code>, <code>--sans-logs</code>, <code>--sans-metriques</code>,
+<code>--ca FICHIER</code> (autorité interne), <code>--proxy URL</code> (proxy sortant, voir
+<a href="agents.html#proxy">Installer les agents</a>), <code>--binaire FICHIER</code> (installer un fichier
+déjà téléchargé), <code>--sha256 EMPREINTE</code> (refuser un binaire d'une autre
+empreinte), <code>--afficher-config</code>, <code>--desinstaller</code>, <code>--langue fr|en</code>.</p>
+<h2 id="service">Service</h2>
+<p>Le service lance l'agent par <code>daemon(8)</code> : relancé 10 s après un arrêt,
+sous le compte <code>mirador-agent</code>, ses messages dans syslog (étiquette
+<code>mirador-agent</code>, donc dans <code>/var/log/messages</code>).</p>
+<pre><code class="language-sh">service mirador_agent status
+service mirador_agent restart
+grep mirador-agent /var/log/messages | tail -30
+/usr/local/sbin/mirador-agent -une-fois -config /usr/local/etc/mirador-agent/agent.conf   # ce qui serait envoyé
+</code></pre>
+<h2 id="ce-qui-est-relevé">Ce qui est relevé</h2>
+<p>Mêmes noms de métriques que sous Linux : tableaux de bord et règles servent
+aux deux. Tout est lu par <code>sysctl</code> et <code>getfsstat</code>, sans programme externe
+ni droit root.</p>
+<table>
+<thead>
+<tr>
+<th>Métrique</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node_cpu_seconds_total{cpu, mode}</code> (user, nice, system, irq, idle)</td>
+<td><code>kern.cp_times</code></td>
+</tr>
+<tr>
+<td><code>node_load1/5/15</code></td>
+<td><code>vm.loadavg</code></td>
+</tr>
+<tr>
+<td><code>node_boot_time_seconds</code>, <code>node_time_seconds</code></td>
+<td><code>kern.boottime</code>, horloge</td>
+</tr>
+<tr>
+<td><code>node_memory_MemTotal/MemFree/MemAvailable_bytes</code></td>
+<td><code>hw.physmem</code>, pages libres ; disponible = libres + inactives + à nettoyer (<em>laundry</em>)</td>
+</tr>
+<tr>
+<td><code>node_memory_SwapTotal/SwapFree_bytes</code></td>
+<td><code>vm.swap_info</code></td>
+</tr>
+<tr>
+<td><code>node_filesystem_size/free/avail_bytes</code>, <code>files</code>, <code>files_free</code>, <code>readonly</code></td>
+<td><code>getfsstat</code> (devfs, tmpfs, nullfs, procfs… ignorés)</td>
+</tr>
+<tr>
+<td><code>node_network_*</code> (octets, paquets, erreurs, pertes, état, vitesse)</td>
+<td><code>net.link.generic.ifdata</code> (boucle, pflog, pfsync, enc, epair, bridge, tap, tun ignorés)</td>
+</tr>
+<tr>
+<td><code>node_uname_info{sysname=&quot;FreeBSD&quot;, release, version}</code></td>
+<td><code>uname</code></td>
+</tr>
+</tbody>
+</table>
+<p>Seuils de bruit et exclusions : réglables dans <em>Réglages › Configuration
+des agents</em>, comme sous Linux.</p>
+<p>Pas (encore) sous FreeBSD : activité des disques, températures, SMART,
+ZFS (état des pools), pare-feu pf, services rc.d, paquets à mettre à jour,
+certificats, Docker, processus, ports ouverts, IPAM, relevé en direct,
+mises à jour automatiques.</p>
+<p><strong>Logs</strong> : <code>/var/log/messages</code> (lisible par tous avec les réglages par
+défaut de FreeBSD), lu toutes les 2 s ; la rotation par <code>newsyslog</code> est
+suivie. Format syslog BSD : <code>ident</code> = programme (ex. <code>sshd</code>), niveau
+deviné depuis le texte (<em>error</em>, <em>warning</em>…) puisque le fichier ne le note
+pas. Mêmes filtres de bruit et de masquage que sous Linux.</p>
+<h2 id="modèle-de-surveillance">Modèle de surveillance</h2>
+<p>Le modèle <strong>FreeBSD</strong> s'applique aux machines qui envoient
+<code>node_uname_info{sysname=&quot;FreeBSD&quot;}</code>. Règles (seuils réglables par machine
+ou par groupe) : CPU, charge par cœur, mémoire disponible, espace disque,
+inodes (UFS seulement : ZFS n'a pas de limite fixe), disque plein sous
+4 jours, erreurs réseau, redémarrage, trafic entrant.</p>
+<h2 id="fichiers">Fichiers</h2>
+<table>
+<thead>
+<tr>
+<th>Chemin</th>
+<th>Contenu</th>
+<th>Droits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/local/sbin/mirador-agent</code></td>
+<td>agent</td>
+<td>root, 0755</td>
+</tr>
+<tr>
+<td><code>/usr/local/etc/mirador-agent/agent.conf</code></td>
+<td>configuration</td>
+<td>root:mirador-agent, 0640</td>
+</tr>
+<tr>
+<td><code>/usr/local/etc/rc.d/mirador_agent</code></td>
+<td>service</td>
+<td>root, 0555</td>
+</tr>
+<tr>
+<td><code>/var/db/mirador-agent/</code></td>
+<td>token, jeton, état, tampon, position dans le syslog</td>
+<td>mirador-agent, 0700</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mise-à-jour-désinstallation">Mise à jour, désinstallation</h2>
+<ul>
+<li><strong>Mise à jour</strong> : relancer la commande d'installation (plus besoin de
+jeton une fois la machine enrôlée : le script utilise le token de la
+machine). Pas de mise à jour automatique sous FreeBSD pour l'instant :
+seules les versions Linux sont signées et publiées comme mises à jour.</li>
+<li><strong>Désinstallation</strong> : <code>sh mirador-agent-install-freebsd.sh --desinstaller</code>,
+puis retirer la machine dans l'interface.</li>
+</ul>
+<h2 id="sécurité">Sécurité</h2>
+<ul>
+<li>Le binaire FreeBSD <strong>n'est pas signé</strong> (comme sous Windows). Le script le
+compare à l'empreinte envoyée par votre serveur dans la même connexion
+HTTPS, et à <code>--sha256</code> s'il est donné. Contrôle le plus sûr : télécharger
+<code>mirador-agent-X.Y.Z-freebsd-amd64</code> et <code>SHA256SUMS</code> depuis la page des
+versions du projet, puis <code>--binaire</code> + <code>--sha256</code>.</li>
+<li>Le jeton et le proxy passent par un fichier de configuration de curl
+(dossier temporaire root 0700) : jamais sur une ligne de commande visible
+par <code>ps</code>.</li>
+<li>Les fichiers de l'agent sont posés par <code>install -S</code> (fichier temporaire
+puis renommage) : un lien symbolique posé dans <code>/var/db/mirador-agent</code>
+n'est jamais suivi par root.</li>
+</ul>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/freebsd.md">Source de cette page sur GitHub</a></p>
+  </main>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
+        <p>Supervision légère et auto-hébergée pour Linux et Windows. Logiciel libre.</p>
+      </div>
+      <div>
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="../../fr/#fonctions">Fonctions</a></li>
+          <li><a href="../../fr/#agents">Agents</a></li>
+          <li><a href="../../fr/#securite">Sécurité</a></li>
+          <li><a href="../../fr/#dimensionnement">Dimensionnement</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="../../fr/docs/demarrage-rapide.html">Démarrage rapide</a></li>
+          <li><a href="../../fr/docs/agents.html">Installer les agents</a></li>
+          <li><a href="../../fr/docs/interface-web.html">Interface web</a></li>
+          <li><a href="../../fr/docs/sauvegarde-restauration.html">Sauvegarde et restauration</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projet</h4>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mentions"><span>© mirador-stack · Logiciel libre sous licence GNU GPL v3 ou ultérieure.</span><span>EN · FR</span></div>
+  </div>
+</footer>
+<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})})</script>
+</body>
+</html>

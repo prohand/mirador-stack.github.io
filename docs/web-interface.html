@@ -30,6 +30,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="agents.html">Installing agents</a>
     <a href="windows.html">Windows agent</a>
+    <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html" aria-current="page">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
     <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
@@ -131,6 +132,20 @@ curl -s https://CONSOLE/sante     # {&quot;etat&quot;:&quot;ok&quot;}
 <h2 id="3-roles-and-sensitive-actions">3. Roles and sensitive actions</h2>
 <ul>
 <li><strong>admin</strong>: everything; <strong>read-only</strong>: viewing only.</li>
+<li><strong>Limited access</strong> (read-only accounts only): Users › “Modify” ›
+<strong>Access</strong>, select one or more <strong>sites</strong>, or one or more <strong>groups</strong>
+(not both). Nothing selected = the whole fleet.
+<ul>
+<li>The account only sees <strong>Machines</strong>, <strong>Alerts</strong> and <strong>Logs</strong>, filtered
+to the machines of those sites (or groups), and “My account”.</li>
+<li>Charts, alerts, logs and lists show nothing else, even when the page
+address is changed by hand.</li>
+<li>Other pages (overview, dashboards, settings…) are refused; the home
+page opens Machines.</li>
+<li>A machine moved to another site leaves the access right away.</li>
+<li>Making the account “admin” removes the limit.</li>
+</ul>
+</li>
 <li>The <strong>2FA code is asked for again</strong> for: accounts, security, enrolment
 tokens and tokens, deleting machines or rules, agent updates, reducing
 retention, notification and backup settings, configuration import.
@@ -446,6 +461,37 @@ device</strong> › Enable, then &quot;Send a test notification&quot;.</li>
 <p>On iPhone: only from the app installed on the home screen. Touching a
 notification opens the alert. Details, firewall and troubleshooting:
 <code>docs/en/help.md</code> (&quot;Notifications: app&quot;).</p>
+<h2 id="14-single-sign-on-openid-connect">14. Single sign-on (OpenID Connect)</h2>
+<p>Keycloak, Authentik, Entra ID, Google, Okta… replace the password.
+Everything is set in <strong>Settings › Single sign-on</strong> (2FA code asked).</p>
+<ol>
+<li>At the provider: create a &quot;confidential&quot; client (authorization code),
+with the <strong>redirect URI</strong> shown on the page
+(<code>https://YOUR-CONSOLE/login/oidc/callback</code>).</li>
+<li>In mirador: provider address (issuer, e.g.
+<code>https://idp.example.com/realms/home</code>), client ID and secret, interface
+address, tick &quot;Enable&quot;.</li>
+<li>A button appears on the login page.</li>
+</ol>
+<p>Accounts:</p>
+<ul>
+<li><strong>Account name</strong> = <code>preferred_username</code> claim (configurable). An e-mail
+address is only accepted from the given domain; the name is the part
+before &quot;@&quot;.</li>
+<li>Each account is <strong>linked to one provider identity</strong> at its first login;
+another identity can no longer open it. Remove the link: Users › Modify ›
+&quot;Remove SSO link&quot;.</li>
+<li><strong>Existing account</strong>: everyone links it from <strong>My account › Link my
+account</strong> (after a password login). Option: link a read-only account with
+the same name automatically. Never an admin account automatically.</li>
+<li><strong>New account</strong> (&quot;Create the account&quot; option): read-only role, or admin
+if the person is in the <strong>administrators group</strong>.</li>
+<li><strong>Required group</strong> (option): only its members get in.</li>
+<li><strong>2FA</strong>: mirador's is always asked of admins (sensitive actions); for
+read-only accounts only if the option is ticked (otherwise, enable
+two-factor authentication at the provider).</li>
+<li>Password login stays available (fallback if the provider is down).</li>
+</ul>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/web-interface.md">Source of this page on GitHub</a></p>
   </main>

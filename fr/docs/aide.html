@@ -30,6 +30,7 @@
     <a href="demarrage-rapide.html">Démarrage rapide</a>
     <a href="agents.html">Installer les agents</a>
     <a href="windows.html">Agent Windows</a>
+    <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html" aria-current="page">Aide détaillée de l&#x27;interface</a>
     <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
@@ -173,6 +174,34 @@ privée ; 3 jokers <code>*</code> au plus ; 20 chemins.</li>
 <p>Mots de passe et clé API : chiffrés sur le serveur, jamais réaffichés.</p>
 </li>
 </ul>
+<p><a id="exporteurs"></a></p>
+<h2 id="collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</h2>
+<p>Page du collecteur › onglet Collecte › <strong>Exporteurs Prometheus</strong> › « + Lire
+un exporteur ».</p>
+<ul>
+<li><strong>Équipement</strong> : la machine sous laquelle les séries sont rangées (le
+rattacher au collecteur d'abord).</li>
+<li><strong>Nom (job)</strong> : ex. <code>node</code>, <code>nut</code>, <code>app</code>. Réservés : <code>snmp</code>, <code>unifi</code>,
+<code>leazone</code>, <code>sondes</code>, <code>certificats</code>, <code>netflow</code>, <code>syslog</code>,
+<code>mirador-agent</code>, <code>mirador-collector</code>.</li>
+<li><strong>Adresse</strong> : du LAN seulement, <code>http://</code> ou <code>https://</code>, avec le chemin
+(souvent <code>/metrics</code>). Pas de redirection, pas de proxy.</li>
+<li><strong>Intervalle</strong> : 15 s à 10 min (1 min par défaut).</li>
+<li><strong>Garder</strong> : expression régulière sur le nom des séries, pour n'en
+garder qu'une partie (ex. <code>node_(cpu|memory|filesystem)_.*</code>).</li>
+<li><strong>Jeton</strong> : envoyé en <code>Authorization: Bearer</code>, en https seulement.
+Chiffré sur le serveur, jamais réaffiché.</li>
+<li><strong>Empreinte</strong> : certificat fait maison (même commande que pour UniFi).</li>
+</ul>
+<p>Limites : 20 exporteurs par collecteur, 2 000 séries par exporteur (le
+reste est « coupé »), 8 étiquettes par série, page de 8 Mio au plus.
+Les séries <code>up</code> et <code>mirador_…</code> de l'exporteur sont ignorées ; ses
+étiquettes <code>instance</code>, <code>job</code>, <code>site</code>… deviennent <code>exported_…</code>.</p>
+<p>Séries ajoutées : <code>up</code> (1 lu, 0 échec), <code>mirador_exporteur_series</code>,
+<code>mirador_exporteur_series_coupees</code>, <code>mirador_exporteur_duree_secondes</code>,
+<code>mirador_releve_erreur{motif}</code> en cas d'échec.</p>
+<p>Un collecteur avec <code>MIRADOR_SONDES=non</code> dans son fichier local ne lit
+aucun exporteur (même règle que les sondes).</p>
 <p><a id="modele-listes"></a></p>
 <h2 id="modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</h2>
 <ul>

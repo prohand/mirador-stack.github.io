@@ -30,6 +30,7 @@
     <a href="demarrage-rapide.html">Démarrage rapide</a>
     <a href="agents.html">Installer les agents</a>
     <a href="windows.html">Agent Windows</a>
+    <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html" aria-current="page">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
     <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
@@ -129,6 +130,20 @@ curl -s https://CONSOLE/sante     # {&quot;etat&quot;:&quot;ok&quot;}
 <h2 id="3-rôles-et-actions-sensibles">3. Rôles et actions sensibles</h2>
 <ul>
 <li><strong>admin</strong> : tout ; <strong>lecture</strong> : consultation seule.</li>
+<li><strong>Accès limité</strong> (compte « lecture » seulement) : Utilisateurs ›
+« Modifier » › <strong>Accès</strong>, choisir un ou plusieurs <strong>sites</strong>, ou un ou
+plusieurs <strong>groupes</strong> (pas les deux). Aucun choix = tout le parc.
+<ul>
+<li>Le compte ne voit que <strong>Machines</strong>, <strong>Alertes</strong> et <strong>Logs</strong>, filtrés
+sur les machines de ces sites (ou groupes), et « Mon compte ».</li>
+<li>Les courbes, alertes, logs et listes ne montrent rien d'autre, même
+en changeant l'adresse de la page à la main.</li>
+<li>Les autres pages (vue d'ensemble, tableaux, réglages…) sont refusées ;
+l'accueil ouvre la page Machines.</li>
+<li>Une machine changée de site sort de l'accès tout de suite.</li>
+<li>Passer le compte en « admin » retire la limite.</li>
+</ul>
+</li>
 <li>Le <strong>code 2FA est redemandé</strong> pour : comptes, sécurité, jetons et tokens,
 suppression de machines ou de règles, mises à jour des agents, réduction
 de la conservation, réglages des notifications et des sauvegardes, import
@@ -449,6 +464,38 @@ appareil</strong> › Activer, puis « Envoyer une notification d'essai ».</li>
 <p>Sur iPhone : seulement depuis l'application installée sur l'écran
 d'accueil. Toucher une notification ouvre l'alerte. Détail, pare-feu et
 dépannage : <code>docs/aide.md</code> (« Notifications : application »).</p>
+<h2 id="14-connexion-unique-openid-connect">14. Connexion unique (OpenID Connect)</h2>
+<p>Keycloak, Authentik, Entra ID, Google, Okta… remplacent le mot de passe.
+Tout se règle dans <strong>Réglages › Connexion unique</strong> (code 2FA demandé).</p>
+<ol>
+<li>Chez le fournisseur : créer un client « confidentiel » (code
+d'autorisation), avec l'<strong>adresse de retour</strong> affichée par la page
+(<code>https://VOTRE-CONSOLE/login/oidc/callback</code>).</li>
+<li>Dans mirador : adresse du fournisseur (émetteur, ex.
+<code>https://idp.exemple.fr/realms/maison</code>), identifiant et secret du
+client, adresse de l'interface, cocher « Activer ».</li>
+<li>Un bouton apparaît sur la page de connexion.</li>
+</ol>
+<p>Comptes :</p>
+<ul>
+<li><strong>Nom du compte</strong> = revendication <code>preferred_username</code> (réglable). Une
+adresse e-mail n'est acceptée que du domaine indiqué ; le nom est la
+partie avant « @ ».</li>
+<li>Chaque compte est <strong>lié à une identité</strong> du fournisseur à la première
+connexion ; une autre identité ne peut plus l'ouvrir. Retirer le lien :
+Utilisateurs › Modifier › « Retirer le lien SSO ».</li>
+<li><strong>Compte existant</strong> : chacun le lie depuis <strong>Mon compte › Lier mon
+compte</strong> (après une connexion par mot de passe). Option : lier tout seul
+un compte « lecture » du même nom. Jamais un compte admin tout seul.</li>
+<li><strong>Nouveau compte</strong> (option « Créer le compte ») : rôle « lecture », ou
+« admin » si la personne est dans le <strong>groupe des administrateurs</strong>.</li>
+<li><strong>Groupe requis</strong> (option) : seuls ses membres entrent.</li>
+<li><strong>2FA</strong> : toujours celle de mirador pour les admins (actions sensibles) ;
+pour les comptes « lecture », seulement si l'option est cochée (sinon,
+activer la double authentification chez le fournisseur).</li>
+<li>La connexion par mot de passe reste possible (secours si le fournisseur
+est en panne).</li>
+</ul>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/interface-web.md">Source de cette page sur GitHub</a></p>
   </main>

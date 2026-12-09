@@ -28,13 +28,13 @@ FLECHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 T = {
     "en": {
-        "titre": "mirador-stack — lightweight, self-hosted monitoring for Linux and Windows",
+        "titre": "mirador-stack — lightweight, self-hosted monitoring for Linux, Windows and FreeBSD",
         "description": "Metrics, logs, alerts, notifications and dashboards in one small Go server. Agents that open no port. Self-hosted, free software (GPL-3.0).",
         "og_titre": "mirador-stack — monitoring that fits in one small server",
         "saut": "Skip to content",
         "etiquette_b": "GPL-3.0", "etiquette": "Free software · self-hosted",
         "h1": 'Monitoring that fits in <span class="degrade">one small server</span>',
-        "sous": "Metrics, logs, alerts, notifications and dashboards for your Linux and Windows machines, in a single Go binary. Agents push over HTTPS and never open a port.",
+        "sous": "Metrics, logs, alerts, notifications and dashboards for your Linux, Windows and FreeBSD machines, in a single Go binary. Agents push over HTTPS and never open a port.",
         "b_demarrer": "Get started", "b_docs": "Read the docs",
         "commande": "One container to run", "alt_principale": "mirador overview: machines, alerts and resource usage at a glance",
         "systemes": "Agents for",
@@ -54,17 +54,17 @@ T = {
         "canaux": ["E-mail", "Telegram", "ntfy", "Gotify", "Discord", "Slack", "Microsoft Teams", "Matrix", "Pushover", "Webhooks", "Olvid", "Web push"],
         "c_tableaux": ("Dashboards", "Dashboards you edit in the browser", "Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.", "Linux servers dashboard"),
         "a_sur": "Agents", "a_h2": "One command per machine, or one token for a thousand",
-        "a_p": "Each machine enrols with a token and waits for your approval. For large fleets, a deployment token covers up to 10,000 machines through Ansible, a GPO or Intune.",
+        "a_p": "Each machine enrols with a token and waits for your approval. For large fleets, a deployment token covers up to 10,000 machines through Ansible, a GPO or Intune. Devices without an agent are read by a LAN collector: SNMP, UniFi, syslog, NetFlow and Prometheus exporters.",
         "linux": ("Linux", "Any distribution with systemd: Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Pending updates from apt, dnf or zypper. SELinux handled.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
         "windows": ("Windows", "Server 2016 to 2025, Windows 10 and 11. A service under a virtual account with no admin rights. PowerShell, or an MSI for GPO and Intune.", ["amd64", "arm64", "MSI"]),
         "exemple": "mirador.example.org",
         "ajout_h3": "The interface writes the commands for you",
         "ajout_p": "Linux, PowerShell, MSI, and the file to drop next to the MSI for a GPO. New machines then wait in <em>To approve</em>: one by one, or all at once.",
-        "ajout_liste": ["Company certificate authority (<code>--ca</code>)", "Install scripts in English or French", "Signed automatic updates on Linux"],
+        "ajout_liste": ["FreeBSD 14 and 15: POSIX sh script, rc.d service", "Outgoing HTTP(S) proxy (<code>--proxy</code>)", "Company certificate authority (<code>--ca</code>)", "Install scripts in English or French", "Signed automatic updates on Linux"],
         "alt_ajout": "Add a machine: commands for Linux, Windows and the MSI package",
         "s_sur": "Security", "s_h2": "Secure by default, not by option", "s_p": "The safe choice is the default one. Nothing to harden after the install.",
         "securite": [
-            ("cadenas", "Mandatory 2FA", "TOTP or passkeys for every account, Argon2id passwords, login lock-out, read-only and admin roles."),
+            ("cadenas", "Mandatory 2FA", "TOTP or passkeys for every account, Argon2id passwords, login lock-out, single sign-on (OpenID Connect), read-only accounts limited to a site or a group."),
             ("bouclier", "Agents that only talk", "No listening port, no remote shell, no script in the configuration. Per-machine tokens, hashed, revocable."),
             ("signe", "Signed updates", "Ed25519 signatures for agents and server. Use the project's key, or build and sign with your own."),
             ("base", "Encrypted at rest", "Secrets and backups are encrypted. Backups run on their own; restore is documented step by step."),
@@ -96,13 +96,13 @@ T = {
         "pages": {"demarrage": "quickstart", "agents": "agents", "distribution": "distribution"},
     },
     "fr": {
-        "titre": "mirador-stack — supervision légère et auto-hébergée pour Linux et Windows",
+        "titre": "mirador-stack — supervision légère et auto-hébergée pour Linux, Windows et FreeBSD",
         "description": "Métriques, logs, alertes, notifications et tableaux de bord dans un petit serveur Go. Des agents qui n'ouvrent aucun port. Auto-hébergé, logiciel libre (GPL-3.0).",
         "og_titre": "mirador-stack — toute la supervision dans un seul petit serveur",
         "saut": "Aller au contenu",
         "etiquette_b": "GPL-3.0", "etiquette": "Logiciel libre · auto-hébergé",
         "h1": 'Toute la supervision dans <span class="degrade">un seul petit serveur</span>',
-        "sous": "Métriques, logs, alertes, notifications et tableaux de bord pour vos machines Linux et Windows, dans un seul binaire Go. Les agents envoient en HTTPS et n'ouvrent jamais de port.",
+        "sous": "Métriques, logs, alertes, notifications et tableaux de bord pour vos machines Linux, Windows et FreeBSD, dans un seul binaire Go. Les agents envoient en HTTPS et n'ouvrent jamais de port.",
         "b_demarrer": "Démarrer", "b_docs": "Lire la documentation",
         "commande": "Un seul conteneur à lancer", "alt_principale": "Vue d'ensemble de mirador : machines, alertes et ressources d'un coup d'œil",
         "systemes": "Agents pour",
@@ -122,17 +122,17 @@ T = {
         "canaux": ["E-mail", "Telegram", "ntfy", "Gotify", "Discord", "Slack", "Microsoft Teams", "Matrix", "Pushover", "Webhooks", "Olvid", "Notifications web"],
         "c_tableaux": ("Tableaux de bord", "Des tableaux modifiables dans le navigateur", "Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.", "Tableau de bord des serveurs Linux"),
         "a_sur": "Agents", "a_h2": "Une commande par machine, ou un jeton pour mille",
-        "a_p": "Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune.",
+        "a_p": "Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune. Les équipements sans agent sont lus par un collecteur du réseau local : SNMP, UniFi, syslog, NetFlow et exporteurs Prometheus.",
         "linux": ("Linux", "Toute distribution avec systemd : Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Mises à jour en attente lues avec apt, dnf ou zypper. SELinux pris en charge.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
         "windows": ("Windows", "Server 2016 à 2025, Windows 10 et 11. Un service sous compte virtuel, sans droits d'administrateur. PowerShell, ou un MSI pour GPO et Intune.", ["amd64", "arm64", "MSI"]),
         "exemple": "mirador.exemple.fr",
         "ajout_h3": "L'interface écrit les commandes pour vous",
         "ajout_p": "Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les nouvelles machines attendent ensuite dans <em>À approuver</em> : une par une, ou toutes d'un coup.",
-        "ajout_liste": ["Autorité de certification d'entreprise (<code>--ca</code>)", "Scripts d'installation en français ou en anglais", "Mises à jour automatiques signées sous Linux"],
+        "ajout_liste": ["FreeBSD 14 et 15 : script sh POSIX, service rc.d", "Proxy HTTP(S) sortant (<code>--proxy</code>)", "Autorité de certification d'entreprise (<code>--ca</code>)", "Scripts d'installation en français ou en anglais", "Mises à jour automatiques signées sous Linux"],
         "alt_ajout": "Ajouter une machine : commandes pour Linux, Windows et le paquet MSI",
         "s_sur": "Sécurité", "s_h2": "Sûr par défaut, pas en option", "s_p": "Le choix sûr est le choix par défaut. Rien à durcir après l'installation.",
         "securite": [
-            ("cadenas", "2FA obligatoire", "TOTP ou clés d'accès (passkeys) pour chaque compte, mots de passe Argon2id, blocage après échecs, rôles lecture seule et administrateur."),
+            ("cadenas", "2FA obligatoire", "TOTP ou clés d'accès (passkeys) pour chaque compte, mots de passe Argon2id, blocage après échecs, connexion unique (OpenID Connect), comptes en lecture limités à un site ou un groupe."),
             ("bouclier", "Des agents qui ne font que parler", "Aucun port en écoute, aucun shell à distance, aucun script dans la configuration. Jetons par machine, hachés, révocables."),
             ("signe", "Mises à jour signées", "Signatures Ed25519 pour les agents et le serveur. La clé du projet, ou votre propre version signée avec la vôtre."),
             ("base", "Chiffré au repos", "Secrets et sauvegardes chiffrés. Les sauvegardes se font seules ; la restauration est documentée pas à pas."),
@@ -165,7 +165,7 @@ T = {
     },
 }
 
-SYSTEMES = ["Debian", "Ubuntu", "RHEL", "Rocky", "Fedora", "openSUSE", "Raspberry Pi", "Windows Server", "Windows 11"]
+SYSTEMES = ["Debian", "Ubuntu", "RHEL", "Rocky", "Fedora", "openSUSE", "Raspberry Pi", "FreeBSD", "Windows Server", "Windows 11"]
 
 
 def page(langue):
