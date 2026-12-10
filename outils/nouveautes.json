@@ -1,6 +1,9 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "158": null,
+  "157": {"fr": "Page d'une machine : nouvel onglet « Système » (paquets à mettre à jour, tâches planifiées, services) ; « Activité » garde alertes, changements et logs ; bouton « Seuils d'alerte » toujours en haut à droite", "en": "Machine page: new “System” tab (package updates, scheduled tasks, services); “Activity” keeps alerts, changes and logs; “Alert thresholds” button always at the top right"},
+  "156": null,
   "155": null,
   "154": {"fr": "Vue « En direct » qui reprend seule après un redémarrage du serveur ; tuiles OK, En échec et Lentes de la page Sondes cliquables (filtre) ; bouton « Seuils d'alerte » sur la page d'une machine, et nouveaux seuils réglables par machine ou par groupe (trafic sortant, erreurs réseau, swap, I/O disque)", "en": "“Live” view resumes on its own after a server restart; OK, Failing and Slow tiles on the Probes page are clickable (filter); “Alert thresholds” button on a machine page, and new thresholds that can be set per machine or per group (outgoing traffic, network errors, swap, disk I/O)"},
   "153": null,
