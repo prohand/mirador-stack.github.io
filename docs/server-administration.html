@@ -745,7 +745,9 @@ ID of the group (<code>-100…</code>).</p>
 <p>Backup channel and swapping: <code>&quot;principal&quot;: &quot;telegram&quot;, &quot;secours&quot;: &quot;ntfy&quot;</code>;
 to swap, exchange the two values and send the file again.
 <code>&quot;tous&quot;: [&quot;critical&quot;]</code> sends critical alerts on all active channels.
-An ntfy or SMTP server on the local network needs <code>&quot;reseau_prive&quot;: true</code>.</p>
+An ntfy or SMTP server on the local network needs <code>&quot;reseau_prive&quot;: true</code>.
+Even then, the server machine itself (127.0.0.1, ::1) and link-local
+addresses (169.254.x, including cloud metadata) stay refused (SPEC § 181).</p>
 <p>The mode stays <strong>shadow</strong> until <code>MS mode actif</code> has been run (refused if
 the main channel is not configured).</p>
 <h2 id="comparison-with-vmalert">Comparison with vmalert</h2>

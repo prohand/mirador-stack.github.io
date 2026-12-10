@@ -9,6 +9,8 @@ Chaque version liste les pull requests de sa section « What's Changed ».
 Le texte affiché vient de nouveautes.json (français et anglais, par numéro
 de PR) ; sans entrée, le titre de la PR est repris, nettoyé. Les mises à
 jour de dépendances (Dependabot) deviennent une seule ligne.
+Une PR absente des notes GitHub d'une version (version ratée entre deux,
+comme la 0.7.6) s'ajoute avec « _ajouts » dans nouveautes.json.
 """
 import html
 import json
@@ -50,6 +52,9 @@ TEXTES = {
 }
 
 LIGNE_PR = re.compile(r"^\* (.+) by @(\S+) in https://github\.com/\S+/pull/(\d+)\s*$")
+
+# PR à ajouter à une version, par tag (« _ajouts » de nouveautes.json).
+AJOUTS = {}
 
 
 def telecharger():
@@ -101,7 +106,10 @@ def lignes(version, langue, textes_pr):
     """Lignes HTML d'une version (liste vide : rien à montrer)."""
     t = TEXTES[langue]
     out, dependances, cachees = [], False, False
-    for brut in (version.get("body") or "").splitlines():
+    # PR ajoutées à la main d'abord (plus anciennes que celles des notes).
+    ajoutees = [f"* PR {pr} by @prohand in {DEPOT}/pull/{pr}"
+                for pr in AJOUTS.get(version.get("tag_name"), [])]
+    for brut in ajoutees + (version.get("body") or "").splitlines():
         m = LIGNE_PR.match(brut.strip())
         if not m:
             continue
@@ -165,4 +173,6 @@ def textes_pr():
     with open(os.path.join(ici, "nouveautes.json"), encoding="utf-8") as f:
         d = json.load(f)
     d.pop("_lisez-moi", None)
+    AJOUTS.clear()
+    AJOUTS.update(d.pop("_ajouts", {}))
     return d

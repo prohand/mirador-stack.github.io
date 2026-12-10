@@ -42,7 +42,9 @@ pour une réponse déjà téléchargée). GitHub injoignable : la page existante
 est gardée. Les textes de chaque pull request, en français et en anglais,
 sont dans `outils/nouveautes.json` (sans entrée : titre de la PR, en
 français ; `null` : ligne cachée). Après une nouvelle version : ajouter sa
-PR dans ce fichier, puis relancer le script.
+PR dans ce fichier, puis relancer le script. Une PR absente des notes
+GitHub d'une version (version ratée entre deux, comme la 0.7.6) s'ajoute
+dans `_ajouts` (`{"v0.7.7": ["154"]}`).
 
 Pages publiées et ordre du menu : liste `PAGES` en tête du script. Les
 guides propres à une installation (migration, Olvid, Pangolin) et le cahier

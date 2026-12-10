@@ -749,7 +749,9 @@ numérique du groupe (<code>-100…</code>).</p>
 <p>Secours et inversion : <code>&quot;principal&quot;: &quot;telegram&quot;, &quot;secours&quot;: &quot;ntfy&quot;</code> ;
 pour inverser, échanger les deux valeurs et renvoyer le fichier.
 <code>&quot;tous&quot;: [&quot;critical&quot;]</code> envoie les critiques sur tous les canaux actifs.
-Un ntfy ou un serveur SMTP du réseau local demande <code>&quot;reseau_prive&quot;: true</code>.</p>
+Un ntfy ou un serveur SMTP du réseau local demande <code>&quot;reseau_prive&quot;: true</code>.
+Même ainsi, la machine du serveur (127.0.0.1, ::1) et le lien local
+(169.254.x, dont les métadonnées du cloud) restent refusés (SPEC § 181).</p>
 <p>Le mode reste <strong>ombre</strong> tant que <code>MS mode actif</code> n'a pas été lancé (refusé
 si le canal principal n'est pas configuré).</p>
 <h2 id="comparaison-avec-vmalert">Comparaison avec vmalert</h2>
