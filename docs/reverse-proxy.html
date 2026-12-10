@@ -75,6 +75,9 @@ container</strong> (or a small network holding only it). mirador trusts
 <code>X-Forwarded-For</code> only from there; the interface refuses direct access
 (403). If the whole interface answers 403, the value is wrong: the server
 log shows the address seen (<code>connexion directe refusée</code>, <code>ip=…</code>).</li>
+<li>The agent listener (9440) follows the same rule: only the proxy and the
+host itself (403 otherwise). For agents that reach it directly, without
+the proxy: <code>MIRADOR_AGENTS_SEULEMENT_PROXY=non</code>.</li>
 <li>The proxy must pass <code>Host</code> (form origin check) and set <code>X-Forwarded-For</code>
 to the real client address.</li>
 <li>Request size: 8 MB for agents, 32 MB for <code>/updates/publish</code> (interface),

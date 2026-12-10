@@ -75,6 +75,9 @@ le conteneur</strong> (ou un petit réseau qui ne contient que lui). mirador ne
 croit <code>X-Forwarded-For</code> que venant de là ; l'interface refuse tout accès
 direct (403 « accès direct refusé »). Si toute l'interface répond 403, la
 valeur est fausse : le journal donne l'adresse vue (<code>connexion directe refusée</code>, <code>ip=…</code>).</li>
+<li>L'écoute des agents (9440) suit la même règle : seulement le proxy et la
+machine elle-même (403 sinon). Pour des agents qui la joignent en direct
+sans passer par le proxy : <code>MIRADOR_AGENTS_SEULEMENT_PROXY=non</code>.</li>
 <li>Le proxy doit transmettre <code>Host</code> (contrôle d'origine des formulaires) et
 poser <code>X-Forwarded-For</code> avec l'adresse réelle du client.</li>
 <li>Taille des requêtes : 8 Mo pour les agents, 32 Mo pour

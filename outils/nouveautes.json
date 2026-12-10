@@ -1,5 +1,12 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
+  "_ajouts": {"v0.7.7": ["154"]},
+  "155": null,
+  "154": {"fr": "Vue « En direct » qui reprend seule après un redémarrage du serveur ; tuiles OK, En échec et Lentes de la page Sondes cliquables (filtre) ; bouton « Seuils d'alerte » sur la page d'une machine, et nouveaux seuils réglables par machine ou par groupe (trafic sortant, erreurs réseau, swap, I/O disque)", "en": "“Live” view resumes on its own after a server restart; OK, Failing and Slow tiles on the Probes page are clickable (filter); “Alert thresholds” button on a machine page, and new thresholds that can be set per machine or per group (outgoing traffic, network errors, swap, disk I/O)"},
+  "153": null,
+  "151": {"fr": "Interface revue : liens morts corrigés, choix (période, vue, tri) gardés par compte, pages plus légères, avertissement avant de quitter un formulaire modifié, alertes filtrables par gravité, impression, historique des envois, écran mural, raccourcis clavier", "en": "Interface review: dead links fixed, choices (period, view, sorting) kept per account, lighter pages, warning before leaving an edited form, alerts filtered by severity, printing, delivery history, wall display, keyboard shortcuts"},
+  "150": {"fr": "Revue de sécurité et de bugs : corrections dans le serveur, l'agent et la publication des versions", "en": "Security and bug review: fixes in the server, the agent and the release process"},
+  "149": null,
   "148": null,
   "147": null,
   "146": null,
