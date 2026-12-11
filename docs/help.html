@@ -272,6 +272,25 @@ the service (app uninstalled) is deleted automatically.</li>
 <li><strong>Server restored without its database, or secrets key changed</strong>: the
 notification key changes, all devices must subscribe again.</li>
 </ul>
+<p><a id="destinataires"></a></p>
+<h2 id="notifications-recipients-per-site-or-group">Notifications: recipients per site or group</h2>
+<ul>
+<li><strong>Where</strong>: Settings › Notifications › &quot;Recipients per site or group&quot;.</li>
+<li><strong>What for</strong>: notify a team only for its machines (e.g. the Lyon team
+for the lyon site, the backup team for the backup group).</li>
+<li><strong>In addition</strong>: the main channel still receives everything. Nothing is
+lost if a recipient is misconfigured or unreachable.</li>
+<li><strong>Same channel, other destination</strong>: same Telegram bot (another chat:
+<code>-100…</code> or <code>@channel</code>, the bot must be added to it), same e-mail server
+(other addresses), same ntfy server (another topic).</li>
+<li><strong>The message</strong> only contains the alerts of the site's or group's
+machines. A message from mirador itself (channel down…) is not sent
+there.</li>
+<li><strong>&quot;Test&quot;</strong> sends a test message to the recipient.</li>
+<li><strong>Sent messages history</strong>: &quot;telegram → site:lyon&quot;. No failover or queue
+for a recipient (the main channel has them).</li>
+<li><strong>Shadow mode</strong>: nothing is sent to recipients either.</li>
+</ul>
 <p><a id="modeles"></a></p>
 <h2 id="notifications-message-templates">Notifications: message templates</h2>
 <ul>
