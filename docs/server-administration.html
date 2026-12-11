@@ -372,7 +372,8 @@ are always refused.</li>
 an empty list. Only <code>MIRADOR_MASQUAGE_PLANCHER=non</code> in <code>agent.conf</code>
 makes them optional.</li>
 <li>Collector: <code>MIRADOR_SONDES=non</code> in <code>/etc/mirador-collector/collector.conf</code>
-refuses all probes requested by the server. Loopback (127.0.0.1, ::1)
+refuses all probes requested by the server (LAN service discovery
+included). Loopback (127.0.0.1, ::1)
 and link-local are refused for the collector's probes; SNMP, UniFi and
 certificates only reach private addresses (checked at connection time,
 even for a DNS name).</li>

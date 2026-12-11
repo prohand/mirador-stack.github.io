@@ -89,6 +89,7 @@ stop, under the <code>mirador-agent</code> account, its messages in syslog (tag
 service mirador_agent restart
 grep mirador-agent /var/log/messages | tail -30
 /usr/local/sbin/mirador-agent -une-fois -config /usr/local/etc/mirador-agent/agent.conf   # what would be sent
+/usr/local/sbin/mirador-agent -diagnostic -config /usr/local/etc/mirador-agent/agent.conf   # link to the server
 </code></pre>
 <h2 id="what-is-collected">What is collected</h2>
 <p>Same metric names as on Linux: dashboards and rules work for both.
