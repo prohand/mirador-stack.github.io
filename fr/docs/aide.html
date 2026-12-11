@@ -275,6 +275,25 @@ service (application désinstallée) est effacé tout seul.</li>
 <li><strong>Serveur restauré sans sa base, ou clé des secrets changée</strong> : la clé
 des notifications change, tous les appareils doivent être réabonnés.</li>
 </ul>
+<p><a id="destinataires"></a></p>
+<h2 id="notifications--destinataires-par-site-ou-groupe">Notifications : destinataires par site ou groupe</h2>
+<ul>
+<li><strong>Où</strong> : Réglages › Notifications › « Destinataires par site ou groupe ».</li>
+<li><strong>À quoi ça sert</strong> : prévenir une équipe seulement pour ses machines
+(ex. l'équipe de Lyon pour le site lyon, l'équipe sauvegarde pour le
+groupe sauvegarde).</li>
+<li><strong>En plus</strong> : le canal principal reçoit toujours tout. Rien ne se perd
+si un destinataire est mal réglé ou injoignable.</li>
+<li><strong>Même canal, autre destination</strong> : même bot Telegram (autre
+conversation : <code>-100…</code> ou <code>@canal</code>, le bot doit y être ajouté), même
+serveur d'e-mail (autres adresses), même serveur ntfy (autre sujet).</li>
+<li><strong>Le message</strong> ne contient que les alertes des machines du site ou du
+groupe. Un message de mirador lui-même (canal en panne…) n'y part pas.</li>
+<li><strong>« Tester »</strong> envoie un message d'essai au destinataire.</li>
+<li><strong>Historique des envois</strong> : « telegram → site:lyon ». Pas de bascule ni
+de file d'attente pour un destinataire (le canal principal les a).</li>
+<li><strong>Mode ombre</strong> : rien n'est envoyé aux destinataires non plus.</li>
+</ul>
 <p><a id="modeles"></a></p>
 <h2 id="notifications--modèles-des-messages">Notifications : modèles des messages</h2>
 <ul>
