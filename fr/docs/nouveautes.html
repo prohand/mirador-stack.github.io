@@ -44,6 +44,10 @@
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
 <h2 id="v0.7">Versions 0.7</h2>
+<h3 id="v0.7.12">0.7.12 <small class="doux">· 11 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.12">Fichiers et notes</a></small></h3>
+<ul>
+<li>Cartes de gestion des serveurs iDRAC, iLO, IPMI lues par le collecteur (santé, températures, ventilateurs, alimentations, consommation ; lecture seule) ; Proxmox Backup Server : dernière sauvegarde de chaque VM / conteneur et place des datastores, alerte si trop ancienne ; services trouvés sur le réseau local proposés en sondes ; « mirador-agent -diagnostic » dit pourquoi une machine n&#x27;envoie plus ; coupures d&#x27;envoi notées (quand, pourquoi) ; token des agents renouvelé tout seul tous les 90 jours ; zone « inhabituel pour cette heure-ci » et repères de changements sur les courbes ; fil d&#x27;Ariane, Ctrl+K complet, pages plus rapides (préchargement au survol, courbes dans la page) ; mettre à jour le serveur, puis le collecteur et les agents <a class="doux" href="https://github.com/prohand/mirador-stack/pull/164">#164</a></li>
+</ul>
 <h3 id="v0.7.11">0.7.11 <small class="doux">· 11 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.11">Fichiers et notes</a></small></h3>
 <ul>
 <li>Sécurité : Go 1.27.5 et golang.org/x/net v0.64.0, six failles corrigées (HTTP/2, net/http, JSON, multipart) : mettre à jour le serveur puis les agents ; documentation : exemple de vhost nginx pour les agents dans « Proxy inverse » <a class="doux" href="https://github.com/prohand/mirador-stack/pull/163">#163</a></li>

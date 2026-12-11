@@ -44,6 +44,10 @@
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
 <h2 id="v0.7">0.7 releases</h2>
+<h3 id="v0.7.12">0.7.12 <small class="doux">· December 11, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.12">Files and notes</a></small></h3>
+<ul>
+<li>Server management cards iDRAC, iLO, IPMI read by the collector (health, temperatures, fans, power supplies, power draw; read only); Proxmox Backup Server: last backup of each VM / container and datastore space, alert when too old; services found on the LAN suggested as probes; “mirador-agent -diagnostic” tells why a machine no longer sends; sending outages recorded (when, why); agent tokens renewed on their own every 90 days; “unusual for this time of day” band and change markers on charts; breadcrumbs, full Ctrl+K, faster pages (prefetch on hover, charts in the page); update the server, then the collector and the agents <a class="doux" href="https://github.com/prohand/mirador-stack/pull/164">#164</a></li>
+</ul>
 <h3 id="v0.7.11">0.7.11 <small class="doux">· December 11, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.11">Files and notes</a></small></h3>
 <ul>
 <li>Security: Go 1.27.5 and golang.org/x/net v0.64.0, six vulnerabilities fixed (HTTP/2, net/http, JSON, multipart): update the server, then the agents; documentation: nginx virtual host example for agents in “Reverse proxy” <a class="doux" href="https://github.com/prohand/mirador-stack/pull/163">#163</a></li>

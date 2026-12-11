@@ -203,6 +203,7 @@ ou à déclencheur ne sont pas contrôlés.</p>
 Restart-Service mirador-agent
 Get-Content C:\ProgramData\mirador-agent\donnees\agent.log -Tail 30
 &amp; 'C:\Program Files\mirador-agent\mirador-agent.exe' -une-fois -config C:\ProgramData\mirador-agent\agent.conf   # ce qui serait envoyé
+&amp; 'C:\Program Files\mirador-agent\mirador-agent.exe' -diagnostic -config C:\ProgramData\mirador-agent\agent.conf  # liaison avec le serveur
 </code></pre>
 <h2 id="mise-à-jour-désinstallation">Mise à jour, désinstallation</h2>
 <ul>

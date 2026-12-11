@@ -89,6 +89,7 @@ sous le compte <code>mirador-agent</code>, ses messages dans syslog (étiquette
 service mirador_agent restart
 grep mirador-agent /var/log/messages | tail -30
 /usr/local/sbin/mirador-agent -une-fois -config /usr/local/etc/mirador-agent/agent.conf   # ce qui serait envoyé
+/usr/local/sbin/mirador-agent -diagnostic -config /usr/local/etc/mirador-agent/agent.conf   # liaison avec le serveur
 </code></pre>
 <h2 id="ce-qui-est-relevé">Ce qui est relevé</h2>
 <p>Mêmes noms de métriques que sous Linux : tableaux de bord et règles servent

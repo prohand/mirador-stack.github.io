@@ -328,8 +328,33 @@ l'agent) ;</li>
 <li><strong>Affichage</strong> : les 5 plus récents ; les autres repliés (« N plus
 anciens »). Les changements identiques du même jour sont regroupés (×N).
 Un détail long (liste de paquets) se déplie d'un clic.</li>
-<li><strong>Sur les courbes</strong> : traits pointillés (survol pour le nom).</li>
+<li><strong>Sur les courbes</strong> : traits pointillés (survol pour le nom), sur la
+page de la machine et sur les tableaux (« web1 — Paquets : … » quand la
+courbe montre plusieurs machines).</li>
+<li><strong>Page d'une alerte</strong> : bloc « Changements avant l'alerte » (24 h avant
+son début) et pointillés sur sa courbe.</li>
 <li>Ouvert d'office s'il y a eu un changement depuis 24 h.</li>
+</ul>
+<p><a id="habitudes"></a></p>
+<h2 id="inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</h2>
+<ul>
+<li><strong>Ce que c'est</strong> : mirador apprend ce qui est habituel à chaque heure de
+la journée pour le CPU, la mémoire, le réseau et le disque de chaque
+machine, d'après les 14 derniers jours (SPEC § 190). Une sauvegarde qui
+charge le disque chaque nuit est normale la nuit, pas l'après-midi.</li>
+<li><strong>Courbes CPU et Mémoire</strong> (une seule machine) : zone grise = habituel
+à cette heure-ci.</li>
+<li><strong>Alertes</strong> (gravité « info ») :
+<ul>
+<li><em>Inhabituel</em> : moyenne des 15 dernières minutes bien au-dessus de
+l'habitude pendant 30 min (au moins +20 points de CPU, +15 points de
+mémoire, +20 Mbit/s de réseau, +20 Mo/s de disque) ;</li>
+<li><em>InhabituelBas</em> : trafic réseau sous le quart de son niveau habituel
+(machine habituellement active seulement).</li>
+</ul>
+</li>
+<li><strong>Démarrage</strong> : rien tant qu'il n'y a pas ~5 jours d'historique.
+Réglables (délai, gravité, désactivation) dans Règles.</li>
 </ul>
 <p><a id="sondes"></a></p>
 <h2 id="sondes">Sondes</h2>
@@ -390,6 +415,93 @@ reste possible en tapant l'adresse.</li>
 </ul>
 </li>
 </ul>
+<p><a id="decouverte"></a></p>
+<h2 id="sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</h2>
+<ul>
+<li><strong>Ce que c'est</strong> : les collecteurs cherchent, une fois par jour, les
+services ouverts du LAN (SSH, web, DNS, Proxmox VE et Backup Server,
+Synology, Home Assistant, imprimantes…) et la page Sondes propose d'en
+faire des sondes en un clic (SPEC § 197).</li>
+<li><strong>Activer</strong> : Réglages › IPAM › « Découverte des services » (coupé par
+défaut ; ne demande pas que l'IPAM soit activé).</li>
+<li><strong>Doucement</strong> :
+<ul>
+<li>seulement vers les appareils déjà dans la table ARP du collecteur
+(cocher aussi le scan ping de l'IPAM en trouve davantage) ;</li>
+<li>une liste fixe de 17 ports TCP, dans le collecteur : le serveur ne
+peut choisir ni les ports ni les adresses ;</li>
+<li>une simple ouverture de connexion, fermée aussitôt, sans rien
+envoyer ; 4 appareils à la fois, 1 024 au plus.</li>
+</ul>
+</li>
+<li><strong>Propositions</strong> : nom de l'IPAM (ou machine du parc) dans le nom de
+la sonde ; un service déjà surveillé n'est pas reproposé ; la sonde est
+faite depuis le collecteur qui l'a trouvé.</li>
+<li>Refusé par un collecteur qui a <code>MIRADOR_SONDES=non</code>.</li>
+</ul>
+<p><a id="pbs"></a></p>
+<h2 id="proxmox-backup-server">Proxmox Backup Server</h2>
+<ul>
+<li><strong>Ce que c'est</strong> : sur la fiche du PBS (onglet Système), chaque
+datastore avec sa place, et chaque groupe de sauvegarde (vm/100,
+ct/105, host/…, espaces de noms compris) avec la date de sa dernière
+sauvegarde complète et son nombre d'instantanés (SPEC § 198).</li>
+<li><strong>Comment</strong> : l'agent installé sur le PBS ; son assistant root lit
+<code>/etc/proxmox-backup/datastore.cfg</code> et les dossiers des datastores
+toutes les 15 min. Pas d'API, pas de token, rien à régler.</li>
+<li><strong>Nom</strong> : commentaire du groupe dans PBS, sinon le nom de la VM si un
+nœud Proxmox VE du parc la connaît.</li>
+<li><strong>Alerte</strong> <em>SauvegardePBSAncienne</em> : pas de sauvegarde complète depuis
+36 h. Au-delà de 8 jours, le groupe est pris pour abandonné (VM
+supprimée) : plus d'alerte. Sauvegarde hebdomadaire : allonger le seuil
+dans Règles.</li>
+<li>Les tâches de PBS (nettoyage, vérification, élagage, synchronisation)
+sont déjà sur la page Tâches planifiées.</li>
+</ul>
+<p><a id="bmc"></a></p>
+<h2 id="collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</h2>
+<p>Page du collecteur › onglet Collecte › <strong>Cartes de gestion</strong> › « + Lire
+une carte de gestion » (SPEC § 199).</p>
+<ul>
+<li><strong>Ce qui est lu</strong> : santé globale (système, processeurs, mémoire),
+sous tension ou non, températures, ventilateurs, blocs
+d'alimentation, consommation en watts. Affiché sur la fiche de
+l'équipement (bloc « Matériel »). <strong>Lecture seule</strong> : jamais de marche,
+d'arrêt, ni de console.</li>
+<li><strong>Compte</strong> : en créer un <strong>en lecture seule</strong> sur la carte :
+<ul>
+<li>iDRAC : rôle « Read Only » ;</li>
+<li>iLO : seulement le droit « Login » ;</li>
+<li>IPMI : privilège « User ».</li>
+</ul>
+</li>
+<li><strong>Protocole</strong> :
+<ul>
+<li><strong>Redfish</strong> (HTTPS) : cartes récentes (iDRAC 8 et 9, iDRAC 7 au
+firmware 2.40 ou plus ; iLO 5, 6, 7, iLO 4 au firmware 2.30 ou plus ;
+Supermicro X10 et plus ; Lenovo XClarity ; OpenBMC). Adresse :
+<code>192.168.1.50</code> ou <code>https://192.168.1.50:8443</code>.</li>
+<li><strong>IPMI 2.0</strong> (UDP 623) : cartes plus anciennes. Adresse IP seulement
+(pas de nom). « IPMI over LAN » doit être activé sur la carte.
+Mot de passe de 20 caractères au plus.</li>
+</ul>
+</li>
+<li><strong>Certificat</strong> (Redfish) : celui de la carte est souvent fait maison.
+Sans empreinte, il n'est pas vérifié ; une fois la carte lue, le bouton
+« Épingler ce certificat » le fixe : un autre sera refusé.</li>
+<li><strong>Mot de passe</strong> : chiffré sur le serveur, jamais réaffiché. Changer
+l'adresse, le protocole ou l'utilisateur demande de le ressaisir.</li>
+<li><strong>Intervalle</strong> : 2 min par défaut (1 à 15 min). 20 cartes au plus.</li>
+<li><strong>Alertes</strong> : <em>BmcSanteDegradee</em> (avertissement 10 min),
+<em>BmcSanteCritique</em> et <em>BmcCapteurEnPanne</em> (critique 5 min),
+<em>BmcInjoignable</em> (carte non lue depuis 15 min).</li>
+<li>Un collecteur avec <code>MIRADOR_SONDES=non</code> ne lit aucune carte.</li>
+</ul>
+<p>Séries : <code>up</code>, <code>mirador_bmc_info</code>, <code>mirador_bmc_allume</code>,
+<code>mirador_bmc_sante{partie}</code>, <code>mirador_bmc_capteur_sante{type,capteur}</code>,
+<code>mirador_bmc_temperature_celsius</code>, <code>mirador_bmc_ventilateur</code>,
+<code>mirador_bmc_puissance_watts</code>, <code>mirador_bmc_certificat_info</code>,
+<code>mirador_releve_erreur{motif}</code> en cas d'échec.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
   </main>
