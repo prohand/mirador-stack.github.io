@@ -123,8 +123,39 @@ mettre son adresse dans <code>MIRADOR_PROXY</code>.</p>
 </ul>
 <h2 id="nginx">nginx</h2>
 <p>Vhost de l'interface : <a href="interface-web.html#2-nginx-vhost-de-la-console">interface-web.md § 2</a>.
-Vhost des agents : <a href="https://github.com/prohand/mirador-stack/blob/main/docs/migration/installation-en-parallele.md#3-bis-vhost-d%C3%A9di%C3%A9-choix-du-1011">migration/installation-en-parallele.md § 3 bis</a>.
-Dans ces exemples, mirador est joint par son adresse fixe (<code>172.30.0.20</code>)
+Vhost des agents (exemple, remplacer <code>INGESTION</code> par le nom choisi) :</p>
+<pre><code class="language-nginx"># Contexte http (ex. /etc/nginx/conf.d/mirador.conf) : limite de débit.
+limit_req_zone $binary_remote_addr zone=mirador_ingestion:1m rate=20r/s;
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name INGESTION;                       # nom choisi pour les agents
+  ssl_certificate     /etc/letsencrypt/live/INGESTION/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/INGESTION/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  server_tokens off;
+
+  # Facultatif : adresses autorisées (le token reste vérifié par mirador).
+  # allow 203.0.113.0/24;
+  # deny  all;
+
+  location /api/agent/ {
+    limit_req zone=mirador_ingestion burst=50 nodelay;
+    proxy_pass         http://172.30.0.20:9440;
+    proxy_http_version 1.1;
+    proxy_set_header   Host $host;
+    proxy_set_header   X-Forwarded-For $remote_addr;
+    proxy_set_header   Connection &quot;&quot;;
+    client_max_body_size 8m;
+    proxy_read_timeout 600s;                    # mises à jour de l'agent
+  }
+  location = /sante { proxy_pass http://172.30.0.20:9440; }
+  location / { return 404; }
+}
+</code></pre>
+<p>Dans ces exemples, mirador est joint par son adresse fixe (<code>172.30.0.20</code>)
 et <code>MIRADOR_PROXY</code> est la passerelle du réseau Docker (nginx sur l'hôte).</p>
 <h2 id="pangolin-tunnel-sans-port-ouvert-chez-vous">Pangolin (tunnel, sans port ouvert chez vous)</h2>
 <p>Guide complet : <a href="https://github.com/prohand/mirador-stack/blob/main/docs/pangolin.md">pangolin.md</a>.</p>
