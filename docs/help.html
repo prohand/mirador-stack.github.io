@@ -406,6 +406,26 @@ again, or as root on the collector:
 <code>echo &quot;net.ipv4.ping_group_range = $G $G&quot; &gt; /etc/sysctl.d/60-mirador-collector-ping.conf</code>,
 then <code>sysctl -p /etc/sysctl.d/60-mirador-collector-ping.conf</code> (if
 <code>sysctl net.ipv4.ping_group_range</code> shows <code>1 0</code>, the range is empty).</li>
+<li><strong>Suggested names</strong>: the type, then the machine: &quot;PING - nas&quot;,
+&quot;SSH - nas&quot;, &quot;HTTPS - nas&quot;. The port is only written when it is not the
+usual one (SSH 22, HTTP 80, HTTPS 443): &quot;SSH 2222 - nas&quot;,
+&quot;HTTPS 8443 - nas&quot;; always for TCP (&quot;TCP 9999 - nas&quot;). A known service
+keeps its name (&quot;Proxmox - pve1&quot;, &quot;SMB 445 - nas&quot;). The full name is
+used in alerts; where the machine is already shown (per-machine view,
+machine page), only &quot;SSH&quot; is displayed.</li>
+<li><strong>Last and next test</strong>: under each probe's state, &quot;Last test 14:32:05&quot;
+and &quot;Next around 14:33:05&quot; (last test + interval); &quot;Next test imminent&quot;
+when that time has passed.</li>
+<li><strong>Many probes</strong> (1,000 at most): above 30, the Probes page groups them
+by machine (a probe without a machine: under the address it targets);
+groups with a problem are open and first, the others folded (&quot;Show the
+N probes&quot;). &quot;Per machine / List&quot; button; the list stops at 250 rows
+(probes with a problem first). Above ~100 probes, &quot;Uptime 24 h&quot; is
+computed from one point every few minutes (the Uptime page stays
+exact).</li>
+<li><strong>More than 50 probes on a collector</strong>: update it first (0.7.16 or
+later). An older collector keeps its current configuration and no
+longer applies any change.</li>
 <li><strong>Edit, rename</strong>: &quot;Edit&quot; link (Probes page, Probes block of the
 machine) or the probe's page. The new name follows in the applications
 and labels; the metrics history starts again under the new name.</li>
