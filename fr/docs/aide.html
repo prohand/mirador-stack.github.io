@@ -375,6 +375,74 @@ mémoire, +20 Mbit/s de réseau, +20 Mo/s de disque) ;</li>
 <li><strong>Démarrage</strong> : rien tant qu'il n'y a pas ~5 jours d'historique.
 Réglables (délai, gravité, désactivation) dans Règles.</li>
 </ul>
+<p><a id="schema-reseau"></a></p>
+<h2 id="schéma-réseau">Schéma réseau</h2>
+<ul>
+<li><strong>Ce que c'est</strong> : page <em>Schéma réseau</em>, dessinée toute seule à partir
+de ce que mirador connaît déjà (SPEC § 214). Désactivable dans
+Réglages › Interface › Modules : décochée, rien n'est calculé ni relevé.</li>
+<li><strong>Logique</strong> : sous-réseaux de l'IPAM et leurs adresses.</li>
+<li><strong>Hébergement</strong> : hôtes, VM, LXC et conteneurs. Sources : Proxmox,
+ESXi, Hyper-V, libvirt/KVM, Incus, LXD, LXC, nspawn, Docker et Podman
+(voir <a href="aide.html#hyperviseurs-linux">hyperviseurs Linux</a>).</li>
+<li><strong>Physique</strong> (câbles, ports) : qui est branché sur quel port de quel
+switch. Sources, toutes marques :
+<ul>
+<li>relevé SNMP des switchs sur la page du collecteur (v1, v2c ou v3) :
+LLDP, CDP (vieux Cisco) et table des MAC sont lus tout seuls, toutes
+les 5 min ;</li>
+<li>contrôleur UniFi (bornes, switchs, clients filaires et Wi-Fi).</li>
+<li>Trait plein : câble vu ; pointillés : déduit (switch non géré quand
+plusieurs appareils sont derrière un même port, VM sans agent).</li>
+</ul>
+</li>
+<li><strong>Alerte</strong> <em>LienPlusLent</em> (avertissement) : port branché dont la
+vitesse est plus basse que d'habitude (plus haute des 7 derniers
+jours) depuis 15 min, souvent un câble abîmé ou une prise mal
+enfoncée. Le lien passe en orange sur le schéma.</li>
+<li><strong>Débits (direct)</strong> : le schéma physique avec le débit de chaque lien,
+mis à jour toutes les 30 s pendant 15 min (lien « Arrêter » pour
+couper avant).
+<ul>
+<li>Couleur selon l'occupation du lien : vert moins de 50 %, orange 50
+à 80 %, rouge plus de 80 % ; gris : débit inconnu.</li>
+<li>↓ vers l'appareil, ↑ vers son parent (bit/s).</li>
+<li>Débits lus sur les ports des switchs (SNMP, UniFi), sinon sur la
+carte principale de la machine (agent). Le WAN s'affiche si le
+routeur a l'agent.</li>
+<li>Clic sur un appareil : son débit et la courbe de la dernière heure.</li>
+</ul>
+</li>
+</ul>
+<p><a id="schema-export"></a></p>
+<h2 id="schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</h2>
+<ul>
+<li><strong>Zoom</strong> : boutons − et + au-dessus du dessin, ou Ctrl + molette ;
+« Ajuster » revient à la largeur de la carte (en plein écran : tout le
+dessin visible). Dessin agrandi : le glisser à la souris pour le
+déplacer.</li>
+<li><strong>Plein écran</strong> : bouton « Plein écran », Échap pour sortir. Un clic
+sur un élément ouvre son détail par-dessus, à droite (× pour fermer).</li>
+<li><strong>Exporter</strong> (menu au-dessus du dessin) : la vue et le site affichés.
+<ul>
+<li><strong>Image SVG</strong> : le dessin comme à l'écran (mêmes groupes repliés ou
+dépliés), net à toute taille. Fichier autonome, sans lien.</li>
+<li><strong>Image PNG</strong> : la même image, faite par le navigateur (demande
+JavaScript).</li>
+<li><strong>draw.io</strong> : à ouvrir dans diagrams.net (draw.io), boîtes et liens
+modifiables. Le schéma <strong>complet</strong> : rien n'est replié (« + N
+autres » dépliés), placé tout seul.</li>
+<li><strong>GraphML</strong> : le schéma complet pour yEd (boîtes placées) ou Gephi.</li>
+<li><strong>CSV</strong> : une ligne par élément, puis une par lien, pour un tableur
+(séparateur « ; »).</li>
+<li><strong>JSON</strong> : tout le détail, pour un script : <code>elements</code> (id, genre,
+nom, état, site, parent, ip, mac, machine, infos) et <code>liens</code>
+(source, cible, genre, ports, vitesse, débits dans l'onglet Débits).</li>
+</ul>
+</li>
+<li>Chaque export est noté dans l'<strong>Audit</strong> (« Schéma réseau exporté »).</li>
+<li>Mêmes droits que la page : tout compte qui la voit peut exporter.</li>
+</ul>
 <p><a id="sondes"></a></p>
 <h2 id="sondes">Sondes</h2>
 <ul>
@@ -541,6 +609,140 @@ l'adresse, le protocole ou l'utilisateur demande de le ressaisir.</li>
 <code>mirador_bmc_temperature_celsius</code>, <code>mirador_bmc_ventilateur</code>,
 <code>mirador_bmc_puissance_watts</code>, <code>mirador_bmc_certificat_info</code>,
 <code>mirador_releve_erreur{motif}</code> en cas d'échec.</p>
+<p><a id="vsphere"></a></p>
+<h2 id="collecteur--hôtes-vmware-esxi-vcenter">Collecteur : hôtes VMware (ESXi, vCenter)</h2>
+<p>Page du collecteur › onglet Collecte › <strong>Hôtes VMware</strong> › « + Lire un
+hôte VMware » (SPEC § 214.8). L'hôte doit d'abord être un équipement
+rattaché au collecteur (bloc « Équipements relevés »).</p>
+<ul>
+<li>
+<p><strong>Ce qui est lu</strong>, par l'API vSphere (SOAP, la seule d'un ESXi seul) :</p>
+<ul>
+<li>chaque VM : allumée ou non, processeurs, mémoire, processeur
+utilisé, système, état des VMware Tools, <strong>instantanés</strong> (nombre et
+date du plus ancien) ;</li>
+<li>l'hôte : processeur et mémoire utilisés ;</li>
+<li>les banques de données : taille, place libre, montée ou non.</li>
+</ul>
+<p>Les VM apparaissent dans <strong>Schéma réseau › Hébergement</strong>. Les modèles
+(templates) sont écartés. <strong>Lecture seule</strong> : jamais d'action sur les VM.</p>
+</li>
+<li>
+<p><strong>Compte</strong> : sur l'ESXi (Hôte › Actions › Autorisations), créer un
+utilisateur local et lui donner le rôle <strong>« Lecture seule »</strong>
+(Read-only) à la racine. Sur un vCenter : même rôle, au niveau du
+vCenter, avec « Propager aux enfants ».</p>
+</li>
+<li>
+<p><strong>Adresse</strong> : <code>192.168.1.30</code> ou <code>https://192.168.1.30:443</code>.</p>
+</li>
+<li>
+<p><strong>Certificat</strong> : celui d'un ESXi est souvent fait maison. Sans
+empreinte, il n'est pas vérifié ; une fois l'hôte lu, le bouton
+« Épingler ce certificat » le fixe : un autre sera refusé.</p>
+</li>
+<li>
+<p><strong>Mot de passe</strong> : chiffré sur le serveur, jamais réaffiché. Changer
+l'adresse ou l'utilisateur demande de le ressaisir.</p>
+</li>
+<li>
+<p><strong>Session</strong> : ouverte une fois, gardée entre deux lectures (pas une
+connexion toutes les 2 min dans les journaux de l'hôte), fermée à l'arrêt.</p>
+</li>
+<li>
+<p><strong>Intervalle</strong> : 2 min par défaut (1 à 15 min). 20 hôtes au plus.</p>
+</li>
+<li>
+<p><strong>Alerte</strong> : <em>InstantaneAncien</em> (avertissement) : un instantané (ESXi)
+ou point de contrôle (Hyper-V) de plus de 7 jours. Un instantané qui
+dure grossit sans fin et ralentit la VM.</p>
+</li>
+<li>
+<p>Un collecteur avec <code>MIRADOR_SONDES=non</code> ne lit aucun hôte.</p>
+</li>
+</ul>
+<p>Séries (job <code>vsphere</code>) : <code>up</code>, <code>mirador_vsphere_info</code>,
+<code>mirador_vsphere_hote_cpu_ratio</code>, <code>mirador_vsphere_hote_memoire_octets</code>,
+<code>mirador_vsphere_banque_octets</code>, <code>mirador_vsphere_banque_libre_octets</code>,
+<code>mirador_vsphere_banque_accessible</code>, <code>mirador_vsphere_certificat_info</code>,
+<code>mirador_invite_*</code> (format commun des invités),
+<code>mirador_releve_erreur{motif}</code> en cas d'échec.</p>
+<p><a id="hyperv"></a></p>
+<h2 id="agent-windows--machines-virtuelles-hyper-v">Agent Windows : machines virtuelles Hyper-V</h2>
+<p>Sur un hôte Windows avec le rôle Hyper-V, l'agent lit les VM dans WMI
+(SPEC § 214.8) : état, processeurs, mémoire de démarrage, processeur
+utilisé, système invité, services d'intégration (pulsation), <strong>points
+de contrôle</strong> (nombre et date du plus ancien). Les VM apparaissent dans
+<strong>Schéma réseau › Hébergement</strong>. Seulement des lectures : l'agent
+n'appelle jamais une action WMI (ni démarrage, ni arrêt, ni point de
+contrôle).</p>
+<p><strong>Droits</strong> : Windows ne laisse lire les VM qu'aux administrateurs et au
+groupe local <strong>« Administrateurs Hyper-V »</strong>. L'agent tourne sans droits
+(compte <code>NT SERVICE\mirador-agent</code>) : par défaut, il voit Hyper-V mais ne
+lit rien, et le volet de l'hôte dit « VM non lues : droits à donner au
+compte de l'agent ». Pour lire les VM, sur l'hôte, en PowerShell
+administrateur :</p>
+<pre><code class="language-powershell"># Groupe « Administrateurs Hyper-V » (S-1-5-32-578, même nom dans toutes les langues)
+Add-LocalGroupMember -SID S-1-5-32-578 -Member &quot;NT SERVICE\mirador-agent&quot;
+Restart-Service mirador-agent
+</code></pre>
+<p>Pour revenir en arrière :</p>
+<pre><code class="language-powershell">Remove-LocalGroupMember -SID S-1-5-32-578 -Member &quot;NT SERVICE\mirador-agent&quot;
+Restart-Service mirador-agent
+</code></pre>
+<ul>
+<li><strong>Ce que ce groupe permet</strong> : il n'existe pas de droit « lecture
+seule » pour Hyper-V. Ce groupe peut aussi démarrer, arrêter, modifier
+ou supprimer les VM. L'agent ne s'en sert pas, mais un agent compromis
+le pourrait : à ne faire que si les VM de cet hôte doivent apparaître.</li>
+<li><strong>Rythme</strong> : au rythme lent de l'agent (1 min), 7 requêtes WMI.</li>
+<li><strong>Alerte</strong> : <em>InstantaneAncien</em> : un point de contrôle de plus de
+7 jours (y compris un point de contrôle de « récupération » laissé
+par un logiciel de sauvegarde).</li>
+<li><strong>Pas encore</strong> : la mémoire utilisée par chaque VM (seulement la
+mémoire de démarrage).</li>
+</ul>
+<p>Séries : <code>mirador_hyperv_vms</code>, <code>mirador_hyperv_releve_erreur{motif}</code>
+(<code>droits</code> ou <code>wmi</code>), <code>mirador_invite_*</code> (plateforme <code>hyperv</code>).</p>
+<p><a id="hyperviseurs-linux"></a></p>
+<h2 id="agent-linux--libvirtkvm-incus-lxd-nspawn-podman">Agent Linux : libvirt/KVM, Incus, LXD, nspawn, Podman</h2>
+<p>L'agent Linux trouve seul les VM et conteneurs de ces hyperviseurs
+(SPEC § 214.10). Ils apparaissent dans <strong>Schéma réseau › Hébergement</strong>,
+comme ceux de Proxmox. Rien à régler, aucun droit à donner.</p>
+<ul>
+<li><strong>En marche</strong> : lus par l'agent dans les cgroups du noyau, chaque
+minute : processeur et mémoire utilisés, limites.</li>
+<li><strong>Liste complète</strong> (VM arrêtées, vCPU, mémoire prévue, système,
+instantanés) : lue par l'assistant root, toutes les 15 min, en lecture
+seule :
+<ul>
+<li>libvirt/KVM : fichiers XML des VM (<code>/etc/libvirt/qemu</code>) et des
+instantanés. Aucune connexion à libvirtd ;</li>
+<li>Incus / LXD : API locale, par son socket Unix, en GET seulement
+(tous les projets) ;</li>
+<li>nspawn : machines rangées dans <code>/var/lib/machines</code>.</li>
+</ul>
+</li>
+<li><strong>Sans assistant root</strong> : seuls les invités en marche, sans instantanés.</li>
+<li><strong>LXC seul</strong> (sans Incus ni LXD) : conteneurs en marche, nommés « LXC ».</li>
+<li><strong>Podman</strong> : même relais en lecture seule que Docker (API compatible),
+reconnu tout seul (« Podman » au lieu de « Docker » dans le schéma).
+Le script d'installation monte le socket de Docker : avec Podman, le
+paquet <code>podman-docker</code> fournit ce socket, ou donner l'adresse d'un
+relais avec <code>--docker-proxy</code> (pas encore essayé sur un vrai Podman).</li>
+<li><strong>Alerte</strong> <em>InstantaneAncien</em> : instantané libvirt ou Incus de plus de
+7 jours.</li>
+<li><strong>Pas encore</strong> : bhyve et jails (FreeBSD), VM de libvirt en mode
+session (non root), LXC de libvirt.</li>
+</ul>
+<p>Vérifier sur l'hôte (sorties à coller dans une nouvelle session si
+quelque chose manque) :</p>
+<pre><code class="language-sh">ls /sys/fs/cgroup/machine.slice /sys/fs/cgroup | grep -E 'machine-|nspawn|lxc.payload'
+sudo ls /etc/libvirt/qemu /var/lib/libvirt/qemu/snapshot
+sudo head -c 2000 /run/mirador-agent/root.json
+</code></pre>
+<p>Séries : <code>mirador_invite_*</code> (plateformes <code>libvirt</code>, <code>incus</code>, <code>lxd</code>,
+<code>lxc</code>, <code>nspawn</code>), <code>mirador_conteneurs_moteur_info{moteur,version}</code>.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
   </main>
