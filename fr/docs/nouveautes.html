@@ -43,7 +43,21 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.10">Versions 0.10</h2>
+<h3 id="v0.10.0">0.10.0 <small class="doux">· 14 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.10.0">Fichiers et notes</a></small></h3>
+<ul>
+<li>Trafic web rangé en trois pages (Trafic, Sources, Réglages) ; nouvel onglet Requêtes HTTP : chaque requête en direct, avec filtres (machine, site, méthode, chemin, code, client, pays, lenteur) appliqués sans recharger la page et repliables sur téléphone ; p95 par site ; « Créer une alerte » depuis un filtre ; commandes nft / iptables prêtes à copier et ajout d&#x27;une adresse à la liste de blocage (7 jours) ; erreurs 5xx gardées 24 h (option, décochée par défaut) ; descriptions d&#x27;alertes plus claires. Mettre à jour le serveur, puis les agents <a class="doux" href="https://github.com/prohand/mirador-stack/pull/176">#176</a></li>
+</ul>
+<h2 id="v0.9">Versions 0.9</h2>
+<h3 id="v0.9.0">0.9.0 <small class="doux">· 14 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.9.0">Fichiers et notes</a></small></h3>
+<ul>
+<li>Nouveau module Trafic web (à activer, décoché par défaut) : l&#x27;agent lit les journaux d&#x27;accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager, sur l&#x27;hôte ou dans la sortie des conteneurs ; compteurs par minute et par site, direct et défilé, classements horaires gardés 30 jours (chemins, clients, pays, logiciels, codes), 5 alertes, formats personnalisés, repli sur les pages de métriques ; script --trafic-web. Conteneurs en boucle d&#x27;une même panne : une seule alerte, sur la cause. Schéma réseau : plus de switch non géré inventé <a class="doux" href="https://github.com/prohand/mirador-stack/pull/175">#175</a></li>
+</ul>
 <h2 id="v0.8">Versions 0.8</h2>
+<h3 id="v0.8.1">0.8.1 <small class="doux">· 13 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.8.1">Fichiers et notes</a></small></h3>
+<ul>
+<li>Silences et maintenances modifiables ; sélecteur de machines pour grand parc, bouton Modifier partout, inhibitions sans PromQL ; schéma réseau corrigé : VPS dans leur site, VM sous leur hôte, un seul débit par port, accès Internet direct, ponts internes ignorés, OPNsense (Telegraf) en routeur, LAG et table des MAC UniFi <a class="doux" href="https://github.com/prohand/mirador-stack/pull/174">#174</a></li>
+</ul>
 <h3 id="v0.8.0">0.8.0 <small class="doux">· 13 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.8.0">Fichiers et notes</a></small></h3>
 <ul>
 <li>Nouvelle page Schéma réseau, dessinée toute seule : vue Logique (sous-réseaux de l&#x27;IPAM), Hébergement (Proxmox, ESXi, Hyper-V, libvirt/KVM, Incus, LXD, LXC, nspawn, Docker, Podman), Physique (qui est branché sur quel port de quel switch : LLDP, CDP, table des MAC, UniFi) et Débits en direct. Nouvelle alerte LienPlusLent (port plus lent que d&#x27;habitude). Zoom, plein écran, exports SVG, PNG, draw.io, GraphML, CSV et JSON. Linux : l&#x27;assistant root lit aussi libvirt, Incus/LXD et nspawn <a class="doux" href="https://github.com/prohand/mirador-stack/pull/172">#172</a></li>
