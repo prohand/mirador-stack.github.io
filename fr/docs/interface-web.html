@@ -238,7 +238,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Alertes</td>
-<td>en cours, historique, détail, accusé de réception, silence en un clic ; silences, maintenances, inhibitions, dépendances ; envois ; coupures de site (bilan du rattrapage des données, SPEC § 39). Quand toutes les machines d'un site se taisent en même temps : un seul message « Site X injoignable » et un bandeau</td>
+<td>en cours, historique, détail, accusé de réception, silence en un clic (ou « Autre durée… », « Maintenance récurrente… » préremplis) ; silences, maintenances, inhibitions, dépendances, modifiables après ajout, cible choisie dans des listes (alerte, machines, une étiquette) avec aperçu des alertes touchées, durée ou date de fin (SPEC § 215) ; envois ; coupures de site (bilan du rattrapage des données, SPEC § 39). Quand toutes les machines d'un site se taisent en même temps : un seul message « Site X injoignable » et un bandeau</td>
 </tr>
 <tr>
 <td>Règles</td>
@@ -266,6 +266,17 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Choisir des machines</strong> (SPEC § 216) : partout le même sélecteur
+(silences, maintenances, dépendances, Sites et groupes, Machines exclues,
+Adresses SSH connues, Nouvelle règle). Taper une partie du nom, filtrer
+par site ou groupe, cocher ; « Tout cocher » prend les résultats affichés
+(50 au plus) ; « + tout le site X » / « + tout le groupe Y » prend le site
+ou le groupe entier. Les machines choisies sont des cases cochées :
+décocher pour retirer. Sans script, coller les noms dans le champ prévu.
+<strong>Modifier</strong> existe aussi pour les destinataires par site ou groupe, les
+adresses SSH connues et les recherches de logs enregistrées (✎).
+Inhibitions : « quand cette alerte est en cours, taire … sur la même
+machine », sans PromQL, avec un aperçu.</p>
 <p>Thème : <strong>Jour / Nuit / Auto</strong> en bas du menu (Auto suit l'ordinateur ou le
 téléphone). Le choix est retenu dans le compte de chaque utilisateur ; le
 thème de Réglages › Interface sert aux comptes qui n'ont rien choisi.</p>

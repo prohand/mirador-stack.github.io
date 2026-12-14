@@ -376,7 +376,9 @@ range for 30 min (at least +20 points of CPU, +15 points of memory,
 <li><strong>What it is</strong>: the <em>Network map</em> page, drawn automatically from what
 mirador already knows (SPEC § 214). Can be turned off in
 Settings › Interface › Modules: unchecked, nothing is computed or read.</li>
-<li><strong>Logical</strong>: IPAM subnets and their addresses.</li>
+<li><strong>Logical</strong>: IPAM subnets and their addresses. A subnet without a
+name shows its prefix (give it a name in the IPAM). Machines' internal
+bridges (Docker, LXD, Incus, libvirt…) are ignored.</li>
 <li><strong>Hosting</strong>: hosts, VMs, LXC and containers. Sources: Proxmox, ESXi,
 Hyper-V, libvirt/KVM, Incus, LXD, LXC, nspawn, Docker and Podman (see
 <a href="help.html#hyperviseurs-linux">Linux hypervisors</a>).</li>
@@ -389,6 +391,18 @@ every 5 min;</li>
 <li>UniFi controller (access points, switches, wired and Wi-Fi clients).</li>
 <li>Solid line: cable seen; dashed: deduced (unmanaged switch when
 several devices are behind one port, VM without an agent).</li>
+<li>Known VMs and containers (Hosting tab): placed under their host, not
+on the switch port; the port's throughput is the host's.</li>
+<li><strong>Direct Internet access</strong>: machines with no known switch whose
+default route leaves through a public address (VPS); <em>Unknown
+connection</em>: the other machines whose cable is not known.</li>
+<li><strong>Firewall without an agent</strong> (OPNsense or pfSense through Telegraf):
+recognised as a router, at the top with Internet above. To link it to
+its switch, give its name (e.g. <code>fw</code>) to its LAN-side address in the
+IPAM, or as an alias in UniFi. UniFi: the ports' MAC table is enough
+(the controller does not list another vendor's gateway).</li>
+<li><strong>LAG</strong> (aggregated UniFi ports): a single &quot;Port 12+13&quot; link, speeds
+and throughputs added up.</li>
 </ul>
 </li>
 <li><strong>Alert</strong> <em>LienPlusLent</em> (warning): connected port whose speed has
@@ -402,7 +416,8 @@ link, updated every 30 s for 15 min (&quot;Stop&quot; link to end it sooner).
 <li>↓ to the device, ↑ to its parent (bit/s).</li>
 <li>Throughput read on switch ports (SNMP, UniFi), otherwise on the
 machine's main network card (agent). The WAN is shown if the router
-has the agent.</li>
+has the agent. VMs: throughput of their own card (agent), otherwise
+none; VPS: throughput of their card.</li>
 <li>Click a device: its throughput and the last hour's curve.</li>
 </ul>
 </li>
@@ -732,6 +747,169 @@ sudo head -c 2000 /run/mirador-agent/root.json
 </code></pre>
 <p>Series: <code>mirador_invite_*</code> (platforms <code>libvirt</code>, <code>incus</code>, <code>lxd</code>, <code>lxc</code>,
 <code>nspawn</code>), <code>mirador_conteneurs_moteur_info{moteur,version}</code>.</p>
+<p><a id="trafic-web"></a></p>
+<h2 id="web-traffic-access-logs">Web traffic: access logs</h2>
+<p>Opt-in module (<strong>Settings › Interface › Modules</strong>, SPEC § 219). When
+enabled, the agent reads the access logs of the machine's web servers
+(nginx, Apache, Traefik, Caddy, HAProxy, Nginx Proxy Manager), on the host
+or in container output. Every minute and per site it counts requests by
+status family, response times and volumes. Raw lines never leave the
+machine.</p>
+<p><strong>Permissions</strong>: for files on the host, re-run the agent install script
+with <code>--trafic-web</code> (read access to the web servers' folders only).
+Containers: nothing to do if the access log goes to standard output.</p>
+<h3 id="where-to-find-what">Where to find what</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web traffic › Traffic</strong></td>
+<td>figures, charts, sites, rankings, live view; an orange line when a source needs fixing</td>
+</tr>
+<tr>
+<td><strong>Web traffic › HTTP requests</strong></td>
+<td>every request, one by one, live, with filters; pause, CSV export</td>
+</tr>
+<tr>
+<td><strong>Web traffic › Sources</strong></td>
+<td>every log found (one table, those to fix on top), “To fix” cards, machines (exclude), metrics pages</td>
+</tr>
+<tr>
+<td><strong>Settings › Web traffic</strong></td>
+<td>client paths and addresses, what is kept, data erasing</td>
+</tr>
+<tr>
+<td><strong>Machine › Web traffic tab</strong></td>
+<td>the machine's last hour: figures, sites, sources (when it has some)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="seeing-every-request-live">Seeing every request live</h3>
+<p><strong>HTTP requests</strong> tab: requests come in one by one, newest at the top
+(the last 1,000 stay on screen).</p>
+<ul>
+<li><strong>Filters</strong>: machine, site, codes (2xx… or “Errors” = 4xx and 5xx),
+method, path (contains), client (exact address, or its start ending
+with “.”: <code>203.0.113.</code>), software (browsers, bots, tools), slower
+than (ms).</li>
+<li><strong>Click a value</strong> in the table (machine, site, path, code, client…)
+to add it to the filters; the ✕ of a chip removes it.</li>
+<li>The filter goes to the agents: they send <strong>every</strong> request that
+matches (at most 200 per second and per machine). Without a filter,
+on a very busy site, a sample is shown (orange message).</li>
+<li><strong>Pause</strong> freezes the screen (requests received show up on resume),
+<strong>Clear screen</strong>, <strong>Export (CSV)</strong> the lines on screen.</li>
+<li>Stops by itself after 15 min or 30 s after leaving the page. Nothing
+is kept. Paths without parameters, identifiers replaced with “…”,
+addresses according to the setting (Settings › Web traffic).</li>
+<li>Changing a filter does not reload the page: lines on screen that match
+stay. On a phone, the bar is folded: <strong>Filters (n)</strong> button.</li>
+<li><strong>Country</strong> (when GeoIP is on): two-letter code (<code>FR</code>), or click a
+flag.</li>
+<li><strong>Block</strong> (client filter = one full address): nftables and iptables
+commands to copy and run yourself (mirador touches no firewall), or
+<strong>Add to the blocklist (7 days)</strong> when the list is published (Blocked
+flows › My network, where it can be removed).</li>
+<li><strong>Create an alert</strong>: opens a prefilled rule (machine, site, codes,
+slowness); set the threshold, test, then save.</li>
+<li><strong>5xx errors (24 h)</strong>: when “Keep 5xx errors for 24 h” is checked
+(Settings › Web traffic, off by default), 5xx responses are kept one
+by one for 24 h (5,000 per machine at most) and can be filtered the
+same way. Unchecking erases them at once.</li>
+<li>From a web alert (errors, slowness, scan), a button opens this page
+already filtered.</li>
+</ul>
+<h3 id="completing-a-log">Completing a log</h3>
+<p>On the <strong>Sources</strong> page, each source to fix or complete has its “To fix”
+card (“Fix ↓” link in the table): what is missing and the lines to copy.
+Recommended settings, recognised out of the box:</p>
+<ul>
+<li><strong>nginx</strong> (inside <code>http { }</code>):<pre><code class="language-nginx">log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+access_log /var/log/nginx/access.log mirador;
+</code></pre>
+</li>
+<li><strong>Apache</strong>:<pre><code class="language-apache">LogFormat &quot;%h %l %u %t \&quot;%r\&quot; %&gt;s %O \&quot;%{Referer}i\&quot; \&quot;%{User-Agent}i\&quot; %D %v&quot; mirador
+CustomLog ${APACHE_LOG_DIR}/access.log mirador
+</code></pre>
+</li>
+<li><strong>Traefik</strong> (static configuration):<pre><code class="language-yaml">accessLog:
+  format: json
+  fields:
+    headers:
+      names:
+        User-Agent: keep
+</code></pre>
+</li>
+<li><strong>Caddy</strong> (in the site block): <code>log { output stdout format json }</code>.</li>
+<li><strong>HAProxy</strong> (in the <code>frontend</code>): <code>option httplog</code> and
+<code>http-request capture req.hdr(Host) len 64</code> (site name).</li>
+</ul>
+<h3 id="custom-format">Custom format</h3>
+<p>An nginx or Apache log with a home-made format: paste its <code>log_format</code>
+line (the quoted part) or <code>LogFormat</code> into “Or enter its format”, in the
+source's “To fix” card (Sources page, administrators). The format is checked straight away, then sent
+to the agent, which tries it before the built-in formats.</p>
+<ul>
+<li>Required: the status code (<code>$status</code>, <code>%&gt;s</code>).</li>
+<li>Used when present: address, site name (<code>$host</code>, <code>%v</code>), request,
+duration (<code>$request_time</code>, <code>%D</code>, <code>%T</code>), volumes, user agent.</li>
+<li>Rejected: two fields stuck together with no separator, more than 40
+fields, more than 1,000 characters. The format only splits the line: no
+regular expression, no command.</li>
+</ul>
+<h3 id="metrics-pages-fallback">Metrics pages (fallback)</h3>
+<p>When no log of a server is readable, the agent can read its metrics
+page (<strong>Metrics pages</strong> card of the Sources page: pick the machine, the
+server, the address):</p>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>To enable</th>
+<th>Typical address</th>
+<th>What is counted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traefik</td>
+<td><code>--metrics.prometheus=true</code>, <code>--metrics.prometheus.addRoutersLabels=true</code></td>
+<td><code>http://127.0.0.1:8080/metrics</code></td>
+<td>per router: codes, durations, volumes</td>
+</tr>
+<tr>
+<td>Caddy</td>
+<td>admin endpoint (port 2019), <code>metrics { per_host }</code></td>
+<td><code>http://127.0.0.1:2019/metrics</code></td>
+<td>per host (or per server): codes, durations, volumes</td>
+</tr>
+<tr>
+<td>nginx</td>
+<td><code>stub_status</code> in a <code>location</code></td>
+<td><code>http://127.0.0.1/nginx_status</code></td>
+<td>total requests only</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Literal IP address of the machine (<code>127.0.0.1</code>) or of the LAN, over
+<code>http</code>, no host name, no redirects: rejected otherwise.</li>
+<li>Read every 30 s, <strong>only</strong> when no log of the same server is read; the
+state is shown next to it (&quot;read&quot;, &quot;not read: the log is read&quot;,
+&quot;unreachable&quot;…).</li>
+<li>Series tagged <code>origine=&quot;metriques&quot;</code>. No hourly rankings and no live
+requests from a metrics page (no paths, no addresses).</li>
+</ul>
+<p>Check from the machine (paste the output into a new session):</p>
+<pre><code class="language-sh">curl -s http://127.0.0.1:8080/metrics | grep -c '^traefik_router_requests_total'
+curl -s http://127.0.0.1:2019/metrics | grep -c '^caddy_http_request_duration_seconds_count'
+curl -s http://127.0.0.1/nginx_status
+</code></pre>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
   </main>
