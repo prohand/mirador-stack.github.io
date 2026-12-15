@@ -44,6 +44,10 @@
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
 <h2 id="v0.10">0.10 releases</h2>
+<h3 id="v0.10.1">0.10.1 <small class="doux">· December 15, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.10.1">Files and notes</a></small></h3>
+<ul>
+<li>Left menu and bottom bar: counters (alerts, machines to approve, containers, probes…) refreshed on their own every 30 s, without reloading the page; short fade between pages; slow alert rules (long window and long wait) evaluated less often, so less CPU on the server; Rules page: new “Most expensive rules” block; Silent website alert: no more false alerts for a low-traffic site that gets its visits in bursts. Update the server only <a class="doux" href="https://github.com/prohand/mirador-stack/pull/177">#177</a></li>
+</ul>
 <h3 id="v0.10.0">0.10.0 <small class="doux">· December 14, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.10.0">Files and notes</a></small></h3>
 <ul>
 <li>Web traffic split into three pages (Traffic, Sources, Settings); new HTTP requests tab: every request live, with filters (machine, site, method, path, code, client, country, slowness) applied without reloading the page and folded on phones; p95 per site; “Create an alert” from a filter; ready-to-copy nft / iptables commands and adding an address to the blocklist (7 days); 5xx errors kept 24 h (option, off by default); clearer alert descriptions. Update the server, then the agents <a class="doux" href="https://github.com/prohand/mirador-stack/pull/176">#176</a></li>

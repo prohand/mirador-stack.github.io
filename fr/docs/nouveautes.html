@@ -44,6 +44,10 @@
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
 <h2 id="v0.10">Versions 0.10</h2>
+<h3 id="v0.10.1">0.10.1 <small class="doux">· 15 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.10.1">Fichiers et notes</a></small></h3>
+<ul>
+<li>Menu de gauche et barre du bas : compteurs (alertes, machines à valider, conteneurs, sondes…) mis à jour seuls toutes les 30 s, sans recharger la page ; passage d&#x27;une page à l&#x27;autre en fondu court ; règles d&#x27;alerte lentes (grande fenêtre et longue attente) évaluées moins souvent, d&#x27;où moins de CPU sur le serveur ; page Règles : nouveau bloc « Règles les plus coûteuses » ; alerte Site web silencieux : plus de fausse alerte pour un site peu visité qui reçoit ses visites par rafales. Mettre à jour le serveur seulement <a class="doux" href="https://github.com/prohand/mirador-stack/pull/177">#177</a></li>
+</ul>
 <h3 id="v0.10.0">0.10.0 <small class="doux">· 14 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.10.0">Fichiers et notes</a></small></h3>
 <ul>
 <li>Trafic web rangé en trois pages (Trafic, Sources, Réglages) ; nouvel onglet Requêtes HTTP : chaque requête en direct, avec filtres (machine, site, méthode, chemin, code, client, pays, lenteur) appliqués sans recharger la page et repliables sur téléphone ; p95 par site ; « Créer une alerte » depuis un filtre ; commandes nft / iptables prêtes à copier et ajout d&#x27;une adresse à la liste de blocage (7 jours) ; erreurs 5xx gardées 24 h (option, décochée par défaut) ; descriptions d&#x27;alertes plus claires. Mettre à jour le serveur, puis les agents <a class="doux" href="https://github.com/prohand/mirador-stack/pull/176">#176</a></li>
