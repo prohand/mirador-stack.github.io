@@ -66,7 +66,8 @@ python3 -m http.server 8000   # puis http://localhost:8000
 Mêmes pages, en 1440 × 900, langue de l'interface en anglais puis en français :
 vue d'ensemble, page d'une machine, logs, alertes, tableau « Serveurs Linux »,
 Machines › Ajouter (jeton de déploiement, bloc MSI ouvert), Trafic web
-(onglet Trafic en direct, graphique plein après 60 s ; onglet Requêtes HTTP).
+(onglet Trafic en direct, graphique plein après 60 s ; onglet Requêtes HTTP),
+Sauvegardes (`backups.webp`, barre du haut retirée).
 Masquer tout jeton et le bandeau « Mode administration » avant la capture.
 
 Licence : GPL-3.0-or-later, comme mirador-stack.
