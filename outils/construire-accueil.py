@@ -54,6 +54,9 @@ T = {
         "canaux": ["E-mail", "Telegram", "ntfy", "Gotify", "Discord", "Slack", "Microsoft Teams", "Matrix", "Pushover", "Webhooks", "Olvid", "Web push"],
         "c_web": ("Web traffic", "What your web servers really receive", "nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs read by the agent: requests, errors, response times (p95) and volume per site, live and over 30 days. Optional module.", "Live web traffic: requests per second by response code, p95 and sent rate"),
         "c_requetes": ("HTTP requests", "Every request, live", "Filter by machine, site, code, method, path, client, country or slowness. Create an alert from a filter, or block an address with ready-to-copy nft or iptables commands.", "Live list of HTTP requests with filters"),
+        "c_sauvegardes": ("Backups", "Every backup, whatever the tool", "Proxmox VE and Backup Server, systemd timers and containers, Windows Server Backup and Veeam Agent read by the agent; any other tool through a ping URL compatible with Healthchecks.io. Failed, late or unusual runs, machines with no backup at all, datastore space. Optional module.", "Backups page: tracked backups, failures, late and unusual runs, machines without backup"),
+        "c_outils": ("Compatible", "Already speaks your tools", "Recognised by name, or through a ping URL (/start, /fail, size and file count)."),
+        "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam Agent", "Hyper Backup", "Healthchecks.io"],
         "c_tableaux": ("Dashboards", "Dashboards you edit in the browser", "Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.", "Linux servers dashboard"),
         "a_sur": "Agents", "a_h2": "One command per machine, or one token for a thousand",
         "a_p": "Each machine enrols with a token and waits for your approval. For large fleets, a deployment token covers up to 10,000 machines through Ansible, a GPO or Intune. Devices without an agent are read by a LAN collector: SNMP, UniFi, syslog, NetFlow, Prometheus exporters and server management cards (iDRAC, iLO, IPMI); it also suggests probes for the services it finds. Everything then appears on a network map drawn on its own: subnets, hypervisors and their guests, switch ports.",
@@ -124,6 +127,9 @@ T = {
         "canaux": ["E-mail", "Telegram", "ntfy", "Gotify", "Discord", "Slack", "Microsoft Teams", "Matrix", "Pushover", "Webhooks", "Olvid", "Notifications web"],
         "c_web": ("Trafic web", "Ce que vos serveurs web reçoivent vraiment", "Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 30 jours. Module à activer.", "Trafic web en direct : requêtes par seconde par code de réponse, p95 et débit envoyé"),
         "c_requetes": ("Requêtes HTTP", "Chaque requête, en direct", "Filtres par machine, site, code, méthode, chemin, client, pays ou lenteur. Une alerte créée depuis un filtre, ou une adresse bloquée avec les commandes nft ou iptables prêtes à copier.", "Liste des requêtes HTTP en direct avec filtres"),
+        "c_sauvegardes": ("Sauvegardes", "Toutes les sauvegardes, quel que soit l'outil", "Proxmox VE et Backup Server, timers systemd et conteneurs, Windows Server Backup et Veeam Agent lus par l'agent ; tout autre outil par une adresse de signal compatible Healthchecks.io. Échecs, retards, durées ou tailles inhabituelles, machines sans aucune sauvegarde, place des datastores. Module désactivable.", "Page Sauvegardes : sauvegardes suivies, échecs, retards, inhabituelles, machines sans sauvegarde"),
+        "c_outils": ("Compatible", "Parle déjà à vos outils", "Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers)."),
+        "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam Agent", "Hyper Backup", "Healthchecks.io"],
         "c_tableaux": ("Tableaux de bord", "Des tableaux modifiables dans le navigateur", "Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.", "Tableau de bord des serveurs Linux"),
         "a_sur": "Agents", "a_h2": "Une commande par machine, ou un jeton pour mille",
         "a_p": "Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune. Les équipements sans agent sont lus par un collecteur du réseau local : SNMP, UniFi, syslog, NetFlow, exporteurs Prometheus et cartes de gestion des serveurs (iDRAC, iLO, IPMI) ; il propose aussi des sondes pour les services qu'il trouve. Le tout apparaît sur un schéma réseau dessiné tout seul : sous-réseaux, hyperviseurs et leurs invités, ports des switchs.",
@@ -195,6 +201,8 @@ def page(langue):
     canaux = "".join(f"<span>{c}</span>" for c in t["canaux"])
     o_sur, o_h3, o_p, o_n, o_legende = t["c_ombre"]
     n_sur, n_h3, n_p = t["c_canaux"]
+    s_sur, s_h3, s_p = t["c_outils"]
+    outils = "".join(f"<span>{x}</span>" for x in t["outils"])
 
     def carte_agent(cle, icone, code):
         nom, texte, pastilles = t[cle]
@@ -312,6 +320,13 @@ def page(langue):
 {case('c_tableaux', 'large', 'dashboard')}
 {case('c_web', 'moitie', 'web-traffic')}
 {case('c_requetes', 'moitie', 'web-requests')}
+{case('c_sauvegardes', 'large', 'backups')}
+      <article class="case texte-seul apparait">
+        <span class="sur-titre">{s_sur}</span>
+        <h3>{s_h3}</h3>
+        <p>{s_p}</p>
+        <div class="canaux">{outils}</div>
+      </article>
     </div>
   </div>
 </section>
