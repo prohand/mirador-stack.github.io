@@ -238,6 +238,10 @@ sessions (they are in memory).</p>
 <td>all Docker containers of the fleet, problems first (counter in the menu); machine and status filters; &quot;Logs&quot; button; &quot;Since&quot; and the package list need an up-to-date agent (SPEC § 42)</td>
 </tr>
 <tr>
+<td>Backups</td>
+<td>every backup, whatever the source: Proxmox VE and Backup Server, systemd timers and containers (restic, borg, pg_dump…, recognised by name), ping URL (Healthchecks.io and Uptime Kuma format: <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, size <code>octets=</code> and file count <code>fichiers=</code>), checked files, Windows Server Backup and Veeam Agent (Windows agent). &quot;With problems&quot; filter, per site, detected backups to follow, machines with no backup at all (&quot;Do not monitor&quot;), PBS datastore space, &quot;Add a backup&quot; guide per tool. &quot;Backup&quot; setting (automatic / yes / no) in each task's settings. mirador never starts nor restores anything (SPEC § 236)</td>
+</tr>
+<tr>
 <td>Alerts</td>
 <td>current, history, details, acknowledgement, one-click silence (or prefilled &quot;Other duration…&quot;, &quot;Recurring maintenance…&quot;); silences, maintenance windows, inhibitions, dependencies, editable after adding, target picked from lists (alert, machines, one label) with a preview of the affected alerts, duration or end date (SPEC § 215); sent messages; site outages (summary of data catch-up, SPEC § 39). When all machines of a site go silent at the same time: a single &quot;Site X unreachable&quot; message and a banner</td>
 </tr>
@@ -252,6 +256,10 @@ sessions (they are in memory).</p>
 <tr>
 <td>Dashboards</td>
 <td>Linux servers, Proxmox, OPNsense, Synology, UniFi, Certificates (converted from Grafana dashboards), and those created here; all editable (§ 9)</td>
+</tr>
+<tr>
+<td>Wall display</td>
+<td><code>/wall</code> (menu, under Dashboards): for a wall display, same banner as the overview, machines to look at first, gauges, alert text in the tiles, Full screen button; fits the screen even with hundreds of machines; <code>/wall?site=…</code> for a single site (SPEC § 235)</td>
 </tr>
 <tr>
 <td>Settings</td>
