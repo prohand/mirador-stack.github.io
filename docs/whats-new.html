@@ -44,6 +44,10 @@
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
 <h2 id="v0.16">0.16 releases</h2>
+<h3 id="v0.16.1">0.16.1 <small class="doux">· December 18, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.16.1">Files and notes</a></small></h3>
+<ul>
+<li>Memory safeguard: the Health page warns when GOMEMLIMIT leaves less than 64 MiB under the container limit (the kernel killed the server with 260 MiB under 300m) and shows the advised value; the cap computed by mirador never goes above it. “Process killed” alert: rounded count (“1 process”). Update the server only <a class="doux" href="https://github.com/prohand/mirador-stack/pull/186">#186</a></li>
+</ul>
 <h3 id="v0.16.0">0.16.0 <small class="doux">· December 18, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.16.0">Files and notes</a></small></h3>
 <ul>
 <li>Lower CPU use: rules that wait 5 min or more are evaluated at most once a minute (half the work and memory on the bench); new “Garbage collector” line on the Health page (runs, memory, room before the GOMEMLIMIT cap). Backups: verification and cleanup found again for PBS datastores with a dash in their name (s3-offsite…), and flagged when missing or too old; backups of deleted VMs or CTs hidden, “Ignore” button; “Manual backup” with a reminder for machines backed up by hand (firewall, NAS). Update the server only <a class="doux" href="https://github.com/prohand/mirador-stack/pull/185">#185</a></li>
