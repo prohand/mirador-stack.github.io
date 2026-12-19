@@ -81,7 +81,9 @@ illisibles.</p>
 </blockquote>
 <h2 id="réglages">Réglages</h2>
 <p>Par défaut : une sauvegarde de la configuration chaque nuit à 02:43 (UTC), 14
-archives gardées dans le volume (<code>/var/lib/mirador/archives</code>).</p>
+archives gardées dans le volume (<code>/var/lib/mirador/archives</code>). Une heure
+choisie dans l'interface est gardée dans le fuseau de l'interface : la
+sauvegarde part à la même heure l'été et l'hiver (champ <code>fuseau</code>).</p>
 <p>Pour changer (les secrets sont donnés en clair et chiffrés à l'enregistrement ;
 <code>&quot;***&quot;</code> garde le secret déjà enregistré) :</p>
 <pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf sauvegarde-reglages - &lt;&lt;'EOF'

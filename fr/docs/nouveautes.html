@@ -43,6 +43,20 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.18">Versions 0.18</h2>
+<h3 id="v0.18.0">0.18.0 <small class="doux">· 19 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.18.0">Fichiers et notes</a></small></h3>
+<ul>
+<li>Sondes : tableau qui tient dans la carte ; sondes réglées à plus de 5 min justes (état, alertes) ; « deux échecs de suite » quel que soit le rythme ; « Sans nouvelles » quand le collecteur se tait ; ping à 3 échos avec perte relevée, IPv4 puis IPv6 ; HTTP « Ne doit pas contenir » ; bouton Pause ; « En retard » à la place de « Prochain imminent » ; tuile « La plus lente ». Mettre à jour le serveur, puis le collecteur <a class="doux" href="https://github.com/prohand/mirador-stack/pull/189">#189</a></li>
+<li>Alerte « Agent muet » juste quel que soit l&#x27;intervalle de collecte (limité à 1 min, les réglages plus lents sont ramenés à 1 min) ; règles CPU fournies sur 2 min ; option « Ouvrir » des alertes sur données absentes plus légère ; alertes reprises au redémarrage avec leurs valeurs ; sauvegarde planifiée à l&#x27;heure du fuseau réglé ; messages d&#x27;alerte traduits en anglais. Agents en mode « logs seulement » et collecteur : version du système relevée. Mettre à jour le serveur, puis les agents et le collecteur <a class="doux" href="https://github.com/prohand/mirador-stack/pull/190">#190</a></li>
+<li>Trafic web en direct : bien moins de mémoire allouée chaque seconde (Requêtes HTTP : 3 270 Ko/s → 2 Ko/s ; carte : 443 Ko/s → 8 Ko/s), moins de travail pour le ramasse-miettes quand une page en direct reste ouverte. Mettre à jour le serveur seulement <a class="doux" href="https://github.com/prohand/mirador-stack/pull/191">#191</a></li>
+<li>Logs : onglets Tout · Système · Docker · Équipements, filtre Unité ou Conteneur mis en avant selon l&#x27;onglet ; chaque ligne porte sa source (pastille de couleur) et son programme (kernel, sshd…), marque « stderr » pour les conteneurs. Niveau des lignes Docker deviné à la réception (level=error, &quot;level&quot;:&quot;warn&quot;, [warn], ERROR…) : les erreurs des conteneurs sont colorées, comptées et prises par le filtre « Erreurs ». Mettre à jour le serveur seulement <a class="doux" href="https://github.com/prohand/mirador-stack/pull/192">#192</a></li>
+</ul>
+<h2 id="v0.17">Versions 0.17</h2>
+<h3 id="v0.17.0">0.17.0 <small class="doux">· 18 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.17.0">Fichiers et notes</a></small></h3>
+<ul>
+<li>Page Santé : phrase du ramasse-miettes corrigée (ne pousse plus à relever un plafond GOMEMLIMIT déjà au maximum sûr). Mettre à jour le serveur seulement <a class="doux" href="https://github.com/prohand/mirador-stack/pull/187">#187</a></li>
+<li>Trafic web : carte du monde des requêtes par pays (historique et direct, clic sur un pays → ses requêtes). Schéma physique : VM reliée à son hôte par sa MAC, plus de « switch non géré » inventé. Mettre à jour le serveur seulement <a class="doux" href="https://github.com/prohand/mirador-stack/pull/188">#188</a></li>
+</ul>
 <h2 id="v0.16">Versions 0.16</h2>
 <h3 id="v0.16.1">0.16.1 <small class="doux">· 18 décembre 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.16.1">Fichiers et notes</a></small></h3>
 <ul>

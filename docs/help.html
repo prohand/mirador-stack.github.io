@@ -142,6 +142,10 @@ configuration.</li>
 next request (5 min at most); no command is sent.</li>
 <li>&quot;Remove&quot; stops sending, and so the related alerts; the history stays.
 Each change is written to the audit log.</li>
+<li><strong>Collection interval</strong>: 10 s to 1 min (30 s by default). Beyond that,
+graphs and alerts are wrong: an older, longer setting is brought back
+to 1 min. &quot;Silent agent&quot; waits for two missed collections (at least
+1 min) before alerting.</li>
 </ul>
 <p><a id="certificats-agent"></a></p>
 <h2 id="machine-monitored-certificates">Machine: monitored certificates</h2>
@@ -391,6 +395,9 @@ every 5 min;</li>
 <li>UniFi controller (access points, switches, wired and Wi-Fi clients).</li>
 <li>Solid line: cable seen; dashed: deduced (unmanaged switch when
 several devices are behind one port, VM without an agent).</li>
+<li>Proxmox VMs are linked to their host by the MAC address of their
+network cards, even when their name in Proxmox differs from the
+machine name (root helper format 10 or later).</li>
 <li>Known VMs and containers (Hosting tab): placed under their host, not
 on the switch port; the port's throughput is the host's.</li>
 <li><strong>Direct Internet access</strong>: machines with no known switch whose
@@ -769,7 +776,7 @@ Containers: nothing to do if the access log goes to standard output.</p>
 <tbody>
 <tr>
 <td><strong>Web traffic › Traffic</strong></td>
-<td>figures, charts, sites, rankings, live view; an orange line when a source needs fixing</td>
+<td>figures, charts, sites, world map of requests by country (GeoIP, click: the country's requests; live: every second), rankings, live view; an orange line when a source needs fixing</td>
 </tr>
 <tr>
 <td><strong>Web traffic › HTTP requests</strong></td>

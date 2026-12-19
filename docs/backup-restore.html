@@ -80,7 +80,9 @@ database (SFTP, S3, later the notification channels) cannot be read.</p>
 </blockquote>
 <h2 id="settings">Settings</h2>
 <p>By default: a backup of the configuration every night at 02:43 (UTC), 14
-archives kept in the volume (<code>/var/lib/mirador/archives</code>).</p>
+archives kept in the volume (<code>/var/lib/mirador/archives</code>). A time chosen in
+the interface is kept in the interface's time zone: the backup runs at the
+same time in summer and winter (<code>fuseau</code> field).</p>
 <p>To change this (secrets are given in clear text and encrypted when saved;
 <code>&quot;***&quot;</code> keeps the secret already saved):</p>
 <pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf sauvegarde-reglages - &lt;&lt;'EOF'
