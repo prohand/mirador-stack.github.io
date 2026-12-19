@@ -43,6 +43,20 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.18">0.18 releases</h2>
+<h3 id="v0.18.0">0.18.0 <small class="doux">· December 19, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.18.0">Files and notes</a></small></h3>
+<ul>
+<li>Probes: table fits in its card; probes set above 5 min right (state, alerts); “two failures in a row” at any pace; “No news” when the collector goes quiet; 3-echo ping with loss reported, IPv4 then IPv6; HTTP “Must not contain”; Pause button; “Late” instead of “Next imminent”; “Slowest” tile. Update the server, then the collector <a class="doux" href="https://github.com/prohand/mirador-stack/pull/189">#189</a></li>
+<li>“Agent silent” alert right whatever the collection interval (capped at 1 min, slower settings brought back to 1 min); built-in CPU rules over 2 min; lighter “Open” option for alerts on missing data; alerts restored with their values after a restart; scheduled backup at the set time zone&#x27;s hour; alert messages translated into English. Logs-only agents and the collector: system version reported. Update the server, then the agents and the collector <a class="doux" href="https://github.com/prohand/mirador-stack/pull/190">#190</a></li>
+<li>Live web traffic: far less memory allocated each second (HTTP requests: 3,270 KB/s → 2 KB/s; map: 443 KB/s → 8 KB/s), less garbage collector work while a live page stays open. Update the server only <a class="doux" href="https://github.com/prohand/mirador-stack/pull/191">#191</a></li>
+<li>Logs: All · System · Docker · Devices tabs, Unit or Container filter shown first depending on the tab; each line shows its source (coloured badge) and its program (kernel, sshd…), « stderr » mark for containers. Level of Docker lines guessed on arrival (level=error, &quot;level&quot;:&quot;warn&quot;, [warn], ERROR…): container errors are coloured, counted and caught by the “Errors” filter. Update the server only <a class="doux" href="https://github.com/prohand/mirador-stack/pull/192">#192</a></li>
+</ul>
+<h2 id="v0.17">0.17 releases</h2>
+<h3 id="v0.17.0">0.17.0 <small class="doux">· December 18, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.17.0">Files and notes</a></small></h3>
+<ul>
+<li>Health page: garbage collector sentence fixed (no longer suggests raising a GOMEMLIMIT cap that is already at its safe maximum). Update the server only <a class="doux" href="https://github.com/prohand/mirador-stack/pull/187">#187</a></li>
+<li>Web traffic: world map of requests by country (history and live, click a country → its requests). Physical diagram: VM linked to its host by its MAC, no more made-up “unmanaged switch”. Update the server only <a class="doux" href="https://github.com/prohand/mirador-stack/pull/188">#188</a></li>
+</ul>
 <h2 id="v0.16">0.16 releases</h2>
 <h3 id="v0.16.1">0.16.1 <small class="doux">· December 18, 2026 · <a href="https://github.com/prohand/mirador-stack/releases/tag/v0.16.1">Files and notes</a></small></h3>
 <ul>

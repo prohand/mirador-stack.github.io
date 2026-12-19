@@ -142,6 +142,10 @@ Configuration des agents.</li>
 prochaine demande (5 min au plus) ; aucune commande n'est envoyée.</li>
 <li>« Retirer » arrête l'envoi et donc les alertes liées ; l'historique reste.
 Chaque changement est inscrit dans le journal d'audit.</li>
+<li><strong>Intervalle de collecte</strong> : 10 s à 1 min (30 s par défaut). Au-delà,
+les courbes et les alertes se trompent : un ancien réglage plus long
+est ramené à 1 min. « Agent muet » attend deux relevés manqués (1 min
+au moins) avant d'alerter.</li>
 </ul>
 <p><a id="certificats-agent"></a></p>
 <h2 id="machine--certificats-surveillés">Machine : certificats surveillés</h2>
@@ -396,6 +400,9 @@ les 5 min ;</li>
 <li>contrôleur UniFi (bornes, switchs, clients filaires et Wi-Fi).</li>
 <li>Trait plein : câble vu ; pointillés : déduit (switch non géré quand
 plusieurs appareils sont derrière un même port, VM sans agent).</li>
+<li>Les VM Proxmox sont reliées à leur hôte par l'adresse MAC de leurs
+cartes, même si leur nom dans Proxmox n'est pas celui de la machine
+(assistant root au format 10 ou plus).</li>
 <li>VM et conteneurs connus (onglet Hébergement) : rangés sous leur hôte,
 pas sur le port du switch ; le débit du port est celui de l'hôte.</li>
 <li><strong>Accès Internet direct</strong> : machines sans switch connu dont la route
@@ -465,9 +472,13 @@ nom, état, site, parent, ip, mac, machine, infos) et <code>liens</code>
 utilisateur (SPEC § 48) :
 <ul>
 <li><em>HTTP(S)</em> : la page répond-elle avec le bon code (200 à 399 par défaut),
-et contient-elle le texte attendu ;</li>
+contient-elle le texte attendu, et pas le texte interdit (« Ne doit pas
+contenir », ex. « maintenance ») ;</li>
 <li><em>TCP</em> : le port est-il ouvert (SSH, base de données…) ;</li>
-<li><em>Ping</em> : la machine répond-elle ;</li>
+<li><em>Ping</em> : la machine répond-elle (3 échos par essai : OK si au moins
+un revient ; la perte est affichée, « perte 33 % » ; temps = aller-retour
+moyen). Un nom avec une adresse IPv4 et une IPv6 : la seconde est
+essayée si la première ne répond pas ;</li>
 <li><em>DNS</em> : le serveur DNS répond-il pour un nom (et avec la bonne adresse).</li>
 </ul>
 </li>
@@ -478,9 +489,17 @@ et contient-elle le texte attendu ;</li>
 Adresses locales et privées refusées.</li>
 </ul>
 </li>
-<li><strong>Alertes fournies</strong> : <em>SondeEnEchec</em> (deux essais ratés de suite),
-<em>SondeLente</em> (plus lente que le seuil pendant 5 min). La raison d'un
-échec est sur la page Sondes.</li>
+<li><strong>Alertes fournies</strong> : <em>SondeEnEchec</em> (deux essais ratés de suite, quel
+que soit le rythme de la sonde), <em>SondeLente</em> (plus lente que le seuil
+pendant 5 min). La raison d'un échec est sur la page Sondes. Une sonde
+peut être réglée jusqu'à 1 h entre deux essais : son dernier essai reste
+affiché et suivi par les alertes jusqu'au suivant (SPEC § 244).</li>
+<li><strong>Pause</strong> : bouton « ⏸ Pause » sur la fiche de la sonde (travaux) : plus
+d'essai ni d'alerte, la sonde est gardée ; « ▶ Reprendre » pour la
+relancer (aussi dans la page Sondes).</li>
+<li><strong>Sans nouvelles</strong> : aucun essai reçu depuis deux intervalles et 2 min
+(collecteur arrêté, coupure réseau) : la sonde n'est plus « OK » ni
+« en échec » ; voir l'état du collecteur.</li>
 <li><strong>Ping depuis un collecteur</strong> : le collecteur, sans droits, pingue grâce
 au réglage <code>net.ipv4.ping_group_range</code>, qui doit contenir son groupe.
 Le script d'installation le règle (fichier
@@ -501,7 +520,8 @@ complet sert dans les alertes ; là où la machine est déjà écrite (vue
 par machine, fiche de la machine), seul « SSH » est affiché.</li>
 <li><strong>Dernier et prochain essai</strong> : sous l'état de chaque sonde, « Dernier
 essai 14:32:05 » et « Prochain vers 14:33:05 » (dernier essai +
-intervalle) ; « Prochain imminent » si l'heure est passée.</li>
+intervalle) ; « En retard (prévu vers …) » si l'essai n'est pas arrivé
+30 s après l'heure prévue (le résultat met quelques secondes à arriver).</li>
 <li><strong>Beaucoup de sondes</strong> (1 000 au plus) : au-delà de 30, la page Sondes
 les range par machine (une sonde sans machine : sous l'adresse visée) ;
 les groupes en problème sont ouverts et en tête, les autres repliés
@@ -516,7 +536,9 @@ configuration actuelle et n'applique plus aucun changement.</li>
 la machine) ou fiche de la sonde. Le nouveau nom suit dans les applications et
 les étiquettes ; l'historique des mesures repart sous le nouveau nom.</li>
 <li><strong>Collecteur ancien</strong> : il ne connaît pas les sondes ; elles lui sont
-retirées de sa configuration jusqu'à sa mise à jour.</li>
+retirées de sa configuration jusqu'à sa mise à jour.
+Collecteur sans le « texte interdit » : la sonde est faite sans ce
+contrôle, la page le signale (« texte interdit pas vérifié »).</li>
 <li><strong>Depuis la page d'une machine</strong> (bloc <em>Sondes</em>, SPEC § 60) :
 <ul>
 <li><em>Activer le ping</em> : fait depuis le collecteur du site de la machine,
@@ -781,7 +803,7 @@ standard.</p>
 <tbody>
 <tr>
 <td><strong>Trafic web › Trafic</strong></td>
-<td>chiffres, courbes, sites, classements, direct ; une ligne orange si une source est à corriger</td>
+<td>chiffres, courbes, sites, carte du monde des requêtes par pays (GeoIP, clic : requêtes du pays ; en direct : chaque seconde), classements, direct ; une ligne orange si une source est à corriger</td>
 </tr>
 <tr>
 <td><strong>Trafic web › Requêtes HTTP</strong></td>
