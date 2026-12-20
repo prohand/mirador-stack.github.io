@@ -161,6 +161,46 @@ private key; 3 <code>*</code> wildcards at most; 20 paths.</li>
 <li>A machine can refuse these paths with
 <code>MIRADOR_CERTIFICATS_DISTANTS=non</code> in its local file.</li>
 </ul>
+<p><a id="notes-machine"></a></p>
+<h2 id="machine-notes">Machine: notes</h2>
+<ul>
+<li>Free text (role, location, contact, where the room key is…), at most
+4,000 characters. Shown above the machine tabs and on the page of an
+alert about this machine. Empty: field in the Settings tab (admins).</li>
+<li><strong>No password here</strong>: notes can be read by every account that sees the
+machine, and are copied into backups and the configuration export.</li>
+<li>The audit log records who changed them, not their text.</li>
+</ul>
+<p><a id="inventaire"></a></p>
+<h2 id="machine-inventory">Machine: inventory</h2>
+<ul>
+<li>Read by the agent (0.19 or later) once an hour, without running
+anything: vendor, model, chassis type, motherboard and BIOS
+(<code>/sys/class/dmi</code>), OS (<code>/etc/os-release</code>), CPU model (<code>/proc/cpuinfo</code>).
+No serial number.</li>
+<li>Empty or placeholder values (&quot;To Be Filled By O.E.M.&quot;) are dropped. A VM
+shows what its hypervisor reports (&quot;QEMU&quot;, &quot;VMware&quot;…).</li>
+<li><strong>Machines › Inventory</strong> page: the whole fleet, search (model, OS,
+BIOS…), CSV export.</li>
+</ul>
+<p><a id="failles-cve"></a></p>
+<h2 id="updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</h2>
+<ul>
+<li>For each pending security update (Debian and Ubuntu), the list of
+vulnerabilities it fixes and their severity, in the machine's Packages
+block. Link to the Debian or Ubuntu page of each CVE.</li>
+<li><strong>Off by default</strong>: Settings › Interface › &quot;Vulnerabilities fixed by
+updates&quot;. When enabled, the server sends <code>api.osv.dev</code> the name and
+version of the packages to update, and the distribution; never a
+machine's name or address. Unticking erases everything read.</li>
+<li>An update is checked once a day; the first list arrives within the
+hour. The Linux kernel often fixes hundreds of vulnerabilities: its
+severities fill in over several hours.</li>
+<li>Severity: Ubuntu priority, else CVSS 3 score, else Debian urgency;
+&quot;severity unknown&quot; if nothing is rated yet.</li>
+<li>The server must be able to reach <code>https://api.osv.dev</code>. For information
+only: the update still has to be installed.</li>
+</ul>
 <p><a id="unifi"></a></p>
 <h2 id="collector-unifi-controller">Collector: UniFi controller</h2>
 <ul>
@@ -537,6 +577,23 @@ the site's name and untick &quot;Do not verify&quot;;</li>
 still possible by typing the address.</li>
 </ul>
 </li>
+</ul>
+<p><a id="chemin-reseau"></a></p>
+<h2 id="probes-network-path">Probes: network path</h2>
+<ul>
+<li>When a probe starts failing (two failed checks in a row), the server or
+the collector that runs it traces the path to its target, like
+&quot;traceroute&quot;: the list of routers crossed. At most once every quarter
+of an hour. Never done by the agent.</li>
+<li>Probe page, &quot;Network path&quot; block: last trace (7 days). The last router
+that answers shows where it gets stuck (home router, ISP, host). &quot;*&quot;:
+router that does not answer, often normal.</li>
+<li>Server probes: &quot;Trace the path&quot; button at any time.</li>
+<li>One ICMP echo per hop, 30 hops at most, without root rights. Same
+setting as ping probes: <code>net.ipv4.ping_group_range</code> must cover the
+service's group (otherwise the trace shows an error naming that
+setting).
+Collector 0.19 or later.</li>
 </ul>
 <p><a id="decouverte"></a></p>
 <h2 id="probes-services-found-on-the-lan">Probes: services found on the LAN</h2>
