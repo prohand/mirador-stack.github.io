@@ -161,6 +161,48 @@ privée ; 3 jokers <code>*</code> au plus ; 20 chemins.</li>
 <li>Une machine peut refuser ces chemins avec
 <code>MIRADOR_CERTIFICATS_DISTANTS=non</code> dans son fichier local.</li>
 </ul>
+<p><a id="notes-machine"></a></p>
+<h2 id="machine--notes">Machine : notes</h2>
+<ul>
+<li>Texte libre (rôle, emplacement, contact, où trouver la clé du local…),
+4 000 caractères au plus. Montrées au-dessus des onglets de la machine
+et sur la page d'une alerte de cette machine. Vides : champ dans
+l'onglet Réglages (administrateurs).</li>
+<li><strong>Pas de mot de passe ici</strong> : les notes sont lisibles par tous les
+comptes qui voient la machine, et copiées dans les sauvegardes et
+l'export de la configuration.</li>
+<li>Le journal d'audit note qui les a changées, pas leur texte.</li>
+</ul>
+<p><a id="inventaire"></a></p>
+<h2 id="machine--inventaire">Machine : inventaire</h2>
+<ul>
+<li>Lu par l'agent (0.19 ou plus) une fois par heure, sans rien lancer :
+fabricant, modèle, type de châssis, carte mère et BIOS (<code>/sys/class/dmi</code>),
+système (<code>/etc/os-release</code>), modèle du processeur (<code>/proc/cpuinfo</code>).
+Pas de numéro de série.</li>
+<li>Valeurs vides ou de remplissage (« To Be Filled By O.E.M. ») retirées.
+Une VM affiche ce que son hyperviseur annonce (« QEMU », « VMware »…).</li>
+<li>Page <strong>Machines › Inventaire</strong> : tout le parc, recherche (modèle,
+système, BIOS…), export CSV.</li>
+</ul>
+<p><a id="failles-cve"></a></p>
+<h2 id="mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</h2>
+<ul>
+<li>Pour chaque mise à jour de sécurité en attente (Debian et Ubuntu), la
+liste des failles qu'elle corrige et leur gravité, dans le bloc Paquets
+de la machine. Lien vers la fiche Debian ou Ubuntu de chaque CVE.</li>
+<li><strong>Désactivé par défaut</strong> : Réglages › Interface › « Failles corrigées
+par les mises à jour ». Activé, le serveur envoie à <code>api.osv.dev</code> le nom
+et la version des paquets à mettre à jour, et la distribution ; jamais
+le nom ni l'adresse d'une machine. Décocher efface tout ce qui a été lu.</li>
+<li>Une mise à jour est vérifiée une fois par jour ; la première liste
+arrive dans l'heure. Le noyau Linux corrige souvent des centaines de
+failles : sa gravité se complète sur plusieurs heures.</li>
+<li>Gravité : priorité d'Ubuntu, sinon note CVSS 3, sinon urgence de
+Debian ; « gravité inconnue » si rien n'est encore évalué.</li>
+<li>Le serveur doit pouvoir joindre <code>https://api.osv.dev</code> en sortie.
+Indicatif : la mise à jour reste à faire.</li>
+</ul>
 <p><a id="unifi"></a></p>
 <h2 id="collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</h2>
 <ul>
@@ -558,6 +600,22 @@ vérifier » ;</li>
 reste possible en tapant l'adresse.</li>
 </ul>
 </li>
+</ul>
+<p><a id="chemin-reseau"></a></p>
+<h2 id="sondes--chemin-réseau">Sondes : chemin réseau</h2>
+<ul>
+<li>Quand une sonde tombe en échec (deux essais ratés de suite), le serveur
+ou le collecteur qui la fait trace le chemin vers sa cible, comme
+« traceroute » : la liste des routeurs traversés. Une fois par quart
+d'heure au plus. Jamais fait par l'agent.</li>
+<li>Fiche de la sonde, bloc « Chemin réseau » : dernière trace (7 jours).
+Le dernier routeur qui répond montre où ça coince (box, opérateur,
+hébergeur). « * » : routeur qui ne répond pas, souvent normal.</li>
+<li>Sondes du serveur : bouton « Tracer le chemin » à tout moment.</li>
+<li>Un écho ICMP par saut, 30 sauts au plus, sans droits root. Même réglage
+que les sondes ping : <code>net.ipv4.ping_group_range</code> doit couvrir le groupe
+du service (sinon : « ping impossible sans droits »). Collecteur 0.19
+ou plus.</li>
 </ul>
 <p><a id="decouverte"></a></p>
 <h2 id="sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</h2>

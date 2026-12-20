@@ -226,7 +226,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Machines</td>
-<td>jeton (nom facultatif, site, type, groupe), approbation (nom corrigeable), étiquettes, renommage (historique de l'ancien nom rattaché au nouveau dans les graphiques et les logs), adresses, token, version cible, suppression ; graphiques de la machine ; blocs repliables Paquets et Services (ouverts d'office s'il y a un problème) ; détail au clic sur les tuiles « En ce moment » (processeur par cœur, mémoire, disques, réseau)</td>
+<td>jeton (nom facultatif, site, type, groupe), approbation (nom corrigeable), étiquettes, renommage (historique de l'ancien nom rattaché au nouveau dans les graphiques et les logs), adresses, token, version cible, suppression ; graphiques de la machine ; blocs repliables Paquets et Services (ouverts d'office s'il y a un problème) ; détail au clic sur les tuiles « En ce moment » (processeur par cœur, mémoire, disques, réseau) ; <strong>notes libres</strong> au-dessus des onglets ; <strong>frise des 7 derniers jours</strong> en tête de l'onglet Activité (alertes, pannes, coupures d'envoi, changements) ; onglet Système : tuiles de résumé, bloc Inventaire, colonne « Failles corrigées » des paquets de sécurité (si activée, <a href="aide.html#failles-cve">aide</a>) ; fiche d'une sonde : « Chemin réseau » (<a href="aide.html#chemin-reseau">aide</a>)</td>
 </tr>
 <tr>
 <td>Mises à jour</td>
@@ -242,7 +242,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Alertes</td>
-<td>en cours, historique, détail, accusé de réception, silence en un clic (ou « Autre durée… », « Maintenance récurrente… » préremplis) ; silences, maintenances, inhibitions, dépendances, modifiables après ajout, cible choisie dans des listes (alerte, machines, une étiquette) avec aperçu des alertes touchées, durée ou date de fin (SPEC § 215) ; envois ; coupures de site (bilan du rattrapage des données, SPEC § 39). Quand toutes les machines d'un site se taisent en même temps : un seul message « Site X injoignable » et un bandeau</td>
+<td>en cours, historique, détail, accusé de réception, silence en un clic (ou « Autre durée… », « Maintenance récurrente… » préremplis) ; silences, maintenances, inhibitions, dépendances, modifiables après ajout, cible choisie dans des listes (alerte, machines, une étiquette) avec aperçu des alertes touchées, durée ou date de fin (SPEC § 215) ; envois ; coupures de site (bilan du rattrapage des données, SPEC § 39). Quand toutes les machines d'un site se taisent en même temps : un seul message « Site X injoignable » et un bandeau. Page Silences et maintenances : <strong>calendrier du mois</strong> (maintenances récurrentes dépliées, silences)</td>
 </tr>
 <tr>
 <td>Règles</td>
@@ -262,7 +262,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Réglages</td>
-<td>notifications, (Olvid), conservation, sauvegardes, sites / types / groupes de configuration, interface (GéoIP : téléchargement à la demande, effacée si décochée), export / import ; mêmes noms et même ordre dans les onglets et les cartes. En bas, « Ailleurs dans mirador » : les réglages rangés avec ce qu'ils concernent (configuration et mises à jour des agents dans Machines, silences dans Alertes, utilisateurs, sécurité, audit)</td>
+<td>notifications, (Olvid), conservation, sauvegardes, sites / types / groupes de configuration, interface (GéoIP : téléchargement à la demande, effacée si décochée ; failles des mises à jour demandées à OSV.dev, désactivé par défaut), export / import ; mêmes noms et même ordre dans les onglets et les cartes. En bas, « Ailleurs dans mirador » : les réglages rangés avec ce qu'ils concernent (configuration et mises à jour des agents dans Machines, silences dans Alertes, utilisateurs, sécurité, audit)</td>
 </tr>
 <tr>
 <td>Configuration des agents</td>
@@ -271,6 +271,10 @@ toutes les sessions (elles sont en mémoire).</p>
 <tr>
 <td>Mises à jour système</td>
 <td>onglet de Machines : paquets en attente (apt, dnf, zypper), relevés par les agents ; vue par machine ou par paquet, « En attente depuis », commande à copier (mirador n'installe rien) ; pastille orange = machines avec des mises à jour de sécurité (SPEC § 233)</td>
+</tr>
+<tr>
+<td>Inventaire</td>
+<td>onglet de Machines : fabricant, modèle, type, BIOS, système et processeur de chaque machine (agents 0.19 ou plus), recherche, export CSV (<a href="aide.html#inventaire">aide</a>)</td>
 </tr>
 <tr>
 <td>Utilisateurs, Sécurité, Audit</td>
@@ -289,6 +293,11 @@ décocher pour retirer. Sans script, coller les noms dans le champ prévu.
 adresses SSH connues et les recherches de logs enregistrées (✎).
 Inhibitions : « quand cette alerte est en cours, taire … sur la même
 machine », sans PromQL, avec un aperçu.</p>
+<p>Couleurs et formes : dans <strong>Mon compte</strong>, la case « Couleurs et formes »
+ajoute un signe aux couleurs d'état (✓ bon, ▲ attention, ✕ erreur, ● info),
+utile si l'on distingue mal le rouge du vert. Retenue dans le compte.
+Toutes les couleurs de texte ont un contraste d'au moins 4,5:1, en clair
+comme en sombre.</p>
 <p>Thème : <strong>Jour / Nuit / Auto</strong> en bas du menu (Auto suit l'ordinateur ou le
 téléphone). Le choix est retenu dans le compte de chaque utilisateur ; le
 thème de Réglages › Interface sert aux comptes qui n'ont rien choisi.</p>
