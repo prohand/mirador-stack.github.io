@@ -739,6 +739,36 @@ endlessly and slows the VM down.</p>
 <code>mirador_vsphere_banque_accessible</code>, <code>mirador_vsphere_certificat_info</code>,
 <code>mirador_invite_*</code> (common guest format),
 <code>mirador_releve_erreur{motif}</code> on failure.</p>
+<p><a id="sauvegardes-api"></a></p>
+<h2 id="collector-backup-servers-veeam-commvault">Collector: backup servers (Veeam, Commvault)</h2>
+<p>Collector page › Collection tab › <strong>Backup servers</strong> › “+ Read a backup
+server” (SPEC § 257). The server must first be a device attached to the
+collector.</p>
+<ul>
+<li><strong>What is read</strong>, through the REST API, <strong>read-only</strong>: each job (last
+result, start and end time, next run, failure message, repository) and
+the repositories (Veeam) or storage pools (Commvault): size, free
+space, online or not. Jobs show up on <strong>Backups</strong> (like Proxmox Backup
+Server): follow them to be warned of a failure or a delay. Never any
+action.</li>
+<li><strong>Veeam Backup &amp; Replication</strong> (version 12 or later): backup server
+address, port <strong>9419</strong> (added if missing). Account: <strong>“Veeam Backup
+Viewer”</strong> role.</li>
+<li><strong>Commvault</strong>: web server (Command Center) address, <code>https</code>. mirador
+tries <code>/commandcenter/api</code>, then <code>/webconsole/api</code>. Account: <strong>“View”</strong>
+role on the clients to follow.</li>
+<li><strong>Results</strong>: Veeam “Warning” counts as success (message kept); Commvault
+“Completed w/ one or more errors” counts as failed (code 2).</li>
+<li><strong>Certificate</strong>: without a fingerprint, the first one seen is kept;
+“Pin this certificate” fixes it. <strong>Password</strong>: encrypted, never shown.</li>
+<li><strong>Interval</strong>: 5 min by default (2 to 60 min). 10 servers at most.</li>
+<li><strong>Alerts</strong>: <em>SauvegardeAPIIllisible</em>, <em>DepotSauvegardePlein</em> (less than
+10 % free), <em>DepotSauvegardeHorsLigne</em>, plus the followed-task rules.</li>
+</ul>
+<p>Series (job <code>sauvegardes_api</code>, label <code>logiciel</code>): <code>up</code>,
+<code>mirador_sauvapi_info</code>, <code>mirador_sauvapi_travaux</code>,
+<code>mirador_sauvapi_certificat_info</code>, <code>mirador_depot_octets</code>,
+<code>mirador_depot_en_ligne</code>, <code>mirador_tache_*</code>, <code>mirador_releve_erreur{motif}</code>.</p>
 <p><a id="hyperv"></a></p>
 <h2 id="windows-agent-hyper-v-virtual-machines">Windows agent: Hyper-V virtual machines</h2>
 <p>On a Windows host with the Hyper-V role, the agent reads the VMs from
