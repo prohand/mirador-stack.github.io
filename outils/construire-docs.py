@@ -27,7 +27,7 @@ from markdown_it import MarkdownIt
 from mdit_py_plugins.anchors import anchors_plugin
 
 import nouveautes
-from commun import DEPOT, entete, pied
+from commun import DEPOT, URL, entete, jumelles, partage, pied
 
 # Pages publiées, dans l'ordre du menu : (français, anglais), chemins dans
 # docs/, puis la description de l'index dans chaque langue.
@@ -166,9 +166,11 @@ def sommaire(corps, langue):
             f'<details class="sommaire-repli"><summary>{nom}</summary><nav aria-label="{nom}">{liens}</nav></details>')
 
 
-def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./", nouveautes=False):
+def gabarit(langue, titre, description, menu, corps, autre_lien, racine, source, ici="./", nouveautes=False):
     t = TEXTES[langue]
     a_droite, replie = sommaire(corps, langue)
+    chemin = posixpath.normpath(posixpath.join(dossier_sortie(langue), ici)) + ("/" if ici == "./" else "")
+    autre = posixpath.normpath(posixpath.join(dossier_sortie(langue), autre_lien)) + ("/" if autre_lien.endswith("/") else "")
     lien_en, lien_fr = (ici, autre_lien) if langue == "en" else (autre_lien, ici)
     return f"""<!DOCTYPE html>
 <html lang="{langue}">
@@ -176,10 +178,12 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./", no
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)} — mirador-stack</title>
+<meta name="description" content="{html.escape(description, quote=True)}">
+{partage(langue, titre + " — mirador-stack", description, chemin)}
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="{t['autre_code']}" href="{autre_lien}">
+{jumelles(chemin, autre) if langue == "en" else jumelles(autre, chemin)}
 <link rel="stylesheet" href="{racine}assets/style.css">
 </head>
 <body class="page-doc">
@@ -204,6 +208,20 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./", no
 </body>
 </html>
 """
+
+
+def plan_du_site(site):
+    """sitemap.xml : toutes les pages, sauf la page 404."""
+    pages = []
+    for dossier in ("", "docs", "fr", "fr/docs"):
+        for nom in sorted(os.listdir(os.path.join(site, dossier))):
+            if nom.endswith(".html") and nom != "404.html":
+                pages.append(posixpath.join(dossier, "" if nom == "index.html" else nom))
+    lignes = "\n".join(f"  <url><loc>{URL}{p}</loc></url>" for p in pages)
+    with open(os.path.join(site, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + lignes + "\n</urlset>\n")
+    print(f"sitemap.xml ({len(pages)} pages)")
 
 
 def main():
@@ -259,7 +277,7 @@ def main():
             corps = titres_des_liens(corps, titres_html, dossier_sortie(langue))
             autre = f"{autre_dossier}/{nom_html(jumelle[p])}"
             source = f'<a href="{DEPOT}/blob/main/docs/{p}">{TEXTES[langue]["source"]}</a>'
-            page = gabarit(langue, premier_titre(textes[p]), menu(p), corps, autre, racine, source, nom_html(p))
+            page = gabarit(langue, premier_titre(textes[p]), description[p], menu(p), corps, autre, racine, source, nom_html(p))
             with open(os.path.join(sortie, nom_html(p)), "w", encoding="utf-8") as f:
                 f.write(page)
 
@@ -273,7 +291,7 @@ def main():
         corps = (f'<h1>{TEXTES[langue]["titre"]}</h1>\n<p class="doux">{TEXTES[langue]["intro"]}</p>\n'
                  f'<div class="doc-cartes">\n{cartes}\n</div>')
         source = f'<a href="{DEPOT}/tree/main/docs{"/en" if langue == "en" else ""}">{TEXTES[langue]["depot"]}</a>'
-        page = gabarit(langue, TEXTES[langue]["titre"], menu(None), corps, f"{autre_dossier}/", racine, source)
+        page = gabarit(langue, TEXTES[langue]["titre"], TEXTES[langue]["intro"], menu(None), corps, f"{autre_dossier}/", racine, source)
         with open(os.path.join(sortie, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)
         print(f"{langue} : {len(pages)} pages + index → {dossier_sortie(langue)}/")
@@ -282,11 +300,12 @@ def main():
         if versions is not None:
             autre = f"{autre_dossier}/{NOUVEAUTES[TEXTES[langue]['autre_code']][0]}"
             source = f'<a href="{DEPOT}/releases">{nouveautes.TEXTES[langue]["toutes"]}</a>'
-            page = gabarit(langue, titre_nouv, menu(fichier_nouv), nouveautes.corps(versions, langue, textes_pr),
+            page = gabarit(langue, titre_nouv, description_nouv, menu(fichier_nouv), nouveautes.corps(versions, langue, textes_pr),
                            autre, racine, source, fichier_nouv, nouveautes=True)
             with open(os.path.join(sortie, fichier_nouv), "w", encoding="utf-8") as f:
                 f.write(page)
             print(f"{langue} : {fichier_nouv} ({len(versions)} versions)")
+    plan_du_site(site)
 
 
 if __name__ == "__main__":

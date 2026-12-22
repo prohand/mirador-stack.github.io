@@ -6,11 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mirador-stack — lightweight, self-hosted monitoring for Linux, Windows and FreeBSD</title>
 <meta name="description" content="Metrics, logs, alerts, notifications and dashboards in one small Go server. Agents that open no port. Self-hosted, free software (GPL-3.0).">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/">
 <meta property="og:title" content="mirador-stack — monitoring that fits in one small server">
 <meta property="og:description" content="Metrics, logs, alerts, notifications and dashboards in one small Go server. Agents that open no port. Self-hosted, free software (GPL-3.0).">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#A9C4EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1A33" media="(prefers-color-scheme: dark)">
@@ -161,7 +165,15 @@
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/network-map-nuit.webp"><img src="assets/img/en/network-map.webp" alt="Network map: subnets, machines and unknown devices" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction ">
-        <div class="fonction-texte"><h3>What your web servers really receive</h3><p>nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs read by the agent: requests, errors, response times (p95) and volume per site, live and over 30 days. Optional module.</p></div>
+        <div class="fonction-texte"><h3>Services tested as a user would</h3><p>HTTP(S), TCP, ping and DNS probes, from the server or from inside your network: response, expected text, delay and certificate expiry. Services found on the LAN become probes in one click.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/probes-nuit.webp"><img src="assets/img/en/probes.webp" alt="Probes page: state, response time and 24 h uptime of each service" loading="lazy" width="1000" height="667"></picture></div>
+      </article>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>A status page to share</h3><p>The state of the applications you pick, 90 days of availability and recent incidents, at a secret address and with no account. It never shows a machine name, an IP address or a log.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/status-page-nuit.webp"><img src="assets/img/en/status-page.webp" alt="Public status page: services and 90 days of availability" loading="lazy" width="1000" height="667"></picture></div>
+      </article>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>What your web servers really receive</h3><p>nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs read by the agent: requests, errors, response times (p95) and volume per site, live and over 7 days, with rankings kept for 30 days. Optional module.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/web-traffic-nuit.webp"><img src="assets/img/en/web-traffic.webp" alt="Live web traffic: requests per second by response code, p95 and sent rate" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction ">
@@ -169,8 +181,8 @@
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/web-requests-nuit.webp"><img src="assets/img/en/web-requests.webp" alt="Live list of HTTP requests with filters" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction large">
-        <div class="fonction-texte"><h3>Every backup, whatever the tool</h3><p>Proxmox VE and Backup Server, systemd timers and containers, Windows Server Backup and Veeam Agent read by the agent; any other tool through a ping URL compatible with Healthchecks.io. Failed, late or unusual runs, machines with no backup at all, datastore space and verification, reminders for backups done by hand. Optional module.</p></div>
-        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/backups-nuit.webp"><img src="assets/img/en/backups.webp" alt="Backups page: tracked backups, failures, late and unusual runs, machines without backup" loading="lazy" width="1360" height="850"></picture></div>
+        <div class="fonction-texte"><h3>Every backup, whatever the tool</h3><p>Proxmox VE and Backup Server, systemd timers, containers, Windows Server Backup and Veeam Agent are read by the agent; Veeam and Commvault servers by the LAN collector. Any other tool uses a ping URL compatible with Healthchecks.io.</p><p>You are told about a failure, a delay, an unusual duration or size, and machines with no backup at all.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/backups-nuit.webp"><img src="assets/img/en/backups.webp" alt="Backups page: tracked backups, last run, next run and status" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction large inverse">
         <div class="fonction-texte"><h3>Dashboards you edit in the browser</h3><p>Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.</p></div>
@@ -200,11 +212,14 @@
       <h2>Where your team already is</h2>
       <p>One rule, the channels of your choice, by severity. Every page is made for the phone too.</p>
       <ul class="mots"><li>E-mail</li><li>Telegram</li><li>ntfy</li><li>Gotify</li><li>Discord</li><li>Slack</li><li>Microsoft Teams</li><li>Matrix</li><li>Pushover</li><li>Webhooks</li><li>Olvid</li><li>Web push</li></ul>
-      <h3>Trust before you notify</h3>
-      <p>Every rule is computed, nothing is sent. Turn notifications on when the alerts look right.</p>
-      <h3>Already speaks your tools</h3>
+      <h3>Shadow mode: check first, notify later</h3>
+      <p>At the start, alerts are computed and listed but nothing is sent. Turn notifications on once the alerts look right.</p>
+      <h3>Backup tools</h3>
       <p>Recognised by name, or through a ping URL (/start, /fail, size and file count).</p>
-      <ul class="mots"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>restic</li><li>borg</li><li>borgmatic</li><li>kopia</li><li>rclone</li><li>rsync</li><li>Duplicati</li><li>pg_dump</li><li>Windows Server Backup</li><li>Veeam Agent</li><li>Hyper Backup</li><li>Healthchecks.io</li></ul>
+      <ul class="mots"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>restic</li><li>borg</li><li>borgmatic</li><li>kopia</li><li>rclone</li><li>rsync</li><li>Duplicati</li><li>pg_dump</li><li>Windows Server Backup</li><li>Veeam</li><li>Commvault</li><li>Hyper Backup</li><li>Healthchecks.io</li></ul>
+      <h3>Virtual machines and containers</h3>
+      <p>Found by the agent, or by the collector for VMware: state, resources and snapshots.</p>
+      <ul class="mots"><li>Proxmox VE</li><li>VMware ESXi</li><li>vCenter</li><li>Hyper-V</li><li>KVM (libvirt)</li><li>Incus</li><li>LXD</li><li>systemd-nspawn</li><li>Docker</li><li>Podman</li></ul>
     </div>
   </div>
 </section>
@@ -221,9 +236,9 @@
         <p>Any distribution with systemd: Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Pending updates from apt, dnf or zypper. SELinux handled.</p>
         <p class="versions">amd64 · arm64 · armv7 · Raspberry Pi</p>
 <pre tabindex="0"><code><span class="p">$</span> curl -fsSLo install.sh \
-    https://mirador.example.org/api/agent/v1/install
+    https://mirador.example.org:9440/api/agent/v1/install
 <span class="p">$</span> MIRADOR_JETON=… bash install.sh \
-    --serveur https://mirador.example.org</code></pre>
+    --serveur https://mirador.example.org:9440</code></pre>
       </article>
       <article class="agent">
         <h3>Windows</h3>
@@ -231,11 +246,11 @@
         <p class="versions">amd64 · arm64 · MSI</p>
 <pre tabindex="0"><code><span class="p">&gt;</span> msiexec /qn /i ^
     mirador-agent-windows-amd64.msi ^
-    SERVEUR=https://mirador.example.org JETON=…</code></pre>
+    SERVEUR=https://mirador.example.org:9440 JETON=…</code></pre>
       </article>
     </div>
     <div class="ajout">
-      <div><h3>The interface writes the commands for you</h3><p>Linux, PowerShell, MSI, and the file to drop next to the MSI for a GPO. New machines then wait in <em>To approve</em>: one by one, or all at once.</p></div>
+      <div><h3>The interface writes the commands for you</h3><p>Linux, PowerShell, MSI, and the file to drop next to the MSI for a GPO. New machines then wait in <em>To approve</em>: one by one, or all at once. Behind a reverse proxy, the address has no port.</p></div>
       <ul><li>FreeBSD 14 and 15: POSIX sh script, rc.d service</li><li>Outgoing HTTP(S) proxy (<code>--proxy</code>)</li><li>Company certificate authority (<code>--ca</code>)</li><li>Install scripts in English or French</li><li>Signed automatic updates on Linux</li></ul>
     </div>
   </div>
@@ -272,8 +287,9 @@
     <div class="demarrage-code">
 <pre tabindex="0"><code><span class="p">$</span> git clone https://github.com/prohand/mirador-stack.git
 <span class="p">$</span> cd mirador-stack/deploy/demarrage-rapide
-<span class="c"># MIRADOR_IMAGE (version), TZ</span>
 <span class="p">$</span> cp .env.exemple .env
+<span class="c"># MIRADOR_IMAGE (version), TZ</span>
+<span class="p">$</span> nano .env
 <span class="c"># MIRADOR_TLS_AUTO=your.dns.name</span>
 <span class="p">$</span> nano server.conf
 <span class="p">$</span> mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle

@@ -1,7 +1,32 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """En-tête et pied de page communs à l'accueil et à la documentation."""
+import html
 
 DEPOT = "https://github.com/prohand/mirador-stack"
+URL = "https://prohand.github.io/mirador-stack.github.io/"  # adresse publique du site
+
+
+def partage(langue, titre, description, chemin):
+    """Aperçu du lien (messageries, réseaux sociaux) et adresse officielle de
+    la page. chemin : depuis la racine du site."""
+    ti, de = html.escape(titre, quote=True), html.escape(description, quote=True)
+    image = "og.png" if langue == "en" else "og-fr.png"
+    return f"""<link rel="canonical" href="{URL}{chemin}">
+<meta property="og:title" content="{ti}">
+<meta property="og:description" content="{de}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{URL}{chemin}">
+<meta property="og:locale" content="{'en_US' if langue == 'en' else 'fr_FR'}">
+<meta property="og:image" content="{URL}assets/img/{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">"""
+
+
+def jumelles(en, fr):
+    """La même page dans chaque langue, pour les moteurs de recherche."""
+    return (f'<link rel="alternate" hreflang="en" href="{URL}{en}">\n'
+            f'<link rel="alternate" hreflang="fr" href="{URL}{fr}">')
 
 GITHUB_SVG = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 '
               '2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5'

@@ -18,7 +18,8 @@ FR mémorise le choix (localStorage, aucun cookie).
   prises sur une démo locale (4 conteneurs, données factices, jeton masqué) ;
   `nom.webp` le jour, `nom-nuit.webp` en mode sombre ; `theme-…-jour` et
   `theme-…-nuit` pour les sept apparences ;
-- `assets/img/og.png` : image d'aperçu pour les réseaux sociaux ;
+- `assets/img/og.png`, `og-fr.png` : image d'aperçu des liens partagés ;
+- `404.html` (page introuvable) et `sitemap.xml` (plan du site) : générés eux aussi ;
 - `docs/` (anglais) et `fr/docs/` (français) : la documentation, **générée**
   depuis `docs/` du dépôt mirador-stack (ne pas modifier à la main).
 

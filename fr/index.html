@@ -6,11 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mirador-stack — supervision légère et auto-hébergée pour Linux, Windows et FreeBSD</title>
 <meta name="description" content="Métriques, logs, alertes, notifications et tableaux de bord dans un petit serveur Go. Des agents qui n'ouvrent aucun port. Auto-hébergé, logiciel libre (GPL-3.0).">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/">
 <meta property="og:title" content="mirador-stack — toute la supervision dans un seul petit serveur">
-<meta property="og:description" content="Métriques, logs, alertes, notifications et tableaux de bord dans un petit serveur Go. Des agents qui n'ouvrent aucun port. Auto-hébergé, logiciel libre (GPL-3.0).">
+<meta property="og:description" content="Métriques, logs, alertes, notifications et tableaux de bord dans un petit serveur Go. Des agents qui n&#x27;ouvrent aucun port. Auto-hébergé, logiciel libre (GPL-3.0).">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#A9C4EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1A33" media="(prefers-color-scheme: dark)">
@@ -161,7 +165,15 @@
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/network-map-nuit.webp"><img src="../assets/img/fr/network-map.webp" alt="Schéma réseau : sous-réseaux, machines et appareils inconnus" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction ">
-        <div class="fonction-texte"><h3>Ce que vos serveurs web reçoivent vraiment</h3><p>Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 30 jours. Module à activer.</p></div>
+        <div class="fonction-texte"><h3>Vos services testés comme par un utilisateur</h3><p>Sondes HTTP(S), TCP, ping et DNS, depuis le serveur ou depuis votre réseau : réponse, texte attendu, délai et fin du certificat. Les services trouvés sur le réseau local deviennent des sondes en un clic.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/probes-nuit.webp"><img src="../assets/img/fr/probes.webp" alt="Page Sondes : état, temps de réponse et disponibilité sur 24 h de chaque service" loading="lazy" width="1000" height="667"></picture></div>
+      </article>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Une page de statut à partager</h3><p>L'état des applications choisies, leur disponibilité sur 90 jours et les incidents récents, à une adresse secrète et sans compte. Jamais de nom de machine, d'adresse IP ni de log.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/status-page-nuit.webp"><img src="../assets/img/fr/status-page.webp" alt="Page de statut publique : services et disponibilité sur 90 jours" loading="lazy" width="1000" height="667"></picture></div>
+      </article>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Ce que vos serveurs web reçoivent vraiment</h3><p>Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 7 jours, avec des classements gardés 30 jours. Module à activer.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/web-traffic-nuit.webp"><img src="../assets/img/fr/web-traffic.webp" alt="Trafic web en direct : requêtes par seconde par code de réponse, p95 et débit envoyé" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction ">
@@ -169,8 +181,8 @@
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/web-requests-nuit.webp"><img src="../assets/img/fr/web-requests.webp" alt="Liste des requêtes HTTP en direct avec filtres" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction large">
-        <div class="fonction-texte"><h3>Toutes les sauvegardes, quel que soit l'outil</h3><p>Proxmox VE et Backup Server, timers systemd et conteneurs, Windows Server Backup et Veeam Agent lus par l'agent ; tout autre outil par une adresse de signal compatible Healthchecks.io. Échecs, retards, durées ou tailles inhabituelles, machines sans aucune sauvegarde, place et vérification des datastores, rappel des sauvegardes faites à la main. Module désactivable.</p></div>
-        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/backups-nuit.webp"><img src="../assets/img/fr/backups.webp" alt="Page Sauvegardes : sauvegardes suivies, échecs, retards, inhabituelles, machines sans sauvegarde" loading="lazy" width="1360" height="850"></picture></div>
+        <div class="fonction-texte"><h3>Toutes les sauvegardes, quel que soit l'outil</h3><p>Proxmox VE et Backup Server, timers systemd, conteneurs, Windows Server Backup et Veeam Agent sont lus par l'agent ; les serveurs Veeam et Commvault, par le collecteur. Tout autre outil passe par une adresse de signal compatible Healthchecks.io.</p><p>Vous êtes prévenu d'un échec, d'un retard, d'une durée ou d'une taille inhabituelle, et des machines sans aucune sauvegarde.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/backups-nuit.webp"><img src="../assets/img/fr/backups.webp" alt="Page Sauvegardes : sauvegardes suivies, dernière et prochaine exécution, état" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction large inverse">
         <div class="fonction-texte"><h3>Des tableaux modifiables dans le navigateur</h3><p>Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.</p></div>
@@ -200,11 +212,14 @@
       <h2>Là où votre équipe se trouve déjà</h2>
       <p>Une règle, les canaux de votre choix, selon la gravité. Chaque page est aussi faite pour le téléphone.</p>
       <ul class="mots"><li>E-mail</li><li>Telegram</li><li>ntfy</li><li>Gotify</li><li>Discord</li><li>Slack</li><li>Microsoft Teams</li><li>Matrix</li><li>Pushover</li><li>Webhooks</li><li>Olvid</li><li>Notifications web</li></ul>
-      <h3>La confiance avant les notifications</h3>
-      <p>Chaque règle est calculée, rien n'est envoyé. Activez les notifications quand les alertes vous conviennent.</p>
-      <h3>Parle déjà à vos outils</h3>
+      <h3>Mode ombre : vérifier avant d'être notifié</h3>
+      <p>Au départ, les alertes sont calculées et listées, mais rien n'est envoyé. Activez les notifications quand elles vous conviennent.</p>
+      <h3>Outils de sauvegarde</h3>
       <p>Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers).</p>
-      <ul class="mots"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>restic</li><li>borg</li><li>borgmatic</li><li>kopia</li><li>rclone</li><li>rsync</li><li>Duplicati</li><li>pg_dump</li><li>Windows Server Backup</li><li>Veeam Agent</li><li>Hyper Backup</li><li>Healthchecks.io</li></ul>
+      <ul class="mots"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>restic</li><li>borg</li><li>borgmatic</li><li>kopia</li><li>rclone</li><li>rsync</li><li>Duplicati</li><li>pg_dump</li><li>Windows Server Backup</li><li>Veeam</li><li>Commvault</li><li>Hyper Backup</li><li>Healthchecks.io</li></ul>
+      <h3>Machines virtuelles et conteneurs</h3>
+      <p>Trouvés par l'agent, ou par le collecteur pour VMware : état, ressources et instantanés.</p>
+      <ul class="mots"><li>Proxmox VE</li><li>VMware ESXi</li><li>vCenter</li><li>Hyper-V</li><li>KVM (libvirt)</li><li>Incus</li><li>LXD</li><li>systemd-nspawn</li><li>Docker</li><li>Podman</li></ul>
     </div>
   </div>
 </section>
@@ -221,9 +236,9 @@
         <p>Toute distribution avec systemd : Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Mises à jour en attente lues avec apt, dnf ou zypper. SELinux pris en charge.</p>
         <p class="versions">amd64 · arm64 · armv7 · Raspberry Pi</p>
 <pre tabindex="0"><code><span class="p">$</span> curl -fsSLo install.sh \
-    https://mirador.exemple.fr/api/agent/v1/install
+    https://mirador.exemple.fr:9440/api/agent/v1/install
 <span class="p">$</span> MIRADOR_JETON=… bash install.sh \
-    --serveur https://mirador.exemple.fr</code></pre>
+    --serveur https://mirador.exemple.fr:9440</code></pre>
       </article>
       <article class="agent">
         <h3>Windows</h3>
@@ -231,11 +246,11 @@
         <p class="versions">amd64 · arm64 · MSI</p>
 <pre tabindex="0"><code><span class="p">&gt;</span> msiexec /qn /i ^
     mirador-agent-windows-amd64.msi ^
-    SERVEUR=https://mirador.exemple.fr JETON=…</code></pre>
+    SERVEUR=https://mirador.exemple.fr:9440 JETON=…</code></pre>
       </article>
     </div>
     <div class="ajout">
-      <div><h3>L'interface écrit les commandes pour vous</h3><p>Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les nouvelles machines attendent ensuite dans <em>À approuver</em> : une par une, ou toutes d'un coup.</p></div>
+      <div><h3>L'interface écrit les commandes pour vous</h3><p>Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les nouvelles machines attendent ensuite dans <em>À approuver</em> : une par une, ou toutes d'un coup. Derrière un proxy inverse, l'adresse n'a pas de port.</p></div>
       <ul><li>FreeBSD 14 et 15 : script sh POSIX, service rc.d</li><li>Proxy HTTP(S) sortant (<code>--proxy</code>)</li><li>Autorité de certification d'entreprise (<code>--ca</code>)</li><li>Scripts d'installation en français ou en anglais</li><li>Mises à jour automatiques signées sous Linux</li></ul>
     </div>
   </div>
@@ -267,13 +282,14 @@
     <div>
       <h2>En service en dix minutes</h2>
       <p>Un hôte Linux avec Docker, un nom DNS qui pointe dessus, les ports 443 et 9440 ouverts. mirador obtient son propre certificat, ou se place derrière votre proxy inverse.</p>
-      <ol class="etapes"><li><h3>Lancer le serveur</h3><p>Cloner, indiquer votre nom DNS, créer la clé secrète, <code>docker compose up -d</code>.</p></li><li><h3>Créer le premier compte</h3><p>Ouvrir <code>/first-admin</code> avec le jeton à usage unique, choisir un mot de passe et la 2FA.</p></li><li><h3>Suivre l'assistant</h3><p>Langue, fuseau horaire et modules utilisés. Tout le reste reste masqué.</p></li><li><h3>Ajouter vos machines</h3><p><em>Machines › Ajouter</em> donne la commande à coller. Approuvez, les données arrivent.</p></li></ol>
+      <ol class="etapes"><li><h3>Lancer le serveur</h3><p>Cloner, indiquer votre nom DNS, créer la clé secrète, <code>docker compose up -d</code>.</p></li><li><h3>Créer le premier compte</h3><p>Ouvrir <code>/first-admin</code> avec le jeton à usage unique, choisir un mot de passe et la 2FA.</p></li><li><h3>Suivre l'assistant</h3><p>Langue, fuseau horaire et modules utilisés. Le reste est masqué.</p></li><li><h3>Ajouter vos machines</h3><p><em>Machines › Ajouter</em> donne la commande à coller. Approuvez, les données arrivent.</p></li></ol>
     </div>
     <div class="demarrage-code">
 <pre tabindex="0"><code><span class="p">$</span> git clone https://github.com/prohand/mirador-stack.git
 <span class="p">$</span> cd mirador-stack/deploy/demarrage-rapide
-<span class="c"># MIRADOR_IMAGE (version), TZ</span>
 <span class="p">$</span> cp .env.exemple .env
+<span class="c"># MIRADOR_IMAGE (version), TZ</span>
+<span class="p">$</span> nano .env
 <span class="c"># MIRADOR_TLS_AUTO=votre.nom.dns</span>
 <span class="p">$</span> nano server.conf
 <span class="p">$</span> mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle

@@ -4,10 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Démarrage rapide — mirador-stack</title>
+<meta name="description" content="Installer mirador-server avec Docker et HTTPS intégré, en dix minutes environ.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/demarrage-rapide.html">
+<meta property="og:title" content="Démarrage rapide — mirador-stack">
+<meta property="og:description" content="Installer mirador-server avec Docker et HTTPS intégré, en dix minutes environ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/demarrage-rapide.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="../../docs/quickstart.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/quickstart.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/demarrage-rapide.html">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="page-doc">
@@ -35,7 +47,7 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
@@ -48,7 +60,7 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
@@ -90,6 +102,8 @@ d'entreprise) ou une autorité ACME interne, voir <a href="#6-r%C3%A9seau-local-
 <pre><code class="language-bash">git clone https://github.com/prohand/mirador-stack.git
 cd mirador-stack/deploy/demarrage-rapide
 cp .env.exemple .env
+nano .env
+nano server.conf
 </code></pre>
 <p>Dans <code>.env</code> :</p>
 <ul>
@@ -172,7 +186,7 @@ empreinte, puis demande à être approuvé : <em>Machines › À approuver</em>
 <li>Serveur : changer la version dans <code>.env</code>, puis <code>docker compose up -d</code>. Ou
 depuis l'interface, avec le petit service <code>mirador-maj-serveur</code> sur l'hôte
 (<em>Réglages › Mise à jour du serveur</em>, voir
-<a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>).</li>
+<a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>).</li>
 <li>Agents : <em>Mises à jour des agents</em> dans l'interface (versions signées).</li>
 <li>Sauvegardes : quotidiennes, chiffrées, dans le volume des données. Les
 copier hors de la machine (<em>Réglages › Sauvegardes</em> ;

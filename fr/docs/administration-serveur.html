@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administration de mirador-server (en attendant l&#x27;interface web) — mirador-stack</title>
+<title>Administration de mirador-server en ligne de commande — mirador-stack</title>
+<meta name="description" content="Commandes d&#x27;administration du serveur : comptes, jetons, clés, maintenance.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/administration-serveur.html">
+<meta property="og:title" content="Administration de mirador-server en ligne de commande — mirador-stack">
+<meta property="og:description" content="Commandes d&#x27;administration du serveur : comptes, jetons, clés, maintenance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/administration-serveur.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="../../docs/server-administration.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/server-administration.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/administration-serveur.html">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="page-doc">
@@ -35,7 +47,7 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html" aria-current="page">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html" aria-current="page">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
@@ -48,7 +60,7 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html" aria-current="page">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html" aria-current="page">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
@@ -71,7 +83,7 @@
     <a href="#comparaison-avec-vmalert">Comparaison avec vmalert</a>
     <a href="#interface-web-secours">Interface web (secours)</a></nav></details>
   <main id="contenu" class="prose">
-<h1 id="administration-de-mirador-server-en-attendant-linterface-web">Administration de mirador-server (en attendant l'interface web)</h1>
+<h1 id="administration-de-mirador-server-en-ligne-de-commande">Administration de mirador-server en ligne de commande</h1>
 <p>Toutes les commandes se lancent dans le conteneur (rien à installer) :</p>
 <pre><code class="language-bash">docker exec mirador-server /mirador-server -config /etc/mirador/server.conf aide
 </code></pre>
