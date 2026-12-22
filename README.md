@@ -73,3 +73,7 @@ en français : vue d'ensemble, page d'une machine, logs, alertes, tableau
 graphique plein après 60 s ; onglet Requêtes HTTP), Sauvegardes. Sur téléphone
 (390 × 844, image × 2, fichiers `phone-*.webp`) : vue d'ensemble et Sondes.
 Bandeau « Mode administration » masqué, aucun jeton visible.
+
+La démo se lance depuis mirador-stack (`TestDemoInterface`, variable
+`DEMO_INTERFACE`) ; `DEMO_TRAFIC_WEB=1` ajoute trois serveurs web et des
+requêtes inventées, pour les deux captures du trafic web.
