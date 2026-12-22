@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aide détaillée de l&#x27;interface — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="../../docs/help.html">
 <link rel="stylesheet" href="../../assets/style.css">
@@ -53,6 +54,42 @@
     <a href="distribution.html">Version officielle ou votre propre version</a>
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html">Nouveautés</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#sécurité--mode-administration">Sécurité : mode administration</a>
+    <a href="#sécurité--adresses-autorisées">Sécurité : adresses autorisées</a>
+    <a href="#conservation-des-données">Conservation des données</a>
+    <a href="#installer-un-agent">Installer un agent</a>
+    <a href="#machines-en-attente-dapprobation">Machines en attente d'approbation</a>
+    <a href="#mises-à-jour--clé-publique-de-signature">Mises à jour : clé publique de signature</a>
+    <a href="#machine--ce-qui-est-relevé">Machine : ce qui est relevé</a>
+    <a href="#machine--certificats-surveillés">Machine : certificats surveillés</a>
+    <a href="#machine--notes">Machine : notes</a>
+    <a href="#machine--inventaire">Machine : inventaire</a>
+    <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
+    <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
+    <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
+    <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
+    <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
+    <a href="#notifications--heartbeat">Notifications : heartbeat</a>
+    <a href="#tableaux--requêtes-dun-panneau">Tableaux : requêtes d'un panneau</a>
+    <a href="#notifications--application-push">Notifications : application (push)</a>
+    <a href="#notifications--destinataires-par-site-ou-groupe">Notifications : destinataires par site ou groupe</a>
+    <a href="#notifications--modèles-des-messages">Notifications : modèles des messages</a>
+    <a href="#page-de-statut-publique">Page de statut publique</a>
+    <a href="#changements">Changements</a>
+    <a href="#inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</a>
+    <a href="#schéma-réseau">Schéma réseau</a>
+    <a href="#schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</a>
+    <a href="#sondes">Sondes</a>
+    <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
+    <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
+    <a href="#proxmox-backup-server">Proxmox Backup Server</a>
+    <a href="#collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</a>
+    <a href="#collecteur--hôtes-vmware-esxi-vcenter">Collecteur : hôtes VMware (ESXi, vCenter)</a>
+    <a href="#collecteur--serveurs-de-sauvegarde-veeam-commvault">Collecteur : serveurs de sauvegarde (Veeam, Commvault)</a>
+    <a href="#agent-windows--machines-virtuelles-hyper-v">Agent Windows : machines virtuelles Hyper-V</a>
+    <a href="#agent-linux--libvirtkvm-incus-lxd-nspawn-podman">Agent Linux : libvirt/KVM, Incus, LXD, nspawn, Podman</a>
+    <a href="#trafic-web--journaux-daccès">Trafic web : journaux d'accès</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="aide-détaillée-de-linterface">Aide détaillée de l'interface</h1>
 <p>Les aides de l'interface tiennent en une ligne (SPEC § 26). Le détail est
@@ -1088,6 +1125,45 @@ curl -s http://127.0.0.1/nginx_status
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#sécurité--mode-administration">Sécurité : mode administration</a>
+    <a href="#sécurité--adresses-autorisées">Sécurité : adresses autorisées</a>
+    <a href="#conservation-des-données">Conservation des données</a>
+    <a href="#installer-un-agent">Installer un agent</a>
+    <a href="#machines-en-attente-dapprobation">Machines en attente d'approbation</a>
+    <a href="#mises-à-jour--clé-publique-de-signature">Mises à jour : clé publique de signature</a>
+    <a href="#machine--ce-qui-est-relevé">Machine : ce qui est relevé</a>
+    <a href="#machine--certificats-surveillés">Machine : certificats surveillés</a>
+    <a href="#machine--notes">Machine : notes</a>
+    <a href="#machine--inventaire">Machine : inventaire</a>
+    <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
+    <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
+    <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
+    <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
+    <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
+    <a href="#notifications--heartbeat">Notifications : heartbeat</a>
+    <a href="#tableaux--requêtes-dun-panneau">Tableaux : requêtes d'un panneau</a>
+    <a href="#notifications--application-push">Notifications : application (push)</a>
+    <a href="#notifications--destinataires-par-site-ou-groupe">Notifications : destinataires par site ou groupe</a>
+    <a href="#notifications--modèles-des-messages">Notifications : modèles des messages</a>
+    <a href="#page-de-statut-publique">Page de statut publique</a>
+    <a href="#changements">Changements</a>
+    <a href="#inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</a>
+    <a href="#schéma-réseau">Schéma réseau</a>
+    <a href="#schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</a>
+    <a href="#sondes">Sondes</a>
+    <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
+    <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
+    <a href="#proxmox-backup-server">Proxmox Backup Server</a>
+    <a href="#collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</a>
+    <a href="#collecteur--hôtes-vmware-esxi-vcenter">Collecteur : hôtes VMware (ESXi, vCenter)</a>
+    <a href="#collecteur--serveurs-de-sauvegarde-veeam-commvault">Collecteur : serveurs de sauvegarde (Veeam, Commvault)</a>
+    <a href="#agent-windows--machines-virtuelles-hyper-v">Agent Windows : machines virtuelles Hyper-V</a>
+    <a href="#agent-linux--libvirtkvm-incus-lxd-nspawn-podman">Agent Linux : libvirt/KVM, Incus, LXD, nspawn, Podman</a>
+    <a href="#trafic-web--journaux-daccès">Trafic web : journaux d'accès</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

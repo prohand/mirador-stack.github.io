@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detailed interface help — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="../fr/docs/aide.html">
 <link rel="stylesheet" href="../assets/style.css">
@@ -53,6 +54,42 @@
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#security-admin-mode">Security: admin mode</a>
+    <a href="#security-allowed-addresses">Security: allowed addresses</a>
+    <a href="#data-retention">Data retention</a>
+    <a href="#install-an-agent">Install an agent</a>
+    <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
+    <a href="#updates-public-signing-key">Updates: public signing key</a>
+    <a href="#machine-what-is-collected">Machine: what is collected</a>
+    <a href="#machine-monitored-certificates">Machine: monitored certificates</a>
+    <a href="#machine-notes">Machine: notes</a>
+    <a href="#machine-inventory">Machine: inventory</a>
+    <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
+    <a href="#collector-unifi-controller">Collector: UniFi controller</a>
+    <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
+    <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
+    <a href="#custom-templates-rules">Custom templates: rules</a>
+    <a href="#notifications-heartbeat">Notifications: heartbeat</a>
+    <a href="#dashboards-panel-queries">Dashboards: panel queries</a>
+    <a href="#notifications-app-push">Notifications: app (push)</a>
+    <a href="#notifications-recipients-per-site-or-group">Notifications: recipients per site or group</a>
+    <a href="#notifications-message-templates">Notifications: message templates</a>
+    <a href="#public-status-page">Public status page</a>
+    <a href="#changes">Changes</a>
+    <a href="#unusual-for-this-time-of-day">Unusual for this time of day</a>
+    <a href="#network-map">Network map</a>
+    <a href="#network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</a>
+    <a href="#probes">Probes</a>
+    <a href="#probes-network-path">Probes: network path</a>
+    <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
+    <a href="#proxmox-backup-server">Proxmox Backup Server</a>
+    <a href="#collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</a>
+    <a href="#collector-vmware-hosts-esxi-vcenter">Collector: VMware hosts (ESXi, vCenter)</a>
+    <a href="#collector-backup-servers-veeam-commvault">Collector: backup servers (Veeam, Commvault)</a>
+    <a href="#windows-agent-hyper-v-virtual-machines">Windows agent: Hyper-V virtual machines</a>
+    <a href="#linux-agent-libvirtkvm-incus-lxd-nspawn-podman">Linux agent: libvirt/KVM, Incus, LXD, nspawn, Podman</a>
+    <a href="#web-traffic-access-logs">Web traffic: access logs</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="detailed-interface-help">Detailed interface help</h1>
 <p>The help texts in the interface fit on one line (SPEC § 26). The details
@@ -1024,6 +1061,45 @@ curl -s http://127.0.0.1/nginx_status
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#security-admin-mode">Security: admin mode</a>
+    <a href="#security-allowed-addresses">Security: allowed addresses</a>
+    <a href="#data-retention">Data retention</a>
+    <a href="#install-an-agent">Install an agent</a>
+    <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
+    <a href="#updates-public-signing-key">Updates: public signing key</a>
+    <a href="#machine-what-is-collected">Machine: what is collected</a>
+    <a href="#machine-monitored-certificates">Machine: monitored certificates</a>
+    <a href="#machine-notes">Machine: notes</a>
+    <a href="#machine-inventory">Machine: inventory</a>
+    <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
+    <a href="#collector-unifi-controller">Collector: UniFi controller</a>
+    <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
+    <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
+    <a href="#custom-templates-rules">Custom templates: rules</a>
+    <a href="#notifications-heartbeat">Notifications: heartbeat</a>
+    <a href="#dashboards-panel-queries">Dashboards: panel queries</a>
+    <a href="#notifications-app-push">Notifications: app (push)</a>
+    <a href="#notifications-recipients-per-site-or-group">Notifications: recipients per site or group</a>
+    <a href="#notifications-message-templates">Notifications: message templates</a>
+    <a href="#public-status-page">Public status page</a>
+    <a href="#changes">Changes</a>
+    <a href="#unusual-for-this-time-of-day">Unusual for this time of day</a>
+    <a href="#network-map">Network map</a>
+    <a href="#network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</a>
+    <a href="#probes">Probes</a>
+    <a href="#probes-network-path">Probes: network path</a>
+    <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
+    <a href="#proxmox-backup-server">Proxmox Backup Server</a>
+    <a href="#collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</a>
+    <a href="#collector-vmware-hosts-esxi-vcenter">Collector: VMware hosts (ESXi, vCenter)</a>
+    <a href="#collector-backup-servers-veeam-commvault">Collector: backup servers (Veeam, Commvault)</a>
+    <a href="#windows-agent-hyper-v-virtual-machines">Windows agent: Hyper-V virtual machines</a>
+    <a href="#linux-agent-libvirtkvm-incus-lxd-nspawn-podman">Linux agent: libvirt/KVM, Incus, LXD, nspawn, Podman</a>
+    <a href="#web-traffic-access-logs">Web traffic: access logs</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

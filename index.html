@@ -134,7 +134,7 @@
     <table class="pile"><thead><tr><th scope="col">You need</th><th scope="col">Usually</th><th scope="col">Here</th></tr></thead>
     <tbody><tr><td>Time-series database</td><td>Prometheus, VictoriaMetrics</td><td class="un" rowspan="5">mirador</td></tr><tr><td>Log store</td><td>Loki, Elasticsearch</td></tr><tr><td>Dashboards</td><td>Grafana</td></tr><tr><td>Alert engine</td><td>vmalert, rules</td></tr><tr><td>Alert routing</td><td>Alertmanager</td></tr></tbody></table>
   </div>
-  <div class="conteneur vue-large"><div class="capture"><img src="assets/img/en/overview.webp" alt="mirador overview: machines, alerts and resource usage at a glance" loading="lazy" width="1440" height="900"></div></div>
+  <div class="conteneur vue-large"><div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/overview-nuit.webp"><img src="assets/img/en/overview.webp" alt="mirador overview: machines, alerts and resource usage at a glance" loading="lazy" width="1440" height="900"></picture></div></div>
 </section>
 
 <section id="features" class="bande">
@@ -146,35 +146,35 @@
     <div class="fonctions">
       <article class="fonction large">
         <div class="fonction-texte"><h3>Everything about a machine on one page</h3><p>CPU, memory, disks, network, services, containers, pending updates and logs, live and over months, with the alerts that concern it.</p></div>
-        <div class="capture"><img src="assets/img/en/machine.webp" alt="Machine page with live CPU, memory, network and disk charts" loading="lazy" width="1440" height="900"></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/machine-nuit.webp"><img src="assets/img/en/machine.webp" alt="Machine page with live CPU, memory, network and disk charts" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction ">
         <div class="fonction-texte"><h3>Logs next to the metrics</h3><p>journald, Docker and Windows event logs, searched by machine, level or text. New patterns are flagged; secrets are masked before sending.</p></div>
-        <div class="capture"><img src="assets/img/en/logs.webp" alt="Log search with histogram and levels" loading="lazy" width="1440" height="900"></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/logs-nuit.webp"><img src="assets/img/en/logs.webp" alt="Log search with histogram and levels" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction ">
         <div class="fonction-texte"><h3>Alerts that do not wake you for nothing</h3><p>PromQL rules with silences, maintenance windows, dependencies and grouping. Import your Prometheus and vmalert rules.</p></div>
-        <div class="capture"><img src="assets/img/en/alerts.webp" alt="Alerts grouped by machine" loading="lazy" width="1440" height="900"></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/alerts-nuit.webp"><img src="assets/img/en/alerts.webp" alt="Alerts grouped by machine" loading="lazy" width="1000" height="667"></picture></div>
       </article>
-      <article class="fonction large">
+      <article class="fonction large inverse">
         <div class="fonction-texte"><h3>The network, drawn on its own</h3><p>Subnets, hypervisors and their guests, switch ports: the map is built from what the agents and the LAN collector already see. Unknown devices stand out.</p></div>
-        <div class="capture"><img src="assets/img/en/network-map.webp" alt="Network map: subnets, machines and unknown devices" loading="lazy" width="1440" height="900"></div>
-      </article>
-      <article class="fonction ">
-        <div class="fonction-texte"><h3>Dashboards you edit in the browser</h3><p>Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.</p></div>
-        <div class="capture"><img src="assets/img/en/dashboard.webp" alt="Linux servers dashboard" loading="lazy" width="1440" height="900"></div>
-      </article>
-      <article class="fonction ">
-        <div class="fonction-texte"><h3>Every backup, whatever the tool</h3><p>Proxmox VE and Backup Server, systemd timers and containers, Windows Server Backup and Veeam Agent read by the agent; any other tool through a ping URL compatible with Healthchecks.io. Failed, late or unusual runs, machines with no backup at all, datastore space and verification, reminders for backups done by hand. Optional module.</p></div>
-        <div class="capture"><img src="assets/img/en/backups.webp" alt="Backups page: tracked backups, failures, late and unusual runs, machines without backup" loading="lazy" width="1440" height="900"></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/network-map-nuit.webp"><img src="assets/img/en/network-map.webp" alt="Network map: subnets, machines and unknown devices" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction ">
         <div class="fonction-texte"><h3>What your web servers really receive</h3><p>nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs read by the agent: requests, errors, response times (p95) and volume per site, live and over 30 days. Optional module.</p></div>
-        <div class="capture"><img src="assets/img/en/web-traffic.webp" alt="Live web traffic: requests per second by response code, p95 and sent rate" loading="lazy" width="1440" height="900"></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/web-traffic-nuit.webp"><img src="assets/img/en/web-traffic.webp" alt="Live web traffic: requests per second by response code, p95 and sent rate" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction ">
         <div class="fonction-texte"><h3>Every request, live</h3><p>Filter by machine, site, code, method, path, client, country or slowness. Create an alert from a filter, or block an address with ready-to-copy nft or iptables commands.</p></div>
-        <div class="capture"><img src="assets/img/en/web-requests.webp" alt="Live list of HTTP requests with filters" loading="lazy" width="1440" height="900"></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/web-requests-nuit.webp"><img src="assets/img/en/web-requests.webp" alt="Live list of HTTP requests with filters" loading="lazy" width="1000" height="667"></picture></div>
+      </article>
+      <article class="fonction large">
+        <div class="fonction-texte"><h3>Every backup, whatever the tool</h3><p>Proxmox VE and Backup Server, systemd timers and containers, Windows Server Backup and Veeam Agent read by the agent; any other tool through a ping URL compatible with Healthchecks.io. Failed, late or unusual runs, machines with no backup at all, datastore space and verification, reminders for backups done by hand. Optional module.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/backups-nuit.webp"><img src="assets/img/en/backups.webp" alt="Backups page: tracked backups, failures, late and unusual runs, machines without backup" loading="lazy" width="1360" height="850"></picture></div>
+      </article>
+      <article class="fonction large inverse">
+        <div class="fonction-texte"><h3>Dashboards you edit in the browser</h3><p>Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/dashboard-nuit.webp"><img src="assets/img/en/dashboard.webp" alt="Linux servers dashboard" loading="lazy" width="1360" height="850"></picture></div>
       </article>
     </div>
   </div>
@@ -186,14 +186,16 @@
       <h2>Pick the look you like</h2>
       <p>Seven appearances, each with a day and a night version. Everyone picks their own in <em>My account</em>.</p>
     </div>
-    <div class="apparences"><figure><div class="capture"><img src="assets/img/en/theme-boreal.webp" alt="The mirador overview with the Boreal appearance, by day: light menu, grey-blue tones" loading="lazy" width="1080" height="675"></div><figcaption>Boreal</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-terminal.webp" alt="The mirador overview with the Terminal appearance, by night: black background and fixed-width type" loading="lazy" width="1080" height="675"></div><figcaption>Terminal</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-prune.webp" alt="The mirador overview with the Plum appearance, by day: purple menu and rounded cards" loading="lazy" width="1080" height="675"></div><figcaption>Plum</figcaption></figure></div>
-    <p class="note">Also available: Classic, Slate, Plain and Editorial.</p>
+    <div class="apparences">
+      <fieldset class="teintes"><legend>Appearance to show</legend><label><input type="radio" name="apparence" id="ap-classique"><span class="teinte t-classique"></span>Classic</label><label><input type="radio" name="apparence" id="ap-ardoise"><span class="teinte t-ardoise"></span>Slate</label><label><input type="radio" name="apparence" id="ap-sobre"><span class="teinte t-sobre"></span>Plain</label><label><input type="radio" name="apparence" id="ap-editorial"><span class="teinte t-editorial"></span>Editorial</label><label><input type="radio" name="apparence" id="ap-boreal" checked><span class="teinte t-boreal"></span>Boreal</label><label><input type="radio" name="apparence" id="ap-terminal"><span class="teinte t-terminal"></span>Terminal</label><label><input type="radio" name="apparence" id="ap-prune"><span class="teinte t-prune"></span>Plum</label></fieldset>
+      <div class="apparence v-classique"><figure><div class="capture"><img src="assets/img/en/theme-classique-jour.webp" alt="mirador overview, Classic appearance, day" loading="lazy" width="1360" height="850"></div><figcaption>Day</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-classique-nuit.webp" alt="mirador overview, Classic appearance, night" loading="lazy" width="1360" height="850"></div><figcaption>Night</figcaption></figure></div><div class="apparence v-ardoise"><figure><div class="capture"><img src="assets/img/en/theme-ardoise-jour.webp" alt="mirador overview, Slate appearance, day" loading="lazy" width="1360" height="850"></div><figcaption>Day</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-ardoise-nuit.webp" alt="mirador overview, Slate appearance, night" loading="lazy" width="1360" height="850"></div><figcaption>Night</figcaption></figure></div><div class="apparence v-sobre"><figure><div class="capture"><img src="assets/img/en/theme-sobre-jour.webp" alt="mirador overview, Plain appearance, day" loading="lazy" width="1360" height="850"></div><figcaption>Day</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-sobre-nuit.webp" alt="mirador overview, Plain appearance, night" loading="lazy" width="1360" height="850"></div><figcaption>Night</figcaption></figure></div><div class="apparence v-editorial"><figure><div class="capture"><img src="assets/img/en/theme-editorial-jour.webp" alt="mirador overview, Editorial appearance, day" loading="lazy" width="1360" height="850"></div><figcaption>Day</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-editorial-nuit.webp" alt="mirador overview, Editorial appearance, night" loading="lazy" width="1360" height="850"></div><figcaption>Night</figcaption></figure></div><div class="apparence v-boreal"><figure><div class="capture"><img src="assets/img/en/theme-boreal-jour.webp" alt="mirador overview, Boreal appearance, day" loading="lazy" width="1360" height="850"></div><figcaption>Day</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-boreal-nuit.webp" alt="mirador overview, Boreal appearance, night" loading="lazy" width="1360" height="850"></div><figcaption>Night</figcaption></figure></div><div class="apparence v-terminal"><figure><div class="capture"><img src="assets/img/en/theme-terminal-jour.webp" alt="mirador overview, Terminal appearance, day" loading="lazy" width="1360" height="850"></div><figcaption>Day</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-terminal-nuit.webp" alt="mirador overview, Terminal appearance, night" loading="lazy" width="1360" height="850"></div><figcaption>Night</figcaption></figure></div><div class="apparence v-prune"><figure><div class="capture"><img src="assets/img/en/theme-prune-jour.webp" alt="mirador overview, Plum appearance, day" loading="lazy" width="1360" height="850"></div><figcaption>Day</figcaption></figure><figure><div class="capture"><img src="assets/img/en/theme-prune-nuit.webp" alt="mirador overview, Plum appearance, night" loading="lazy" width="1360" height="850"></div><figcaption>Night</figcaption></figure></div>
+    </div>
   </div>
 </section>
 
 <section class="partout">
   <div class="conteneur">
-    <div class="telephones"><img class="telephone" src="assets/img/en/phone-overview.webp" alt="Overview on a phone" loading="lazy" width="390" height="844"><img class="telephone" src="assets/img/en/phone-probes.webp" alt="Probes on a phone" loading="lazy" width="390" height="844"></div>
+    <div class="telephones"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/phone-overview-nuit.webp"><img class="telephone" src="assets/img/en/phone-overview.webp" alt="Overview on a phone" loading="lazy" width="390" height="844"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/phone-probes-nuit.webp"><img class="telephone" src="assets/img/en/phone-probes.webp" alt="Probes on a phone" loading="lazy" width="390" height="844"></picture></div>
     <div>
       <h2>Where your team already is</h2>
       <p>One rule, the channels of your choice, by severity. Every page is made for the phone too.</p>
@@ -255,7 +257,7 @@
       <h2>From a homelab to a company fleet</h2>
       <p>Measured with simulated agents: 600 series every 30 s and log lines from each machine, more than 70 alert rules, no error in any run.</p>
     </div>
-    <div class="defile" tabindex="0" role="region" aria-label="Sizing"><table class="tableau"><thead><tr><th scope="col">Machines</th><th scope="col">Memory (max)</th><th scope="col">CPU (average)</th><th scope="col">Written to disk</th><th scope="col">Advised container</th></tr></thead><tbody><tr><th scope="row">50</th><td>157 MB</td><td>~1 % of a core</td><td>~1.6 GB / day</td><td>300 MB, 1 CPU (default)</td></tr><tr><th scope="row">200</th><td>397 MB</td><td>4 %</td><td>~7 GB / day</td><td>768 MB, 1 CPU</td></tr><tr><th scope="row">500</th><td>838 MB</td><td>11 %</td><td>~13 GB / day</td><td>1.5 GB, 1 CPU</td></tr><tr><th scope="row">1,500</th><td>2.2 GB</td><td>32 %</td><td>~39 GB / day</td><td>4 GB, 2 CPUs</td></tr></tbody></table></div>
+    <div class="defile" tabindex="0" role="region" aria-label="Sizing"><table class="tableau"><thead><tr><th scope="col">Machines</th><th scope="col">Memory (max)</th><th scope="col">CPU (average)</th><th scope="col">Written to disk</th><th scope="col">Advised container</th></tr></thead><tbody><tr><th scope="row" data-nom="machines">50</th><td data-nom="Memory (max)">157 MB</td><td data-nom="CPU (average)">~1 % of a core</td><td data-nom="Written to disk">~1.6 GB / day</td><td data-nom="Advised container">300 MB, 1 CPU (default)</td></tr><tr><th scope="row" data-nom="machines">200</th><td data-nom="Memory (max)">397 MB</td><td data-nom="CPU (average)">4 %</td><td data-nom="Written to disk">~7 GB / day</td><td data-nom="Advised container">768 MB, 1 CPU</td></tr><tr><th scope="row" data-nom="machines">500</th><td data-nom="Memory (max)">838 MB</td><td data-nom="CPU (average)">11 %</td><td data-nom="Written to disk">~13 GB / day</td><td data-nom="Advised container">1.5 GB, 1 CPU</td></tr><tr><th scope="row" data-nom="machines">1,500</th><td data-nom="Memory (max)">2.2 GB</td><td data-nom="CPU (average)">32 %</td><td data-nom="Written to disk">~39 GB / day</td><td data-nom="Advised container">4 GB, 2 CPUs</td></tr></tbody></table></div>
     <p class="note">One organisation per server (no multi-tenant mode). Agents: under 30 MiB of memory and well under 1 % of a CPU core.</p>
   </div>
 </section>

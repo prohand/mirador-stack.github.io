@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mirador-server behind a reverse proxy — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="../fr/docs/proxy-inverse.html">
 <link rel="stylesheet" href="../assets/style.css">
@@ -53,6 +54,12 @@
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#caddy">Caddy</a>
+    <a href="#traefik">Traefik</a>
+    <a href="#nginx">nginx</a>
+    <a href="#pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</a>
+    <a href="#check">Check</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="mirador-server-behind-a-reverse-proxy">mirador-server behind a reverse proxy</h1>
 <p>The proxy does HTTPS; mirador listens in clear text on the Docker network,
@@ -151,6 +158,15 @@ agents name: the interface is not exposed there.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/reverse-proxy.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#caddy">Caddy</a>
+    <a href="#traefik">Traefik</a>
+    <a href="#nginx">nginx</a>
+    <a href="#pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</a>
+    <a href="#check">Check</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

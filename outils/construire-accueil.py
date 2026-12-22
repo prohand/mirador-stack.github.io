@@ -48,8 +48,8 @@ T = {
         "c_tableaux": ("Dashboards you edit in the browser", "Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.", "Linux servers dashboard"),
         "ap_id": "appearances", "ap_h2": "Pick the look you like",
         "ap_p": "Seven appearances, each with a day and a night version. Everyone picks their own in <em>My account</em>.",
-        "apparences": [("boreal", "Boreal", "The mirador overview with the Boreal appearance, by day: light menu, grey-blue tones"), ("terminal", "Terminal", "The mirador overview with the Terminal appearance, by night: black background and fixed-width type"), ("prune", "Plum", "The mirador overview with the Plum appearance, by day: purple menu and rounded cards")],
-        "ap_note": "Also available: Classic, Slate, Plain and Editorial.",
+        "ap_choix": "Appearance to show", "ap_jour": "Day", "ap_nuit": "Night", "ap_alt": "mirador overview, {nom} appearance, {mode}",
+        "apparences": [("classique", "Classic"), ("ardoise", "Slate"), ("sobre", "Plain"), ("editorial", "Editorial"), ("boreal", "Boreal"), ("terminal", "Terminal"), ("prune", "Plum")],
         "a_h2": "One command per machine, or one token for a thousand",
         "a_p": "Each machine enrols with a token and waits for your approval. For large fleets, a deployment token covers up to 10,000 machines through Ansible, a GPO or Intune. Devices without an agent are read by a LAN collector: SNMP, UniFi, syslog, NetFlow, Prometheus exporters and server management cards (iDRAC, iLO, IPMI); it also suggests probes for the services it finds.",
         "linux": ("Linux", "Any distribution with systemd: Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Pending updates from apt, dnf or zypper. SELinux handled.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
@@ -122,8 +122,8 @@ T = {
         "c_tableaux": ("Des tableaux modifiables dans le navigateur", "Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.", "Tableau de bord des serveurs Linux"),
         "ap_id": "apparences", "ap_h2": "L'apparence qui vous plaît",
         "ap_p": "Sept apparences, chacune de jour et de nuit. Chacun choisit la sienne dans <em>Mon compte</em>.",
-        "apparences": [("boreal", "Boréal", "Vue d'ensemble de mirador avec l'apparence Boréal, de jour : menu clair, tons gris-bleu"), ("terminal", "Terminal", "Vue d'ensemble de mirador avec l'apparence Terminal, de nuit : fond noir et lettres à largeur fixe"), ("prune", "Prune", "Vue d'ensemble de mirador avec l'apparence Prune, de jour : menu violet et cartes arrondies")],
-        "ap_note": "Aussi au choix : Classique, Ardoise, Sobre et Éditorial.",
+        "ap_choix": "Apparence à montrer", "ap_jour": "Jour", "ap_nuit": "Nuit", "ap_alt": "Vue d'ensemble de mirador, apparence {nom}, {mode}",
+        "apparences": [("classique", "Classique"), ("ardoise", "Ardoise"), ("sobre", "Sobre"), ("editorial", "Éditorial"), ("boreal", "Boréal"), ("terminal", "Terminal"), ("prune", "Prune")],
         "a_h2": "Une commande par machine, ou un jeton pour mille",
         "a_p": "Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune. Les équipements sans agent sont lus par un collecteur du réseau local : SNMP, UniFi, syslog, NetFlow, exporteurs Prometheus et cartes de gestion des serveurs (iDRAC, iLO, IPMI) ; il propose aussi des sondes pour les services qu'il trouve.",
         "linux": ("Linux", "Toute distribution avec systemd : Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Mises à jour en attente lues avec apt, dnf ou zypper. SELinux pris en charge.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
@@ -174,24 +174,39 @@ def page(langue):
     d = docs(langue, racine)
     lien_en, lien_fr = ("./", "fr/") if langue == "en" else ("../", "./")
 
-    def capture(image, alt, tot=False):
-        charge = 'fetchpriority="high"' if tot else 'loading="lazy"'
-        return (f'<div class="capture"><img src="{img}{image}.webp" alt="{alt}" {charge} width="1440" height="900"></div>')
+    def image(nom, alt, taille, classe=""):
+        """Une capture : la version « -nuit » si l'appareil est en mode sombre."""
+        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{img}{nom}-nuit.webp">'
+                f'<img{classe} src="{img}{nom}.webp" alt="{alt}" loading="lazy" width="{taille[0]}" height="{taille[1]}"></picture>')
 
-    def telephone(image, alt):
-        return f'<img class="telephone" src="{img}phone-{image}.webp" alt="{alt}" loading="lazy" width="390" height="844">'
+    def capture(nom, alt, taille):
+        return f'<div class="capture">{image(nom, alt, taille)}</div>'
+
+    def telephone(nom, alt):
+        return image(f"phone-{nom}", alt, (390, 844), ' class="telephone"')
 
     def fonction(cle, image, classe=""):
-        """Un texte et sa capture. classe « large » : texte à côté de l'image."""
+        """Un texte et sa capture. classe « large » : texte à côté de l'image
+        (« inverse » : à droite). Sans « large » : capture prise sans le menu."""
         h3, p, alt = t[cle]
         return f"""      <article class="fonction {classe}">
         <div class="fonction-texte"><h3>{h3}</h3><p>{p}</p></div>
-        {capture(image, alt)}
+        {capture(image, alt, (1360, 850) if "large" in classe else (1000, 667))}
       </article>"""
 
-    def apparence(image, nom, alt):
-        return (f'<figure><div class="capture"><img src="{img}theme-{image}.webp" alt="{alt}" loading="lazy" width="1080" height="675"></div>'
-                f'<figcaption>{nom}</figcaption></figure>')
+    def choix_apparence(cle, nom):
+        coche = " checked" if cle == "boreal" else ""
+        return (f'<label><input type="radio" name="apparence" id="ap-{cle}"{coche}>'
+                f'<span class="teinte t-{cle}"></span>{nom}</label>')
+
+    def apparence(cle, nom):
+        vues = ""
+        for mode in ("jour", "nuit"):
+            legende = t["ap_" + mode]
+            alt = t["ap_alt"].format(nom=nom, mode=legende.lower())
+            vues += (f'<figure><div class="capture"><img src="{img}theme-{cle}-{mode}.webp" alt="{alt}" loading="lazy" '
+                     f'width="1360" height="850"></div><figcaption>{legende}</figcaption></figure>')
+        return f'<div class="apparence v-{cle}">{vues}</div>'
 
     def liste(mots):
         return "".join(f"<li>{x}</li>" for x in mots)
@@ -221,7 +236,7 @@ def page(langue):
                     f'    SERVEUR=https://{ex} JETON=…')
     securite = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in t["securite"])
     entetes = "".join(f'<th scope="col">{x}</th>' for x in t["d_entetes"])
-    lignes = "".join(f'<tr><th scope="row">{l[0]}</th>' + "".join(f"<td>{x}</td>" for x in l[1:]) + "</tr>" for l in t["d_lignes"])
+    lignes = "".join(f'<tr><th scope="row" data-nom="{t["d_entetes"][0].lower()}">{l[0]}</th>' + "".join(f'<td data-nom="{n}">{x}</td>' for n, x in zip(t["d_entetes"][1:], l[1:])) + "</tr>" for l in t["d_lignes"])
     etapes = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["etapes"])
     liens = "".join(f'<a href="{d}{t["pages"][k]}.html">{x}</a>' for k, x in t["g_liens"])
     code = "\n".join((f'<span class="c"># {n}</span>\n' if n else "") + f'<span class="p">$</span> {c}' for c, n in t["code"])
@@ -281,7 +296,7 @@ def page(langue):
     <table class="pile"><thead><tr><th scope="col">{t['pile_entetes'][0]}</th><th scope="col">{t['pile_entetes'][1]}</th><th scope="col">{t['pile_entetes'][2]}</th></tr></thead>
     <tbody>{pile.replace('</td></tr>', '</td><td class="un" rowspan="5">mirador</td></tr>', 1)}</tbody></table>
   </div>
-  <div class="conteneur vue-large">{capture('overview', t['alt_principale'])}</div>
+  <div class="conteneur vue-large">{capture('overview', t['alt_principale'], (1440, 900))}</div>
 </section>
 
 <section id="{an['fonctions']}" class="bande">
@@ -294,11 +309,11 @@ def page(langue):
 {fonction('c_machines', 'machine', 'large')}
 {fonction('c_logs', 'logs')}
 {fonction('c_alertes', 'alerts')}
-{fonction('c_reseau', 'network-map', 'large')}
-{fonction('c_tableaux', 'dashboard')}
-{fonction('c_sauvegardes', 'backups')}
+{fonction('c_reseau', 'network-map', 'large inverse')}
 {fonction('c_web', 'web-traffic')}
 {fonction('c_requetes', 'web-requests')}
+{fonction('c_sauvegardes', 'backups', 'large')}
+{fonction('c_tableaux', 'dashboard', 'large inverse')}
     </div>
   </div>
 </section>
@@ -309,8 +324,10 @@ def page(langue):
       <h2>{t['ap_h2']}</h2>
       <p>{t['ap_p']}</p>
     </div>
-    <div class="apparences">{"".join(apparence(*x) for x in t['apparences'])}</div>
-    <p class="note">{t['ap_note']}</p>
+    <div class="apparences">
+      <fieldset class="teintes"><legend>{t['ap_choix']}</legend>{"".join(choix_apparence(*x) for x in t['apparences'])}</fieldset>
+      {"".join(apparence(*x) for x in t['apparences'])}
+    </div>
   </div>
 </section>
 

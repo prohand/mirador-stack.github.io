@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administering mirador-server (until the web interface is ready) — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="../fr/docs/administration-serveur.html">
 <link rel="stylesheet" href="../assets/style.css">
@@ -53,6 +54,22 @@
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#fleet-size-specmd--141">Fleet size (SPEC.md § 141)</a>
+    <a href="#machines">Machines</a>
+    <a href="#lan-collector-mirador-collector">LAN collector (mirador-collector)</a>
+    <a href="#opnsense-telegraf-to-mirador">OPNsense (Telegraf) to mirador</a>
+    <a href="#blocked-flows-live-map-specmd--135">Blocked flows: live map (SPEC.md § 135)</a>
+    <a href="#monitoring-templates">Monitoring templates</a>
+    <a href="#agent-configuration">Agent configuration</a>
+    <a href="#signed-agent-updates">Signed agent updates</a>
+    <a href="#updating-the-server-from-the-interface">Updating the server from the interface</a>
+    <a href="#backups">Backups</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#silencing-and-notifications">Silencing and notifications</a>
+    <a href="#notification-channels">Notification channels</a>
+    <a href="#comparison-with-vmalert">Comparison with vmalert</a>
+    <a href="#web-interface-fallback">Web interface (fallback)</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="administering-mirador-server-until-the-web-interface-is-ready">Administering mirador-server (until the web interface is ready)</h1>
 <p>All commands run inside the container (nothing to install):</p>
@@ -805,6 +822,25 @@ erased, account re-enabled;</li>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/server-administration.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#fleet-size-specmd--141">Fleet size (SPEC.md § 141)</a>
+    <a href="#machines">Machines</a>
+    <a href="#lan-collector-mirador-collector">LAN collector (mirador-collector)</a>
+    <a href="#opnsense-telegraf-to-mirador">OPNsense (Telegraf) to mirador</a>
+    <a href="#blocked-flows-live-map-specmd--135">Blocked flows: live map (SPEC.md § 135)</a>
+    <a href="#monitoring-templates">Monitoring templates</a>
+    <a href="#agent-configuration">Agent configuration</a>
+    <a href="#signed-agent-updates">Signed agent updates</a>
+    <a href="#updating-the-server-from-the-interface">Updating the server from the interface</a>
+    <a href="#backups">Backups</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#silencing-and-notifications">Silencing and notifications</a>
+    <a href="#notification-channels">Notification channels</a>
+    <a href="#comparison-with-vmalert">Comparison with vmalert</a>
+    <a href="#web-interface-fallback">Web interface (fallback)</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

@@ -79,12 +79,14 @@ TEXTES = {
         "intro": "Installer, utiliser et administrer mirador-stack. Ces pages sont aussi dans le dépôt, dossier docs/.",
         "source": "Source de cette page sur GitHub", "menu": "Pages de la documentation",
         "saut": "Aller au contenu", "fonctions": "Présentation", "depot": "Ces pages dans le dépôt GitHub",
+        "sommaire": "Sur cette page",
     },
     "en": {
         "titre": "Documentation", "accueil": "Home", "autre": "Français", "autre_code": "fr",
         "intro": "Install, use and run mirador-stack. These pages are also in the repository, under docs/.",
         "source": "Source of this page on GitHub", "menu": "Documentation pages",
         "saut": "Skip to content", "fonctions": "Overview", "depot": "These pages in the GitHub repository",
+        "sommaire": "On this page",
     },
 }
 
@@ -152,8 +154,21 @@ def titres_des_liens(corps, titres, sortie):
     return re.sub(r'<a href="([^"]+)">([^<]+)</a>', remplacer, corps)
 
 
+def sommaire(corps, langue):
+    """Liens vers les titres h2 de la page (à partir de quatre) : à droite sur
+    grand écran, dans un bloc replié sinon."""
+    titres = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', corps, re.S)
+    if len(titres) < 4:
+        return "", ""
+    nom = TEXTES[langue]["sommaire"]
+    liens = "\n    ".join(f'<a href="#{i}">{re.sub("<[^>]+>", "", x)}</a>' for i, x in titres)
+    return (f'<nav class="sommaire" aria-label="{nom}">\n    <p class="doc-titre-page">{nom}</p>\n    {liens}\n  </nav>',
+            f'<details class="sommaire-repli"><summary>{nom}</summary><nav aria-label="{nom}">{liens}</nav></details>')
+
+
 def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./", nouveautes=False):
     t = TEXTES[langue]
+    a_droite, replie = sommaire(corps, langue)
     lien_en, lien_fr = (ici, autre_lien) if langue == "en" else (autre_lien, ici)
     return f"""<!DOCTYPE html>
 <html lang="{langue}">
@@ -161,7 +176,8 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./", no
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)} — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{t['autre_code']}" href="{autre_lien}">
 <link rel="stylesheet" href="{racine}assets/style.css">
@@ -175,10 +191,14 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./", no
     {menu}
   </nav>
   <details class="doc-menu-tel"><summary>{t['menu']}</summary><nav aria-label="{t['menu']}">{menu}</nav></details>
+  <div class="doc-centre">
+  {replie}
   <main id="contenu" class="prose">
 {corps}
     <p class="doc-source">{source}</p>
   </main>
+  </div>
+  {a_droite}
 </div>
 {pied(langue, racine)}
 </body>

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administration de mirador-server (en attendant l&#x27;interface web) — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="../../docs/server-administration.html">
 <link rel="stylesheet" href="../../assets/style.css">
@@ -53,6 +54,22 @@
     <a href="distribution.html">Version officielle ou votre propre version</a>
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html">Nouveautés</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#taille-du-parc-specmd--141">Taille du parc (SPEC.md § 141)</a>
+    <a href="#machines">Machines</a>
+    <a href="#collecteur-du-lan-mirador-collector">Collecteur du LAN (mirador-collector)</a>
+    <a href="#opnsense-telegraf-vers-mirador">OPNsense (Telegraf) vers mirador</a>
+    <a href="#flux-bloqués--carte-en-direct-specmd--135">Flux bloqués : carte en direct (SPEC.md § 135)</a>
+    <a href="#modèles-de-surveillance">Modèles de surveillance</a>
+    <a href="#configuration-des-agents">Configuration des agents</a>
+    <a href="#mises-à-jour-signées-de-lagent">Mises à jour signées de l'agent</a>
+    <a href="#mise-à-jour-du-serveur-depuis-linterface">Mise à jour du serveur depuis l'interface</a>
+    <a href="#sauvegardes">Sauvegardes</a>
+    <a href="#alertes">Alertes</a>
+    <a href="#sourdine-et-notifications">Sourdine et notifications</a>
+    <a href="#canaux-de-notification">Canaux de notification</a>
+    <a href="#comparaison-avec-vmalert">Comparaison avec vmalert</a>
+    <a href="#interface-web-secours">Interface web (secours)</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="administration-de-mirador-server-en-attendant-linterface-web">Administration de mirador-server (en attendant l'interface web)</h1>
 <p>Toutes les commandes se lancent dans le conteneur (rien à installer) :</p>
@@ -809,6 +826,25 @@ effacée, compte réactivé ;</li>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/administration-serveur.md">Source de cette page sur GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#taille-du-parc-specmd--141">Taille du parc (SPEC.md § 141)</a>
+    <a href="#machines">Machines</a>
+    <a href="#collecteur-du-lan-mirador-collector">Collecteur du LAN (mirador-collector)</a>
+    <a href="#opnsense-telegraf-vers-mirador">OPNsense (Telegraf) vers mirador</a>
+    <a href="#flux-bloqués--carte-en-direct-specmd--135">Flux bloqués : carte en direct (SPEC.md § 135)</a>
+    <a href="#modèles-de-surveillance">Modèles de surveillance</a>
+    <a href="#configuration-des-agents">Configuration des agents</a>
+    <a href="#mises-à-jour-signées-de-lagent">Mises à jour signées de l'agent</a>
+    <a href="#mise-à-jour-du-serveur-depuis-linterface">Mise à jour du serveur depuis l'interface</a>
+    <a href="#sauvegardes">Sauvegardes</a>
+    <a href="#alertes">Alertes</a>
+    <a href="#sourdine-et-notifications">Sourdine et notifications</a>
+    <a href="#canaux-de-notification">Canaux de notification</a>
+    <a href="#comparaison-avec-vmalert">Comparaison avec vmalert</a>
+    <a href="#interface-web-secours">Interface web (secours)</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

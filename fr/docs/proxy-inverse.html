@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mirador-server derrière un proxy inverse — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="../../docs/reverse-proxy.html">
 <link rel="stylesheet" href="../../assets/style.css">
@@ -53,6 +54,12 @@
     <a href="distribution.html">Version officielle ou votre propre version</a>
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html">Nouveautés</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#caddy">Caddy</a>
+    <a href="#traefik">Traefik</a>
+    <a href="#nginx">nginx</a>
+    <a href="#pangolin-tunnel-sans-port-ouvert-chez-vous">Pangolin (tunnel, sans port ouvert chez vous)</a>
+    <a href="#vérifier">Vérifier</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="mirador-server-derrière-un-proxy-inverse">mirador-server derrière un proxy inverse</h1>
 <p>Le proxy fait le HTTPS ; mirador écoute en clair sur le réseau Docker, sans
@@ -182,6 +189,15 @@ agents : l'interface n'y est pas exposée.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/proxy-inverse.md">Source de cette page sur GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#caddy">Caddy</a>
+    <a href="#traefik">Traefik</a>
+    <a href="#nginx">nginx</a>
+    <a href="#pangolin-tunnel-sans-port-ouvert-chez-vous">Pangolin (tunnel, sans port ouvert chez vous)</a>
+    <a href="#vérifier">Vérifier</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

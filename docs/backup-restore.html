@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backing up and restoring mirador-server — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="../fr/docs/sauvegarde-restauration.html">
 <link rel="stylesheet" href="../assets/style.css">
@@ -53,6 +54,13 @@
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#what-is-backed-up">What is backed up</a>
+    <a href="#settings">Settings</a>
+    <a href="#back-up-now">Back up now</a>
+    <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
+    <a href="#restore">Restore</a>
+    <a href="#what-ci-checks-on-each-push">What CI checks on each push</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="backing-up-and-restoring-mirador-server">Backing up and restoring mirador-server</h1>
 <p><code>MS</code> = <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>
@@ -223,6 +231,16 @@ non-empty folder are refused.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/backup-restore.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#what-is-backed-up">What is backed up</a>
+    <a href="#settings">Settings</a>
+    <a href="#back-up-now">Back up now</a>
+    <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
+    <a href="#restore">Restore</a>
+    <a href="#what-ci-checks-on-each-push">What CI checks on each push</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">
