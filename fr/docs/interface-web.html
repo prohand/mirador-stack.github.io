@@ -14,7 +14,7 @@
 <header class="entete">
   <div class="conteneur">
     <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/#agents">Agents</a><a href="../../fr/#securite">Sécurité</a><a href="../../fr/#dimensionnement">Dimensionnement</a><a href="../../fr/#demarrer">Démarrer</a><a class="toujours" href="../../fr/docs/" aria-current="page">Documentation</a></nav>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/#agents">Agents</a><a href="../../fr/#securite">Sécurité</a><a href="../../fr/#dimensionnement">Dimensionnement</a><a href="../../fr/#demarrer">Démarrer</a><a class="toujours" href="../../fr/docs/" aria-current="page">Documentation</a><a class="toujours" href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="../../docs/web-interface.html" hreflang="en" lang="en">EN</a>
@@ -238,11 +238,11 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Sauvegardes</td>
-<td>toutes les sauvegardes, quelle que soit la source : Proxmox VE et Backup Server, timers systemd et conteneurs (restic, borg, pg_dump…, reconnus par leur nom), signal par adresse (format Healthchecks.io et Uptime Kuma : <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, taille <code>octets=</code> et <code>fichiers=</code>), fichiers contrôlés, Windows Server Backup et Veeam Agent (agent Windows). Filtre « En problème », par site, sauvegardes détectées à suivre, machines sans aucune sauvegarde (« Ne pas surveiller »), place des datastores PBS (cache S3 reconnu) avec leur dernière vérification et leur dernier nettoyage, dernière copie par VM ou machine (quand, où, combien de copies), rapport de la semaine désactivable, guide « Ajouter une sauvegarde » par outil. Réglage « Sauvegarde » (automatique / oui / non) de chaque tâche. Module désactivable (Réglages › Interface › Modules). mirador ne lance ni ne restaure rien (SPEC § 236)</td>
+<td>toutes les sauvegardes, quelle que soit la source : Proxmox VE et Backup Server, timers systemd et conteneurs (restic, borg, pg_dump…, reconnus par leur nom), signal par adresse (format Healthchecks.io et Uptime Kuma : <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, taille <code>octets=</code> et <code>fichiers=</code>), fichiers contrôlés, Windows Server Backup et Veeam Agent (agent Windows). Filtre « En problème », par site, sauvegardes détectées à suivre, machines sans aucune sauvegarde (« Ne pas surveiller »), place des datastores PBS (cache S3 reconnu) avec leur dernière vérification et leur dernier nettoyage, dernière copie par VM ou machine (quand, où, combien de copies), essais de restauration à noter avec rappel (SPEC § 279), rapport de la semaine désactivable, guide « Ajouter une sauvegarde » par outil. Réglage « Sauvegarde » (automatique / oui / non) de chaque tâche. Module désactivable (Réglages › Fonctions). mirador ne lance ni ne restaure rien (SPEC § 236)</td>
 </tr>
 <tr>
 <td>Alertes</td>
-<td>en cours, historique, détail, accusé de réception, silence en un clic (ou « Autre durée… », « Maintenance récurrente… » préremplis) ; silences, maintenances, inhibitions, dépendances, modifiables après ajout, cible choisie dans des listes (alerte, machines, une étiquette) avec aperçu des alertes touchées, durée ou date de fin (SPEC § 215) ; envois ; coupures de site (bilan du rattrapage des données, SPEC § 39). Quand toutes les machines d'un site se taisent en même temps : un seul message « Site X injoignable » et un bandeau. Page Silences et maintenances : <strong>calendrier du mois</strong> (maintenances récurrentes dépliées, silences)</td>
+<td>en cours, ouvertes depuis 7 jours ou plus à part (SPEC § 281), historique, détail, accusé de réception, silence en un clic (ou « Autre durée… », « Maintenance récurrente… » préremplis) ; silences, maintenances, inhibitions, dépendances, modifiables après ajout, cible choisie dans des listes (alerte, machines, une étiquette) avec aperçu des alertes touchées, durée ou date de fin (SPEC § 215) ; envois ; coupures de site (bilan du rattrapage des données, SPEC § 39). Quand toutes les machines d'un site se taisent en même temps : un seul message « Site X injoignable » et un bandeau. Page Silences et maintenances : <strong>calendrier du mois</strong> (maintenances récurrentes dépliées, silences)</td>
 </tr>
 <tr>
 <td>Règles</td>
@@ -262,7 +262,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Réglages</td>
-<td>notifications, (Olvid), conservation, sauvegardes, sites / types / groupes de configuration, interface (GéoIP : téléchargement à la demande, effacée si décochée ; failles des mises à jour demandées à OSV.dev, désactivé par défaut), export / import ; mêmes noms et même ordre dans les onglets et les cartes. En bas, « Ailleurs dans mirador » : les réglages rangés avec ce qu'ils concernent (configuration et mises à jour des agents dans Machines, silences dans Alertes, utilisateurs, sécurité, audit)</td>
+<td>fonctions (tout ce qui s'active ou se coupe : modules, IPAM, GéoIP, failles des mises à jour, Explorer ; ce qui sort du serveur est écrit), notifications, (Olvid), conservation, sauvegardes, sites / types / groupes de configuration, interface (fuseau, langue, adresses, apparence), export / import ; mêmes noms et même ordre dans les onglets et les cartes. En bas, « Ailleurs dans mirador » : les réglages rangés avec ce qu'ils concernent (configuration et mises à jour des agents dans Machines, silences dans Alertes, utilisateurs, sécurité, audit)</td>
 </tr>
 <tr>
 <td>Configuration des agents</td>
@@ -274,7 +274,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Inventaire</td>
-<td>onglet de Machines : fabricant, modèle, type, BIOS, système et processeur de chaque machine (agents 0.19 ou plus), recherche, export CSV (<a href="aide.html#inventaire">aide</a>)</td>
+<td>onglet de Machines : fabricant, modèle, type, BIOS, système et processeur de chaque machine (agents 0.19 ou plus), recherche, export CSV ; garantie et fin de support, module désactivable (SPEC § 280) (<a href="aide.html#inventaire">aide</a>)</td>
 </tr>
 <tr>
 <td>Utilisateurs, Sécurité, Audit</td>
@@ -323,7 +323,7 @@ Olvid » dans Réglages › Notifications.</li>
 <li>Automatique : le serveur télécharge la base DB-IP chaque mois (premier
 essai 5 min après le démarrage). Il doit pouvoir joindre
 <code>https://download.db-ip.com</code> en sortie.</li>
-<li>État et désactivation : Réglages › Interface.</li>
+<li>État et désactivation : Réglages › Fonctions.</li>
 </ul>
 <h2 id="9-modifier-les-tableaux-admins">9. Modifier les tableaux (admins)</h2>
 <ul>
