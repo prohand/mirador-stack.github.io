@@ -47,26 +47,28 @@ def docs(langue, racine):
     return racine + ("docs/" if langue == "en" else "fr/docs/")
 
 
-def entete(langue, racine, lien_en, lien_fr, doc=False):
+def entete(langue, racine, lien_en, lien_fr, doc=False, nouveautes=False):
     """racine : chemin vers la racine du site (« », « ../ »…).
     lien_en / lien_fr : la même page dans chaque langue."""
     m = MOTS[langue]
     a = "" if not doc else accueil(langue, racine)
     liens = "".join(f'<a href="{a}#{m["ancres"][k]}">{m[k]}</a>'
                     for k in ("fonctions", "agents", "securite", "dimensionnement", "demarrer"))
-    courant = ' aria-current="page"' if doc else ""
+    courant = ' aria-current="page"' if doc and not nouveautes else ""
+    lien_nouv = (f'<a class="toujours" href="{docs(langue, racine)}{m["pages"]["nouveautes"]}.html"'
+                 f'{" aria-current=" + chr(34) + "page" + chr(34) if nouveautes else ""}>{m["p_nouveautes"]}</a>')
     classe = "entete" if doc else "entete sur-image"
     return f"""<header class="{classe}">
   <div class="conteneur">
     <a class="marque" href="{accueil(langue, racine)}"><img src="{racine}assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="{m['menu']}">{liens}<a class="toujours" href="{docs(langue, racine)}"{courant}>{m['docs']}</a></nav>
+    <nav aria-label="{m['menu']}">{liens}<a class="toujours" href="{docs(langue, racine)}"{courant}>{m['docs']}</a>{lien_nouv}</nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="{lien_en}" hreflang="en" lang="en"{' aria-current="true"' if langue == 'en' else ''}>EN</a>
         <a href="{lien_fr}" hreflang="fr" lang="fr"{' aria-current="true"' if langue == 'fr' else ''}>FR</a>
       </div>
       <a class="bouton-gh" href="{DEPOT}" aria-label="GitHub">{GITHUB_SVG}<span>GitHub</span></a>
-      <details class="menu-tel"><summary>{m['menu_court']}</summary><nav aria-label="{m['menu']}">{liens}<a href="{docs(langue, racine)}"{courant}>{m['docs']}</a></nav></details>
+      <details class="menu-tel"><summary>{m['menu_court']}</summary><nav aria-label="{m['menu']}">{liens}<a href="{docs(langue, racine)}"{courant}>{m['docs']}</a>{lien_nouv}</nav></details>
     </div>
   </div>
 </header>"""

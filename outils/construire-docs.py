@@ -152,7 +152,7 @@ def titres_des_liens(corps, titres, sortie):
     return re.sub(r'<a href="([^"]+)">([^<]+)</a>', remplacer, corps)
 
 
-def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./"):
+def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./", nouveautes=False):
     t = TEXTES[langue]
     lien_en, lien_fr = (ici, autre_lien) if langue == "en" else (autre_lien, ici)
     return f"""<!DOCTYPE html>
@@ -168,7 +168,7 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./"):
 </head>
 <body class="page-doc">
 <a class="saut" href="#contenu">{t['saut']}</a>
-{entete(langue, racine, lien_en, lien_fr, doc=True)}
+{entete(langue, racine, lien_en, lien_fr, doc=True, nouveautes=nouveautes)}
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="{t['menu']}">
     <a class="doc-menu-titre" href="./">{t['titre']}</a>
@@ -263,7 +263,7 @@ def main():
             autre = f"{autre_dossier}/{NOUVEAUTES[TEXTES[langue]['autre_code']][0]}"
             source = f'<a href="{DEPOT}/releases">{nouveautes.TEXTES[langue]["toutes"]}</a>'
             page = gabarit(langue, titre_nouv, menu(fichier_nouv), nouveautes.corps(versions, langue, textes_pr),
-                           autre, racine, source, fichier_nouv)
+                           autre, racine, source, fichier_nouv, nouveautes=True)
             with open(os.path.join(sortie, fichier_nouv), "w", encoding="utf-8") as f:
                 f.write(page)
             print(f"{langue} : {fichier_nouv} ({len(versions)} versions)")

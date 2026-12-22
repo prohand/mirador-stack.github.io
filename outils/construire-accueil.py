@@ -23,7 +23,7 @@ T = {
         "saut": "Skip to content", "muette": "silent",
         "h1": 'Monitoring that fits in one small server',
         "sous": "Metrics, logs, alerts, notifications and dashboards for your Linux, Windows and FreeBSD machines, in a single Go binary. Agents push over HTTPS and never open a port.",
-        "b_demarrer": "Get started", "b_docs": "Read the docs",
+        "b_demarrer": "Get started", "b_docs": "Read the docs", "b_nouveautes": "See what's new in the latest version",
         "alt_principale": "mirador overview: machines, alerts and resource usage at a glance",
         "chiffres": [("&lt;&nbsp;256&nbsp;MiB", "server memory, 50 machines"), ("&lt;&nbsp;30&nbsp;MiB", "per agent"), ("0", "ports opened by agents"), ("5&nbsp;→&nbsp;1,500", "machines per server")],
         "pq_h2": "One server instead of five",
@@ -93,7 +93,7 @@ T = {
         "saut": "Aller au contenu", "muette": "muette",
         "h1": 'Toute la supervision dans un seul petit serveur',
         "sous": "Métriques, logs, alertes, notifications et tableaux de bord pour vos machines Linux, Windows et FreeBSD, dans un seul binaire Go. Les agents envoient en HTTPS et n'ouvrent jamais de port.",
-        "b_demarrer": "Démarrer", "b_docs": "Lire la documentation",
+        "b_demarrer": "Démarrer", "b_docs": "Lire la documentation", "b_nouveautes": "Voir les nouveautés de la dernière version",
         "alt_principale": "Vue d'ensemble de mirador : machines, alertes et ressources d'un coup d'œil",
         "chiffres": [("&lt;&nbsp;256&nbsp;Mio", "de mémoire serveur, 50 machines"), ("&lt;&nbsp;30&nbsp;Mio", "par agent"), ("0", "port ouvert par les agents"), ("5&nbsp;→&nbsp;1&nbsp;500", "machines par serveur")],
         "pq_h2": "Un serveur au lieu de cinq",
@@ -251,6 +251,7 @@ def page(langue):
       <a class="bouton plein" href="#{an['demarrer']}">{t['b_demarrer']}</a>
       <a class="bouton vide" href="{d}">{t['b_docs']}</a>
     </div>
+    <p class="lien-nouveautes"><a href="{d}{m['pages']['nouveautes']}.html">{t['b_nouveautes']}</a></p>
   </div>
 </section>
 
