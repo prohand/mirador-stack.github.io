@@ -12,16 +12,18 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#A9C4EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1A33" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/">
 <link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/">
+<link rel="preload" href="../assets/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body class="page-accueil">
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="entete">
+<header class="entete sur-image">
   <div class="conteneur">
     <a class="marque" href="../fr/"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
     <nav aria-label="Menu principal"><a href="#fonctions">Fonctions</a><a href="#agents">Agents</a><a href="#securite">Sécurité</a><a href="#dimensionnement">Dimensionnement</a><a href="#demarrer">Démarrer</a><a class="toujours" href="../fr/docs/">Documentation</a></nav>
@@ -30,208 +32,250 @@
         <a href="../" hreflang="en" lang="en">EN</a>
         <a href="./" hreflang="fr" lang="fr" aria-current="true">FR</a>
       </div>
-      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="#fonctions">Fonctions</a><a href="#agents">Agents</a><a href="#securite">Sécurité</a><a href="#dimensionnement">Dimensionnement</a><a href="#demarrer">Démarrer</a><a href="../fr/docs/">Documentation</a></nav></details>
     </div>
   </div>
 </header>
 
 <main id="contenu">
 <section class="bandeau">
+  <svg class="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="s-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s-c1)"/><stop offset=".55" stop-color="var(--s-c2)"/><stop offset=".66" stop-color="var(--s-c3)"/><stop offset=".76" stop-color="var(--s-c4)"/></linearGradient>
+<linearGradient id="s-monts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s-m1)"/><stop offset="1" stop-color="var(--s-m2)"/></linearGradient>
+<linearGradient id="s-plaine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s-p1)"/><stop offset="1" stop-color="var(--s-p2)"/></linearGradient>
+</defs>
+<path fill="url(#s-ciel)" d="M-1500 0H2940V760H-1500Z"/>
+<circle class="s-soleil" cx="812" cy="520" r="46"/>
+<path fill="url(#s-monts)" d="M-1500 470C-1100 380 -600 560 -300 560C-200 560 -80 533 0 508C70 486 120 452 190 460S300 512 370 500S500 438 580 456S700 520 780 520S900 470 970 452S1120 500 1200 474S1360 420 1440 440C1700 505 2300 380 2940 470V760H-1500Z"/>
+<path class="s-colline-1" d="M-1500 560C-1100 500 -600 612 -300 612C-200 612 -80 591 0 566C120 528 240 530 360 556S600 590 740 562S980 520 1120 548S1340 560 1440 530C1700 452 2300 600 2940 540V760H-1500Z"/>
+<path fill="url(#s-plaine)" d="M-1500 620C-1100 580 -600 632 -300 632C-200 632 -100 624 0 610C160 588 300 590 460 604S760 622 900 596S1240 580 1440 610C1700 650 2300 590 2940 620V760H-1500Z"/>
+<path class="s-riviere" d="M900 602C800 622 1000 640 880 664S560 706 700 760H960C900 720 1010 690 1010 660S880 632 930 604Z"/>
+<g transform="translate(150 634) scale(0.5)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g><g transform="translate(560 604) scale(0.5)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g><g transform="translate(700 598) scale(0.45)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g><g transform="translate(890 622) scale(0.55)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g>
+<path class="s-crete" d="M820 760C900 684 960 604 1068 588S1300 566 1440 604C1700 675 2300 650 2940 690V760Z"/>
+<path class="s-crete-lumiere" d="M820 760C900 684 960 604 1068 588S1300 566 1440 604C1700 675 2300 650 2940 690V698C2300 658 1700 683 1440 612C1300 576 1180 588 1080 600S930 690 850 760Z"/>
+<path class="s-lien" style="animation-delay:-0.0s" d="M150 599C421 449 882 320 1052 300"/><path class="s-lien" style="animation-delay:-0.7s" d="M330 579C547 429 882 320 1052 300"/><path class="s-lien" style="animation-delay:-2.1s" d="M640 586C764 436 882 320 1052 300"/><path class="s-lien" style="animation-delay:-2.8s" d="M770 613C855 463 882 320 1052 300"/>
+<g transform="translate(150 668) scale(1.15)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g><g transform="translate(330 634) scale(0.92)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g><g transform="translate(470 690) scale(1.2)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-eteint" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g><g transform="translate(640 640) scale(0.9)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g><g transform="translate(770 676) scale(1.05)">
+<path class="s-ombre-sol" d="M-34 0H44L70 9H-14Z"/>
+<path class="s-mur" d="M-34-34H12V0H-34Z"/><path class="s-pignon" d="M12-34L27-54L42-34V0H12Z"/>
+<path class="s-toit" d="M-40-32L-22-56H27L12-32Z"/><path class="s-toit-ombre" d="M27-56L46-32H40L27-49L15-32H12Z"/>
+<path class="s-fenetre" d="M-25-24h9v11h-9zM-7-24h9v11h-9zM22-25h9v11h-9z"/></g>
+<g>
+<path class="s-ombre-sol" d="M1026 590H1168L1330 622H1180Z"/>
+<path class="s-pilier-ombre" d="M1080 342h9l8 246h-11zM1118 342h9l22 246h-12z"/>
+<path class="s-pilier" d="M1060 342h11l-25 250h-15zM1132 342h11l34 250h-15z"/>
+<path class="s-croix" d="M1053 420L1150 498M1146 420L1046 498M1045 498L1166 584M1155 498L1035 584M1054 420H1148M1045 498H1158"/>
+<path class="s-echelle" d="M1096 342V592M1110 342V592M1096 362h14M1096 384h14M1096 406h14M1096 428h14M1096 450h14M1096 472h14M1096 494h14M1096 516h14M1096 538h14M1096 560h14"/>
+<path class="s-cabine" d="M1048 256H1112V332H1048Z"/><path class="s-cabine-ombre" d="M1112 256H1158V332H1112Z"/>
+<path class="s-lanterne" d="M1056 270H1104V306H1056Z"/><path class="s-lanterne-ombre" d="M1120 270H1150V306H1120Z"/>
+<path class="s-montant" d="M1072 270v36M1088 270v36M1135 270v36"/>
+<path class="s-toit-m" d="M1030 258L1094 204L1112 258Z"/><path class="s-toit-m-ombre" d="M1094 204L1176 258H1112Z"/>
+<path class="s-balcon" d="M1028 332H1178V343H1028Z"/>
+<path class="s-rambarde" d="M1030 314H1176M1032 314V332M1052 314V332M1072 314V332M1092 314V332M1112 314V332M1132 314V332M1154 314V332M1174 314V332"/>
+<path class="s-mat" d="M1094 206V150M1094 160L1122 168L1094 176"/>
+</g>
+<g class="s-nom" transform="translate(104 686)"><rect width="91" height="26" rx="13"/><circle class="s-ok" cx="14" cy="13" r="4.5"/><text x="25" y="18">vps-web</text></g><g class="s-nom" transform="translate(296 649)"><rect width="68" height="26" rx="13"/><circle class="s-ok" cx="14" cy="13" r="4.5"/><text x="25" y="18">pve1</text></g><g class="s-nom" transform="translate(377 709)"><rect width="186" height="26" rx="13"/><circle class="s-muette" cx="14" cy="13" r="4.5"/><text x="25" y="18">nas-backup · muette</text></g><g class="s-nom" transform="translate(590 654)"><rect width="99" height="26" rx="13"/><circle class="s-ok" cx="14" cy="13" r="4.5"/><text x="25" y="18">srv-mail</text></g><g class="s-nom" transform="translate(728 693)"><rect width="83" height="26" rx="13"/><circle class="s-ok" cx="14" cy="13" r="4.5"/><text x="25" y="18">win-ad</text></g>
+</svg>
   <div class="conteneur">
-    <span class="etiquette"><b>GPL-3.0</b>Logiciel libre · auto-hébergé</span>
-    <h1>Toute la supervision dans <span class="degrade">un seul petit serveur</span></h1>
+    <h1>Toute la supervision dans un seul petit serveur</h1>
     <p class="sous">Métriques, logs, alertes, notifications et tableaux de bord pour vos machines Linux, Windows et FreeBSD, dans un seul binaire Go. Les agents envoient en HTTPS et n'ouvrent jamais de port.</p>
     <div class="boutons">
       <a class="bouton plein" href="#demarrer">Démarrer</a>
       <a class="bouton vide" href="../fr/docs/">Lire la documentation</a>
     </div>
-    <div class="commande">Un seul conteneur à lancer <code>docker compose up -d</code></div>
-    <div class="vitrine-principale">
-      <div class="fenetre"><div>
-        <div class="barre"><i></i><i></i><i></i><span>mirador.exemple.fr</span></div>
-        <img src="../assets/img/fr/overview.webp" alt="Vue d'ensemble de mirador : machines, alertes et ressources d'un coup d'œil" width="1440" height="900" fetchpriority="high">
-      </div></div>
-    </div>
-    <div class="systemes"><p>Agents pour</p><ul><li>Debian</li><li>Ubuntu</li><li>RHEL</li><li>Rocky</li><li>Fedora</li><li>openSUSE</li><li>Raspberry Pi</li><li>FreeBSD</li><li>Windows Server</li><li>Windows 11</li></ul></div>
-    <div class="chiffres"><div><strong>&lt;&nbsp;256&nbsp;Mio</strong><span>de mémoire serveur, 50 machines</span></div><div><strong>&lt;&nbsp;30&nbsp;Mio</strong><span>par agent</span></div><div><strong>0</strong><span>port ouvert par les agents</span></div><div><strong>5&nbsp;→&nbsp;1&nbsp;500</strong><span>machines par serveur</span></div></div>
   </div>
+</section>
+
+<section class="mesures">
+  <div class="conteneur"><dl class="chiffres"><div><dt>de mémoire serveur, 50 machines</dt><dd>&lt;&nbsp;256&nbsp;Mio</dd></div><div><dt>par agent</dt><dd>&lt;&nbsp;30&nbsp;Mio</dd></div><div><dt>port ouvert par les agents</dt><dd>0</dd></div><div><dt>machines par serveur</dt><dd>5&nbsp;→&nbsp;1&nbsp;500</dd></div></dl></div>
 </section>
 
 <section id="pourquoi">
-  <div class="conteneur">
+  <div class="conteneur pourquoi">
     <div class="titre-section">
-      <span class="sur-titre">Pourquoi mirador</span>
       <h2>Un serveur au lieu de cinq</h2>
       <p>Une supervision classique, c'est cinq outils à installer, sécuriser, mettre à jour et sauvegarder. mirador fait le même travail dans un seul processus, avec une consommation mémoire facile à prévoir.</p>
+      <p>Un binaire, une configuration, une sauvegarde. Les métriques se lisent en PromQL, les mises à jour sont signées.</p>
     </div>
-    <div class="comparaison">
-      <div class="pile-outils apparait"><div><span>Base de séries temporelles</span><small>Prometheus, VictoriaMetrics</small></div><div><span>Stockage des logs</span><small>Loki, Elasticsearch</small></div><div><span>Tableaux de bord</span><small>Grafana</small></div><div><span>Moteur d'alertes</span><small>vmalert, règles</small></div><div><span>Routage des alertes</span><small>Alertmanager</small></div></div>
-      <div class="fleche-comparaison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="un-serveur apparait"><strong>mirador-server</strong><p>Un binaire, une configuration, une sauvegarde.</p><ul><li><span>Métriques (PromQL)</span></li><li><span>Logs</span></li><li><span>Alertes</span></li><li><span>Notifications</span></li><li><span>Tableaux de bord</span></li><li><span>Interface web</span></li><li><span>Sauvegardes chiffrées</span></li><li><span>Mises à jour signées</span></li></ul></div>
-    </div>
+    <table class="pile"><thead><tr><th scope="col">Il faut</th><th scope="col">D'habitude</th><th scope="col">Ici</th></tr></thead>
+    <tbody><tr><td>Base de séries temporelles</td><td>Prometheus, VictoriaMetrics</td><td class="un" rowspan="5">mirador</td></tr><tr><td>Stockage des logs</td><td>Loki, Elasticsearch</td></tr><tr><td>Tableaux de bord</td><td>Grafana</td></tr><tr><td>Moteur d'alertes</td><td>vmalert, règles</td></tr><tr><td>Routage des alertes</td><td>Alertmanager</td></tr></tbody></table>
   </div>
+  <div class="conteneur vue-large"><div class="capture"><img src="../assets/img/fr/overview.webp" alt="Vue d'ensemble de mirador : machines, alertes et ressources d'un coup d'œil" loading="lazy" width="1440" height="900"></div></div>
 </section>
 
-<section id="fonctions" class="trait-haut">
+<section id="fonctions" class="bande">
   <div class="conteneur">
     <div class="titre-section">
-      <span class="sur-titre">Fonctions</span>
       <h2>Tout ce que vous regardez, au même endroit</h2>
       <p>Pensé pour ceux qui gèrent les serveurs : des pages claires, de bons réglages par défaut, rien à assembler.</p>
     </div>
-    <div class="bento">
-      <article class="case large apparait">
-        <span class="sur-titre">Machines</span>
-        <h3>Tout sur une machine, sur une seule page</h3>
-        <p>CPU, mémoire, disques, réseau, services, conteneurs, mises à jour en attente et logs, en direct et sur des mois, avec les alertes qui la concernent.</p>
-        <div class="apercu"><img src="../assets/img/fr/machine.webp" alt="Page d'une machine avec les graphiques CPU, mémoire, réseau et disque en direct" loading="lazy" width="1440" height="900"></div>
+    <div class="fonctions">
+      <article class="fonction large">
+        <div class="fonction-texte"><h3>Tout sur une machine, sur une seule page</h3><p>CPU, mémoire, disques, réseau, services, conteneurs, mises à jour en attente et logs, en direct et sur des mois, avec les alertes qui la concernent.</p></div>
+        <div class="capture"><img src="../assets/img/fr/machine.webp" alt="Page d'une machine avec les graphiques CPU, mémoire, réseau et disque en direct" loading="lazy" width="1440" height="900"></div>
       </article>
-      <article class="case texte-seul apparait">
-        <span class="sur-titre">Mode ombre</span>
-        <h3>La confiance avant les notifications</h3>
-        <p>Chaque règle est calculée, rien n'est envoyé. Activez les notifications quand les alertes vous conviennent.</p>
-        <div class="numero degrade">0</div>
-        <p style="margin:0">notification envoyée tant que vous n'avez pas décidé</p>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Les logs à côté des métriques</h3><p>journald, Docker et journaux d'événements Windows, cherchés par machine, niveau ou texte. Nouveaux messages signalés ; secrets masqués avant l'envoi.</p></div>
+        <div class="capture"><img src="../assets/img/fr/logs.webp" alt="Recherche dans les logs avec histogramme et niveaux" loading="lazy" width="1440" height="900"></div>
       </article>
-      <article class="case moitie apparait">
-        <span class="sur-titre">Logs</span>
-        <h3>Les logs à côté des métriques</h3>
-        <p>journald, Docker et journaux d'événements Windows, cherchés par machine, niveau ou texte. Nouveaux messages signalés ; secrets masqués avant l'envoi.</p>
-        <div class="apercu"><img src="../assets/img/fr/logs.webp" alt="Recherche dans les logs avec histogramme et niveaux" loading="lazy" width="1440" height="900"></div>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Des alertes qui ne réveillent pas pour rien</h3><p>Règles PromQL avec silences, fenêtres de maintenance, dépendances et regroupement. Import de vos règles Prometheus et vmalert.</p></div>
+        <div class="capture"><img src="../assets/img/fr/alerts.webp" alt="Alertes regroupées par machine" loading="lazy" width="1440" height="900"></div>
       </article>
-      <article class="case moitie apparait">
-        <span class="sur-titre">Alertes</span>
-        <h3>Des alertes qui ne réveillent pas pour rien</h3>
-        <p>Règles PromQL avec silences, fenêtres de maintenance, dépendances et regroupement. Import de vos règles Prometheus et vmalert.</p>
-        <div class="apercu"><img src="../assets/img/fr/alerts.webp" alt="Alertes regroupées par machine" loading="lazy" width="1440" height="900"></div>
+      <article class="fonction large">
+        <div class="fonction-texte"><h3>Le réseau, dessiné tout seul</h3><p>Sous-réseaux, hyperviseurs et leurs invités, ports des switchs : le schéma vient de ce que les agents et le collecteur voient déjà. Les appareils inconnus ressortent.</p></div>
+        <div class="capture"><img src="../assets/img/fr/network-map.webp" alt="Schéma réseau : sous-réseaux, machines et appareils inconnus" loading="lazy" width="1440" height="900"></div>
       </article>
-      <article class="case texte-seul apparait">
-        <span class="sur-titre">Notifications</span>
-        <h3>Là où votre équipe se trouve déjà</h3>
-        <p>Une règle, les canaux de votre choix, selon la gravité.</p>
-        <div class="canaux"><span>E-mail</span><span>Telegram</span><span>ntfy</span><span>Gotify</span><span>Discord</span><span>Slack</span><span>Microsoft Teams</span><span>Matrix</span><span>Pushover</span><span>Webhooks</span><span>Olvid</span><span>Notifications web</span></div>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Des tableaux modifiables dans le navigateur</h3><p>Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.</p></div>
+        <div class="capture"><img src="../assets/img/fr/dashboard.webp" alt="Tableau de bord des serveurs Linux" loading="lazy" width="1440" height="900"></div>
       </article>
-      <article class="case large apparait">
-        <span class="sur-titre">Tableaux de bord</span>
-        <h3>Des tableaux modifiables dans le navigateur</h3>
-        <p>Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.</p>
-        <div class="apercu"><img src="../assets/img/fr/dashboard.webp" alt="Tableau de bord des serveurs Linux" loading="lazy" width="1440" height="900"></div>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Toutes les sauvegardes, quel que soit l'outil</h3><p>Proxmox VE et Backup Server, timers systemd et conteneurs, Windows Server Backup et Veeam Agent lus par l'agent ; tout autre outil par une adresse de signal compatible Healthchecks.io. Échecs, retards, durées ou tailles inhabituelles, machines sans aucune sauvegarde, place et vérification des datastores, rappel des sauvegardes faites à la main. Module désactivable.</p></div>
+        <div class="capture"><img src="../assets/img/fr/backups.webp" alt="Page Sauvegardes : sauvegardes suivies, échecs, retards, inhabituelles, machines sans sauvegarde" loading="lazy" width="1440" height="900"></div>
       </article>
-      <article class="case moitie apparait">
-        <span class="sur-titre">Trafic web</span>
-        <h3>Ce que vos serveurs web reçoivent vraiment</h3>
-        <p>Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 30 jours. Module à activer.</p>
-        <div class="apercu"><img src="../assets/img/fr/web-traffic.webp" alt="Trafic web en direct : requêtes par seconde par code de réponse, p95 et débit envoyé" loading="lazy" width="1440" height="900"></div>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Ce que vos serveurs web reçoivent vraiment</h3><p>Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 30 jours. Module à activer.</p></div>
+        <div class="capture"><img src="../assets/img/fr/web-traffic.webp" alt="Trafic web en direct : requêtes par seconde par code de réponse, p95 et débit envoyé" loading="lazy" width="1440" height="900"></div>
       </article>
-      <article class="case moitie apparait">
-        <span class="sur-titre">Requêtes HTTP</span>
-        <h3>Chaque requête, en direct</h3>
-        <p>Filtres par machine, site, code, méthode, chemin, client, pays ou lenteur. Une alerte créée depuis un filtre, ou une adresse bloquée avec les commandes nft ou iptables prêtes à copier.</p>
-        <div class="apercu"><img src="../assets/img/fr/web-requests.webp" alt="Liste des requêtes HTTP en direct avec filtres" loading="lazy" width="1440" height="900"></div>
-      </article>
-      <article class="case large apparait">
-        <span class="sur-titre">Sauvegardes</span>
-        <h3>Toutes les sauvegardes, quel que soit l'outil</h3>
-        <p>Proxmox VE et Backup Server, timers systemd et conteneurs, Windows Server Backup et Veeam Agent lus par l'agent ; tout autre outil par une adresse de signal compatible Healthchecks.io. Échecs, retards, durées ou tailles inhabituelles, machines sans aucune sauvegarde, place et vérification des datastores, rappel des sauvegardes faites à la main. Module désactivable.</p>
-        <div class="apercu"><img src="../assets/img/fr/backups.webp" alt="Page Sauvegardes : sauvegardes suivies, échecs, retards, inhabituelles, machines sans sauvegarde" loading="lazy" width="1440" height="900"></div>
-      </article>
-      <article class="case texte-seul apparait">
-        <span class="sur-titre">Compatible</span>
-        <h3>Parle déjà à vos outils</h3>
-        <p>Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers).</p>
-        <div class="canaux"><span>Proxmox VE</span><span>Proxmox Backup Server</span><span>restic</span><span>borg</span><span>borgmatic</span><span>kopia</span><span>rclone</span><span>rsync</span><span>Duplicati</span><span>pg_dump</span><span>Windows Server Backup</span><span>Veeam Agent</span><span>Hyper Backup</span><span>Healthchecks.io</span></div>
+      <article class="fonction ">
+        <div class="fonction-texte"><h3>Chaque requête, en direct</h3><p>Filtres par machine, site, code, méthode, chemin, client, pays ou lenteur. Une alerte créée depuis un filtre, ou une adresse bloquée avec les commandes nft ou iptables prêtes à copier.</p></div>
+        <div class="capture"><img src="../assets/img/fr/web-requests.webp" alt="Liste des requêtes HTTP en direct avec filtres" loading="lazy" width="1440" height="900"></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="agents" class="trait-haut">
+<section class="partout">
+  <div class="conteneur">
+    <div class="telephones"><img class="telephone" src="../assets/img/fr/phone-overview.webp" alt="Vue d'ensemble sur téléphone" loading="lazy" width="390" height="844"><img class="telephone" src="../assets/img/fr/phone-probes.webp" alt="Sondes sur téléphone" loading="lazy" width="390" height="844"></div>
+    <div>
+      <h2>Là où votre équipe se trouve déjà</h2>
+      <p>Une règle, les canaux de votre choix, selon la gravité. Chaque page est aussi faite pour le téléphone.</p>
+      <ul class="mots"><li>E-mail</li><li>Telegram</li><li>ntfy</li><li>Gotify</li><li>Discord</li><li>Slack</li><li>Microsoft Teams</li><li>Matrix</li><li>Pushover</li><li>Webhooks</li><li>Olvid</li><li>Notifications web</li></ul>
+      <h3>La confiance avant les notifications</h3>
+      <p>Chaque règle est calculée, rien n'est envoyé. Activez les notifications quand les alertes vous conviennent.</p>
+      <h3>Parle déjà à vos outils</h3>
+      <p>Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers).</p>
+      <ul class="mots"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>restic</li><li>borg</li><li>borgmatic</li><li>kopia</li><li>rclone</li><li>rsync</li><li>Duplicati</li><li>pg_dump</li><li>Windows Server Backup</li><li>Veeam Agent</li><li>Hyper Backup</li><li>Healthchecks.io</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="agents" class="bande">
   <div class="conteneur">
     <div class="titre-section">
-      <span class="sur-titre">Agents</span>
       <h2>Une commande par machine, ou un jeton pour mille</h2>
-      <p>Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune. Les équipements sans agent sont lus par un collecteur du réseau local : SNMP, UniFi, syslog, NetFlow, exporteurs Prometheus et cartes de gestion des serveurs (iDRAC, iLO, IPMI) ; il propose aussi des sondes pour les services qu'il trouve. Le tout apparaît sur un schéma réseau dessiné tout seul : sous-réseaux, hyperviseurs et leurs invités, ports des switchs.</p>
+      <p>Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune. Les équipements sans agent sont lus par un collecteur du réseau local : SNMP, UniFi, syslog, NetFlow, exporteurs Prometheus et cartes de gestion des serveurs (iDRAC, iLO, IPMI) ; il propose aussi des sondes pour les services qu'il trouve.</p>
     </div>
-    <div class="deux-colonnes">
-      <div class="carte apparait">
-        <div class="carte-tete"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><h3>Linux</h3></div>
+    <div class="agents">
+      <article class="agent">
+        <h3>Linux</h3>
         <p>Toute distribution avec systemd : Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Mises à jour en attente lues avec apt, dnf ou zypper. SELinux pris en charge.</p>
-        <div class="pastilles"><span>amd64</span><span>arm64</span><span>armv7 · Raspberry Pi</span></div>
-<pre><code><span class="p">$</span> curl -fsSLo install.sh \
+        <p class="versions">amd64 · arm64 · armv7 · Raspberry Pi</p>
+<pre tabindex="0"><code><span class="p">$</span> curl -fsSLo install.sh \
     https://mirador.exemple.fr/api/agent/v1/install
 <span class="p">$</span> MIRADOR_JETON=… bash install.sh \
     --serveur https://mirador.exemple.fr</code></pre>
-      </div>
-      <div class="carte apparait">
-        <div class="carte-tete"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></svg></div><h3>Windows</h3></div>
+      </article>
+      <article class="agent">
+        <h3>Windows</h3>
         <p>Server 2016 à 2025, Windows 10 et 11. Un service sous compte virtuel, sans droits d'administrateur. PowerShell, ou un MSI pour GPO et Intune.</p>
-        <div class="pastilles"><span>amd64</span><span>arm64</span><span>MSI</span></div>
-<pre><code><span class="p">&gt;</span> msiexec /qn /i ^
+        <p class="versions">amd64 · arm64 · MSI</p>
+<pre tabindex="0"><code><span class="p">&gt;</span> msiexec /qn /i ^
     mirador-agent-windows-amd64.msi ^
     SERVEUR=https://mirador.exemple.fr JETON=…</code></pre>
-      </div>
+      </article>
     </div>
-    <div class="bande-ajout">
-      <div>
-        <h3 style="font-size:1.6rem;letter-spacing:-.03em">L'interface écrit les commandes pour vous</h3>
-        <p class="doux">Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les nouvelles machines attendent ensuite dans <em>À approuver</em> : une par une, ou toutes d'un coup.</p>
-        <ul><li><span>FreeBSD 14 et 15 : script sh POSIX, service rc.d</span></li><li><span>Proxy HTTP(S) sortant (<code>--proxy</code>)</span></li><li><span>Autorité de certification d'entreprise (<code>--ca</code>)</span></li><li><span>Scripts d'installation en français ou en anglais</span></li><li><span>Mises à jour automatiques signées sous Linux</span></li></ul>
-      </div>
-      <div class="capture apparait"><img src="../assets/img/fr/add-machine.webp" alt="Ajouter une machine : commandes pour Linux, Windows et le paquet MSI" loading="lazy" width="1440" height="900"></div>
+    <div class="ajout">
+      <div><h3>L'interface écrit les commandes pour vous</h3><p>Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les nouvelles machines attendent ensuite dans <em>À approuver</em> : une par une, ou toutes d'un coup.</p></div>
+      <ul><li>FreeBSD 14 et 15 : script sh POSIX, service rc.d</li><li>Proxy HTTP(S) sortant (<code>--proxy</code>)</li><li>Autorité de certification d'entreprise (<code>--ca</code>)</li><li>Scripts d'installation en français ou en anglais</li><li>Mises à jour automatiques signées sous Linux</li></ul>
     </div>
   </div>
 </section>
 
-<section id="securite" class="trait-haut">
+<section id="securite">
   <div class="conteneur">
-    <div class="titre-section centre">
-      <span class="sur-titre">Sécurité</span>
+    <div class="titre-section">
       <h2>Sûr par défaut, pas en option</h2>
       <p>Le choix sûr est le choix par défaut. Rien à durcir après l'installation.</p>
     </div>
-    <div class="grille-securite"><div class="apparait"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>2FA obligatoire</h3><p>TOTP ou clés d'accès (passkeys) pour chaque compte, mots de passe Argon2id, blocage après échecs, connexion unique (OpenID Connect), comptes en lecture limités à un site ou un groupe.</p></div><div class="apparait"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Des agents qui ne font que parler</h3><p>Aucun port en écoute, aucun shell à distance, aucun script dans la configuration. Jetons par machine, hachés, révocables, renouvelés tout seuls tous les 90 jours.</p></div><div class="apparait"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></svg></div><h3>Mises à jour signées</h3><p>Signatures Ed25519 pour les agents et le serveur. La clé du projet, ou votre propre version signée avec la vôtre.</p></div><div class="apparait"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Chiffré au repos</h3><p>Secrets et sauvegardes chiffrés. Les sauvegardes se font seules ; la restauration est documentée pas à pas.</p></div><div class="apparait"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Interface stricte</h3><p>CSP stricte sans script en ligne, protection CSRF, journal d'audit de chaque changement, aucune ressource externe.</p></div><div class="apparait"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg></div><h3>Vérifié en CI</h3><p>Détection des accès concurrents, fuzzing, gosec, govulncheck et contrôle des licences, sous Linux et sur un vrai Windows.</p></div></div>
+    <div class="grille-securite"><div><h3>2FA obligatoire</h3><p>TOTP ou clés d'accès (passkeys) pour chaque compte, mots de passe Argon2id, blocage après échecs, connexion unique (OpenID Connect), comptes en lecture limités à un site ou un groupe.</p></div><div><h3>Des agents qui ne font que parler</h3><p>Aucun port en écoute, aucun shell à distance, aucun script dans la configuration. Jetons par machine, hachés, révocables, renouvelés tout seuls tous les 90 jours.</p></div><div><h3>Mises à jour signées</h3><p>Signatures Ed25519 pour les agents et le serveur. La clé du projet, ou votre propre version signée avec la vôtre.</p></div><div><h3>Chiffré au repos</h3><p>Secrets et sauvegardes chiffrés. Les sauvegardes se font seules ; la restauration est documentée pas à pas.</p></div><div><h3>Interface stricte</h3><p>CSP stricte sans script en ligne, protection CSRF, journal d'audit de chaque changement, aucune ressource externe.</p></div><div><h3>Vérifié en CI</h3><p>Détection des accès concurrents, fuzzing, gosec, govulncheck et contrôle des licences, sous Linux et sur un vrai Windows.</p></div></div>
   </div>
 </section>
 
-<section id="dimensionnement" class="trait-haut">
+<section id="dimensionnement" class="bande">
   <div class="conteneur">
     <div class="titre-section">
-      <span class="sur-titre">Dimensionnement</span>
       <h2>Du homelab au parc d'entreprise</h2>
       <p>Mesuré avec des agents simulés : 600 séries toutes les 30 s et des lignes de logs par machine, plus de 70 règles d'alerte, aucune erreur.</p>
     </div>
-    <div class="defile"><table class="tableau"><thead><tr><th>Machines</th><th>Mémoire (max)</th><th>CPU (moyenne)</th><th>Écrit sur disque</th><th>Conteneur conseillé</th></tr></thead><tbody><tr><td>50</td><td>157 Mo</td><td>~1 % d'un cœur</td><td>~1,6 Go / jour</td><td>300 Mo, 1 CPU (par défaut)</td></tr><tr><td>200</td><td>397 Mo</td><td>4 %</td><td>~7 Go / jour</td><td>768 Mo, 1 CPU</td></tr><tr><td>500</td><td>838 Mo</td><td>11 %</td><td>~13 Go / jour</td><td>1,5 Go, 1 CPU</td></tr><tr><td>1 500</td><td>2,2 Go</td><td>32 %</td><td>~39 Go / jour</td><td>4 Go, 2 CPU</td></tr></tbody></table></div>
+    <div class="defile" tabindex="0" role="region" aria-label="Dimensionnement"><table class="tableau"><thead><tr><th scope="col">Machines</th><th scope="col">Mémoire (max)</th><th scope="col">CPU (moyenne)</th><th scope="col">Écrit sur disque</th><th scope="col">Conteneur conseillé</th></tr></thead><tbody><tr><th scope="row">50</th><td>157 Mo</td><td>~1 % d'un cœur</td><td>~1,6 Go / jour</td><td>300 Mo, 1 CPU (par défaut)</td></tr><tr><th scope="row">200</th><td>397 Mo</td><td>4 %</td><td>~7 Go / jour</td><td>768 Mo, 1 CPU</td></tr><tr><th scope="row">500</th><td>838 Mo</td><td>11 %</td><td>~13 Go / jour</td><td>1,5 Go, 1 CPU</td></tr><tr><th scope="row">1 500</th><td>2,2 Go</td><td>32 %</td><td>~39 Go / jour</td><td>4 Go, 2 CPU</td></tr></tbody></table></div>
     <p class="note">Une organisation par serveur (pas de mode multi-client). Agents : moins de 30 Mio de mémoire et bien moins de 1 % d'un cœur.</p>
   </div>
 </section>
 
-<section id="demarrer" class="trait-haut">
+<section id="demarrer">
   <div class="conteneur demarrage">
     <div>
-      <span class="sur-titre">Démarrer</span>
       <h2>En service en dix minutes</h2>
-      <p class="doux">Un hôte Linux avec Docker, un nom DNS qui pointe dessus, les ports 443 et 9440 ouverts. mirador obtient son propre certificat, ou se place derrière votre proxy inverse.</p>
+      <p>Un hôte Linux avec Docker, un nom DNS qui pointe dessus, les ports 443 et 9440 ouverts. mirador obtient son propre certificat, ou se place derrière votre proxy inverse.</p>
       <ol class="etapes"><li><h3>Lancer le serveur</h3><p>Cloner, indiquer votre nom DNS, créer la clé secrète, <code>docker compose up -d</code>.</p></li><li><h3>Créer le premier compte</h3><p>Ouvrir <code>/first-admin</code> avec le jeton à usage unique, choisir un mot de passe et la 2FA.</p></li><li><h3>Suivre l'assistant</h3><p>Langue, fuseau horaire et modules utilisés. Tout le reste reste masqué.</p></li><li><h3>Ajouter vos machines</h3><p><em>Machines › Ajouter</em> donne la commande à coller. Approuvez, les données arrivent.</p></li></ol>
-      <div class="liens-docs"><a href="../fr/docs/demarrage-rapide.html">Guide de démarrage →</a><a href="../fr/docs/agents.html">Installer les agents →</a><a href="../fr/docs/distribution.html">Version officielle ou la vôtre →</a></div>
     </div>
-    <div class="terminal apparait">
-      <div class="barre"><i></i><i></i><i></i><span>votre serveur</span></div>
-<pre><code><span class="p">$</span> git clone https://github.com/prohand/mirador-stack.git
+    <div class="demarrage-code">
+<pre tabindex="0"><code><span class="p">$</span> git clone https://github.com/prohand/mirador-stack.git
 <span class="p">$</span> cd mirador-stack/deploy/demarrage-rapide
-<span class="p">$</span> cp .env.exemple .env  <span class="c"># MIRADOR_IMAGE (version), TZ</span>
-<span class="p">$</span> nano server.conf  <span class="c"># MIRADOR_TLS_AUTO=votre.nom.dns</span>
+<span class="c"># MIRADOR_IMAGE (version), TZ</span>
+<span class="p">$</span> cp .env.exemple .env
+<span class="c"># MIRADOR_TLS_AUTO=votre.nom.dns</span>
+<span class="p">$</span> nano server.conf
 <span class="p">$</span> mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle
 <span class="p">$</span> sudo chown 65532:65532 secrets/mirador_cle server.conf
 <span class="p">$</span> sudo chmod 0400 secrets/mirador_cle server.conf
 <span class="p">$</span> docker compose up -d
-<span class="p">$</span> docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_  <span class="c"># jeton à usage unique</span></code></pre>
+<span class="c"># jeton à usage unique</span>
+<span class="p">$</span> docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_</code></pre>
+      <div class="liens-docs"><a href="../fr/docs/demarrage-rapide.html">Guide de démarrage</a><a href="../fr/docs/agents.html">Installer les agents</a><a href="../fr/docs/distribution.html">Version officielle ou la vôtre</a></div>
     </div>
   </div>
 </section>
 
 <section class="final">
   <div class="conteneur">
-    <h2>Un logiciel libre, <span class="degrade">pour de bon</span></h2>
+    <h2>Un logiciel libre, pour de bon</h2>
     <p>mirador-stack est publié sous licence GNU GPL v3 ou ultérieure. Utilisez-le, étudiez-le, modifiez-le, partagez-le.</p>
     <div class="boutons">
       <a class="bouton plein" href="https://github.com/prohand/mirador-stack"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code source</a>
@@ -246,10 +290,10 @@
     <div class="pied">
       <div>
         <a class="marque" href="../fr/"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-        <p>Supervision légère et auto-hébergée pour Linux et Windows. Logiciel libre.</p>
+        <p>Supervision légère et auto-hébergée pour Linux, Windows et FreeBSD. Logiciel libre.</p>
       </div>
       <div>
-        <h4>Produit</h4>
+        <h2>Produit</h2>
         <ul>
           <li><a href="../fr/#fonctions">Fonctions</a></li>
           <li><a href="../fr/#agents">Agents</a></li>
@@ -258,7 +302,7 @@
         </ul>
       </div>
       <div>
-        <h4>Documentation</h4>
+        <h2>Documentation</h2>
         <ul>
           <li><a href="../fr/docs/demarrage-rapide.html">Démarrage rapide</a></li>
           <li><a href="../fr/docs/agents.html">Installer les agents</a></li>
@@ -267,7 +311,7 @@
         </ul>
       </div>
       <div>
-        <h4>Projet</h4>
+        <h2>Projet</h2>
         <ul>
           <li><a href="../fr/docs/nouveautes.html">Nouveautés</a></li>
           <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
@@ -277,9 +321,9 @@
         </ul>
       </div>
     </div>
-    <div class="mentions"><span>© mirador-stack · Logiciel libre sous licence GNU GPL v3 ou ultérieure.</span><span>EN · FR</span></div>
+    <div class="mentions"><span>© mirador-stack · Logiciel libre sous licence GNU GPL v3 ou ultérieure.</span></div>
   </div>
 </footer>
-<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})})</script>
+<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})});document.querySelectorAll('.menu-tel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
 </body>
 </html>

@@ -8,9 +8,12 @@ FR mémorise le choix (localStorage, aucun cookie).
 - `index.html` (anglais) et `fr/index.html` (français) : page d'accueil,
   **générée** par `outils/construire-accueil.py` (textes dans `T["en"]` et `T["fr"]`) ;
 - `outils/commun.py` : en-tête, pied de page et libellés partagés par les deux scripts ;
-- `assets/style.css` : styles (accueil toujours sombre, documentation claire ou
-  sombre selon l'appareil) ;
-- `assets/fonts/` : police Inter (licence SIL OFL, voir `LICENCE-Inter-OFL.txt`) ;
+- `outils/scene.py` : l'image de l'accueil (le mirador et sa vallée), dessinée en
+  SVG dans la page ; ses couleurs, jour et nuit, sont les variables `--s-*` de
+  `assets/style.css` ;
+- `assets/style.css` : styles (clair ou sombre selon l'appareil) ;
+- `assets/fonts/` : Marcellus pour les titres, Inter pour le texte (licences SIL
+  OFL, voir `LICENCE-*.txt`) ;
 - `assets/img/en/`, `assets/img/fr/` : captures de l'interface (WebP),
   prises sur une démo locale (4 conteneurs, données factices, jeton masqué) ;
 - `assets/img/og.png` : image d'aperçu pour les réseaux sociaux ;
@@ -40,7 +43,8 @@ Le même script refait la page **Nouveautés** (`fr/docs/nouveautes.html`,
 publique, sans compte ; `GITHUB_TOKEN` facultatif ; `--versions fichier.json`
 pour une réponse déjà téléchargée). GitHub injoignable : la page existante
 est gardée. Les textes de chaque pull request, en français et en anglais,
-sont dans `outils/nouveautes.json` (sans entrée : titre de la PR, en
+sont dans `outils/nouveautes.json` : une phrase, ou un titre et des points
+(`{"titre": "…", "points": ["…"]}`) (sans entrée : titre de la PR, en
 français ; `null` : ligne cachée). Après une nouvelle version : ajouter sa
 PR dans ce fichier, puis relancer le script. Une PR absente des notes
 GitHub d'une version (version ratée entre deux, comme la 0.7.6) s'ajoute
@@ -63,11 +67,9 @@ python3 -m http.server 8000   # puis http://localhost:8000
 
 ## Mettre à jour les captures
 
-Mêmes pages, en 1440 × 900, langue de l'interface en anglais puis en français :
-vue d'ensemble, page d'une machine, logs, alertes, tableau « Serveurs Linux »,
-Machines › Ajouter (jeton de déploiement, bloc MSI ouvert), Trafic web
-(onglet Trafic en direct, graphique plein après 60 s ; onglet Requêtes HTTP),
-Sauvegardes (`backups.webp`, barre du haut retirée).
-Masquer tout jeton et le bandeau « Mode administration » avant la capture.
-
-Licence : GPL-3.0-or-later, comme mirador-stack.
+Mêmes pages, en 1440 × 900 (image × 1,5), langue de l'interface en anglais puis
+en français : vue d'ensemble, page d'une machine, logs, alertes, tableau
+« Serveurs Linux », Schéma réseau, Trafic web (onglet Trafic en direct,
+graphique plein après 60 s ; onglet Requêtes HTTP), Sauvegardes. Sur téléphone
+(390 × 844, image × 2, fichiers `phone-*.webp`) : vue d'ensemble et Sondes.
+Bandeau « Mode administration » masqué, aucun jeton visible.

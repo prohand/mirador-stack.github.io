@@ -161,7 +161,7 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)} — mirador-stack</title>
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{t['autre_code']}" href="{autre_lien}">
 <link rel="stylesheet" href="{racine}assets/style.css">
@@ -174,6 +174,7 @@ def gabarit(langue, titre, menu, corps, autre_lien, racine, source, ici="./"):
     <a class="doc-menu-titre" href="./">{t['titre']}</a>
     {menu}
   </nav>
+  <details class="doc-menu-tel"><summary>{t['menu']}</summary><nav aria-label="{t['menu']}">{menu}</nav></details>
   <main id="contenu" class="prose">
 {corps}
     <p class="doc-source">{source}</p>
