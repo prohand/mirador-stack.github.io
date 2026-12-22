@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installing agents — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Install the agent on Linux, Windows and FreeBSD, one machine or a whole fleet (Ansible, GPO, Intune).">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/agents.html">
+<meta property="og:title" content="Installing agents — mirador-stack">
+<meta property="og:description" content="Install the agent on Linux, Windows and FreeBSD, one machine or a whole fleet (Ansible, GPO, Intune).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/agents.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="fr" href="../fr/docs/agents.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/agents.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/agents.html">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="page-doc">
@@ -34,7 +47,7 @@
     <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
@@ -47,12 +60,22 @@
     <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#how-it-works">How it works</a>
+    <a href="#linux">Linux</a>
+    <a href="#freebsd">FreeBSD</a>
+    <a href="#windows">Windows</a>
+    <a href="#mass-installation">Mass installation</a>
+    <a href="#internal-certificate-authority">Internal certificate authority</a>
+    <a href="#outgoing-proxy">Outgoing proxy</a>
+    <a href="#changing-the-server-address">Changing the server address</a>
+    <a href="#common-problems">Common problems</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="installing-agents">Installing agents</h1>
 <p><code>mirador-agent</code> sends a machine's metrics and logs to mirador-server, over
@@ -70,6 +93,14 @@ gets its own token and starts sending.</li>
 </ol>
 <p>The token is single-use and expires (1 h, 24 h or 7 days). It is shown only
 once. For many machines, see <a href="#mass-installation">Mass installation</a>.</p>
+<p>Address to give to the agents (the command shown by mirador already has the
+right one):</p>
+<ul>
+<li><a href="quickstart.html">quick start</a> setup: your name <strong>with port 9440</strong>,
+e.g. <code>https://mirador.example.org:9440</code>;</li>
+<li>behind a <a href="reverse-proxy.html">reverse proxy</a>: the name kept for the agents, without a
+port, e.g. <code>https://agents.mirador.example.org</code>.</li>
+</ul>
 <p>The machine's token is <strong>changed automatically every 90 days</strong>: the agent
 receives the new one, saves it and restarts; the old one stays valid for
 24 h after the first send with the new one. Nothing to do (a &quot;token
@@ -79,8 +110,8 @@ renewed automatically&quot; line in the audit log). A token given by hand
 <p>Any distribution <strong>with systemd</strong>: Debian, Ubuntu, RHEL, Rocky, Alma,
 Fedora, openSUSE, Arch… CPUs: amd64, arm64 and <strong>armv7</strong> (Raspberry Pi on a
 32-bit system).</p>
-<pre><code class="language-sh">curl -fsSL https://mirador.example.org/api/agent/v1/install -o mirador-agent-install.sh
-MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org
+<pre><code class="language-sh">curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o mirador-agent-install.sh
+MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org:9440
 </code></pre>
 <p>Useful options (full list: header of the script):</p>
 <table>
@@ -173,7 +204,7 @@ Each machine still has <strong>to be approved</strong> (button &quot;Approve the
 <p>Download the MSI from <em>Machines › Add</em> (<strong>Download the MSI</strong> button) or from
 the releases page (<code>mirador-agent-VERSION-windows-amd64.msi</code>).</p>
 <p><strong>Intune or msiexec</strong> (silent):</p>
-<pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org JETON=mirador_enrol_…
+<pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org:9440 JETON=mirador_enrol_…
 </code></pre>
 <p>Properties: <code>SERVEUR</code> (server), <code>JETON</code> (token), <code>NOM</code> (name), <code>SITE</code>,
 <code>ENV</code>, <code>CA</code> (PEM file), <code>PROXY</code> (outgoing proxy), <code>SANSLOGS=1</code> (no logs),
@@ -182,7 +213,7 @@ the msiexec log.</p>
 <p><strong>GPO</strong> (software installation, which passes no properties): put a
 <code>mirador-deploiement.conf</code> file next to the MSI, on the same share (the
 interface shows its content):</p>
-<pre><code class="language-ini">MIRADOR_SERVEUR=https://mirador.example.org
+<pre><code class="language-ini">MIRADOR_SERVEUR=https://mirador.example.org:9440
 MIRADOR_JETON=mirador_enrol_…
 </code></pre>
 <p>Possible keys: <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
@@ -208,8 +239,8 @@ pending still need approval or refusal.</p>
 <p>The same deployment token works for all machines:</p>
 <pre><code class="language-yaml">- name: Install mirador-agent
   ansible.builtin.shell: |
-    curl -fsSL https://mirador.example.org/api/agent/v1/install -o /tmp/mirador-agent-install.sh
-    bash /tmp/mirador-agent-install.sh --serveur https://mirador.example.org
+    curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o /tmp/mirador-agent-install.sh
+    bash /tmp/mirador-agent-install.sh --serveur https://mirador.example.org:9440
   environment:
     MIRADOR_JETON: &quot;{{ mirador_token }}&quot;
   args:
@@ -355,6 +386,19 @@ is not shown.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/agents.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#how-it-works">How it works</a>
+    <a href="#linux">Linux</a>
+    <a href="#freebsd">FreeBSD</a>
+    <a href="#windows">Windows</a>
+    <a href="#mass-installation">Mass installation</a>
+    <a href="#internal-certificate-authority">Internal certificate authority</a>
+    <a href="#outgoing-proxy">Outgoing proxy</a>
+    <a href="#changing-the-server-address">Changing the server address</a>
+    <a href="#common-problems">Common problems</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

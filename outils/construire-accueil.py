@@ -9,11 +9,10 @@ structure. Modifier les textes ici, puis relancer le script.
 """
 import os
 
-from commun import DEPOT, GITHUB_SVG, MOTS, SCRIPT_REDIRECTION, docs, entete, pied
+from commun import DEPOT, GITHUB_SVG, MOTS, SCRIPT_REDIRECTION, URL, docs, entete, jumelles, partage, pied
 from scene import scene
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = "https://prohand.github.io/mirador-stack.github.io/"
 
 T = {
     "en": {
@@ -34,29 +33,33 @@ T = {
         "f_h2": "Everything you look at, in one place",
         "f_p": "Built for the people who run the servers: clear pages, sensible defaults, and nothing to assemble.",
         "c_machines": ("Everything about a machine on one page", "CPU, memory, disks, network, services, containers, pending updates and logs, live and over months, with the alerts that concern it.", "Machine page with live CPU, memory, network and disk charts"),
-        "c_ombre": ("Trust before you notify", "Every rule is computed, nothing is sent. Turn notifications on when the alerts look right."),
+        "c_ombre": ("Shadow mode: check first, notify later", "At the start, alerts are computed and listed but nothing is sent. Turn notifications on once the alerts look right."),
         "c_logs": ("Logs next to the metrics", "journald, Docker and Windows event logs, searched by machine, level or text. New patterns are flagged; secrets are masked before sending.", "Log search with histogram and levels"),
         "c_alertes": ("Alerts that do not wake you for nothing", "PromQL rules with silences, maintenance windows, dependencies and grouping. Import your Prometheus and vmalert rules.", "Alerts grouped by machine"),
         "c_reseau": ("The network, drawn on its own", "Subnets, hypervisors and their guests, switch ports: the map is built from what the agents and the LAN collector already see. Unknown devices stand out.", "Network map: subnets, machines and unknown devices"),
         "c_canaux": ("Where your team already is", "One rule, the channels of your choice, by severity. Every page is made for the phone too.", "Overview on a phone", "Probes on a phone"),
         "canaux": ["E-mail", "Telegram", "ntfy", "Gotify", "Discord", "Slack", "Microsoft Teams", "Matrix", "Pushover", "Webhooks", "Olvid", "Web push"],
-        "c_web": ("What your web servers really receive", "nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs read by the agent: requests, errors, response times (p95) and volume per site, live and over 30 days. Optional module.", "Live web traffic: requests per second by response code, p95 and sent rate"),
+        "c_sondes": ("Services tested as a user would", "HTTP(S), TCP, ping and DNS probes, from the server or from inside your network: response, expected text, delay and certificate expiry. Services found on the LAN become probes in one click.", "Probes page: state, response time and 24 h uptime of each service"),
+        "c_statut": ("A status page to share", "The state of the applications you pick, 90 days of availability and recent incidents, at a secret address and with no account. It never shows a machine name, an IP address or a log.", "Public status page: services and 90 days of availability"),
+        "c_web": ("What your web servers really receive", "nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs read by the agent: requests, errors, response times (p95) and volume per site, live and over 7 days, with rankings kept for 30 days. Optional module.", "Live web traffic: requests per second by response code, p95 and sent rate"),
         "c_requetes": ("Every request, live", "Filter by machine, site, code, method, path, client, country or slowness. Create an alert from a filter, or block an address with ready-to-copy nft or iptables commands.", "Live list of HTTP requests with filters"),
-        "c_sauvegardes": ("Every backup, whatever the tool", "Proxmox VE and Backup Server, systemd timers and containers, Windows Server Backup and Veeam Agent read by the agent; any other tool through a ping URL compatible with Healthchecks.io. Failed, late or unusual runs, machines with no backup at all, datastore space and verification, reminders for backups done by hand. Optional module.", "Backups page: tracked backups, failures, late and unusual runs, machines without backup"),
-        "c_outils": ("Already speaks your tools", "Recognised by name, or through a ping URL (/start, /fail, size and file count)."),
-        "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam Agent", "Hyper Backup", "Healthchecks.io"],
+        "c_sauvegardes": ("Every backup, whatever the tool", ("Proxmox VE and Backup Server, systemd timers, containers, Windows Server Backup and Veeam Agent are read by the agent; Veeam and Commvault servers by the LAN collector. Any other tool uses a ping URL compatible with Healthchecks.io.", "You are told about a failure, a delay, an unusual duration or size, and machines with no backup at all."), "Backups page: tracked backups, last run, next run and status"),
+        "c_outils": ("Backup tools", "Recognised by name, or through a ping URL (/start, /fail, size and file count)."),
+        "c_virtu": ("Virtual machines and containers", "Found by the agent, or by the collector for VMware: state, resources and snapshots."),
+        "virtu": ["Proxmox VE", "VMware ESXi", "vCenter", "Hyper-V", "KVM (libvirt)", "Incus", "LXD", "systemd-nspawn", "Docker", "Podman"],
+        "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam", "Commvault", "Hyper Backup", "Healthchecks.io"],
         "c_tableaux": ("Dashboards you edit in the browser", "Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.", "Linux servers dashboard"),
         "ap_id": "appearances", "ap_h2": "Pick the look you like",
         "ap_p": "Seven appearances, each with a day and a night version. Everyone picks their own in <em>My account</em>.",
-        "apparences": [("boreal", "Boreal", "The mirador overview with the Boreal appearance, by day: light menu, grey-blue tones"), ("terminal", "Terminal", "The mirador overview with the Terminal appearance, by night: black background and fixed-width type"), ("prune", "Plum", "The mirador overview with the Plum appearance, by day: purple menu and rounded cards")],
-        "ap_note": "Also available: Classic, Slate, Plain and Editorial.",
+        "ap_choix": "Appearance to show", "ap_jour": "Day", "ap_nuit": "Night", "ap_alt": "mirador overview, {nom} appearance, {mode}",
+        "apparences": [("classique", "Classic"), ("ardoise", "Slate"), ("sobre", "Plain"), ("editorial", "Editorial"), ("boreal", "Boreal"), ("terminal", "Terminal"), ("prune", "Plum")],
         "a_h2": "One command per machine, or one token for a thousand",
         "a_p": "Each machine enrols with a token and waits for your approval. For large fleets, a deployment token covers up to 10,000 machines through Ansible, a GPO or Intune. Devices without an agent are read by a LAN collector: SNMP, UniFi, syslog, NetFlow, Prometheus exporters and server management cards (iDRAC, iLO, IPMI); it also suggests probes for the services it finds.",
         "linux": ("Linux", "Any distribution with systemd: Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Pending updates from apt, dnf or zypper. SELinux handled.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
         "windows": ("Windows", "Server 2016 to 2025, Windows 10 and 11. A service under a virtual account with no admin rights. PowerShell, or an MSI for GPO and Intune.", ["amd64", "arm64", "MSI"]),
-        "exemple": "mirador.example.org",
+        "exemple": "mirador.example.org:9440",
         "ajout_h3": "The interface writes the commands for you",
-        "ajout_p": "Linux, PowerShell, MSI, and the file to drop next to the MSI for a GPO. New machines then wait in <em>To approve</em>: one by one, or all at once.",
+        "ajout_p": "Linux, PowerShell, MSI, and the file to drop next to the MSI for a GPO. New machines then wait in <em>To approve</em>: one by one, or all at once. Behind a reverse proxy, the address has no port.",
         "ajout_liste": ["FreeBSD 14 and 15: POSIX sh script, rc.d service", "Outgoing HTTP(S) proxy (<code>--proxy</code>)", "Company certificate authority (<code>--ca</code>)", "Install scripts in English or French", "Signed automatic updates on Linux"],
         "s_h2": "Secure by default, not by option", "s_p": "The safe choice is the default one. Nothing to harden after the install.",
         "securite": [
@@ -81,7 +84,7 @@ T = {
                    ("Add your machines", "<em>Machines › Add</em> gives the command to paste. Approve, and the data arrives.")],
         "g_liens": [("demarrage", "Quick start guide"), ("agents", "Installing agents"), ("distribution", "Official build or your own")],
         "code": [("git clone https://github.com/prohand/mirador-stack.git", ""), ("cd mirador-stack/deploy/demarrage-rapide", ""),
-                 ("cp .env.exemple .env", "MIRADOR_IMAGE (version), TZ"), ("nano server.conf", "MIRADOR_TLS_AUTO=your.dns.name"),
+                 ("cp .env.exemple .env", ""), ("nano .env", "MIRADOR_IMAGE (version), TZ"), ("nano server.conf", "MIRADOR_TLS_AUTO=your.dns.name"),
                  ("mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle", ""),
                  ("sudo chown 65532:65532 secrets/mirador_cle server.conf", ""), ("sudo chmod 0400 secrets/mirador_cle server.conf", ""),
                  ("docker compose up -d", ""), ("docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_", "one-time token")],
@@ -108,29 +111,33 @@ T = {
         "f_h2": "Tout ce que vous regardez, au même endroit",
         "f_p": "Pensé pour ceux qui gèrent les serveurs : des pages claires, de bons réglages par défaut, rien à assembler.",
         "c_machines": ("Tout sur une machine, sur une seule page", "CPU, mémoire, disques, réseau, services, conteneurs, mises à jour en attente et logs, en direct et sur des mois, avec les alertes qui la concernent.", "Page d'une machine avec les graphiques CPU, mémoire, réseau et disque en direct"),
-        "c_ombre": ("La confiance avant les notifications", "Chaque règle est calculée, rien n'est envoyé. Activez les notifications quand les alertes vous conviennent."),
+        "c_ombre": ("Mode ombre : vérifier avant d'être notifié", "Au départ, les alertes sont calculées et listées, mais rien n'est envoyé. Activez les notifications quand elles vous conviennent."),
         "c_logs": ("Les logs à côté des métriques", "journald, Docker et journaux d'événements Windows, cherchés par machine, niveau ou texte. Nouveaux messages signalés ; secrets masqués avant l'envoi.", "Recherche dans les logs avec histogramme et niveaux"),
         "c_alertes": ("Des alertes qui ne réveillent pas pour rien", "Règles PromQL avec silences, fenêtres de maintenance, dépendances et regroupement. Import de vos règles Prometheus et vmalert.", "Alertes regroupées par machine"),
         "c_reseau": ("Le réseau, dessiné tout seul", "Sous-réseaux, hyperviseurs et leurs invités, ports des switchs : le schéma vient de ce que les agents et le collecteur voient déjà. Les appareils inconnus ressortent.", "Schéma réseau : sous-réseaux, machines et appareils inconnus"),
         "c_canaux": ("Là où votre équipe se trouve déjà", "Une règle, les canaux de votre choix, selon la gravité. Chaque page est aussi faite pour le téléphone.", "Vue d'ensemble sur téléphone", "Sondes sur téléphone"),
         "canaux": ["E-mail", "Telegram", "ntfy", "Gotify", "Discord", "Slack", "Microsoft Teams", "Matrix", "Pushover", "Webhooks", "Olvid", "Notifications web"],
-        "c_web": ("Ce que vos serveurs web reçoivent vraiment", "Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 30 jours. Module à activer.", "Trafic web en direct : requêtes par seconde par code de réponse, p95 et débit envoyé"),
+        "c_sondes": ("Vos services testés comme par un utilisateur", "Sondes HTTP(S), TCP, ping et DNS, depuis le serveur ou depuis votre réseau : réponse, texte attendu, délai et fin du certificat. Les services trouvés sur le réseau local deviennent des sondes en un clic.", "Page Sondes : état, temps de réponse et disponibilité sur 24 h de chaque service"),
+        "c_statut": ("Une page de statut à partager", "L'état des applications choisies, leur disponibilité sur 90 jours et les incidents récents, à une adresse secrète et sans compte. Jamais de nom de machine, d'adresse IP ni de log.", "Page de statut publique : services et disponibilité sur 90 jours"),
+        "c_web": ("Ce que vos serveurs web reçoivent vraiment", "Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 7 jours, avec des classements gardés 30 jours. Module à activer.", "Trafic web en direct : requêtes par seconde par code de réponse, p95 et débit envoyé"),
         "c_requetes": ("Chaque requête, en direct", "Filtres par machine, site, code, méthode, chemin, client, pays ou lenteur. Une alerte créée depuis un filtre, ou une adresse bloquée avec les commandes nft ou iptables prêtes à copier.", "Liste des requêtes HTTP en direct avec filtres"),
-        "c_sauvegardes": ("Toutes les sauvegardes, quel que soit l'outil", "Proxmox VE et Backup Server, timers systemd et conteneurs, Windows Server Backup et Veeam Agent lus par l'agent ; tout autre outil par une adresse de signal compatible Healthchecks.io. Échecs, retards, durées ou tailles inhabituelles, machines sans aucune sauvegarde, place et vérification des datastores, rappel des sauvegardes faites à la main. Module désactivable.", "Page Sauvegardes : sauvegardes suivies, échecs, retards, inhabituelles, machines sans sauvegarde"),
-        "c_outils": ("Parle déjà à vos outils", "Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers)."),
-        "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam Agent", "Hyper Backup", "Healthchecks.io"],
+        "c_sauvegardes": ("Toutes les sauvegardes, quel que soit l'outil", ("Proxmox VE et Backup Server, timers systemd, conteneurs, Windows Server Backup et Veeam Agent sont lus par l'agent ; les serveurs Veeam et Commvault, par le collecteur. Tout autre outil passe par une adresse de signal compatible Healthchecks.io.", "Vous êtes prévenu d'un échec, d'un retard, d'une durée ou d'une taille inhabituelle, et des machines sans aucune sauvegarde."), "Page Sauvegardes : sauvegardes suivies, dernière et prochaine exécution, état"),
+        "c_outils": ("Outils de sauvegarde", "Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers)."),
+        "c_virtu": ("Machines virtuelles et conteneurs", "Trouvés par l'agent, ou par le collecteur pour VMware : état, ressources et instantanés."),
+        "virtu": ["Proxmox VE", "VMware ESXi", "vCenter", "Hyper-V", "KVM (libvirt)", "Incus", "LXD", "systemd-nspawn", "Docker", "Podman"],
+        "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam", "Commvault", "Hyper Backup", "Healthchecks.io"],
         "c_tableaux": ("Des tableaux modifiables dans le navigateur", "Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.", "Tableau de bord des serveurs Linux"),
         "ap_id": "apparences", "ap_h2": "L'apparence qui vous plaît",
         "ap_p": "Sept apparences, chacune de jour et de nuit. Chacun choisit la sienne dans <em>Mon compte</em>.",
-        "apparences": [("boreal", "Boréal", "Vue d'ensemble de mirador avec l'apparence Boréal, de jour : menu clair, tons gris-bleu"), ("terminal", "Terminal", "Vue d'ensemble de mirador avec l'apparence Terminal, de nuit : fond noir et lettres à largeur fixe"), ("prune", "Prune", "Vue d'ensemble de mirador avec l'apparence Prune, de jour : menu violet et cartes arrondies")],
-        "ap_note": "Aussi au choix : Classique, Ardoise, Sobre et Éditorial.",
+        "ap_choix": "Apparence à montrer", "ap_jour": "Jour", "ap_nuit": "Nuit", "ap_alt": "Vue d'ensemble de mirador, apparence {nom}, {mode}",
+        "apparences": [("classique", "Classique"), ("ardoise", "Ardoise"), ("sobre", "Sobre"), ("editorial", "Éditorial"), ("boreal", "Boréal"), ("terminal", "Terminal"), ("prune", "Prune")],
         "a_h2": "Une commande par machine, ou un jeton pour mille",
         "a_p": "Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune. Les équipements sans agent sont lus par un collecteur du réseau local : SNMP, UniFi, syslog, NetFlow, exporteurs Prometheus et cartes de gestion des serveurs (iDRAC, iLO, IPMI) ; il propose aussi des sondes pour les services qu'il trouve.",
         "linux": ("Linux", "Toute distribution avec systemd : Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Mises à jour en attente lues avec apt, dnf ou zypper. SELinux pris en charge.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
         "windows": ("Windows", "Server 2016 à 2025, Windows 10 et 11. Un service sous compte virtuel, sans droits d'administrateur. PowerShell, ou un MSI pour GPO et Intune.", ["amd64", "arm64", "MSI"]),
-        "exemple": "mirador.exemple.fr",
+        "exemple": "mirador.exemple.fr:9440",
         "ajout_h3": "L'interface écrit les commandes pour vous",
-        "ajout_p": "Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les nouvelles machines attendent ensuite dans <em>À approuver</em> : une par une, ou toutes d'un coup.",
+        "ajout_p": "Linux, PowerShell, MSI, et le fichier à poser à côté du MSI pour une GPO. Les nouvelles machines attendent ensuite dans <em>À approuver</em> : une par une, ou toutes d'un coup. Derrière un proxy inverse, l'adresse n'a pas de port.",
         "ajout_liste": ["FreeBSD 14 et 15 : script sh POSIX, service rc.d", "Proxy HTTP(S) sortant (<code>--proxy</code>)", "Autorité de certification d'entreprise (<code>--ca</code>)", "Scripts d'installation en français ou en anglais", "Mises à jour automatiques signées sous Linux"],
         "s_h2": "Sûr par défaut, pas en option", "s_p": "Le choix sûr est le choix par défaut. Rien à durcir après l'installation.",
         "securite": [
@@ -151,11 +158,11 @@ T = {
         "g_p": "Un hôte Linux avec Docker, un nom DNS qui pointe dessus, les ports 443 et 9440 ouverts. mirador obtient son propre certificat, ou se place derrière votre proxy inverse.",
         "etapes": [("Lancer le serveur", "Cloner, indiquer votre nom DNS, créer la clé secrète, <code>docker compose up -d</code>."),
                    ("Créer le premier compte", "Ouvrir <code>/first-admin</code> avec le jeton à usage unique, choisir un mot de passe et la 2FA."),
-                   ("Suivre l'assistant", "Langue, fuseau horaire et modules utilisés. Tout le reste reste masqué."),
+                   ("Suivre l'assistant", "Langue, fuseau horaire et modules utilisés. Le reste est masqué."),
                    ("Ajouter vos machines", "<em>Machines › Ajouter</em> donne la commande à coller. Approuvez, les données arrivent.")],
         "g_liens": [("demarrage", "Guide de démarrage"), ("agents", "Installer les agents"), ("distribution", "Version officielle ou la vôtre")],
         "code": [("git clone https://github.com/prohand/mirador-stack.git", ""), ("cd mirador-stack/deploy/demarrage-rapide", ""),
-                 ("cp .env.exemple .env", "MIRADOR_IMAGE (version), TZ"), ("nano server.conf", "MIRADOR_TLS_AUTO=votre.nom.dns"),
+                 ("cp .env.exemple .env", ""), ("nano .env", "MIRADOR_IMAGE (version), TZ"), ("nano server.conf", "MIRADOR_TLS_AUTO=votre.nom.dns"),
                  ("mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle", ""),
                  ("sudo chown 65532:65532 secrets/mirador_cle server.conf", ""), ("sudo chmod 0400 secrets/mirador_cle server.conf", ""),
                  ("docker compose up -d", ""), ("docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_", "jeton à usage unique")],
@@ -174,24 +181,41 @@ def page(langue):
     d = docs(langue, racine)
     lien_en, lien_fr = ("./", "fr/") if langue == "en" else ("../", "./")
 
-    def capture(image, alt, tot=False):
-        charge = 'fetchpriority="high"' if tot else 'loading="lazy"'
-        return (f'<div class="capture"><img src="{img}{image}.webp" alt="{alt}" {charge} width="1440" height="900"></div>')
+    def image(nom, alt, taille, classe=""):
+        """Une capture : la version « -nuit » si l'appareil est en mode sombre."""
+        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{img}{nom}-nuit.webp">'
+                f'<img{classe} src="{img}{nom}.webp" alt="{alt}" loading="lazy" width="{taille[0]}" height="{taille[1]}"></picture>')
 
-    def telephone(image, alt):
-        return f'<img class="telephone" src="{img}phone-{image}.webp" alt="{alt}" loading="lazy" width="390" height="844">'
+    def capture(nom, alt, taille):
+        return f'<div class="capture">{image(nom, alt, taille)}</div>'
+
+    def telephone(nom, alt):
+        return image(f"phone-{nom}", alt, (390, 844), ' class="telephone"')
 
     def fonction(cle, image, classe=""):
-        """Un texte et sa capture. classe « large » : texte à côté de l'image."""
+        """Un texte et sa capture. classe « large » : texte à côté de l'image
+        (« inverse » : à droite). Sans « large » : capture prise sans le menu."""
         h3, p, alt = t[cle]
+        if not isinstance(p, str):
+            p = "</p><p>".join(p)
         return f"""      <article class="fonction {classe}">
         <div class="fonction-texte"><h3>{h3}</h3><p>{p}</p></div>
-        {capture(image, alt)}
+        {capture(image, alt, (1360, 850) if "large" in classe else (1000, 667))}
       </article>"""
 
-    def apparence(image, nom, alt):
-        return (f'<figure><div class="capture"><img src="{img}theme-{image}.webp" alt="{alt}" loading="lazy" width="1080" height="675"></div>'
-                f'<figcaption>{nom}</figcaption></figure>')
+    def choix_apparence(cle, nom):
+        coche = " checked" if cle == "boreal" else ""
+        return (f'<label><input type="radio" name="apparence" id="ap-{cle}"{coche}>'
+                f'<span class="teinte t-{cle}"></span>{nom}</label>')
+
+    def apparence(cle, nom):
+        vues = ""
+        for mode in ("jour", "nuit"):
+            legende = t["ap_" + mode]
+            alt = t["ap_alt"].format(nom=nom, mode=legende.lower())
+            vues += (f'<figure><div class="capture"><img src="{img}theme-{cle}-{mode}.webp" alt="{alt}" loading="lazy" '
+                     f'width="1360" height="850"></div><figcaption>{legende}</figcaption></figure>')
+        return f'<div class="apparence v-{cle}">{vues}</div>'
 
     def liste(mots):
         return "".join(f"<li>{x}</li>" for x in mots)
@@ -201,6 +225,7 @@ def page(langue):
     o_h3, o_p = t["c_ombre"]
     n_h3, n_p, n_alt1, n_alt2 = t["c_canaux"]
     s_h3, s_p = t["c_outils"]
+    v_h3, v_p = t["c_virtu"]
 
     def carte_agent(cle, code):
         nom, texte, versions = t[cle]
@@ -221,7 +246,7 @@ def page(langue):
                     f'    SERVEUR=https://{ex} JETON=…')
     securite = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in t["securite"])
     entetes = "".join(f'<th scope="col">{x}</th>' for x in t["d_entetes"])
-    lignes = "".join(f'<tr><th scope="row">{l[0]}</th>' + "".join(f"<td>{x}</td>" for x in l[1:]) + "</tr>" for l in t["d_lignes"])
+    lignes = "".join(f'<tr><th scope="row" data-nom="{t["d_entetes"][0].lower()}">{l[0]}</th>' + "".join(f'<td data-nom="{n}">{x}</td>' for n, x in zip(t["d_entetes"][1:], l[1:])) + "</tr>" for l in t["d_lignes"])
     etapes = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["etapes"])
     liens = "".join(f'<a href="{d}{t["pages"][k]}.html">{x}</a>' for k, x in t["g_liens"])
     code = "\n".join((f'<span class="c"># {n}</span>\n' if n else "") + f'<span class="p">$</span> {c}' for c, n in t["code"])
@@ -234,18 +259,12 @@ def page(langue):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t['titre']}</title>
 <meta name="description" content="{t['description']}">
-<meta property="og:title" content="{t['og_titre']}">
-<meta property="og:description" content="{t['description']}">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="{'en_US' if langue == 'en' else 'fr_FR'}">
-<meta property="og:image" content="{URL}assets/img/og.png">
-<meta name="twitter:card" content="summary_large_image">
+{partage(langue, t['og_titre'], t['description'], "" if langue == "en" else "fr/")}
 <meta name="theme-color" content="#A9C4EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1A33" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{racine}assets/icon-192.png">
-<link rel="alternate" hreflang="en" href="{URL}">
-<link rel="alternate" hreflang="fr" href="{URL}fr/">
+{jumelles("", "fr/")}
 <link rel="preload" href="{racine}assets/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{racine}assets/style.css">
 </head>
@@ -281,7 +300,7 @@ def page(langue):
     <table class="pile"><thead><tr><th scope="col">{t['pile_entetes'][0]}</th><th scope="col">{t['pile_entetes'][1]}</th><th scope="col">{t['pile_entetes'][2]}</th></tr></thead>
     <tbody>{pile.replace('</td></tr>', '</td><td class="un" rowspan="5">mirador</td></tr>', 1)}</tbody></table>
   </div>
-  <div class="conteneur vue-large">{capture('overview', t['alt_principale'])}</div>
+  <div class="conteneur vue-large">{capture('overview', t['alt_principale'], (1440, 900))}</div>
 </section>
 
 <section id="{an['fonctions']}" class="bande">
@@ -294,11 +313,13 @@ def page(langue):
 {fonction('c_machines', 'machine', 'large')}
 {fonction('c_logs', 'logs')}
 {fonction('c_alertes', 'alerts')}
-{fonction('c_reseau', 'network-map', 'large')}
-{fonction('c_tableaux', 'dashboard')}
-{fonction('c_sauvegardes', 'backups')}
+{fonction('c_reseau', 'network-map', 'large inverse')}
+{fonction('c_sondes', 'probes')}
+{fonction('c_statut', 'status-page')}
 {fonction('c_web', 'web-traffic')}
 {fonction('c_requetes', 'web-requests')}
+{fonction('c_sauvegardes', 'backups', 'large')}
+{fonction('c_tableaux', 'dashboard', 'large inverse')}
     </div>
   </div>
 </section>
@@ -309,8 +330,10 @@ def page(langue):
       <h2>{t['ap_h2']}</h2>
       <p>{t['ap_p']}</p>
     </div>
-    <div class="apparences">{"".join(apparence(*x) for x in t['apparences'])}</div>
-    <p class="note">{t['ap_note']}</p>
+    <div class="apparences">
+      <fieldset class="teintes"><legend>{t['ap_choix']}</legend>{"".join(choix_apparence(*x) for x in t['apparences'])}</fieldset>
+      {"".join(apparence(*x) for x in t['apparences'])}
+    </div>
   </div>
 </section>
 
@@ -326,6 +349,9 @@ def page(langue):
       <h3>{s_h3}</h3>
       <p>{s_p}</p>
       <ul class="mots">{liste(t['outils'])}</ul>
+      <h3>{v_h3}</h3>
+      <p>{v_p}</p>
+      <ul class="mots">{liste(t['virtu'])}</ul>
     </div>
   </div>
 </section>
@@ -400,11 +426,45 @@ def page(langue):
 """
 
 
+def page_404():
+    """Page introuvable, dans les deux langues. GitHub la sert à n'importe quelle
+    profondeur : toutes ses adresses sont complètes."""
+    def bloc(langue, titre, texte, accueil, doc):
+        a = URL + ("" if langue == "en" else "fr/")
+        return (f'<section lang="{langue}"><h2>{titre}</h2><p>{texte}</p><div class="boutons">'
+                f'<a class="bouton plein" href="{a}">{accueil}</a><a class="bouton vide" href="{a}docs/">{doc}</a></div></section>')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — mirador-stack</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="{URL}assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{URL}assets/style.css">
+</head>
+<body class="page-404">
+<main class="conteneur">
+<a class="marque" href="{URL}"><img src="{URL}assets/icon.svg" alt="" width="28" height="28"><span>mirador</span></a>
+<h1>404</h1>
+<div class="deux">
+{bloc("fr", "Cette page n'existe pas", "Elle a peut-être changé de nom. Repartez de l'accueil ou de la documentation.", "Accueil", "Documentation")}
+{bloc("en", "This page does not exist", "It may have been renamed. Start again from the home page or the documentation.", "Home", "Documentation")}
+</div>
+</main>
+</body>
+</html>
+"""
+
+
 def main():
     for langue, chemin in (("en", "index.html"), ("fr", "fr/index.html")):
         with open(os.path.join(SITE, chemin), "w", encoding="utf-8") as f:
             f.write(page(langue))
         print(f"{langue} → {chemin}")
+    with open(os.path.join(SITE, "404.html"), "w", encoding="utf-8") as f:
+        f.write(page_404())
+    print("404.html")
 
 
 if __name__ == "__main__":

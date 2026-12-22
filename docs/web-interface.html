@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mirador-server web interface — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Tour of the interface: overview, machines, alerts, logs, dashboards, settings.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html">
+<meta property="og:title" content="mirador-server web interface — mirador-stack">
+<meta property="og:description" content="Tour of the interface: overview, machines, alerts, logs, dashboards, settings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="fr" href="../fr/docs/interface-web.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/interface-web.html">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="page-doc">
@@ -34,7 +47,7 @@
     <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html" aria-current="page">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
@@ -47,12 +60,27 @@
     <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html" aria-current="page">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#1-first-administrator">1. First administrator</a>
+    <a href="#2-nginx-console-vhost">2. nginx (console vhost)</a>
+    <a href="#3-roles-and-sensitive-actions">3. Roles and sensitive actions</a>
+    <a href="#4-crowdsec">4. CrowdSec</a>
+    <a href="#5-recovery-you-can-no-longer-log-in">5. Recovery (you can no longer log in)</a>
+    <a href="#6-pages">6. Pages</a>
+    <a href="#7-olvid-from-the-interface">7. Olvid from the interface</a>
+    <a href="#8-geoip">8. GeoIP</a>
+    <a href="#9-editing-dashboards-admins">9. Editing dashboards (admins)</a>
+    <a href="#10-choosing-what-is-monitored-on-each-machine">10. Choosing what is monitored on each machine</a>
+    <a href="#11-recovery-codes-and-passkeys-my-account">11. Recovery codes and passkeys (&quot;My account&quot;)</a>
+    <a href="#12-shortcuts-and-binding-the-token-to-the-machine">12. Shortcuts and binding the token to the machine</a>
+    <a href="#13-on-a-phone-and-as-an-app">13. On a phone, and as an app</a>
+    <a href="#14-single-sign-on-openid-connect">14. Single sign-on (OpenID Connect)</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="mirador-server-web-interface">mirador-server web interface</h1>
 <p>Reference: SPEC § 18. Nothing here is applied automatically: you run the
@@ -539,6 +567,24 @@ two-factor authentication at the provider).</li>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/web-interface.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#1-first-administrator">1. First administrator</a>
+    <a href="#2-nginx-console-vhost">2. nginx (console vhost)</a>
+    <a href="#3-roles-and-sensitive-actions">3. Roles and sensitive actions</a>
+    <a href="#4-crowdsec">4. CrowdSec</a>
+    <a href="#5-recovery-you-can-no-longer-log-in">5. Recovery (you can no longer log in)</a>
+    <a href="#6-pages">6. Pages</a>
+    <a href="#7-olvid-from-the-interface">7. Olvid from the interface</a>
+    <a href="#8-geoip">8. GeoIP</a>
+    <a href="#9-editing-dashboards-admins">9. Editing dashboards (admins)</a>
+    <a href="#10-choosing-what-is-monitored-on-each-machine">10. Choosing what is monitored on each machine</a>
+    <a href="#11-recovery-codes-and-passkeys-my-account">11. Recovery codes and passkeys (&quot;My account&quot;)</a>
+    <a href="#12-shortcuts-and-binding-the-token-to-the-machine">12. Shortcuts and binding the token to the machine</a>
+    <a href="#13-on-a-phone-and-as-an-app">13. On a phone, and as an app</a>
+    <a href="#14-single-sign-on-openid-connect">14. Single sign-on (OpenID Connect)</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

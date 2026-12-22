@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreeBSD agent — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="The FreeBSD agent: installation, rc.d service, what is measured.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/freebsd.html">
+<meta property="og:title" content="FreeBSD agent — mirador-stack">
+<meta property="og:description" content="The FreeBSD agent: installation, rc.d service, what is measured.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/freebsd.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="fr" href="../fr/docs/freebsd.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/freebsd.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/freebsd.html">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="page-doc">
@@ -34,7 +47,7 @@
     <a href="freebsd.html" aria-current="page">FreeBSD agent</a>
     <a href="web-interface.html">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
@@ -47,12 +60,21 @@
     <a href="freebsd.html" aria-current="page">FreeBSD agent</a>
     <a href="web-interface.html">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#supported-systems">Supported systems</a>
+    <a href="#installation-one-command">Installation (one command)</a>
+    <a href="#service">Service</a>
+    <a href="#what-is-collected">What is collected</a>
+    <a href="#monitoring-template">Monitoring template</a>
+    <a href="#files">Files</a>
+    <a href="#update-uninstall">Update, uninstall</a>
+    <a href="#security">Security</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="freebsd-agent">FreeBSD agent</h1>
 <p><code>mirador-agent</code> also runs on FreeBSD, as an rc.d service. Same rules as on
@@ -69,8 +91,8 @@ real CI VM); 13 should work, untested.</li>
 <p>In mirador: <em>Machines › Add › Linux, Windows or FreeBSD machine</em>, create the
 installation command, then on the FreeBSD machine, <strong>as root</strong> (sh or csh),
 paste the FreeBSD command shown. It looks like:</p>
-<pre><code class="language-sh">curl -fsSL https://mirador.example.org/api/agent/v1/install/freebsd -o mirador-agent-install-freebsd.sh
-env MIRADOR_JETON=mirador_enrol_… sh mirador-agent-install-freebsd.sh --serveur https://mirador.example.org
+<pre><code class="language-sh">curl -fsSL https://mirador.example.org:9440/api/agent/v1/install/freebsd -o mirador-agent-install-freebsd.sh
+env MIRADOR_JETON=mirador_enrol_… sh mirador-agent-install-freebsd.sh --serveur https://mirador.example.org:9440
 </code></pre>
 <p>Then approve the machine in <em>Machines › Pending approval</em>.</p>
 <p><code>curl</code> is required (<code>pkg install curl</code>): <code>fetch</code>, the base system tool,
@@ -223,6 +245,18 @@ followed by root.</li>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/freebsd.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#supported-systems">Supported systems</a>
+    <a href="#installation-one-command">Installation (one command)</a>
+    <a href="#service">Service</a>
+    <a href="#what-is-collected">What is collected</a>
+    <a href="#monitoring-template">Monitoring template</a>
+    <a href="#files">Files</a>
+    <a href="#update-uninstall">Update, uninstall</a>
+    <a href="#security">Security</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

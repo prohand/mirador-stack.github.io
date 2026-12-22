@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backing up and restoring mirador-server — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Automatic encrypted backups and step-by-step restore.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/backup-restore.html">
+<meta property="og:title" content="Backing up and restoring mirador-server — mirador-stack">
+<meta property="og:description" content="Automatic encrypted backups and step-by-step restore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/backup-restore.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="fr" href="../fr/docs/sauvegarde-restauration.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/backup-restore.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/sauvegarde-restauration.html">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="page-doc">
@@ -34,7 +47,7 @@
     <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html" aria-current="page">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
@@ -47,12 +60,19 @@
     <a href="freebsd.html">FreeBSD agent</a>
     <a href="web-interface.html">mirador-server web interface</a>
     <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server (until the web interface is ready)</a>
+    <a href="server-administration.html">Administering mirador-server from the command line</a>
     <a href="backup-restore.html" aria-current="page">Backing up and restoring mirador-server</a>
     <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
     <a href="distribution.html">Official build or your own build</a>
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html">What's new</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#what-is-backed-up">What is backed up</a>
+    <a href="#settings">Settings</a>
+    <a href="#back-up-now">Back up now</a>
+    <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
+    <a href="#restore">Restore</a>
+    <a href="#what-ci-checks-on-each-push">What CI checks on each push</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="backing-up-and-restoring-mirador-server">Backing up and restoring mirador-server</h1>
 <p><code>MS</code> = <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>
@@ -223,6 +243,16 @@ non-empty folder are refused.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/backup-restore.md">Source of this page on GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#what-is-backed-up">What is backed up</a>
+    <a href="#settings">Settings</a>
+    <a href="#back-up-now">Back up now</a>
+    <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
+    <a href="#restore">Restore</a>
+    <a href="#what-ci-checks-on-each-push">What CI checks on each push</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

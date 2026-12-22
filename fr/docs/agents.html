@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installer les agents — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Installer l&#x27;agent sous Linux, Windows et FreeBSD, une machine ou un parc entier (Ansible, GPO, Intune).">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/agents.html">
+<meta property="og:title" content="Installer les agents — mirador-stack">
+<meta property="og:description" content="Installer l&#x27;agent sous Linux, Windows et FreeBSD, une machine ou un parc entier (Ansible, GPO, Intune).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/agents.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="../../docs/agents.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/agents.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/agents.html">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="page-doc">
@@ -34,7 +47,7 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
@@ -47,12 +60,22 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html">Nouveautés</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#le-principe">Le principe</a>
+    <a href="#linux">Linux</a>
+    <a href="#freebsd">FreeBSD</a>
+    <a href="#windows">Windows</a>
+    <a href="#installation-en-masse">Installation en masse</a>
+    <a href="#autorité-de-certification-interne">Autorité de certification interne</a>
+    <a href="#proxy-sortant">Proxy sortant</a>
+    <a href="#changer-ladresse-du-serveur">Changer l'adresse du serveur</a>
+    <a href="#problèmes-courants">Problèmes courants</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="installer-les-agents">Installer les agents</h1>
 <p><code>mirador-agent</code> envoie les mesures et les journaux d'une machine à
@@ -71,6 +94,14 @@ reçoit alors son token et commence à envoyer.</li>
 <p>Le jeton est à usage unique et expire (1 h, 24 h ou 7 jours). Il n'est
 affiché qu'une fois. Pour beaucoup de machines, voir
 <a href="#installation-en-masse">Installation en masse</a>.</p>
+<p>Adresse à donner aux agents (la commande affichée par mirador contient déjà la
+bonne) :</p>
+<ul>
+<li>installation du <a href="demarrage-rapide.html">démarrage rapide</a> : votre nom, <strong>avec le port 9440</strong>,
+ex. <code>https://mirador.example.org:9440</code> ;</li>
+<li>derrière un <a href="proxy-inverse.html">proxy inverse</a> : le nom réservé aux agents, sans port,
+ex. <code>https://agents.mirador.example.org</code>.</li>
+</ul>
 <p>Le token de la machine est <strong>changé tout seul tous les 90 jours</strong> : l'agent
 reçoit le nouveau, l'enregistre et redémarre ; l'ancien reste valable 24 h
 après le premier envoi avec le nouveau. Rien à faire (ligne « Token de …
@@ -80,8 +111,8 @@ main (Telegraf, script) n'est jamais changé.</p>
 <p>Toute distribution <strong>avec systemd</strong> : Debian, Ubuntu, RHEL, Rocky, Alma,
 Fedora, openSUSE, Arch… Processeurs : amd64, arm64 et <strong>armv7</strong> (Raspberry
 Pi en système 32 bits).</p>
-<pre><code class="language-sh">curl -fsSL https://mirador.example.org/api/agent/v1/install -o mirador-agent-install.sh
-MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org
+<pre><code class="language-sh">curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o mirador-agent-install.sh
+MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org:9440
 </code></pre>
 <p>Options utiles (liste complète : en-tête du script) :</p>
 <table>
@@ -175,7 +206,7 @@ d'hôte. Chaque machine reste <strong>à approuver</strong> (bouton « Approuver
 <p>Télécharger le MSI depuis <em>Machines › Ajouter</em> (bouton <strong>Télécharger le
 MSI</strong>) ou depuis la page des versions (<code>mirador-agent-VERSION-windows-amd64.msi</code>).</p>
 <p><strong>Intune ou msiexec</strong> (silencieux) :</p>
-<pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org JETON=mirador_enrol_…
+<pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org:9440 JETON=mirador_enrol_…
 </code></pre>
 <p>Propriétés : <code>SERVEUR</code>, <code>JETON</code>, <code>NOM</code>, <code>SITE</code>, <code>ENV</code>, <code>CA</code> (fichier PEM),
 <code>PROXY</code> (proxy sortant), <code>SANSLOGS=1</code>, <code>SANSMETRIQUES=1</code>. Ni le jeton ni le
@@ -183,7 +214,7 @@ proxy ne sont écrits dans le journal de msiexec.</p>
 <p><strong>GPO</strong> (installation de logiciel, qui ne passe pas de propriétés) : poser à
 côté du MSI, sur le même partage, un fichier <code>mirador-deploiement.conf</code>
 (l'interface affiche son contenu) :</p>
-<pre><code class="language-ini">MIRADOR_SERVEUR=https://mirador.example.org
+<pre><code class="language-ini">MIRADOR_SERVEUR=https://mirador.example.org:9440
 MIRADOR_JETON=mirador_enrol_…
 </code></pre>
 <p>Clés possibles : <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
@@ -209,8 +240,8 @@ attente restent à approuver ou refuser.</p>
 <p>Le même jeton de déploiement sert pour toutes les machines :</p>
 <pre><code class="language-yaml">- name: Installer mirador-agent
   ansible.builtin.shell: |
-    curl -fsSL https://mirador.example.org/api/agent/v1/install -o /tmp/mirador-agent-install.sh
-    bash /tmp/mirador-agent-install.sh --serveur https://mirador.example.org
+    curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o /tmp/mirador-agent-install.sh
+    bash /tmp/mirador-agent-install.sh --serveur https://mirador.example.org:9440
   environment:
     MIRADOR_JETON: &quot;{{ mirador_jeton }}&quot;
   args:
@@ -356,6 +387,19 @@ seule requête au serveur, qui ne change rien ; le token n'est pas affiché.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/agents.md">Source de cette page sur GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#le-principe">Le principe</a>
+    <a href="#linux">Linux</a>
+    <a href="#freebsd">FreeBSD</a>
+    <a href="#windows">Windows</a>
+    <a href="#installation-en-masse">Installation en masse</a>
+    <a href="#autorité-de-certification-interne">Autorité de certification interne</a>
+    <a href="#proxy-sortant">Proxy sortant</a>
+    <a href="#changer-ladresse-du-serveur">Changer l'adresse du serveur</a>
+    <a href="#problèmes-courants">Problèmes courants</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">

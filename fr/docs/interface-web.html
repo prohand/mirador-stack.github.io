@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interface web de mirador-server — mirador-stack</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Tour de l&#x27;interface : vue d&#x27;ensemble, machines, alertes, logs, tableaux de bord, réglages.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/interface-web.html">
+<meta property="og:title" content="Interface web de mirador-server — mirador-stack">
+<meta property="og:description" content="Tour de l&#x27;interface : vue d&#x27;ensemble, machines, alertes, logs, tableaux de bord, réglages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/interface-web.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="../../docs/web-interface.html">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/interface-web.html">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="page-doc">
@@ -34,7 +47,7 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html" aria-current="page">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
@@ -47,12 +60,27 @@
     <a href="freebsd.html">Agent FreeBSD</a>
     <a href="interface-web.html" aria-current="page">Interface web de mirador-server</a>
     <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server (en attendant l&#x27;interface web)</a>
+    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
     <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
     <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
     <a href="distribution.html">Version officielle ou votre propre version</a>
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html">Nouveautés</a></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#1-premier-administrateur">1. Premier administrateur</a>
+    <a href="#2-nginx-vhost-de-la-console">2. nginx (vhost de la console)</a>
+    <a href="#3-rôles-et-actions-sensibles">3. Rôles et actions sensibles</a>
+    <a href="#4-crowdsec">4. CrowdSec</a>
+    <a href="#5-secours-on-ne-peut-plus-entrer">5. Secours (on ne peut plus entrer)</a>
+    <a href="#6-pages">6. Pages</a>
+    <a href="#7-olvid-depuis-linterface">7. Olvid depuis l'interface</a>
+    <a href="#8-géoip">8. GéoIP</a>
+    <a href="#9-modifier-les-tableaux-admins">9. Modifier les tableaux (admins)</a>
+    <a href="#10-choisir-ce-qui-est-surveillé-sur-chaque-machine">10. Choisir ce qui est surveillé sur chaque machine</a>
+    <a href="#11-codes-de-secours-et-passkeys--mon-compte-">11. Codes de secours et passkeys (« Mon compte »)</a>
+    <a href="#12-raccourcis-et-lien-du-token-à-la-machine">12. Raccourcis et lien du token à la machine</a>
+    <a href="#13-sur-téléphone-et-comme-application">13. Sur téléphone, et comme application</a>
+    <a href="#14-connexion-unique-openid-connect">14. Connexion unique (OpenID Connect)</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="interface-web-de-mirador-server">Interface web de mirador-server</h1>
 <p>Référence : SPEC § 18. Rien ici n'est appliqué automatiquement : tu lances
@@ -545,6 +573,24 @@ est en panne).</li>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/interface-web.md">Source de cette page sur GitHub</a></p>
   </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#1-premier-administrateur">1. Premier administrateur</a>
+    <a href="#2-nginx-vhost-de-la-console">2. nginx (vhost de la console)</a>
+    <a href="#3-rôles-et-actions-sensibles">3. Rôles et actions sensibles</a>
+    <a href="#4-crowdsec">4. CrowdSec</a>
+    <a href="#5-secours-on-ne-peut-plus-entrer">5. Secours (on ne peut plus entrer)</a>
+    <a href="#6-pages">6. Pages</a>
+    <a href="#7-olvid-depuis-linterface">7. Olvid depuis l'interface</a>
+    <a href="#8-géoip">8. GéoIP</a>
+    <a href="#9-modifier-les-tableaux-admins">9. Modifier les tableaux (admins)</a>
+    <a href="#10-choisir-ce-qui-est-surveillé-sur-chaque-machine">10. Choisir ce qui est surveillé sur chaque machine</a>
+    <a href="#11-codes-de-secours-et-passkeys--mon-compte-">11. Codes de secours et passkeys (« Mon compte »)</a>
+    <a href="#12-raccourcis-et-lien-du-token-à-la-machine">12. Raccourcis et lien du token à la machine</a>
+    <a href="#13-sur-téléphone-et-comme-application">13. Sur téléphone, et comme application</a>
+    <a href="#14-connexion-unique-openid-connect">14. Connexion unique (OpenID Connect)</a>
+  </nav>
 </div>
 <footer>
   <div class="conteneur">
