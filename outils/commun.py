@@ -13,8 +13,8 @@ GITHUB_SVG = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><
 MOTS = {
     "en": {
         "fonctions": "Features", "agents": "Agents", "securite": "Security", "dimensionnement": "Sizing",
-        "demarrer": "Get started", "docs": "Docs", "accueil": "Home", "menu": "Main",
-        "slogan": "Lightweight, self-hosted monitoring for Linux and Windows. Free software.",
+        "demarrer": "Get started", "docs": "Docs", "accueil": "Home", "menu": "Main", "menu_court": "Menu",
+        "slogan": "Lightweight, self-hosted monitoring for Linux, Windows and FreeBSD. Free software.",
         "produit": "Product", "documentation": "Documentation", "projet": "Project",
         "d_demarrage": "Quick start", "d_agents": "Installing agents", "d_interface": "Web interface", "d_sauvegarde": "Backup and restore",
         "p_source": "Source code", "p_versions": "Releases", "p_nouveautes": "What's new", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Issues",
@@ -25,8 +25,8 @@ MOTS = {
     },
     "fr": {
         "fonctions": "Fonctions", "agents": "Agents", "securite": "Sécurité", "dimensionnement": "Dimensionnement",
-        "demarrer": "Démarrer", "docs": "Documentation", "accueil": "Accueil", "menu": "Menu principal",
-        "slogan": "Supervision légère et auto-hébergée pour Linux et Windows. Logiciel libre.",
+        "demarrer": "Démarrer", "docs": "Documentation", "accueil": "Accueil", "menu": "Menu principal", "menu_court": "Menu",
+        "slogan": "Supervision légère et auto-hébergée pour Linux, Windows et FreeBSD. Logiciel libre.",
         "produit": "Produit", "documentation": "Documentation", "projet": "Projet",
         "d_demarrage": "Démarrage rapide", "d_agents": "Installer les agents", "d_interface": "Interface web", "d_sauvegarde": "Sauvegarde et restauration",
         "p_source": "Code source", "p_versions": "Versions", "p_nouveautes": "Nouveautés", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Signaler un problème",
@@ -57,7 +57,8 @@ def entete(langue, racine, lien_en, lien_fr, doc=False, nouveautes=False):
     courant = ' aria-current="page"' if doc and not nouveautes else ""
     lien_nouv = (f'<a class="toujours" href="{docs(langue, racine)}{m["pages"]["nouveautes"]}.html"'
                  f'{" aria-current=" + chr(34) + "page" + chr(34) if nouveautes else ""}>{m["p_nouveautes"]}</a>')
-    return f"""<header class="entete">
+    classe = "entete" if doc else "entete sur-image"
+    return f"""<header class="{classe}">
   <div class="conteneur">
     <a class="marque" href="{accueil(langue, racine)}"><img src="{racine}assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
     <nav aria-label="{m['menu']}">{liens}<a class="toujours" href="{docs(langue, racine)}"{courant}>{m['docs']}</a>{lien_nouv}</nav>
@@ -66,13 +67,14 @@ def entete(langue, racine, lien_en, lien_fr, doc=False, nouveautes=False):
         <a href="{lien_en}" hreflang="en" lang="en"{' aria-current="true"' if langue == 'en' else ''}>EN</a>
         <a href="{lien_fr}" hreflang="fr" lang="fr"{' aria-current="true"' if langue == 'fr' else ''}>FR</a>
       </div>
-      <a class="bouton-gh" href="{DEPOT}">{GITHUB_SVG}<span>GitHub</span></a>
+      <a class="bouton-gh" href="{DEPOT}" aria-label="GitHub">{GITHUB_SVG}<span>GitHub</span></a>
+      <details class="menu-tel"><summary>{m['menu_court']}</summary><nav aria-label="{m['menu']}">{liens}<a href="{docs(langue, racine)}"{courant}>{m['docs']}</a>{lien_nouv}</nav></details>
     </div>
   </div>
 </header>"""
 
 
-# Langue selon le navigateur (seul script du site, quelques lignes, sans cookie).
+# Langue selon le navigateur (quelques lignes de script, sans cookie).
 # - Accueil anglais (racine du site) : on passe sur /fr/ si le visiteur a
 #   choisi FR, ou, sans choix, si son navigateur préfère le français.
 # - Un clic sur EN ou FR mémorise le choix (localStorage), qui l'emporte
@@ -82,7 +84,10 @@ SCRIPT_REDIRECTION = ("<script>try{var c=localStorage.getItem('" + CLE_LANGUE + 
                       "l=(navigator.languages&&navigator.languages[0])||navigator.language||'';"
                       "if(c?c==='fr':/^fr\\b/i.test(l))location.replace('fr/'+location.hash)}catch(e){}</script>")
 SCRIPT_CHOIX = ("<script>document.querySelectorAll('a[hreflang]').forEach(function(a){"
-                "a.addEventListener('click',function(){try{localStorage.setItem('" + CLE_LANGUE + "',a.hreflang)}catch(e){}})})</script>")
+                "a.addEventListener('click',function(){try{localStorage.setItem('" + CLE_LANGUE + "',a.hreflang)}catch(e){}})});"
+                # Menu du téléphone : se referme quand on a choisi une partie de la page.
+                "document.querySelectorAll('.menu-tel a').forEach(function(a){"
+                "a.addEventListener('click',function(){a.closest('details').open=false})})</script>")
 
 
 def pied(langue, racine):
@@ -98,7 +103,7 @@ def pied(langue, racine):
         <p>{m['slogan']}</p>
       </div>
       <div>
-        <h4>{m['produit']}</h4>
+        <h2>{m['produit']}</h2>
         <ul>
           <li><a href="{a}#{m['ancres']['fonctions']}">{m['fonctions']}</a></li>
           <li><a href="{a}#{m['ancres']['agents']}">{m['agents']}</a></li>
@@ -107,7 +112,7 @@ def pied(langue, racine):
         </ul>
       </div>
       <div>
-        <h4>{m['documentation']}</h4>
+        <h2>{m['documentation']}</h2>
         <ul>
           <li><a href="{d}{p['demarrage']}.html">{m['d_demarrage']}</a></li>
           <li><a href="{d}{p['agents']}.html">{m['d_agents']}</a></li>
@@ -116,7 +121,7 @@ def pied(langue, racine):
         </ul>
       </div>
       <div>
-        <h4>{m['projet']}</h4>
+        <h2>{m['projet']}</h2>
         <ul>
           <li><a href="{d}{p['nouveautes']}.html">{m['p_nouveautes']}</a></li>
           <li><a href="{DEPOT}">{m['p_source']}</a></li>
@@ -126,7 +131,7 @@ def pied(langue, racine):
         </ul>
       </div>
     </div>
-    <div class="mentions"><span>© mirador-stack · {m['mentions']}</span><span>EN · FR</span></div>
+    <div class="mentions"><span>© mirador-stack · {m['mentions']}</span></div>
   </div>
 </footer>
 """ + SCRIPT_CHOIX

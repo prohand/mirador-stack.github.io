@@ -185,7 +185,7 @@ def corps(versions, langue, textes_pr):
             parties.append(f'<h2 id="v{nom}">{t["serie"].format(nom)}</h2>')
         court = tag.lstrip("v")
         parties.append(f'<section class="version"><h3 id="{html.escape(tag)}">{html.escape(court)} '
-                       f'<small>{date(v["published_at"], langue)}&nbsp;· '
+                       f'<small>{date(v["published_at"], langue)}<br>'
                        f'<a href="{html.escape(v["html_url"])}">{t["telecharger"]}</a></small></h3>')
         parties.append('<ul>\n' + "\n".join(li) + "\n</ul></section>")
     if anciennes:
