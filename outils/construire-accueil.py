@@ -46,6 +46,10 @@ T = {
         "c_outils": ("Already speaks your tools", "Recognised by name, or through a ping URL (/start, /fail, size and file count)."),
         "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam Agent", "Hyper Backup", "Healthchecks.io"],
         "c_tableaux": ("Dashboards you edit in the browser", "Built-in dashboards for servers, containers and the fleet, your own with PromQL help as you type, wall screen mode.", "Linux servers dashboard"),
+        "ap_id": "appearances", "ap_h2": "Pick the look you like",
+        "ap_p": "Seven appearances, each with a day and a night version. Everyone picks their own in <em>My account</em>.",
+        "apparences": [("boreal", "Boreal", "The mirador overview with the Boreal appearance, by day: light menu, grey-blue tones"), ("terminal", "Terminal", "The mirador overview with the Terminal appearance, by night: black background and fixed-width type"), ("prune", "Plum", "The mirador overview with the Plum appearance, by day: purple menu and rounded cards")],
+        "ap_note": "Also available: Classic, Slate, Plain and Editorial.",
         "a_h2": "One command per machine, or one token for a thousand",
         "a_p": "Each machine enrols with a token and waits for your approval. For large fleets, a deployment token covers up to 10,000 machines through Ansible, a GPO or Intune. Devices without an agent are read by a LAN collector: SNMP, UniFi, syslog, NetFlow, Prometheus exporters and server management cards (iDRAC, iLO, IPMI); it also suggests probes for the services it finds.",
         "linux": ("Linux", "Any distribution with systemd: Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Pending updates from apt, dnf or zypper. SELinux handled.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
@@ -116,6 +120,10 @@ T = {
         "c_outils": ("Parle déjà à vos outils", "Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers)."),
         "outils": ["Proxmox VE", "Proxmox Backup Server", "restic", "borg", "borgmatic", "kopia", "rclone", "rsync", "Duplicati", "pg_dump", "Windows Server Backup", "Veeam Agent", "Hyper Backup", "Healthchecks.io"],
         "c_tableaux": ("Des tableaux modifiables dans le navigateur", "Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.", "Tableau de bord des serveurs Linux"),
+        "ap_id": "apparences", "ap_h2": "L'apparence qui vous plaît",
+        "ap_p": "Sept apparences, chacune de jour et de nuit. Chacun choisit la sienne dans <em>Mon compte</em>.",
+        "apparences": [("boreal", "Boréal", "Vue d'ensemble de mirador avec l'apparence Boréal, de jour : menu clair, tons gris-bleu"), ("terminal", "Terminal", "Vue d'ensemble de mirador avec l'apparence Terminal, de nuit : fond noir et lettres à largeur fixe"), ("prune", "Prune", "Vue d'ensemble de mirador avec l'apparence Prune, de jour : menu violet et cartes arrondies")],
+        "ap_note": "Aussi au choix : Classique, Ardoise, Sobre et Éditorial.",
         "a_h2": "Une commande par machine, ou un jeton pour mille",
         "a_p": "Chaque machine s'inscrit avec un jeton et attend votre approbation. Pour un grand parc, un jeton de déploiement couvre jusqu'à 10 000 machines, par Ansible, une GPO ou Intune. Les équipements sans agent sont lus par un collecteur du réseau local : SNMP, UniFi, syslog, NetFlow, exporteurs Prometheus et cartes de gestion des serveurs (iDRAC, iLO, IPMI) ; il propose aussi des sondes pour les services qu'il trouve.",
         "linux": ("Linux", "Toute distribution avec systemd : Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… Mises à jour en attente lues avec apt, dnf ou zypper. SELinux pris en charge.", ["amd64", "arm64", "armv7 · Raspberry Pi"]),
@@ -180,6 +188,10 @@ def page(langue):
         <div class="fonction-texte"><h3>{h3}</h3><p>{p}</p></div>
         {capture(image, alt)}
       </article>"""
+
+    def apparence(image, nom, alt):
+        return (f'<figure><div class="capture"><img src="{img}theme-{image}.webp" alt="{alt}" loading="lazy" width="1080" height="675"></div>'
+                f'<figcaption>{nom}</figcaption></figure>')
 
     def liste(mots):
         return "".join(f"<li>{x}</li>" for x in mots)
@@ -288,6 +300,17 @@ def page(langue):
 {fonction('c_web', 'web-traffic')}
 {fonction('c_requetes', 'web-requests')}
     </div>
+  </div>
+</section>
+
+<section id="{t['ap_id']}">
+  <div class="conteneur">
+    <div class="titre-section">
+      <h2>{t['ap_h2']}</h2>
+      <p>{t['ap_p']}</p>
+    </div>
+    <div class="apparences">{"".join(apparence(*x) for x in t['apparences'])}</div>
+    <p class="note">{t['ap_note']}</p>
   </div>
 </section>
 
