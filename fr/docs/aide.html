@@ -14,7 +14,7 @@
 <header class="entete">
   <div class="conteneur">
     <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/#agents">Agents</a><a href="../../fr/#securite">Sécurité</a><a href="../../fr/#dimensionnement">Dimensionnement</a><a href="../../fr/#demarrer">Démarrer</a><a class="toujours" href="../../fr/docs/" aria-current="page">Documentation</a></nav>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/#agents">Agents</a><a href="../../fr/#securite">Sécurité</a><a href="../../fr/#dimensionnement">Dimensionnement</a><a href="../../fr/#demarrer">Démarrer</a><a class="toujours" href="../../fr/docs/" aria-current="page">Documentation</a><a class="toujours" href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="../../docs/help.html" hreflang="en" lang="en">EN</a>
@@ -184,6 +184,10 @@ Pas de numéro de série.</li>
 Une VM affiche ce que son hyperviseur annonce (« QEMU », « VMware »…).</li>
 <li>Page <strong>Machines › Inventaire</strong> : tout le parc, recherche (modèle,
 système, BIOS…), export CSV.</li>
+<li><strong>Garantie et fin de support</strong> (fiche machine, onglet Système) : la fin de
+support est trouvée d'après le système (Debian, Ubuntu, Red Hat et
+dérivés, Proxmox, Windows…) ; une date saisie passe devant. La garantie se
+saisit à la main. Pour tout couper : Réglages › Fonctions.</li>
 </ul>
 <p><a id="failles-cve"></a></p>
 <h2 id="mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</h2>
@@ -191,8 +195,8 @@ système, BIOS…), export CSV.</li>
 <li>Pour chaque mise à jour de sécurité en attente (Debian et Ubuntu), la
 liste des failles qu'elle corrige et leur gravité, dans le bloc Paquets
 de la machine. Lien vers la fiche Debian ou Ubuntu de chaque CVE.</li>
-<li><strong>Désactivé par défaut</strong> : Réglages › Interface › « Failles corrigées
-par les mises à jour ». Activé, le serveur envoie à <code>api.osv.dev</code> le nom
+<li><strong>Désactivé par défaut</strong> : Réglages › Fonctions › « Failles corrigées
+par les mises à jour (CVE) ». Activé, le serveur envoie à <code>api.osv.dev</code> le nom
 et la version des paquets à mettre à jour, et la distribution ; jamais
 le nom ni l'adresse d'une machine. Décocher efface tout ce qui a été lu.</li>
 <li>Une mise à jour est vérifiée une fois par jour ; la première liste
@@ -363,7 +367,7 @@ de mirador (aucune alerte perdue).
 </ul>
 <h2 id="page-de-statut-publique">Page de statut publique</h2>
 <ul>
-<li><strong>Où</strong> : Réglages › Interface › Page de statut publique.</li>
+<li><strong>Où</strong> : Réglages › Page de statut.</li>
 <li><strong>Ce qu'elle montre</strong> : le titre choisi, l'état actuel de chaque
 application cochée (Fonctionne, Perturbé, En panne), sa disponibilité
 sur 90 jours (une barre par jour) et les incidents des 14 derniers jours.</li>
@@ -426,7 +430,7 @@ Réglables (délai, gravité, désactivation) dans Règles.</li>
 <ul>
 <li><strong>Ce que c'est</strong> : page <em>Schéma réseau</em>, dessinée toute seule à partir
 de ce que mirador connaît déjà (SPEC § 214). Désactivable dans
-Réglages › Interface › Modules : décochée, rien n'est calculé ni relevé.</li>
+Réglages › Fonctions : décochée, rien n'est calculé ni relevé.</li>
 <li><strong>Logique</strong> : sous-réseaux de l'IPAM et leurs adresses. Un sous-réseau
 sans nom montre son préfixe (nom à donner dans l'IPAM). Les ponts
 internes des machines (Docker, LXD, Incus, libvirt…) sont ignorés.</li>
@@ -902,7 +906,7 @@ sudo head -c 2000 /run/mirador-agent/root.json
 <code>lxc</code>, <code>nspawn</code>), <code>mirador_conteneurs_moteur_info{moteur,version}</code>.</p>
 <p><a id="trafic-web"></a></p>
 <h2 id="trafic-web--journaux-daccès">Trafic web : journaux d'accès</h2>
-<p>Module « à activer » (<strong>Réglages › Interface › Modules</strong>, SPEC § 219).
+<p>Module « à activer » (<strong>Réglages › Fonctions</strong>, SPEC § 219).
 Coché, l'agent lit les journaux d'accès des serveurs web de la machine
 (nginx, Apache, Traefik, Caddy, HAProxy, Nginx Proxy Manager), sur l'hôte
 ou dans la sortie des conteneurs. Il compte chaque minute, par site :

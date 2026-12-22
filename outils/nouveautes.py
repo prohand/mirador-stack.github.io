@@ -7,7 +7,9 @@ ou dans un fichier JSON déjà téléchargé (option --versions).
 
 Chaque version liste les pull requests de sa section « What's Changed ».
 Le texte affiché vient de nouveautes.json (français et anglais, par numéro
-de PR) ; sans entrée, le titre de la PR est repris, nettoyé. Les mises à
+de PR) : soit une phrase, soit un titre et des points
+({"titre": "…", "points": ["…"]}) ; sans entrée, le titre de la PR est
+repris, nettoyé. Une longue phrase d'avant est coupée en points à l'affichage. Les mises à
 jour de dépendances (Dependabot) deviennent une seule ligne.
 Une PR absente des notes GitHub d'une version (version ratée entre deux,
 comme la 0.7.6) s'ajoute avec « _ajouts » dans nouveautes.json.
@@ -102,6 +104,30 @@ def numero(tag):
     return tuple(int(x) for x in re.findall(r"\d+", tag)[:3])
 
 
+def points_virgules(texte):
+    return [x[:1].upper() + x[1:].rstrip(".") + "." for x in re.split(r"\s?; ", texte) if x.strip()]
+
+
+def decouper(texte):
+    """Titre et points d'un texte. Un long texte d'un seul bloc est coupé à la
+    fin de ses phrases, puis son début au premier « : » et aux points-virgules."""
+    if isinstance(texte, dict):
+        return texte["titre"], texte.get("points", [])
+    if len(texte) < 170:
+        return texte, []
+    phrases = re.split(r"(?<=[a-zà-ÿ0-9)»”])\. (?=[A-ZÀ-Ý«“])", texte)
+    titre, points = phrases[0], [x.rstrip(".") + "." for x in phrases[1:]]
+    if len(titre) > 110:
+        m = re.match(r"(.{8,90}?)\s?: (.+)", titre)
+        if m:
+            titre, debut = m.group(1), points_virgules(m.group(2))
+        else:
+            morceaux = re.split(r"\s?; ", titre, maxsplit=1)
+            titre, debut = morceaux[0], points_virgules(morceaux[1]) if len(morceaux) > 1 else []
+        points = debut + points
+    return titre, points
+
+
 def lignes(version, langue, textes_pr):
     """Lignes HTML d'une version (liste vide : rien à montrer)."""
     t = TEXTES[langue]
@@ -127,8 +153,11 @@ def lignes(version, langue, textes_pr):
             lang = langue if texte.get(langue) else "fr"
             texte = texte.get(langue) or texte["fr"]
         attr = f' lang="{lang}"' if lang != langue else ""
-        out.append(f'<li{attr}>{html.escape(texte)} '
-                   f'<a class="doux" href="{DEPOT}/pull/{pr}">#{pr}</a></li>')
+        titre, points = decouper(texte)
+        suite = "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in points) + "</ul>" if points else ""
+        classe = ' class="avec-points"' if points and len(titre) <= 130 else ""
+        out.append(f'<li{attr}{classe}><span>{html.escape(titre)}</span> '
+                   f'<a class="numero-pr" href="{DEPOT}/pull/{pr}">#{pr}</a>{suite}</li>')
     if dependances:
         out.append(f"<li>{t['dependances']}</li>")
     if not out and cachees:
@@ -155,10 +184,10 @@ def corps(versions, langue, textes_pr):
             nom = f"{n[0]}.{n[1]}"
             parties.append(f'<h2 id="v{nom}">{t["serie"].format(nom)}</h2>')
         court = tag.lstrip("v")
-        parties.append(f'<h3 id="{html.escape(tag)}">{html.escape(court)} '
-                       f'<small class="doux">· {date(v["published_at"], langue)} · '
+        parties.append(f'<section class="version"><h3 id="{html.escape(tag)}">{html.escape(court)} '
+                       f'<small>{date(v["published_at"], langue)}&nbsp;· '
                        f'<a href="{html.escape(v["html_url"])}">{t["telecharger"]}</a></small></h3>')
-        parties.append("<ul>\n" + "\n".join(li) + "\n</ul>")
+        parties.append('<ul>\n' + "\n".join(li) + "\n</ul></section>")
     if anciennes:
         premiere, derniere = anciennes[-1], anciennes[0]
         parties.append("<p class=\"doux\">" + t["anciennes"].format(

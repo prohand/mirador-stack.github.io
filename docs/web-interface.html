@@ -14,7 +14,7 @@
 <header class="entete">
   <div class="conteneur">
     <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a class="toujours" href="../docs/" aria-current="page">Docs</a></nav>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a class="toujours" href="../docs/" aria-current="page">Docs</a><a class="toujours" href="../docs/whats-new.html">What's new</a></nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="web-interface.html" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -239,11 +239,11 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Backups</td>
-<td>every backup, whatever the source: Proxmox VE and Backup Server, systemd timers and containers (restic, borg, pg_dump…, recognised by name), ping URL (Healthchecks.io and Uptime Kuma format: <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, size <code>octets=</code> and file count <code>fichiers=</code>), checked files, Windows Server Backup and Veeam Agent (Windows agent). &quot;With problems&quot; filter, per site, detected backups to follow, machines with no backup at all (&quot;Do not monitor&quot;), PBS datastore space (S3 cache recognised) with their latest verification and cleanup, latest copy per VM or machine (when, where, how many copies), weekly report that can be turned off, &quot;Add a backup&quot; guide per tool. &quot;Backup&quot; setting (automatic / yes / no) in each task's settings. Module can be turned off (Settings › Interface › Modules). mirador never starts nor restores anything (SPEC § 236)</td>
+<td>every backup, whatever the source: Proxmox VE and Backup Server, systemd timers and containers (restic, borg, pg_dump…, recognised by name), ping URL (Healthchecks.io and Uptime Kuma format: <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, size <code>octets=</code> and file count <code>fichiers=</code>), checked files, Windows Server Backup and Veeam Agent (Windows agent). &quot;With problems&quot; filter, per site, detected backups to follow, machines with no backup at all (&quot;Do not monitor&quot;), PBS datastore space (S3 cache recognised) with their latest verification and cleanup, latest copy per VM or machine (when, where, how many copies), restore tests to record, with a reminder (SPEC § 279), weekly report that can be turned off, &quot;Add a backup&quot; guide per tool. &quot;Backup&quot; setting (automatic / yes / no) in each task's settings. Module can be turned off (Settings › Features). mirador never starts nor restores anything (SPEC § 236)</td>
 </tr>
 <tr>
 <td>Alerts</td>
-<td>current, history, details, acknowledgement, one-click silence (or prefilled &quot;Other duration…&quot;, &quot;Recurring maintenance…&quot;); silences, maintenance windows, inhibitions, dependencies, editable after adding, target picked from lists (alert, machines, one label) with a preview of the affected alerts, duration or end date (SPEC § 215); sent messages; site outages (summary of data catch-up, SPEC § 39). When all machines of a site go silent at the same time: a single &quot;Site X unreachable&quot; message and a banner. Silences and maintenance page: <strong>monthly calendar</strong> (recurring maintenance windows unfolded, silences)</td>
+<td>current, open for 7 days or more shown apart (SPEC § 281), history, details, acknowledgement, one-click silence (or prefilled &quot;Other duration…&quot;, &quot;Recurring maintenance…&quot;); silences, maintenance windows, inhibitions, dependencies, editable after adding, target picked from lists (alert, machines, one label) with a preview of the affected alerts, duration or end date (SPEC § 215); sent messages; site outages (summary of data catch-up, SPEC § 39). When all machines of a site go silent at the same time: a single &quot;Site X unreachable&quot; message and a banner. Silences and maintenance page: <strong>monthly calendar</strong> (recurring maintenance windows unfolded, silences)</td>
 </tr>
 <tr>
 <td>Rules</td>
@@ -263,7 +263,7 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Settings</td>
-<td>notifications, (Olvid), retention, backups, sites / types / configuration groups, interface (GeoIP: download on demand, erased if unticked; vulnerabilities of updates asked from OSV.dev, off by default), export / import; same names and same order in the tabs and the cards. At the bottom, &quot;Elsewhere in mirador&quot;: the settings stored with what they relate to (agent configuration and updates in Machines, silences in Alerts, users, security, audit)</td>
+<td>features (everything that can be turned on or off: modules, IPAM, GeoIP, vulnerabilities of updates, Explorer; what leaves the server is stated), notifications, (Olvid), retention, backups, sites / types / configuration groups, interface (time zone, language, addresses, appearance), export / import; same names and same order in the tabs and the cards. At the bottom, &quot;Elsewhere in mirador&quot;: the settings stored with what they relate to (agent configuration and updates in Machines, silences in Alerts, users, security, audit)</td>
 </tr>
 <tr>
 <td>Agent configuration</td>
@@ -275,7 +275,7 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Inventory</td>
-<td>tab in Machines: vendor, model, type, BIOS, OS and CPU of each machine (agents 0.19 or later), search, CSV export (<a href="help.html#inventaire">help</a>)</td>
+<td>tab in Machines: vendor, model, type, BIOS, OS and CPU of each machine (agents 0.19 or later), search, CSV export; warranty and end of support, module can be turned off (SPEC § 280) (<a href="help.html#inventaire">help</a>)</td>
 </tr>
 <tr>
 <td>Users, Security, Audit</td>
@@ -324,7 +324,7 @@ Olvid&quot; in Settings › Notifications.</li>
 <li>Automatic: the server downloads the DB-IP database every month (first
 try 5 min after startup). It must be able to reach
 <code>https://download.db-ip.com</code> outbound.</li>
-<li>Status and disabling: Settings › Interface.</li>
+<li>Status and disabling: Settings › Features.</li>
 </ul>
 <h2 id="9-editing-dashboards-admins">9. Editing dashboards (admins)</h2>
 <ul>

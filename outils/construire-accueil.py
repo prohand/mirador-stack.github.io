@@ -35,7 +35,7 @@ T = {
         "etiquette_b": "GPL-3.0", "etiquette": "Free software · self-hosted",
         "h1": 'Monitoring that fits in <span class="degrade">one small server</span>',
         "sous": "Metrics, logs, alerts, notifications and dashboards for your Linux, Windows and FreeBSD machines, in a single Go binary. Agents push over HTTPS and never open a port.",
-        "b_demarrer": "Get started", "b_docs": "Read the docs",
+        "b_demarrer": "Get started", "b_docs": "Read the docs", "b_nouveautes": "See what's new in the latest version",
         "commande": "One container to run", "alt_principale": "mirador overview: machines, alerts and resource usage at a glance",
         "systemes": "Agents for",
         "chiffres": [("&lt;&nbsp;256&nbsp;MiB", "server memory, 50 machines"), ("&lt;&nbsp;30&nbsp;MiB", "per agent"), ("0", "ports opened by agents"), ("5&nbsp;→&nbsp;1,500", "machines per server")],
@@ -108,7 +108,7 @@ T = {
         "etiquette_b": "GPL-3.0", "etiquette": "Logiciel libre · auto-hébergé",
         "h1": 'Toute la supervision dans <span class="degrade">un seul petit serveur</span>',
         "sous": "Métriques, logs, alertes, notifications et tableaux de bord pour vos machines Linux, Windows et FreeBSD, dans un seul binaire Go. Les agents envoient en HTTPS et n'ouvrent jamais de port.",
-        "b_demarrer": "Démarrer", "b_docs": "Lire la documentation",
+        "b_demarrer": "Démarrer", "b_docs": "Lire la documentation", "b_nouveautes": "Voir les nouveautés de la dernière version",
         "commande": "Un seul conteneur à lancer", "alt_principale": "Vue d'ensemble de mirador : machines, alertes et ressources d'un coup d'œil",
         "systemes": "Agents pour",
         "chiffres": [("&lt;&nbsp;256&nbsp;Mio", "de mémoire serveur, 50 machines"), ("&lt;&nbsp;30&nbsp;Mio", "par agent"), ("0", "port ouvert par les agents"), ("5&nbsp;→&nbsp;1&nbsp;500", "machines par serveur")],
@@ -266,6 +266,7 @@ def page(langue):
       <a class="bouton plein" href="#{an['demarrer']}">{t['b_demarrer']}</a>
       <a class="bouton vide" href="{d}">{t['b_docs']}</a>
     </div>
+    <p class="lien-nouveautes"><a href="{d}{m['pages']['nouveautes']}.html">{t['b_nouveautes']}</a></p>
     <div class="commande">{t['commande']} <code>docker compose up -d</code></div>
     <div class="vitrine-principale">
       <div class="fenetre"><div>
