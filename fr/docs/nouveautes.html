@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.24">Versions 0.24</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.25">Versions 0.25</a>
+    <a href="#v0.24">Versions 0.24</a>
     <a href="#v0.23">Versions 0.23</a>
     <a href="#v0.22">Versions 0.22</a>
     <a href="#v0.21">Versions 0.21</a>
@@ -90,6 +91,11 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.25">Versions 0.25</h2>
+<section class="version"><h3 id="v0.25.0">0.25.0 <small>23 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Liste de blocage confirmée, données des agents mieux bornées</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/217">#217</a><ul><li>Liste de blocage : mirador propose les adresses, un administrateur coche celles à bloquer (7 jours). « Publier sans confirmation » reste possible, avec code 2FA.</li><li>À faire après la mise à jour, si la liste est déjà publiée : confirmer les adresses dans Flux bloqués › Mon réseau. D&#x27;ici là, seules celles ajoutées à la main restent bloquées.</li><li>Les résolveurs DNS publics (Cloudflare, Google, Quad9) ne sont jamais bloqués.</li><li>Logs, métriques, trafic web et webhooks : une limite large par machine ou par webhook. Une machine qui déborde ne gêne plus les autres.</li><li>Logs : le plafond de taille est tenu aussi pendant l&#x27;heure en cours.</li><li>Tâches planifiées et sauvegardes : tout le parc est lu, même avec plus de 2 000 séries.</li></ul></li>
+</ul></section>
 <h2 id="v0.24">Versions 0.24</h2>
 <section class="version"><h3 id="v0.24.2">0.24.2 <small>22 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.24.2">Fichiers et notes</a></small></h3>
 <ul>
@@ -530,6 +536,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.25">Versions 0.25</a>
     <a href="#v0.24">Versions 0.24</a>
     <a href="#v0.23">Versions 0.23</a>
     <a href="#v0.22">Versions 0.22</a>
