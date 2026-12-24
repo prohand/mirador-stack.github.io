@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.30">Versions 0.30</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.31">Versions 0.31</a>
+    <a href="#v0.30">Versions 0.30</a>
     <a href="#v0.29">Versions 0.29</a>
     <a href="#v0.28">Versions 0.28</a>
     <a href="#v0.27">Versions 0.27</a>
@@ -96,6 +97,11 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.31">Versions 0.31</h2>
+<section class="version"><h3 id="v0.31.0">0.31.0 <small>24 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Santé de mirador : script de blocage et lecture des flux bloqués</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/229">#229</a><ul><li>Le script mirador-blocage a sa ligne : noms des VPS, liste à jour, lecture la plus ancienne, paquets bloqués en 7 jours.</li><li>Un script qui ne lit plus la liste, ou trop vieux, est signalé.</li><li>Deux autres lignes montrent qui lit les flux bloqués : les agents (iptables, nftables) et le collecteur (OPNsense).</li><li>Un pare-feu qui envoyait régulièrement des blocages et n&#x27;envoie plus rien depuis 24 h est signalé. Une machine rarement visée ne l&#x27;est pas.</li><li>Seul le serveur est à mettre à jour. Le script des VPS ne change pas.</li></ul></li>
+</ul></section>
 <h2 id="v0.30">Versions 0.30</h2>
 <section class="version"><h3 id="v0.30.0">0.30.0 <small>24 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.30.0">Fichiers et notes</a></small></h3>
 <ul>
@@ -586,6 +592,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.31">Versions 0.31</a>
     <a href="#v0.30">Versions 0.30</a>
     <a href="#v0.29">Versions 0.29</a>
     <a href="#v0.28">Versions 0.28</a>

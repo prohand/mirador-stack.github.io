@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.30">0.30 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.31">0.31 releases</a>
+    <a href="#v0.30">0.30 releases</a>
     <a href="#v0.29">0.29 releases</a>
     <a href="#v0.28">0.28 releases</a>
     <a href="#v0.27">0.27 releases</a>
@@ -96,6 +97,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.31">0.31 releases</h2>
+<section class="version"><h3 id="v0.31.0">0.31.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>mirador health: blocklist script and blocked flow reading</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/229">#229</a><ul><li>The mirador-blocage script has its own line: VPS names, list up to date, oldest reading, packets blocked in 7 days.</li><li>A script that no longer reads the list, or is too old, is reported.</li><li>Two more lines show who reads the blocked flows: the agents (iptables, nftables) and the collector (OPNsense).</li><li>A firewall that regularly sent blocks and has sent nothing for 24 h is reported. A machine that is rarely targeted is not.</li><li>Only the server needs updating. The VPS script does not change.</li></ul></li>
+</ul></section>
 <h2 id="v0.30">0.30 releases</h2>
 <section class="version"><h3 id="v0.30.0">0.30.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.30.0">Files and notes</a></small></h3>
 <ul>
@@ -586,6 +592,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.31">0.31 releases</a>
     <a href="#v0.30">0.30 releases</a>
     <a href="#v0.29">0.29 releases</a>
     <a href="#v0.28">0.28 releases</a>
