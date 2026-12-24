@@ -1,6 +1,15 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "220": {"fr": {"titre": "Liste de blocage : le script des VPS protège aussi les conteneurs Docker", "points": [
+    "Les adresses de la liste sont aussi bloquées vers les ports publiés par Docker, plus seulement vers les services du VPS.",
+    "À faire après la mise à jour : relancer le script sur chaque VPS où il est déjà installé.",
+    "Avant, mettre vos propres adresses dans « Jamais bloquées » : une erreur couperait aussi l'accès aux conteneurs."
+  ]}, "en": {"titre": "Blocklist: the VPS script also protects Docker containers", "points": [
+    "Addresses in the list are now also blocked towards the ports published by Docker, not only towards the services of the VPS.",
+    "To do after the update: run the script again on each VPS where it is already installed.",
+    "Before that, add your own addresses to “Never blocked”: a mistake would also cut access to the containers."
+  ]}},
   "219": {"fr": {"titre": "Mise à jour de sécurité : secrets masqués, limites par machine et par compte", "points": [
     "Conseillée à tous. Seul le serveur est à mettre à jour.",
     "Secrets : les identifiants et jetons des adresses de sondes ne sont plus montrés dans les alertes, les messages et l'audit. Ce qui y était déjà est masqué au premier démarrage.",
