@@ -1038,11 +1038,11 @@ y passent restent. Sur téléphone, la barre est repliée : bouton
 clic sur un drapeau.</li>
 <li><strong>Bloquer</strong> (filtre client = une adresse entière) : commandes
 nftables et iptables à copier et lancer vous-même (mirador ne touche
-à aucun pare-feu), ou <strong>Ajouter à la liste de blocage (7 jours)</strong> si
+à aucun pare-feu), ou <strong>Ajouter à la liste de blocage</strong> si
 la liste est publiée (Flux bloqués › Liste de blocage, où l'on
 peut la retirer).</li>
 <li><strong>Liste de blocage</strong> (Flux bloqués › Liste de blocage) : mirador propose les
-adresses insistantes, un administrateur coche celles à bloquer (7 jours).
+adresses insistantes, un administrateur coche celles à bloquer.
 <strong>Publier sans confirmation</strong> les bloque toutes seules : déconseillé, une
 adresse source peut être inventée. L'adresse d'où une machine parle au
 serveur n'est jamais bloquée ; celle qu'une machine dit seulement avoir
@@ -1050,6 +1050,10 @@ reste à confirmer, avec le nom de la machine.
 <strong>Plages</strong> : dès 3 adresses insistantes du même réseau, le <code>/24</code> (IPv4) ou
 le <code>/64</code> (IPv6) est proposé. Une plage bloque aussi les voisins : toujours à
 confirmer, et jamais proposée si une adresse protégée est dedans.
+<strong>Durée</strong> : 1, 7, 30 jours, toujours, ou auto (7 jours, puis 30 et 90 si
+l'adresse revient). L'<strong>hébergeur</strong> est écrit à côté de chaque adresse.
+<strong>Qui lit la liste</strong> : dernière lecture et paquets bloqués par chaque VPS ;
+une alerte part quand un lecteur habituel ne lit plus.
 Les VPS lisent la liste sur l'<strong>adresse des agents</strong> (Réglages › Interface,
 adresse d'ingestion) : rien à ouvrir sur l'interface.</li>
 <li><strong>Créer une alerte</strong> : ouvre une règle pré-remplie (machine, site,
