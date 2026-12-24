@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.29">0.29 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.30">0.30 releases</a>
+    <a href="#v0.29">0.29 releases</a>
     <a href="#v0.28">0.28 releases</a>
     <a href="#v0.27">0.27 releases</a>
     <a href="#v0.26">0.26 releases</a>
@@ -95,6 +96,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.30">0.30 releases</h2>
+<section class="version"><h3 id="v0.30.0">0.30.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.30.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>mirador health: the missing services and failures</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/228">#228</a><ul><li>Server, new lines: container memory (used, limit, files re-read from disk), blocked flows, blocklist, incoming webhooks, IP addresses (IPAM), country and hosting provider databases, vulnerabilities (OSV.dev), domain name expiry.</li><li>Collector, new lines: NetFlow, Prometheus exporters, management cards (iDRAC, iLO), VMware hosts, backup servers.</li><li>Failures now reported: the server can no longer write, log lines are lost or damaged, the heartbeat is failing, the container memory limit is too low.</li><li>A service you do not use stays in the folded “unused” line.</li><li>Only the server needs updating.</li></ul></li>
+</ul></section>
 <h2 id="v0.29">0.29 releases</h2>
 <section class="version"><h3 id="v0.29.0">0.29.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.29.0">Files and notes</a></small></h3>
 <ul>
@@ -580,6 +586,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.30">0.30 releases</a>
     <a href="#v0.29">0.29 releases</a>
     <a href="#v0.28">0.28 releases</a>
     <a href="#v0.27">0.27 releases</a>
