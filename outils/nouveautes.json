@@ -1,6 +1,15 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "224": {"fr": {"titre": "Liste de blocage : hébergeurs téléchargés plus tôt, et la page dit pourquoi ils manquent", "points": [
+    "La base des hébergeurs est demandée une minute après le démarrage du serveur, au lieu de cinq à six.",
+    "Si les noms manquent, la page dit pourquoi : réglage GéoIP coupé, téléchargement en cours, ou erreur.",
+    "« Télécharger maintenant » (Réglages › Fonctions) demande aussi cette base."
+  ]}, "en": {"titre": "Blocklist: hosting providers downloaded sooner, and the page says why they are missing", "points": [
+    "The hosting provider database is requested one minute after the server starts, instead of five to six.",
+    "If names are missing, the page says why: GeoIP setting off, download in progress, or error.",
+    "“Download now” (Settings › Features) also requests this database."
+  ]}},
   "223": {"fr": {"titre": "Liste de blocage : alerte si un VPS ne lit plus, durée au choix, hébergeurs, bilan par VPS", "points": [
     "Alerte quand un VPS ou un pare-feu qui lisait la liste ne la lit plus. « Ne plus suivre » pour une machine arrêtée.",
     "Durée au choix : 1, 7, 30 jours, toujours, ou auto (7 jours, puis 30 et 90 si l'adresse revient).",
