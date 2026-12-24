@@ -1,6 +1,19 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "229": {"fr": {"titre": "Santé de mirador : script de blocage et lecture des flux bloqués", "points": [
+    "Le script mirador-blocage a sa ligne : noms des VPS, liste à jour, lecture la plus ancienne, paquets bloqués en 7 jours.",
+    "Un script qui ne lit plus la liste, ou trop vieux, est signalé.",
+    "Deux autres lignes montrent qui lit les flux bloqués : les agents (iptables, nftables) et le collecteur (OPNsense).",
+    "Un pare-feu qui envoyait régulièrement des blocages et n'envoie plus rien depuis 24 h est signalé. Une machine rarement visée ne l'est pas.",
+    "Seul le serveur est à mettre à jour. Le script des VPS ne change pas."
+  ]}, "en": {"titre": "mirador health: blocklist script and blocked flow reading", "points": [
+    "The mirador-blocage script has its own line: VPS names, list up to date, oldest reading, packets blocked in 7 days.",
+    "A script that no longer reads the list, or is too old, is reported.",
+    "Two more lines show who reads the blocked flows: the agents (iptables, nftables) and the collector (OPNsense).",
+    "A firewall that regularly sent blocks and has sent nothing for 24 h is reported. A machine that is rarely targeted is not.",
+    "Only the server needs updating. The VPS script does not change."
+  ]}},
   "228": {"fr": {"titre": "Santé de mirador : les services et les pannes qui manquaient", "points": [
     "Serveur, nouvelles lignes : mémoire du conteneur (utilisée, limite, fichiers relus du disque), flux bloqués, liste de blocage, webhooks entrants, adresses IP (IPAM), bases des pays et des hébergeurs, failles (OSV.dev), expiration des noms de domaine.",
     "Collecteur, nouvelles lignes : NetFlow, exporteurs Prometheus, cartes de gestion (iDRAC, iLO), hôtes VMware, serveurs de sauvegarde.",
