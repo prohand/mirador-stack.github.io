@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.25">0.25 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.26">0.26 releases</a>
+    <a href="#v0.25">0.25 releases</a>
     <a href="#v0.24">0.24 releases</a>
     <a href="#v0.23">0.23 releases</a>
     <a href="#v0.22">0.22 releases</a>
@@ -91,6 +92,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.26">0.26 releases</h2>
+<section class="version"><h3 id="v0.26.0">0.26.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.26.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Blocklist: alert when a VPS stops reading it, choice of duration, hosting providers, results per VPS</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/223">#223</a><ul><li>Alert when a VPS or firewall that used to read the list stops reading it. “Stop tracking” for a machine that is gone.</li><li>Choice of duration: 1, 7, 30 days, always, or auto (7 days, then 30 and 90 if the address comes back).</li><li>Number of addresses and ranges to confirm, on the tab and in the weekly summary.</li><li>Name of the hosting provider next to each address (free DB-IP database, 7 MB on disk).</li><li>Packets blocked by each VPS over 7 days: run the script again on the VPSs to get it.</li></ul></li>
+</ul></section>
 <h2 id="v0.25">0.25 releases</h2>
 <section class="version"><h3 id="v0.25.4">0.25.4 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.4">Files and notes</a></small></h3>
 <ul>
@@ -552,6 +558,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.26">0.26 releases</a>
     <a href="#v0.25">0.25 releases</a>
     <a href="#v0.24">0.24 releases</a>
     <a href="#v0.23">0.23 releases</a>

@@ -1,6 +1,19 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "223": {"fr": {"titre": "Liste de blocage : alerte si un VPS ne lit plus, durée au choix, hébergeurs, bilan par VPS", "points": [
+    "Alerte quand un VPS ou un pare-feu qui lisait la liste ne la lit plus. « Ne plus suivre » pour une machine arrêtée.",
+    "Durée au choix : 1, 7, 30 jours, toujours, ou auto (7 jours, puis 30 et 90 si l'adresse revient).",
+    "Nombre d'adresses et de plages à confirmer sur l'onglet et dans le résumé de la semaine.",
+    "Nom de l'hébergeur à côté de chaque adresse (base gratuite DB-IP, 7 Mo sur le disque).",
+    "Paquets bloqués par chaque VPS sur 7 jours : relancer le script sur les VPS pour l'avoir."
+  ]}, "en": {"titre": "Blocklist: alert when a VPS stops reading it, choice of duration, hosting providers, results per VPS", "points": [
+    "Alert when a VPS or firewall that used to read the list stops reading it. “Stop tracking” for a machine that is gone.",
+    "Choice of duration: 1, 7, 30 days, always, or auto (7 days, then 30 and 90 if the address comes back).",
+    "Number of addresses and ranges to confirm, on the tab and in the weekly summary.",
+    "Name of the hosting provider next to each address (free DB-IP database, 7 MB on disk).",
+    "Packets blocked by each VPS over 7 days: run the script again on the VPSs to get it."
+  ]}},
   "222": {"fr": {"titre": "Liste de blocage : lecture par l'adresse des agents, plages proposées", "points": [
     "La liste se lit aussi sur l'adresse d'ingestion (celle des agents) : plus de page de connexion en travers derrière Pangolin ou Authelia.",
     "Nouveau : plages à confirmer, quand au moins 3 adresses insistantes viennent du même réseau (/24 en IPv4, /64 en IPv6).",
