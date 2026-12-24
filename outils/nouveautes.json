@@ -1,6 +1,15 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "226": {"fr": {"titre": "Liste de blocage : ne jamais bloquer les sondes HetrixTools", "points": [
+    "Nouvelle case dans les réglages de la liste, décochée au départ : les adresses de supervision de HetrixTools ne sont plus ni proposées ni publiées.",
+    "Leur liste officielle est relue chaque jour (sortie HTTPS vers hetrixtools.com). Si le téléchargement rate, la dernière bonne liste est gardée et la page dit pourquoi.",
+    "Seul le serveur est à mettre à jour."
+  ]}, "en": {"titre": "Blocklist: never block HetrixTools probes", "points": [
+    "New box in the list settings, off by default: HetrixTools monitoring addresses are no longer suggested or published.",
+    "Their official list is read again every day (outbound HTTPS to hetrixtools.com). If the download fails, the last good list is kept and the page says why.",
+    "Only the server needs updating."
+  ]}},
   "225": {"fr": {"titre": "Liste de blocage : chercher une adresse, ranger par hébergeur, connexions SSH ratées, courbe", "points": [
     "« Cette adresse est-elle bloquée ? » : la réponse, par quelle plage, jusqu'à quand et par qui, avec un bouton pour bloquer ou débloquer.",
     "Adresses à confirmer rangées par hébergeur, avec une case pour tout le groupe.",
