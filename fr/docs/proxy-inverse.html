@@ -71,6 +71,7 @@
     <a href="#traefik">Traefik</a>
     <a href="#nginx">nginx</a>
     <a href="#pangolin-tunnel-sans-port-ouvert-chez-vous">Pangolin (tunnel, sans port ouvert chez vous)</a>
+    <a href="#crowdsec-appsec--exclure-lapi-des-agents">CrowdSec AppSec : exclure l'API des agents</a>
     <a href="#vérifier">Vérifier</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="mirador-server-derrière-un-proxy-inverse">mirador-server derrière un proxy inverse</h1>
@@ -191,6 +192,33 @@ server {
 et <code>MIRADOR_PROXY</code> est la passerelle du réseau Docker (nginx sur l'hôte).</p>
 <h2 id="pangolin-tunnel-sans-port-ouvert-chez-vous">Pangolin (tunnel, sans port ouvert chez vous)</h2>
 <p>Guide complet : <a href="https://github.com/prohand/mirador-stack/blob/main/docs/pangolin.md">pangolin.md</a>.</p>
+<h2 id="crowdsec-appsec--exclure-lapi-des-agents">CrowdSec AppSec : exclure l'API des agents</h2>
+<p>Depuis CrowdSec 1.8.3, l'AppSec écrit « unable to decompress request body
+(snappy) » à chaque envoi de métriques : il ne connaît pas ce format. Rien n'est
+bloqué, mais ses logs se remplissent. La liste blanche et les hooks de CrowdSec
+n'y changent rien (le message part avant) : exclure l'API des agents <strong>dans le
+proxy</strong>.</p>
+<ul>
+<li>
+<p><strong>Traefik</strong> : plugin <code>crowdsec-bouncer-traefik-plugin</code> 1.8.2 ou plus ; dans le
+middleware CrowdSec, au même niveau que <code>crowdsecAppsecEnabled</code> :</p>
+<pre><code class="language-yaml">crowdsecAppsecExcludedLocations:
+  - agents.mirador.example.org/api/agent/
+</code></pre>
+</li>
+<li>
+<p><strong>nginx</strong> : dans le vhost des agents seulement :</p>
+<pre><code class="language-nginx">location /api/agent/ {
+  set $crowdsec_disable_appsec 1;
+  # … le reste sans changement
+}
+</code></pre>
+</li>
+<li>
+<p><strong>Ne jamais exclure l'interface.</strong> Les bannissements d'adresses restent actifs
+(sauf Traefik avec <code>crowdsecMode: appsec</code>, qui ne les lit jamais).</p>
+</li>
+</ul>
 <h2 id="vérifier">Vérifier</h2>
 <pre><code class="language-bash">curl -s https://mirador.example.org/sante                       # {&quot;etat&quot;:&quot;ok&quot;}
 curl -s -o /dev/null -w '%{http_code}\n' -X POST https://agents.mirador.example.org/api/agent/v1/metrics   # 401
@@ -208,6 +236,7 @@ agents : l'interface n'y est pas exposée.</p>
     <a href="#traefik">Traefik</a>
     <a href="#nginx">nginx</a>
     <a href="#pangolin-tunnel-sans-port-ouvert-chez-vous">Pangolin (tunnel, sans port ouvert chez vous)</a>
+    <a href="#crowdsec-appsec--exclure-lapi-des-agents">CrowdSec AppSec : exclure l'API des agents</a>
     <a href="#vérifier">Vérifier</a>
   </nav>
 </div>

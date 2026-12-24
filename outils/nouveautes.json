@@ -1,6 +1,23 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "227": {"fr": {"titre": "Logs : graphique complet, page Tableaux plus rapide, onduleur Synology, alerte d'un conteneur", "points": [
+    "Logs : « Lignes trouvées dans le temps » compte toute la période, et plus seulement les 2 000 lignes les plus récentes. Les nombres de lignes, d'erreurs et d'avertissements sont complets aussi.",
+    "Logs : « stderr » n'est plus affiché sur une ligne info, notice ou debug.",
+    "La page Tableaux s'ouvre sans attendre tous les calculs : elle montre les derniers chiffres connus, puis se met à jour seule.",
+    "Synology : état de l'onduleur en clair (« Sur secteur »…), charges de la batterie et de l'onduleur, autonomie en orange sous 5 min au lieu de 15.",
+    "Alerte sur un conteneur : son nom est dans le titre. Pour une alerte de mémoire, la page montre sa mémoire et sa limite.",
+    "Documentation : exclure l'API des agents de l'AppSec de CrowdSec, dans Traefik, Pangolin et nginx.",
+    "Le serveur est à mettre à jour, et le collecteur aussi pour les charges de l'onduleur."
+  ]}, "en": {"titre": "Logs: complete chart, faster Dashboards page, Synology UPS, container alerts", "points": [
+    "Logs: the lines-over-time chart now counts the whole period, not just the 2,000 most recent lines. Line, error and warning counts are complete too.",
+    "Logs: “stderr” is no longer shown on info, notice or debug lines.",
+    "The Dashboards page opens without waiting for every calculation: it shows the last known figures, then updates by itself.",
+    "Synology: UPS status in plain words (“On mains”…), battery and UPS load, battery runtime in orange below 5 min instead of 15.",
+    "Alert about a container: its name is in the title. For a memory alert, the page shows its memory and its limit.",
+    "Documentation: excluding the agents' API from CrowdSec AppSec, in Traefik, Pangolin and nginx.",
+    "Update the server, and the collector too for the UPS load figures."
+  ]}},
   "226": {"fr": {"titre": "Liste de blocage : ne jamais bloquer les sondes HetrixTools", "points": [
     "Nouvelle case dans les réglages de la liste, décochée au départ : les adresses de supervision de HetrixTools ne sont plus ni proposées ni publiées.",
     "Leur liste officielle est relue chaque jour (sortie HTTPS vers hetrixtools.com). Si le téléchargement rate, la dernière bonne liste est gardée et la page dit pourquoi.",

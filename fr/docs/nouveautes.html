@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.28">Versions 0.28</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.29">Versions 0.29</a>
+    <a href="#v0.28">Versions 0.28</a>
     <a href="#v0.27">Versions 0.27</a>
     <a href="#v0.26">Versions 0.26</a>
     <a href="#v0.25">Versions 0.25</a>
@@ -94,6 +95,11 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.29">Versions 0.29</h2>
+<section class="version"><h3 id="v0.29.0">0.29.0 <small>24 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.29.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Logs : graphique complet, page Tableaux plus rapide, onduleur Synology, alerte d&#x27;un conteneur</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/227">#227</a><ul><li>Logs : « Lignes trouvées dans le temps » compte toute la période, et plus seulement les 2 000 lignes les plus récentes. Les nombres de lignes, d&#x27;erreurs et d&#x27;avertissements sont complets aussi.</li><li>Logs : « stderr » n&#x27;est plus affiché sur une ligne info, notice ou debug.</li><li>La page Tableaux s&#x27;ouvre sans attendre tous les calculs : elle montre les derniers chiffres connus, puis se met à jour seule.</li><li>Synology : état de l&#x27;onduleur en clair (« Sur secteur »…), charges de la batterie et de l&#x27;onduleur, autonomie en orange sous 5 min au lieu de 15.</li><li>Alerte sur un conteneur : son nom est dans le titre. Pour une alerte de mémoire, la page montre sa mémoire et sa limite.</li><li>Documentation : exclure l&#x27;API des agents de l&#x27;AppSec de CrowdSec, dans Traefik, Pangolin et nginx.</li><li>Le serveur est à mettre à jour, et le collecteur aussi pour les charges de l&#x27;onduleur.</li></ul></li>
+</ul></section>
 <h2 id="v0.28">Versions 0.28</h2>
 <section class="version"><h3 id="v0.28.0">0.28.0 <small>24 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.28.0">Fichiers et notes</a></small></h3>
 <ul>
@@ -574,6 +580,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.29">Versions 0.29</a>
     <a href="#v0.28">Versions 0.28</a>
     <a href="#v0.27">Versions 0.27</a>
     <a href="#v0.26">Versions 0.26</a>

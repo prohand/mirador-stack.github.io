@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.28">0.28 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.29">0.29 releases</a>
+    <a href="#v0.28">0.28 releases</a>
     <a href="#v0.27">0.27 releases</a>
     <a href="#v0.26">0.26 releases</a>
     <a href="#v0.25">0.25 releases</a>
@@ -94,6 +95,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.29">0.29 releases</h2>
+<section class="version"><h3 id="v0.29.0">0.29.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.29.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Logs: complete chart, faster Dashboards page, Synology UPS, container alerts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/227">#227</a><ul><li>Logs: the lines-over-time chart now counts the whole period, not just the 2,000 most recent lines. Line, error and warning counts are complete too.</li><li>Logs: “stderr” is no longer shown on info, notice or debug lines.</li><li>The Dashboards page opens without waiting for every calculation: it shows the last known figures, then updates by itself.</li><li>Synology: UPS status in plain words (“On mains”…), battery and UPS load, battery runtime in orange below 5 min instead of 15.</li><li>Alert about a container: its name is in the title. For a memory alert, the page shows its memory and its limit.</li><li>Documentation: excluding the agents&#x27; API from CrowdSec AppSec, in Traefik, Pangolin and nginx.</li><li>Update the server, and the collector too for the UPS load figures.</li></ul></li>
+</ul></section>
 <h2 id="v0.28">0.28 releases</h2>
 <section class="version"><h3 id="v0.28.0">0.28.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.28.0">Files and notes</a></small></h3>
 <ul>
@@ -574,6 +580,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.29">0.29 releases</a>
     <a href="#v0.28">0.28 releases</a>
     <a href="#v0.27">0.27 releases</a>
     <a href="#v0.26">0.26 releases</a>

@@ -71,6 +71,7 @@
     <a href="#traefik">Traefik</a>
     <a href="#nginx">nginx</a>
     <a href="#pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</a>
+    <a href="#crowdsec-appsec-exclude-the-agents-api">CrowdSec AppSec: exclude the agents' API</a>
     <a href="#check">Check</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="mirador-server-behind-a-reverse-proxy">mirador-server behind a reverse proxy</h1>
@@ -160,6 +161,32 @@ In those examples mirador has a fixed address (<code>172.30.0.20</code>) and
 <code>MIRADOR_PROXY</code> is the Docker network gateway (nginx on the host).</p>
 <h2 id="pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</h2>
 <p>Full guide (French): <a href="https://github.com/prohand/mirador-stack/blob/main/docs/pangolin.md">pangolin.md</a>.</p>
+<h2 id="crowdsec-appsec-exclude-the-agents-api">CrowdSec AppSec: exclude the agents' API</h2>
+<p>Since CrowdSec 1.8.3, AppSec logs “unable to decompress request body (snappy)”
+each time metrics are sent: it does not know this format. Nothing is blocked,
+but its logs fill up. CrowdSec allowlists and hooks do not help (the message
+comes before them): exclude the agents' API <strong>in the proxy</strong>.</p>
+<ul>
+<li>
+<p><strong>Traefik</strong>: <code>crowdsec-bouncer-traefik-plugin</code> 1.8.2 or later; in the CrowdSec
+middleware, at the same level as <code>crowdsecAppsecEnabled</code>:</p>
+<pre><code class="language-yaml">crowdsecAppsecExcludedLocations:
+  - agents.mirador.example.org/api/agent/
+</code></pre>
+</li>
+<li>
+<p><strong>nginx</strong>: in the agents virtual host only:</p>
+<pre><code class="language-nginx">location /api/agent/ {
+  set $crowdsec_disable_appsec 1;
+  # … the rest unchanged
+}
+</code></pre>
+</li>
+<li>
+<p><strong>Never exclude the interface.</strong> Address bans stay active (except Traefik with
+<code>crowdsecMode: appsec</code>, which never reads them).</p>
+</li>
+</ul>
 <h2 id="check">Check</h2>
 <pre><code class="language-bash">curl -s https://mirador.example.org/sante                       # {&quot;etat&quot;:&quot;ok&quot;}
 curl -s -o /dev/null -w '%{http_code}\n' -X POST https://agents.mirador.example.org/api/agent/v1/metrics   # 401
@@ -177,6 +204,7 @@ agents name: the interface is not exposed there.</p>
     <a href="#traefik">Traefik</a>
     <a href="#nginx">nginx</a>
     <a href="#pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</a>
+    <a href="#crowdsec-appsec-exclude-the-agents-api">CrowdSec AppSec: exclude the agents' API</a>
     <a href="#check">Check</a>
   </nav>
 </div>
