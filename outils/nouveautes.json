@@ -1,6 +1,19 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "228": {"fr": {"titre": "Santé de mirador : les services et les pannes qui manquaient", "points": [
+    "Serveur, nouvelles lignes : mémoire du conteneur (utilisée, limite, fichiers relus du disque), flux bloqués, liste de blocage, webhooks entrants, adresses IP (IPAM), bases des pays et des hébergeurs, failles (OSV.dev), expiration des noms de domaine.",
+    "Collecteur, nouvelles lignes : NetFlow, exporteurs Prometheus, cartes de gestion (iDRAC, iLO), hôtes VMware, serveurs de sauvegarde.",
+    "Pannes maintenant signalées : le serveur n'arrive plus à écrire, des lignes de logs sont perdues ou abîmées, le heartbeat est en échec, la limite de mémoire du conteneur est trop basse.",
+    "Un service que vous n'utilisez pas reste dans la ligne repliée « pas utilisés ».",
+    "Seul le serveur est à mettre à jour."
+  ]}, "en": {"titre": "mirador health: the missing services and failures", "points": [
+    "Server, new lines: container memory (used, limit, files re-read from disk), blocked flows, blocklist, incoming webhooks, IP addresses (IPAM), country and hosting provider databases, vulnerabilities (OSV.dev), domain name expiry.",
+    "Collector, new lines: NetFlow, Prometheus exporters, management cards (iDRAC, iLO), VMware hosts, backup servers.",
+    "Failures now reported: the server can no longer write, log lines are lost or damaged, the heartbeat is failing, the container memory limit is too low.",
+    "A service you do not use stays in the folded “unused” line.",
+    "Only the server needs updating."
+  ]}},
   "227": {"fr": {"titre": "Logs : graphique complet, page Tableaux plus rapide, onduleur Synology, alerte d'un conteneur", "points": [
     "Logs : « Lignes trouvées dans le temps » compte toute la période, et plus seulement les 2 000 lignes les plus récentes. Les nombres de lignes, d'erreurs et d'avertissements sont complets aussi.",
     "Logs : « stderr » n'est plus affiché sur une ligne info, notice ou debug.",

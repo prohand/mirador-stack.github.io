@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.29">Versions 0.29</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.30">Versions 0.30</a>
+    <a href="#v0.29">Versions 0.29</a>
     <a href="#v0.28">Versions 0.28</a>
     <a href="#v0.27">Versions 0.27</a>
     <a href="#v0.26">Versions 0.26</a>
@@ -95,6 +96,11 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.30">Versions 0.30</h2>
+<section class="version"><h3 id="v0.30.0">0.30.0 <small>24 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.30.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Santé de mirador : les services et les pannes qui manquaient</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/228">#228</a><ul><li>Serveur, nouvelles lignes : mémoire du conteneur (utilisée, limite, fichiers relus du disque), flux bloqués, liste de blocage, webhooks entrants, adresses IP (IPAM), bases des pays et des hébergeurs, failles (OSV.dev), expiration des noms de domaine.</li><li>Collecteur, nouvelles lignes : NetFlow, exporteurs Prometheus, cartes de gestion (iDRAC, iLO), hôtes VMware, serveurs de sauvegarde.</li><li>Pannes maintenant signalées : le serveur n&#x27;arrive plus à écrire, des lignes de logs sont perdues ou abîmées, le heartbeat est en échec, la limite de mémoire du conteneur est trop basse.</li><li>Un service que vous n&#x27;utilisez pas reste dans la ligne repliée « pas utilisés ».</li><li>Seul le serveur est à mettre à jour.</li></ul></li>
+</ul></section>
 <h2 id="v0.29">Versions 0.29</h2>
 <section class="version"><h3 id="v0.29.0">0.29.0 <small>24 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.29.0">Fichiers et notes</a></small></h3>
 <ul>
@@ -580,6 +586,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.30">Versions 0.30</a>
     <a href="#v0.29">Versions 0.29</a>
     <a href="#v0.28">Versions 0.28</a>
     <a href="#v0.27">Versions 0.27</a>
