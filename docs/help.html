@@ -994,7 +994,10 @@ list</strong>: last read and packets blocked by each VPS; an alert is sent when 
 usual reader stops reading. <strong>Is this
 address blocked?</strong>: type it, the page says whether it is, by which range and
 until when. Addresses that <strong>often fail to log in over SSH</strong> (20 times, can be
-changed) are suggested too. “Old script”: update it on that VPS. The VPSs read
+changed) are suggested too. “Old script”: update it on that VPS. Monitored
+by <strong>HetrixTools</strong>: tick “Never block HetrixTools probes” in the list
+settings; their addresses are read again every day (outbound HTTPS to
+hetrixtools.com). The VPSs read
 the list on the <strong>agents' address</strong> (Settings ›
 Interface, ingestion address): nothing to open on the interface.</li>
 <li><strong>Create an alert</strong>: opens a prefilled rule (machine, site, codes,
