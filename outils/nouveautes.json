@@ -1,6 +1,17 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "222": {"fr": {"titre": "Liste de blocage : lecture par l'adresse des agents, plages proposées", "points": [
+    "La liste se lit aussi sur l'adresse d'ingestion (celle des agents) : plus de page de connexion en travers derrière Pangolin ou Authelia.",
+    "Nouveau : plages à confirmer, quand au moins 3 adresses insistantes viennent du même réseau (/24 en IPv4, /64 en IPv6).",
+    "Une plage n'est jamais publiée sans confirmation, et jamais proposée si elle touche une adresse à vous.",
+    "Les anciens scripts continuent de marcher. Pour lire les plages telles quelles : nouvelle adresse de lecture, puis relancer le script sur les VPS."
+  ]}, "en": {"titre": "Blocklist: read through the agents' address, suggested ranges", "points": [
+    "The list can also be read on the ingestion address (the agents' one): no more login page in the way behind Pangolin or Authelia.",
+    "New: ranges to confirm, when at least 3 persistent addresses come from the same network (/24 for IPv4, /64 for IPv6).",
+    "A range is never published without confirmation, and never suggested if it touches one of your addresses.",
+    "Old scripts keep working. To read ranges as they are: create a new read address, then run the script again on the VPSs."
+  ]}},
   "221": {"fr": {"titre": "Liste de blocage : son onglet, une adresse par ligne, mise en place guidée", "points": [
     "Corrigé : « Jamais bloquées » accepte une adresse par ligne, avec une note possible après « # ». Une ligne fausse est dite avec son numéro.",
     "La liste de blocage a son onglet dans Flux bloqués, à côté de « Mon réseau », avec une mise en place en trois étapes.",

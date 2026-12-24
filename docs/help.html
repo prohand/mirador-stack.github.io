@@ -977,13 +977,18 @@ flag.</li>
 <li><strong>Block</strong> (client filter = one full address): nftables and iptables
 commands to copy and run yourself (mirador touches no firewall), or
 <strong>Add to the blocklist (7 days)</strong> when the list is published (Blocked
-flows › My network, where it can be removed).</li>
-<li><strong>Blocklist</strong> (Blocked flows › My network): mirador suggests the persistent
+flows › Blocklist, where it can be removed).</li>
+<li><strong>Blocklist</strong> (Blocked flows › Blocklist): mirador suggests the persistent
 addresses, an administrator ticks the ones to block (7 days). <strong>Publish
 without confirmation</strong> blocks them on its own: not recommended, a source
 address can be made up. The address a machine uses to talk to the server
 is never blocked; one that a machine only claims to have stays to be
-confirmed, with the name of the machine.</li>
+confirmed, with the name of the machine.
+<strong>Ranges</strong>: from 3 persistent addresses in the same network, the <code>/24</code>
+(IPv4) or <code>/64</code> (IPv6) is suggested. A range also blocks the neighbours: it
+is always to be confirmed, and never suggested when it holds a protected
+address. The VPSs read the list on the <strong>agents' address</strong> (Settings ›
+Interface, ingestion address): nothing to open on the interface.</li>
 <li><strong>Create an alert</strong>: opens a prefilled rule (machine, site, codes,
 slowness); set the threshold, test, then save.</li>
 <li><strong>5xx errors (24 h)</strong>: when “Keep 5xx errors for 24 h” is checked
