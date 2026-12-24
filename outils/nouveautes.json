@@ -1,6 +1,19 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "225": {"fr": {"titre": "Liste de blocage : chercher une adresse, ranger par hébergeur, connexions SSH ratées, courbe", "points": [
+    "« Cette adresse est-elle bloquée ? » : la réponse, par quelle plage, jusqu'à quand et par qui, avec un bouton pour bloquer ou débloquer.",
+    "Adresses à confirmer rangées par hébergeur, avec une case pour tout le groupe.",
+    "Les adresses qui ratent souvent la connexion SSH sont proposées aussi (20 fois en 7 jours, réglable), toujours à confirmer.",
+    "Un script trop vieux est signalé dans « Qui lit la liste ». Celui de la 0.26.0 suffit.",
+    "Paquets bloqués par jour sur 30 jours, en tout et par VPS."
+  ]}, "en": {"titre": "Blocklist: look up an address, group by hosting provider, failed SSH logins, chart", "points": [
+    "“Is this address blocked?”: the answer, by which range, until when and by whom, with a button to block or unblock.",
+    "Addresses to confirm are grouped by hosting provider, with one box for the whole group.",
+    "Addresses that often fail to log in over SSH are suggested too (20 times in 7 days, can be changed), always to confirm.",
+    "A script that is too old is flagged in “Who reads the list”. The one from 0.26.0 is enough.",
+    "Packets blocked per day over 30 days, in total and per VPS."
+  ]}},
   "224": {"fr": {"titre": "Liste de blocage : hébergeurs téléchargés plus tôt, et la page dit pourquoi ils manquent", "points": [
     "La base des hébergeurs est demandée une minute après le démarrage du serveur, au lieu de cinq à six.",
     "Si les noms manquent, la page dit pourquoi : réglage GéoIP coupé, téléchargement en cours, ou erreur.",
