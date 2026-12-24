@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.26">0.26 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.27">0.27 releases</a>
+    <a href="#v0.26">0.26 releases</a>
     <a href="#v0.25">0.25 releases</a>
     <a href="#v0.24">0.24 releases</a>
     <a href="#v0.23">0.23 releases</a>
@@ -92,6 +93,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.27">0.27 releases</h2>
+<section class="version"><h3 id="v0.27.0">0.27.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.27.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Blocklist: look up an address, group by hosting provider, failed SSH logins, chart</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/225">#225</a><ul><li>“Is this address blocked?”: the answer, by which range, until when and by whom, with a button to block or unblock.</li><li>Addresses to confirm are grouped by hosting provider, with one box for the whole group.</li><li>Addresses that often fail to log in over SSH are suggested too (20 times in 7 days, can be changed), always to confirm.</li><li>A script that is too old is flagged in “Who reads the list”. The one from 0.26.0 is enough.</li><li>Packets blocked per day over 30 days, in total and per VPS.</li></ul></li>
+</ul></section>
 <h2 id="v0.26">0.26 releases</h2>
 <section class="version"><h3 id="v0.26.1">0.26.1 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.26.1">Files and notes</a></small></h3>
 <ul>
@@ -562,6 +568,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.27">0.27 releases</a>
     <a href="#v0.26">0.26 releases</a>
     <a href="#v0.25">0.25 releases</a>
     <a href="#v0.24">0.24 releases</a>
