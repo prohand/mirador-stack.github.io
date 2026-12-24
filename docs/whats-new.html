@@ -93,6 +93,10 @@
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
 <h2 id="v0.26">0.26 releases</h2>
+<section class="version"><h3 id="v0.26.1">0.26.1 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.26.1">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Blocklist: hosting providers downloaded sooner, and the page says why they are missing</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/224">#224</a><ul><li>The hosting provider database is requested one minute after the server starts, instead of five to six.</li><li>If names are missing, the page says why: GeoIP setting off, download in progress, or error.</li><li>“Download now” (Settings › Features) also requests this database.</li></ul></li>
+</ul></section>
 <section class="version"><h3 id="v0.26.0">0.26.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.26.0">Files and notes</a></small></h3>
 <ul>
 <li class="avec-points"><span>Blocklist: alert when a VPS stops reading it, choice of duration, hosting providers, results per VPS</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/223">#223</a><ul><li>Alert when a VPS or firewall that used to read the list stops reading it. “Stop tracking” for a machine that is gone.</li><li>Choice of duration: 1, 7, 30 days, always, or auto (7 days, then 30 and 90 if the address comes back).</li><li>Number of addresses and ranges to confirm, on the tab and in the weekly summary.</li><li>Name of the hosting provider next to each address (free DB-IP database, 7 MB on disk).</li><li>Packets blocked by each VPS over 7 days: run the script again on the VPSs to get it.</li></ul></li>
