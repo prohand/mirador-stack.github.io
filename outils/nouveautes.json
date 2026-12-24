@@ -1,6 +1,19 @@
 {
   "_lisez-moi": "Textes de la page Nouveautés, par numéro de pull request. Sans entrée : titre de la PR tel quel (français, nettoyé). null : ligne cachée (travail interne).",
   "_ajouts": {"v0.7.7": ["154"]},
+  "221": {"fr": {"titre": "Liste de blocage : son onglet, une adresse par ligne, mise en place guidée", "points": [
+    "Corrigé : « Jamais bloquées » accepte une adresse par ligne, avec une note possible après « # ». Une ligne fausse est dite avec son numéro.",
+    "La liste de blocage a son onglet dans Flux bloqués, à côté de « Mon réseau », avec une mise en place en trois étapes.",
+    "Adresses à confirmer : « tout cocher », pays, et bouton « C'est à moi : ne jamais bloquer ».",
+    "Nouveau : qui lit la liste et depuis quand, adresses publiées, adresses déjà protégées.",
+    "Seul le serveur est à mettre à jour. Le script des VPS ne change pas."
+  ]}, "en": {"titre": "Blocklist: its own tab, one address per line, guided setup", "points": [
+    "Fixed: “Never blocked” accepts one address per line, with an optional note after “#”. A wrong line is reported with its number.",
+    "The blocklist has its own tab in Blocked flows, next to “My network”, with a three-step setup.",
+    "Addresses to confirm: “select all”, country, and an “It's mine: never block” button.",
+    "New: who reads the list and when, published addresses, addresses already protected.",
+    "Only the server needs updating. The VPS script does not change."
+  ]}},
   "220": {"fr": {"titre": "Liste de blocage : le script des VPS protège aussi les conteneurs Docker", "points": [
     "Les adresses de la liste sont aussi bloquées vers les ports publiés par Docker, plus seulement vers les services du VPS.",
     "À faire après la mise à jour : relancer le script sur chaque VPS où il est déjà installé.",

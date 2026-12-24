@@ -92,6 +92,10 @@
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
 <h2 id="v0.25">0.25 releases</h2>
+<section class="version"><h3 id="v0.25.3">0.25.3 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.3">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Blocklist: its own tab, one address per line, guided setup</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/221">#221</a><ul><li>Fixed: “Never blocked” accepts one address per line, with an optional note after “#”. A wrong line is reported with its number.</li><li>The blocklist has its own tab in Blocked flows, next to “My network”, with a three-step setup.</li><li>Addresses to confirm: “select all”, country, and an “It&#x27;s mine: never block” button.</li><li>New: who reads the list and when, published addresses, addresses already protected.</li><li>Only the server needs updating. The VPS script does not change.</li></ul></li>
+</ul></section>
 <section class="version"><h3 id="v0.25.2">0.25.2 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.2">Files and notes</a></small></h3>
 <ul>
 <li class="avec-points"><span>Blocklist: the VPS script also protects Docker containers</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/220">#220</a><ul><li>Addresses in the list are now also blocked towards the ports published by Docker, not only towards the services of the VPS.</li><li>To do after the update: run the script again on each VPS where it is already installed.</li><li>Before that, add your own addresses to “Never blocked”: a mistake would also cut access to the containers.</li></ul></li>
