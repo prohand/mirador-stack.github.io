@@ -196,7 +196,7 @@ pre .p { color: var(--code-vif); user-select: none; }
 /* Pastille : couleur du menu, puis couleur des boutons. */
 .teinte { width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--trait); background: linear-gradient(90deg, var(--t1) 50%, var(--t2) 50%); }
 .t-classique { --t1: #111318; --t2: #3B5BDB; } .t-ardoise { --t1: #0F172A; --t2: #2563EB; } .t-sobre { --t1: #FAFAFA; --t2: #000000; }
-.t-editorial { --t1: #EFEAE0; --t2: #1F3352; } .t-boreal { --t1: #D8E0E9; --t2: #2E6A8E; } .t-terminal { --t1: #0C1110; --t2: #DDE6E1; } .t-prune { --t1: #3A1D4A; --t2: #743A9C; }
+.t-editorial { --t1: #EFEAE0; --t2: #1F3352; } .t-boreal { --t1: #D8E0E9; --t2: #2E6A8E; } .t-terminal { --t1: #0C1110; --t2: #DDE6E1; } .t-prune { --t1: #3A1D4A; --t2: #743A9C; } .t-encre { --t1: #FFFFFF; --t2: #0E1412; }
 .apparence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .apparence figure { margin: 0; }
 .apparence .capture { aspect-ratio: auto; }
@@ -207,7 +207,7 @@ pre .p { color: var(--code-vif); user-select: none; }
   .apparences:has(#ap-classique:checked) .v-classique, .apparences:has(#ap-ardoise:checked) .v-ardoise,
   .apparences:has(#ap-sobre:checked) .v-sobre, .apparences:has(#ap-editorial:checked) .v-editorial,
   .apparences:has(#ap-boreal:checked) .v-boreal, .apparences:has(#ap-terminal:checked) .v-terminal,
-  .apparences:has(#ap-prune:checked) .v-prune { display: grid; }
+  .apparences:has(#ap-prune:checked) .v-prune, .apparences:has(#ap-encre:checked) .v-encre { display: grid; }
 }
 @media (max-width: 760px) { .apparence { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 @media (max-width: 500px) { .teintes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
