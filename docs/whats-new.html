@@ -98,6 +98,10 @@
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
 <h2 id="v0.31">0.31 releases</h2>
+<section class="version"><h3 id="v0.31.1">0.31.1 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.1">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Phone: logs never cut off, more compact probe page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/230">#230</a><ul><li>Logs on a phone: a long container name wraps, so the level and the end of each line stay on screen.</li><li>Logs on a tablet: a long container name no longer squeezes the message.</li><li>iPhone: Safari no longer enlarges some lines of text on its own.</li><li>Probe page on a phone: &quot;See also&quot; links on one scrolling line, status not repeated, chart without empty space around it.</li></ul></li>
+</ul></section>
 <section class="version"><h3 id="v0.31.0">0.31.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.0">Files and notes</a></small></h3>
 <ul>
 <li class="avec-points"><span>mirador health: blocklist script and blocked flow reading</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/229">#229</a><ul><li>The mirador-blocage script has its own line: VPS names, list up to date, oldest reading, packets blocked in 7 days.</li><li>A script that no longer reads the list, or is too old, is reported.</li><li>Two more lines show who reads the blocked flows: the agents (iptables, nftables) and the collector (OPNsense).</li><li>A firewall that regularly sent blocks and has sent nothing for 24 h is reported. A machine that is rarely targeted is not.</li><li>Only the server needs updating. The VPS script does not change.</li></ul></li>
