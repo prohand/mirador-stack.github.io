@@ -98,6 +98,10 @@
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
 <h2 id="v0.31">Versions 0.31</h2>
+<section class="version"><h3 id="v0.31.1">0.31.1 <small>25 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.1">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Téléphone : logs plus jamais coupés, fiche d&#x27;une sonde plus compacte</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/230">#230</a><ul><li>Logs sur téléphone : un nom de conteneur long passe à la ligne, le niveau et la fin des lignes ne sortent plus de l&#x27;écran.</li><li>Logs sur tablette : un nom de conteneur long ne prend plus la place du message.</li><li>iPhone : Safari n&#x27;agrandit plus tout seul certaines lignes de texte.</li><li>Fiche d&#x27;une sonde sur téléphone : liens « Voir aussi » sur une ligne qui défile, état non répété, courbe sans vide autour.</li></ul></li>
+</ul></section>
 <section class="version"><h3 id="v0.31.0">0.31.0 <small>24 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.0">Fichiers et notes</a></small></h3>
 <ul>
 <li class="avec-points"><span>Santé de mirador : script de blocage et lecture des flux bloqués</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/229">#229</a><ul><li>Le script mirador-blocage a sa ligne : noms des VPS, liste à jour, lecture la plus ancienne, paquets bloqués en 7 jours.</li><li>Un script qui ne lit plus la liste, ou trop vieux, est signalé.</li><li>Deux autres lignes montrent qui lit les flux bloqués : les agents (iptables, nftables) et le collecteur (OPNsense).</li><li>Un pare-feu qui envoyait régulièrement des blocages et n&#x27;envoie plus rien depuis 24 h est signalé. Une machine rarement visée ne l&#x27;est pas.</li><li>Seul le serveur est à mettre à jour. Le script des VPS ne change pas.</li></ul></li>
