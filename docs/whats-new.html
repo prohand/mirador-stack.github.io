@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.33">0.33 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.34">0.34 releases</a>
+    <a href="#v0.33">0.33 releases</a>
     <a href="#v0.32">0.32 releases</a>
     <a href="#v0.31">0.31 releases</a>
     <a href="#v0.30">0.30 releases</a>
@@ -99,6 +100,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.34">0.34 releases</h2>
+<section class="version"><h3 id="v0.34.0">0.34.0 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.34.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Cybersecurity: timeline, log alerts, Windows</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/234">#234</a><ul><li>Timeline: everything that happened on a machine or for an IP address, on a single timeline.</li><li>Suspicious chain of actions: an abnormal login, then a sensitive change within the hour, give a single critical alert.</li><li>Log alerts: a search, a number of lines, a duration (&quot;10 lines in 5 min&quot;).</li><li>Web attacks are counted, with an alert if a sensitive file seems readable from the Internet (&quot;Web traffic&quot; enabled).</li><li>Known malicious addresses: five public lists, to enable in Settings › Features. No address is sent, nothing is blocked. Alert if a machine calls one.</li><li>SSH login at an unusual hour.</li><li>Windows: failed logins, accounts, remote desktop, security log cleared.</li><li>Incidents: &quot;I&#x27;m on it&quot;, &quot;Close&quot;, &quot;Reopen&quot;, with notes.</li><li>To update: server and agents. Windows: run the agent&#x27;s install command again, for the right to read the security log.</li></ul></li>
+</ul></section>
 <h2 id="v0.33">0.33 releases</h2>
 <section class="version"><h3 id="v0.33.0">0.33.0 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.33.0">Files and notes</a></small></h3>
 <ul>
@@ -612,6 +618,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.34">0.34 releases</a>
     <a href="#v0.33">0.33 releases</a>
     <a href="#v0.32">0.32 releases</a>
     <a href="#v0.31">0.31 releases</a>

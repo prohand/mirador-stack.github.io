@@ -79,6 +79,8 @@
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#cybersecurity">Cybersecurity</a>
+    <a href="#log-alerts">Log alerts</a>
+    <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
@@ -275,7 +277,7 @@ only: the update still has to be installed.</li>
 <p><a id="unifi"></a></p>
 <h2 id="cybersecurity">Cybersecurity</h2>
 <ul>
-<li><strong>Page</strong>: menu › Cybersecurity (administrators), in five tabs. &quot;To handle&quot;: most serious
+<li><strong>Page</strong>: menu › Cybersecurity (administrators), in six tabs. &quot;To handle&quot;: most serious
 first, with what to do.</li>
 <li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.</li>
 <li><strong>Accounts and privileges</strong>: read from the logs of the machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
@@ -294,6 +296,34 @@ local: <code>127.0.0.1:5432:5432</code>.</li>
 <li><strong>Failed logins to mirador</strong>: by address, 7 days. The typed name is not kept.</li>
 <li><strong>Page of an address</strong>: country, hosting provider, blocks, SSH logins and failed requests over
 7 days, &quot;Block&quot; button.</li>
+<li><strong>Timeline</strong>: everything that happened on a machine or for an address, 30 days. Also from a
+security alert, the page of a machine and the page of an address.</li>
+<li><strong>&quot;Suspicious chain of actions&quot;</strong>: abnormal SSH login (new address, after many attempts,
+unusual hour, malicious address), then a sensitive change within the hour. If it was you:
+&quot;It's me&quot; on the alert.</li>
+<li><strong>Unusual hour</strong>: judged after 10 days of logins of the account on the machine.</li>
+<li><strong>Web attacks</strong>: &quot;Web traffic&quot; must be enabled (Settings › Features) and the agent up to date.
+Only the path is sent, never the parameters.</li>
+<li><strong>Known malicious addresses</strong>: enable it in Settings › Features. The server downloads public
+lists once a day; it sends no address. Allow outgoing access to: <code>www.spamhaus.org</code>,
+<code>feodotracker.abuse.ch</code>, <code>lists.blocklist.de</code>, <code>cinsscore.com</code>, <code>rules.emergingthreats.net</code>.</li>
+<li><strong>Connection to a malicious address</strong>: also needs a firewall that logs outgoing traffic
+(Blocked flows page).</li>
+<li><strong>Windows</strong>: failed logins, locked or created accounts, remote desktop, log cleared. Run the
+agent's install command again once: it adds the right to read the security log.</li>
+</ul>
+<h2 id="log-alerts">Log alerts</h2>
+<ul>
+<li>Logs page: do a search, then &quot;Alert&quot; › &quot;Alert on this search&quot;.</li>
+<li>Choose a number of lines and a duration (&quot;10 lines in 5 min&quot;). Counted per machine.</li>
+<li>Lines are counted as they arrive: a new alert does not look at older ones.</li>
+<li>30 alerts at most. Pause, change, delete: &quot;Log alerts&quot; page.</li>
+</ul>
+<h2 id="incident-follow-up">Incident follow-up</h2>
+<ul>
+<li>Page of an incident: &quot;I'm on it&quot;, &quot;Close&quot;, &quot;Reopen&quot;, with a note if needed.</li>
+<li>A new alert in a closed incident reopens it.</li>
+<li>Closing an incident does not stop the alert: if it lasts, it stays on the Alerts page.</li>
 </ul>
 <h2 id="collector-unifi-controller">Collector: UniFi controller</h2>
 <ul>
@@ -1140,6 +1170,8 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#cybersecurity">Cybersecurity</a>
+    <a href="#log-alerts">Log alerts</a>
+    <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
