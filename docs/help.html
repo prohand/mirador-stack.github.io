@@ -78,6 +78,7 @@
     <a href="#machine-notes">Machine: notes</a>
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
+    <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
@@ -274,12 +275,52 @@ attackers), downloaded once a day; nothing is sent. Alert
 <code>https://www.cisa.gov</code>. For information
 only: the update still has to be installed.</li>
 </ul>
-<p><a id="unifi"></a></p>
+<p><a id="mailcow"></a>
+<a id="messagerie"></a></p>
+<h2 id="mail-mailcow-stalwart">Mail (mailcow, Stalwart)</h2>
+<ul>
+<li><strong>One or more servers</strong> (five at most): Mail › Settings › &quot;Add another server&quot;. Choose the server at the top of
+the page.</li>
+<li><strong>mailcow</strong>: System › Configuration › Access › API, &quot;Read-Only Access&quot; block. Enter the public IP address of the
+mirador server in the allowed IPs, activate, copy the key into mirador.</li>
+<li><strong>Stalwart</strong>: two commands to copy from the settings page, one for the key, the other to receive its events.
+Your web server must let <code>/hook/</code> through from Stalwart. It keeps no history: messages show up from then on.</li>
+<li><strong>Key refused</strong>: is the key copied correctly? Is the mirador server's address allowed (IPv4 and IPv6 if the
+server has both)?</li>
+<li><strong>Duplicate messages or no subject (mailcow)</strong>: they have no Message-ID. In mailcow,
+<code>always_add_missing_headers = yes</code> in <code>data/conf/postfix/extra.cf</code>, then restart Postfix.</li>
+<li><strong>Kept</strong>: addresses, subject (mailcow, optional), size, score, replies; 7 days, 30 at most. Log lines: 7 days.
+Never the content.</li>
+<li><strong>Actions</strong>: off by default. To release a message, retry the queue, block an address or cut off sending for a
+mailbox: Settings › Actions, with a write key. The mailcow one gives nearly all rights: only turn it on if
+needed. A 2FA code each time, everything is written in the audit log.</li>
+<li><strong>Password possibly stolen</strong>: several failed attempts, then a successful sign-in from a network never seen. Ask
+the person; otherwise change the password and check their forwarding rules.</li>
+<li><strong>DMARC and TLS reports</strong>: create a mailbox used only for this, write it in the DNS (<code>rua=mailto:…</code>), then
+Reports › &quot;Read a mailbox&quot;. It is opened read-only. Or upload the files by hand.</li>
+<li><strong>&quot;Internal&quot;</strong>: from one of your mailboxes to another.</li>
+<li><strong>Export (CSV)</strong>: the messages with the chosen filters, 10,000 at most.</li>
+<li><strong>Alerts</strong>: unusual sending, stolen password, emails waiting, mailbox full, DNS changed, emails failing DMARC,
+server silent.</li>
+</ul>
 <h2 id="cybersecurity">Cybersecurity</h2>
 <ul>
-<li><strong>Page</strong>: menu › Cybersecurity (administrators), in six tabs. &quot;To handle&quot;: most serious
+<li><strong>Page</strong>: menu › Cybersecurity (administrators), in seven tabs. &quot;To handle&quot;: most serious
 first, with what to do.</li>
-<li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.</li>
+<li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.
+&quot;This is intended everywhere&quot;: the same item on all machines.</li>
+<li><strong>Seen from the Internet</strong>: enter your public addresses; the server tries their ports once a day
+(TCP). Do not block the address of the mirador server on these firewalls.</li>
+<li><strong>Tasks and services</strong>: cron, systemd services placed in <code>/etc</code>, <code>rc.local</code>, <code>ld.so.preload</code>.
+Installed software sometimes adds one: alert for information.</li>
+<li><strong>sudo without a password</strong>: <code>NOPASSWD</code> rules. Only the account name is sent.</li>
+<li><strong>Outdated HTTPS</strong>: sites of your probes that still accept TLS 1.0 or 1.1, tested once a day.</li>
+<li><strong>Forgotten accounts</strong>: administrator accounts with no login for 90 days. To lock one:
+<code>sudo usermod -L -e 1 ACCOUNT</code>; to undo: <code>sudo usermod -U -e &quot;&quot; ACCOUNT</code>.</li>
+<li><strong>Blacklists</strong>: your public addresses are looked up once a day in six email lists. A list &quot;that does
+not answer&quot;: the server's DNS is public or shared, a local one is needed.</li>
+<li><strong>Fake emails (SPF, DKIM, DMARC)</strong>: enter your domains in &quot;Seen from the Internet&quot;.</li>
+<li><strong>HSTS</strong>: add <code>Strict-Transport-Security: max-age=31536000</code> once the whole site uses HTTPS.</li>
 <li><strong>Accounts and privileges</strong>: read from the logs of the machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
 <code>sudo</code>). The journal must be sent to mirador.</li>
 <li><strong>Sensitive files</strong>: authorized SSH keys, <code>sudoers</code>, SSH server settings. Only a fingerprint is
@@ -303,7 +344,8 @@ unusual hour, malicious address), then a sensitive change within the hour. If it
 &quot;It's me&quot; on the alert.</li>
 <li><strong>Unusual hour</strong>: judged after 10 days of logins of the account on the machine.</li>
 <li><strong>Web attacks</strong>: &quot;Web traffic&quot; must be enabled (Settings › Features) and the agent up to date.
-Only the path is sent, never the parameters.</li>
+Only the path is sent, never the parameters. The alert page lists the requested pages and the
+site's answer; “to look at” means that a page did answer.</li>
 <li><strong>Known malicious addresses</strong>: enable it in Settings › Features. The server downloads public
 lists once a day; it sends no address. Allow outgoing access to: <code>www.spamhaus.org</code>,
 <code>feodotracker.abuse.ch</code>, <code>lists.blocklist.de</code>, <code>cinsscore.com</code>, <code>rules.emergingthreats.net</code>.</li>
@@ -325,6 +367,7 @@ agent's install command again once: it adds the right to read the security log.<
 <li>A new alert in a closed incident reopens it.</li>
 <li>Closing an incident does not stop the alert: if it lasts, it stays on the Alerts page.</li>
 </ul>
+<p><a id="unifi"></a></p>
 <h2 id="collector-unifi-controller">Collector: UniFi controller</h2>
 <ul>
 <li>
@@ -1169,6 +1212,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine-notes">Machine: notes</a>
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
+    <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>

@@ -78,6 +78,7 @@
     <a href="#machine--notes">Machine : notes</a>
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
+    <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
@@ -276,12 +277,53 @@ n'est envoyé. Alerte « FailleExploiteeACorriger » : à installer en premier.<
 <code>https://www.cisa.gov</code> en sortie.
 Indicatif : la mise à jour reste à faire.</li>
 </ul>
-<p><a id="unifi"></a></p>
+<p><a id="mailcow"></a>
+<a id="messagerie"></a></p>
+<h2 id="messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</h2>
+<ul>
+<li><strong>Un ou plusieurs serveurs</strong> (cinq au plus) : Messagerie › Réglages › « Ajouter un autre serveur ». Le choix du
+serveur est en haut de la page.</li>
+<li><strong>mailcow</strong> : Système › Configuration › Accès › API, bloc « Accès en lecture seule ». Écrire l'adresse IP
+publique du serveur mirador dans les IP autorisées, activer, copier la clé dans mirador.</li>
+<li><strong>Stalwart</strong> : deux commandes à copier depuis la page de réglages, l'une pour la clé, l'autre pour recevoir ses
+événements. Votre serveur web doit laisser passer <code>/hook/</code> depuis Stalwart. Il ne garde pas d'historique : les
+messages arrivent à partir de ce moment.</li>
+<li><strong>Clé refusée</strong> : clé bien copiée ? Adresse du serveur mirador autorisée (IPv4 et IPv6 si le serveur a les deux) ?</li>
+<li><strong>Messages en double ou sans sujet (mailcow)</strong> : ils n'ont pas de Message-ID. Dans mailcow,
+<code>always_add_missing_headers = yes</code> dans <code>data/conf/postfix/extra.cf</code>, puis redémarrer Postfix.</li>
+<li><strong>Gardé</strong> : adresses, sujet (mailcow, facultatif), taille, score, réponses ; 7 jours, 30 au plus. Lignes de
+journal : 7 jours. Jamais le contenu.</li>
+<li><strong>Actions</strong> : éteintes au départ. Pour libérer un message, relancer la file, bloquer une adresse ou couper
+l'envoi d'une boîte : Réglages › Actions, avec une clé d'écriture. Celle de mailcow donne presque tous les
+droits : ne l'allumer que si besoin. Un code 2FA à chaque fois, tout est noté dans l'audit.</li>
+<li><strong>Mot de passe peut-être volé</strong> : plusieurs essais ratés, puis une ouverture réussie depuis un réseau jamais vu.
+Demander à la personne ; sinon changer le mot de passe et vérifier ses règles de transfert.</li>
+<li><strong>Rapports DMARC et TLS</strong> : créer une boîte qui ne sert qu'à ça, l'écrire dans le DNS (<code>rua=mailto:…</code>), puis
+Rapports › « Lire une boîte mail ». Elle est ouverte en lecture seule. Ou envoyer les fichiers à la main.</li>
+<li><strong>« Interne »</strong> : d'une de vos boîtes à une autre.</li>
+<li><strong>Exporter (CSV)</strong> : les messages avec les filtres choisis, 10 000 au plus.</li>
+<li><strong>Alertes</strong> : envois inhabituels, mot de passe volé, mails en attente, boîte pleine, DNS changé, mails recalés
+par DMARC, serveur muet.</li>
+</ul>
 <h2 id="cybersécurité">Cybersécurité</h2>
 <ul>
-<li><strong>Page</strong> : menu › Cybersécurité (administrateurs), en six onglets. « À traiter » : le plus
+<li><strong>Page</strong> : menu › Cybersécurité (administrateurs), en sept onglets. « À traiter » : le plus
 grave d'abord, avec quoi faire.</li>
-<li><strong>« C'est voulu »</strong> : cache un point ; il reste dans « points acceptés » en bas de la carte.</li>
+<li><strong>« C'est voulu »</strong> : cache un point ; il reste dans « points acceptés » en bas de la carte.
+« C'est voulu partout » : le même point sur toutes les machines.</li>
+<li><strong>Vu d'Internet</strong> : écrire vos adresses publiques ; le serveur essaie leurs ports une fois par
+jour (TCP). Ne pas bloquer l'adresse du serveur mirador sur ces pare-feu.</li>
+<li><strong>Tâches et services</strong> : cron, services systemd posés dans <code>/etc</code>, <code>rc.local</code>, <code>ld.so.preload</code>.
+Un logiciel installé en pose parfois : alerte pour information.</li>
+<li><strong>sudo sans mot de passe</strong> : règles <code>NOPASSWD</code>. Seul le nom du compte est envoyé.</li>
+<li><strong>HTTPS trop ancien</strong> : sites des sondes qui acceptent encore TLS 1.0 ou 1.1, testés une fois
+par jour.</li>
+<li><strong>Comptes oubliés</strong> : comptes administrateurs sans connexion depuis 90 jours. Pour en bloquer un :
+<code>sudo usermod -L -e 1 COMPTE</code> ; pour revenir : <code>sudo usermod -U -e &quot;&quot; COMPTE</code>.</li>
+<li><strong>Listes noires</strong> : vos adresses publiques sont cherchées une fois par jour dans six listes du
+mail. Une liste « qui ne répond pas » : le DNS du serveur est public ou partagé, il en faut un local.</li>
+<li><strong>Faux mails (SPF, DKIM, DMARC)</strong> : écrire vos domaines dans « Vu d'Internet ».</li>
+<li><strong>HSTS</strong> : ajouter <code>Strict-Transport-Security: max-age=31536000</code> une fois tout le site en HTTPS.</li>
 <li><strong>Comptes et droits</strong> : lus dans les logs de la machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
 <code>sudo</code>). Il faut que le journal soit envoyé à mirador.</li>
 <li><strong>Fichiers sensibles</strong> : clés SSH autorisées, <code>sudoers</code>, réglages du serveur SSH. Seule une
@@ -305,7 +347,8 @@ d'essais, heure inhabituelle, adresse malveillante), puis changement sensible da
 C'était vous : « C'est moi » sur l'alerte.</li>
 <li><strong>Heure inhabituelle</strong> : jugée après 10 jours de connexions du compte sur la machine.</li>
 <li><strong>Attaques web</strong> : il faut que le « Trafic web » soit activé (Réglages › Fonctions) et l'agent
-à jour. Seul le chemin est envoyé, jamais les paramètres.</li>
+à jour. Seul le chemin est envoyé, jamais les paramètres. La page de l'alerte montre les pages
+demandées et la réponse du site ; « à regarder » : une page a répondu.</li>
 <li><strong>Adresses malveillantes connues</strong> : à activer dans Réglages › Fonctions. Le serveur télécharge
 des listes publiques une fois par jour ; il n'envoie aucune adresse. À autoriser en sortie :
 <code>www.spamhaus.org</code>, <code>feodotracker.abuse.ch</code>, <code>lists.blocklist.de</code>, <code>cinsscore.com</code>,
@@ -329,6 +372,7 @@ le journal de sécurité.</li>
 <li>Une nouvelle alerte dans un incident clos le rouvre.</li>
 <li>Clore un incident n'arrête pas l'alerte : si elle dure, elle reste dans la page Alertes.</li>
 </ul>
+<p><a id="unifi"></a></p>
 <h2 id="collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</h2>
 <ul>
 <li>
@@ -1236,6 +1280,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine--notes">Machine : notes</a>
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
+    <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
