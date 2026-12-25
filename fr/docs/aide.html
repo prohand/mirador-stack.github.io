@@ -78,6 +78,7 @@
     <a href="#machine--notes">Machine : notes</a>
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
+    <a href="#cybersécurité">Cybersécurité</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
@@ -266,10 +267,36 @@ arrive dans l'heure. Le noyau Linux corrige souvent des centaines de
 failles : sa gravité se complète sur plusieurs heures.</li>
 <li>Gravité : priorité d'Ubuntu, sinon note CVSS 3, sinon urgence de
 Debian ; « gravité inconnue » si rien n'est encore évalué.</li>
-<li>Le serveur doit pouvoir joindre <code>https://api.osv.dev</code> en sortie.
+<li><strong>Déjà exploitée</strong> : la faille est dans la liste publique de la CISA (failles
+réellement utilisées par des attaquants), téléchargée une fois par jour ; rien
+n'est envoyé. Alerte « FailleExploiteeACorriger » : à installer en premier.</li>
+<li>Le serveur doit pouvoir joindre <code>https://api.osv.dev</code> et
+<code>https://www.cisa.gov</code> en sortie.
 Indicatif : la mise à jour reste à faire.</li>
 </ul>
 <p><a id="unifi"></a></p>
+<h2 id="cybersécurité">Cybersécurité</h2>
+<ul>
+<li><strong>Page</strong> : menu › Cybersécurité (administrateurs), en cinq onglets. « À traiter » : le plus
+grave d'abord, avec quoi faire.</li>
+<li><strong>« C'est voulu »</strong> : cache un point ; il reste dans « points acceptés » en bas de la carte.</li>
+<li><strong>Comptes et droits</strong> : lus dans les logs de la machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
+<code>sudo</code>). Il faut que le journal soit envoyé à mirador.</li>
+<li><strong>Fichiers sensibles</strong> : clés SSH autorisées, <code>sudoers</code>, réglages du serveur SSH. Seule une
+empreinte est envoyée, jamais le contenu. Relevé toutes les 15 min.</li>
+<li><strong>Clés SSH pas suivies</strong> : relancer la commande d'installation de l'agent sur la machine
+(le service root n'avait pas le droit de lire les dossiers personnels).</li>
+<li><strong>Ne pas suivre ces fichiers</strong> : <code>MIRADOR_SECURITE=non</code> dans <code>/etc/mirador-agent/agent.conf</code>.</li>
+<li><strong>Pastille du menu</strong> : nombre de points graves (en rouge sur la page).</li>
+<li><strong>Tableau par machine</strong> : la plus exposée d'abord ; « – » : rien, ou pas mesuré.</li>
+<li><strong>Conteneurs avec trop de droits</strong> : mode privilégié, socket Docker, dossier de la machine en
+écriture. Il faut un agent à jour. Un conteneur qui en a besoin : « C'est voulu ».</li>
+<li><strong>Ports de conteneurs</strong> : Docker les ouvre sans passer par ufw ni firewalld. Pour garder un port
+local : <code>127.0.0.1:5432:5432</code>.</li>
+<li><strong>Connexions ratées à mirador</strong> : par adresse, 7 jours. Le nom tapé n'est pas gardé.</li>
+<li><strong>Page d'une adresse</strong> : pays, hébergeur, blocages, connexions SSH et requêtes en erreur sur
+7 jours, bouton « Bloquer ».</li>
+</ul>
 <h2 id="collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</h2>
 <ul>
 <li>
@@ -1177,6 +1204,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine--notes">Machine : notes</a>
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
+    <a href="#cybersécurité">Cybersécurité</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>

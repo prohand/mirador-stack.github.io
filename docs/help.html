@@ -78,6 +78,7 @@
     <a href="#machine-notes">Machine: notes</a>
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
+    <a href="#cybersecurity">Cybersecurity</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
@@ -264,10 +265,36 @@ hour. The Linux kernel often fixes hundreds of vulnerabilities: its
 severities fill in over several hours.</li>
 <li>Severity: Ubuntu priority, else CVSS 3 score, else Debian urgency;
 &quot;severity unknown&quot; if nothing is rated yet.</li>
-<li>The server must be able to reach <code>https://api.osv.dev</code>. For information
+<li><strong>Already exploited</strong>: the flaw is in CISA's public list (flaws really used by
+attackers), downloaded once a day; nothing is sent. Alert
+“FailleExploiteeACorriger”: install these updates first.</li>
+<li>The server must be able to reach <code>https://api.osv.dev</code> and
+<code>https://www.cisa.gov</code>. For information
 only: the update still has to be installed.</li>
 </ul>
 <p><a id="unifi"></a></p>
+<h2 id="cybersecurity">Cybersecurity</h2>
+<ul>
+<li><strong>Page</strong>: menu › Cybersecurity (administrators), in five tabs. &quot;To handle&quot;: most serious
+first, with what to do.</li>
+<li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.</li>
+<li><strong>Accounts and privileges</strong>: read from the logs of the machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
+<code>sudo</code>). The journal must be sent to mirador.</li>
+<li><strong>Sensitive files</strong>: authorized SSH keys, <code>sudoers</code>, SSH server settings. Only a fingerprint is
+sent, never the content. Read every 15 min.</li>
+<li><strong>SSH keys not watched</strong>: run the agent's install command again on the machine (the root
+service was not allowed to read home directories).</li>
+<li><strong>Do not watch these files</strong>: <code>MIRADOR_SECURITE=non</code> in <code>/etc/mirador-agent/agent.conf</code>.</li>
+<li><strong>Badge in the menu</strong>: number of serious items (in red on the page).</li>
+<li><strong>Table by machine</strong>: most exposed first; &quot;–&quot;: nothing, or not measured.</li>
+<li><strong>Containers with too many rights</strong>: privileged mode, Docker socket, writable host directory.
+Needs an up-to-date agent. A container that needs them: &quot;This is intended&quot;.</li>
+<li><strong>Container ports</strong>: Docker opens them without going through ufw or firewalld. To keep a port
+local: <code>127.0.0.1:5432:5432</code>.</li>
+<li><strong>Failed logins to mirador</strong>: by address, 7 days. The typed name is not kept.</li>
+<li><strong>Page of an address</strong>: country, hosting provider, blocks, SSH logins and failed requests over
+7 days, &quot;Block&quot; button.</li>
+</ul>
 <h2 id="collector-unifi-controller">Collector: UniFi controller</h2>
 <ul>
 <li>
@@ -1112,6 +1139,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine-notes">Machine: notes</a>
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
+    <a href="#cybersecurity">Cybersecurity</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
