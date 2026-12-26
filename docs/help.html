@@ -106,7 +106,7 @@
     <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
     <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
     <a href="#proxmox-cluster">Proxmox cluster</a>
-    <a href="#clock-synchronisation-of-machines">Clock synchronisation of machines</a>
+    <a href="#clock-synchronisation-of-machines-ntp">Clock synchronisation of machines (NTP)</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</a>
     <a href="#collector-vmware-hosts-esxi-vcenter">Collector: VMware hosts (ESXi, vCenter)</a>
@@ -266,7 +266,8 @@ No serial number.</li>
 <li>Empty or placeholder values (&quot;To Be Filled By O.E.M.&quot;) are dropped. A VM
 shows what its hypervisor reports (&quot;QEMU&quot;, &quot;VMware&quot;…).</li>
 <li><strong>Machines › Inventory</strong> page: the whole fleet, search (model, OS,
-BIOS…), CSV export.</li>
+BIOS, time server…), <a href="#heure">clock sync</a> of each machine, CSV export.
+Windows: system and clock sync only.</li>
 <li><strong>Warranty and end of support</strong> (machine page, System tab): the end of
 support is found from the OS (Debian, Ubuntu, Red Hat and derivatives,
 Proxmox, Windows…); a date you enter takes precedence. The warranty is
@@ -473,7 +474,7 @@ local access only. Or an API key (UniFi OS).</p>
 </ul>
 <p><a id="exporteurs"></a></p>
 <h2 id="databases">Databases</h2>
-<p>PostgreSQL, MySQL and MariaDB: <strong>Databases</strong> page (in the menu once a database is monitored; otherwise <code>/databases</code>).</p>
+<p>PostgreSQL, MySQL, MariaDB, SQLite and DuckDB: <strong>Databases</strong> page (in the menu once a database is known; otherwise <code>/databases</code>).</p>
 <ul>
 <li><strong>In Docker</strong>: nothing to set up. The machine's agent finds the databases, and the page gives <strong>a single block to paste</strong>
 (&quot;Found in Docker&quot;). It creates an account that only sees the state of the database and starts a small container, the
@@ -496,7 +497,21 @@ transaction forgotten for more than 30 min, PostgreSQL database growing by more 
 or the agent no longer answers.</li>
 <li><strong>PostgreSQL replica</strong>: if the primary stops while nothing was pending, the replica says &quot;up to date&quot;. &quot;Database
 unreachable&quot; on the primary is what warns you.</li>
-<li><strong>Not possible</strong>: a database on a VPS without a collector and outside Docker.</li>
+<li><strong>Not possible</strong>: PostgreSQL or MySQL on a VPS without a collector and outside Docker.</li>
+</ul>
+<p><strong>SQLite and DuckDB</strong> (Linux): plain files, with no server to query.</p>
+<ul>
+<li><strong>Nothing to set up</strong>: the agent finds those a program keeps open, containers included, every 15 minutes.</li>
+<li><strong>Shown</strong>: size, growth over 7 days, journal, last write, program or container, machine without a known backup.</li>
+<li><strong>Never read</strong>: the data. Only the size and the first 16 bytes (the file type) are looked at.</li>
+<li><strong>One is missing?</strong> It is only opened now and then: give its path in <code>/etc/mirador-agent/agent.conf</code>, for example
+<code>MIRADOR_BASES_CHEMINS=/srv/app/ventes.duckdb</code> (several: separated by commas, <code>*</code> allowed).</li>
+<li><strong>None at all?</strong> The agent and its root service must be up to date: run the install command again on the machine.</li>
+<li><strong>Alerts</strong>: database growing by more than half its size (and 2 GB) in a day; journal over 1 GB not emptied for 6 h.
+In that case restart the application; never delete the <code>-wal</code> or <code>.wal</code> file, it contains data.</li>
+<li><strong>Do not look for them</strong>: <code>MIRADOR_BASES_FICHIERS=non</code> in the same file.</li>
+<li><strong>LXC, Incus containers</strong>: install an agent inside, the host's agent does not look into them.</li>
+<li><strong>Not found</strong>: encrypted databases, browsers (on purpose), at most 30 databases per machine (the largest).</li>
 </ul>
 <h2 id="collector-prometheus-exporters">Collector: Prometheus exporters</h2>
 <p>Collector page › Collection tab › <strong>Prometheus exporters</strong> › &quot;+ Read an
@@ -925,13 +940,35 @@ copies the address of the real one is not told apart.</li>
 <li><strong>Alerts</strong>: quorum lost (2 min, critical), node out (10 min), replication failed twice in a row.</li>
 <li><strong>Two-node cluster</strong>: a single stopped node loses the quorum. A &quot;QDevice&quot; on a third machine avoids it.</li>
 </ul>
-<p><a id="heure"></a></p>
-<h2 id="clock-synchronisation-of-machines">Clock synchronisation of machines</h2>
+<p><a id="heure"></a>
+<a id="heure"></a></p>
+<h2 id="clock-synchronisation-of-machines-ntp">Clock synchronisation of machines (NTP)</h2>
 <ul>
-<li><strong>Alert</strong> <em>HeureNonSynchronisee</em>: the system no longer synchronises its clock. It is sent before the time is wrong:
-Linux says so about 9 h after the last synchronisation.</li>
-<li><strong>What to do</strong>: <code>timedatectl</code>, then the service (chrony, systemd-timesyncd, ntpd) and outgoing UDP port 123.</li>
-<li><strong>Not concerned</strong>: containers (they use their host's clock), Windows, FreeBSD, Linux without systemd.</li>
+<li>
+<p><strong>Where</strong>: <strong>Machines › Inventory</strong> page, &quot;Clock (NTP)&quot; column, with a filter; and the machine page, System tab.</p>
+</li>
+<li>
+<p><strong>Shown</strong>: in sync or not, time server in use, service (chrony, systemd-timesyncd, ntpd, Windows), offset from one second up.</p>
+</li>
+<li>
+<p><strong>&quot;stopped&quot;</strong>: the system no longer synchronises its clock. <strong>&quot;off&quot;</strong>: more than a minute away from mirador. <strong>&quot;not read&quot;</strong>: agent too old, or nothing to read.</p>
+</li>
+<li>
+<p><strong>No server shown</strong>: chrony or ntpd refuses questions from the machine itself (<code>cmdport 0</code>, <code>restrict</code> without <code>127.0.0.1</code>). The state is still read.</p>
+</li>
+<li>
+<p><strong>Windows</strong>: from the settings and the log of the time service, read every hour.</p>
+</li>
+<li>
+<p><strong>Alert</strong> <em>HeureNonSynchronisee</em>: the system no longer synchronises its clock. It is sent before the time is wrong:
+Linux says so about 9 h after the last synchronisation.</p>
+</li>
+<li>
+<p><strong>What to do</strong>: <code>timedatectl</code>, then the service (chrony, systemd-timesyncd, ntpd) and outgoing UDP port 123.</p>
+</li>
+<li>
+<p><strong>Not concerned</strong>: containers (they use their host's clock), FreeBSD, Linux without systemd.</p>
+</li>
 </ul>
 <p><a id="pbs"></a></p>
 <h2 id="proxmox-backup-server">Proxmox Backup Server</h2>
@@ -1386,7 +1423,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
     <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
     <a href="#proxmox-cluster">Proxmox cluster</a>
-    <a href="#clock-synchronisation-of-machines">Clock synchronisation of machines</a>
+    <a href="#clock-synchronisation-of-machines-ntp">Clock synchronisation of machines (NTP)</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</a>
     <a href="#collector-vmware-hosts-esxi-vcenter">Collector: VMware hosts (ESXi, vCenter)</a>

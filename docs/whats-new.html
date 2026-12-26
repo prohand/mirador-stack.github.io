@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.38">0.38 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.39">0.39 releases</a>
+    <a href="#v0.38">0.38 releases</a>
     <a href="#v0.37">0.37 releases</a>
     <a href="#v0.36">0.36 releases</a>
     <a href="#v0.35">0.35 releases</a>
@@ -104,6 +105,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.39">0.39 releases</h2>
+<section class="version"><h3 id="v0.39.0">0.39.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.39.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Clock sync (NTP) across the fleet, SQLite and DuckDB databases</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/248">#248</a><ul><li>Machines › Inventory: “Clock (NTP)” column with the state, offset and time server of each machine, a filter, search and export. Linux (chrony, systemd-timesyncd, ntpd) and Windows.</li><li>“The system no longer synchronises its clock” alert: Windows too.</li><li>Databases: SQLite and DuckDB, found automatically on Linux, Docker containers included. Size, growth over 7 days, journal, last write, machine with no known backup. The data is never read.</li><li>Two new alerts: file database growing fast, database journal never emptied.</li><li>To find these databases, the agent&#x27;s root service reads the list of open files; MIRADOR_BASES_FICHIERS=non prevents it.</li><li>Update the server, then the agents and their root service.</li></ul></li>
+</ul></section>
 <h2 id="v0.38">0.38 releases</h2>
 <section class="version"><h3 id="v0.38.0">0.38.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.38.0">Files and notes</a></small></h3>
 <ul>
@@ -662,6 +668,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.39">0.39 releases</a>
     <a href="#v0.38">0.38 releases</a>
     <a href="#v0.37">0.37 releases</a>
     <a href="#v0.36">0.36 releases</a>

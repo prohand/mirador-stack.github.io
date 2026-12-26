@@ -106,7 +106,7 @@
     <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
     <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
     <a href="#cluster-proxmox">Cluster Proxmox</a>
-    <a href="#mise-à-lheure-des-machines">Mise à l'heure des machines</a>
+    <a href="#mise-à-lheure-des-machines-ntp">Mise à l'heure des machines (NTP)</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</a>
     <a href="#collecteur--hôtes-vmware-esxi-vcenter">Collecteur : hôtes VMware (ESXi, vCenter)</a>
@@ -268,7 +268,8 @@ Pas de numéro de série.</li>
 <li>Valeurs vides ou de remplissage (« To Be Filled By O.E.M. ») retirées.
 Une VM affiche ce que son hyperviseur annonce (« QEMU », « VMware »…).</li>
 <li>Page <strong>Machines › Inventaire</strong> : tout le parc, recherche (modèle,
-système, BIOS…), export CSV.</li>
+système, BIOS, serveur de temps…), <a href="#heure">mise à l'heure</a> de chaque
+machine, export CSV. Windows : système et mise à l'heure seulement.</li>
 <li><strong>Garantie et fin de support</strong> (fiche machine, onglet Système) : la fin de
 support est trouvée d'après le système (Debian, Ubuntu, Red Hat et
 dérivés, Proxmox, Windows…) ; une date saisie passe devant. La garantie se
@@ -478,7 +479,7 @@ ou les lignes sont déjà effacées (Réglages › Conservation).</li>
 </ul>
 <p><a id="exporteurs"></a></p>
 <h2 id="bases-de-données">Bases de données</h2>
-<p>PostgreSQL, MySQL et MariaDB : page <strong>Bases de données</strong> (menu, dès qu'une base est suivie ; sinon <code>/databases</code>).</p>
+<p>PostgreSQL, MySQL, MariaDB, SQLite et DuckDB : page <strong>Bases de données</strong> (menu, dès qu'une base est connue ; sinon <code>/databases</code>).</p>
 <ul>
 <li><strong>Sous Docker</strong> : rien à régler. L'agent de la machine trouve les bases, et la page donne <strong>un seul bloc à coller</strong>
 (« Trouvées sous Docker »). Il crée un compte qui ne voit que l'état de la base et lance un petit conteneur, l'exporteur.
@@ -500,7 +501,21 @@ oubliée depuis plus de 30 min, base PostgreSQL qui prend plus de la moitié de 
 <li><strong>« injoignable »</strong> : l'exporteur répond, pas la base. <strong>« plus de relevé »</strong> : l'exporteur, le collecteur ou l'agent ne répond plus.</li>
 <li><strong>Copie PostgreSQL</strong> : si la base principale s'arrête alors que rien n'était en attente, la copie se dit « à jour ».
 C'est « base injoignable » qui prévient, sur la principale.</li>
-<li><strong>Pas possible</strong> : une base sur un VPS sans collecteur et hors Docker.</li>
+<li><strong>Pas possible</strong> : PostgreSQL ou MySQL sur un VPS sans collecteur et hors Docker.</li>
+</ul>
+<p><strong>SQLite et DuckDB</strong> (Linux) : de simples fichiers, sans serveur à interroger.</p>
+<ul>
+<li><strong>Rien à régler</strong> : l'agent trouve celles qu'un programme garde ouvertes, conteneurs compris, toutes les 15 minutes.</li>
+<li><strong>Montré</strong> : taille, progression en 7 jours, journal, dernière écriture, programme ou conteneur, machine sans sauvegarde connue.</li>
+<li><strong>Jamais lu</strong> : les données. Seuls la taille et les 16 premiers octets (le type du fichier) sont regardés.</li>
+<li><strong>Il en manque une ?</strong> Elle n'est ouverte que de temps en temps : donner son chemin dans <code>/etc/mirador-agent/agent.conf</code>,
+par exemple <code>MIRADOR_BASES_CHEMINS=/srv/app/ventes.duckdb</code> (plusieurs : séparés par des virgules, <code>*</code> accepté).</li>
+<li><strong>Aucune ?</strong> L'agent et son service root doivent être à jour : relancer la commande d'installation sur la machine.</li>
+<li><strong>Alertes</strong> : base qui prend plus de la moitié de sa taille (et 2 Go) en un jour ; journal de plus de 1 Go jamais vidé
+depuis 6 h. Dans ce cas, redémarrer l'application ; ne jamais effacer le fichier <code>-wal</code> ou <code>.wal</code>, il contient des données.</li>
+<li><strong>Ne pas les chercher</strong> : <code>MIRADOR_BASES_FICHIERS=non</code> dans le même fichier.</li>
+<li><strong>Conteneurs LXC, Incus</strong> : installer un agent dedans, celui de l'hôte ne regarde pas à l'intérieur.</li>
+<li><strong>Pas trouvées</strong> : bases chiffrées, navigateurs (exprès), 30 bases par machine au plus (les plus grosses).</li>
 </ul>
 <h2 id="collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</h2>
 <p>Page du collecteur › onglet Collecte › <strong>Exporteurs Prometheus</strong> › « + Lire
@@ -956,13 +971,35 @@ copie l'adresse du vrai n'est pas distingué.</li>
 <li><strong>Alertes</strong> : quorum perdu (2 min, critique), nœud sorti (10 min), réplication ratée deux fois de suite.</li>
 <li><strong>Cluster de deux nœuds</strong> : un seul nœud arrêté fait perdre le quorum. Un « QDevice » sur une troisième machine l'évite.</li>
 </ul>
-<p><a id="heure"></a></p>
-<h2 id="mise-à-lheure-des-machines">Mise à l'heure des machines</h2>
+<p><a id="heure"></a>
+<a id="heure"></a></p>
+<h2 id="mise-à-lheure-des-machines-ntp">Mise à l'heure des machines (NTP)</h2>
 <ul>
-<li><strong>Alerte</strong> <em>HeureNonSynchronisee</em> : le système ne se met plus à l'heure. Elle part avant que l'heure soit fausse :
-Linux le dit environ 9 h après la dernière mise à l'heure.</li>
-<li><strong>Que faire</strong> : <code>timedatectl</code>, puis le service (chrony, systemd-timesyncd, ntpd) et le port UDP 123 en sortie.</li>
-<li><strong>Pas concernés</strong> : conteneurs (ils ont l'heure de leur hôte), Windows, FreeBSD, Linux sans systemd.</li>
+<li>
+<p><strong>Où</strong> : page <strong>Machines › Inventaire</strong>, colonne « Heure (NTP) », avec un filtre ; et fiche machine, onglet Système.</p>
+</li>
+<li>
+<p><strong>Montré</strong> : à l'heure ou non, serveur de temps utilisé, service (chrony, systemd-timesyncd, ntpd, Windows), écart à partir d'une seconde.</p>
+</li>
+<li>
+<p><strong>« arrêtée »</strong> : le système ne se met plus à l'heure. <strong>« décalée »</strong> : plus d'une minute d'écart avec mirador. <strong>« pas lue »</strong> : agent trop ancien, ou rien à lire.</p>
+</li>
+<li>
+<p><strong>Serveur absent</strong> : chrony ou ntpd refuse les questions venues de la machine elle-même (<code>cmdport 0</code>, <code>restrict</code> sans <code>127.0.0.1</code>). L'état reste lu.</p>
+</li>
+<li>
+<p><strong>Windows</strong> : d'après les réglages et le journal du service de temps, relu chaque heure.</p>
+</li>
+<li>
+<p><strong>Alerte</strong> <em>HeureNonSynchronisee</em> : le système ne se met plus à l'heure. Elle part avant que l'heure soit fausse :
+Linux le dit environ 9 h après la dernière mise à l'heure.</p>
+</li>
+<li>
+<p><strong>Que faire</strong> : <code>timedatectl</code>, puis le service (chrony, systemd-timesyncd, ntpd) et le port UDP 123 en sortie.</p>
+</li>
+<li>
+<p><strong>Pas concernés</strong> : conteneurs (ils ont l'heure de leur hôte), FreeBSD, Linux sans systemd.</p>
+</li>
 </ul>
 <p><a id="pbs"></a></p>
 <h2 id="proxmox-backup-server">Proxmox Backup Server</h2>
@@ -1459,7 +1496,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
     <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
     <a href="#cluster-proxmox">Cluster Proxmox</a>
-    <a href="#mise-à-lheure-des-machines">Mise à l'heure des machines</a>
+    <a href="#mise-à-lheure-des-machines-ntp">Mise à l'heure des machines (NTP)</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</a>
     <a href="#collecteur--hôtes-vmware-esxi-vcenter">Collecteur : hôtes VMware (ESXi, vCenter)</a>
