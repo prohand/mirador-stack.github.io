@@ -303,6 +303,12 @@ the collector, which listens on the LAN, can neither replace it nor
 control it. It is installed (and updated) by the install script: run it
 again once after updating the collector to 0.6.13.
 Check: <code>systemctl status mirador-collector-processus</code>.</p>
+<p>DHCP server search (optional): run the collector install script again with
+<code>--dhcp</code>. A separate service, <code>mirador-collector-dhcp</code>, runs for a few seconds
+every 15 min under the <code>mirador-dhcp</code> account, with the sole right to listen on
+UDP port 68. The collector itself gains no right. The machine's firewall must
+let this port in. To stop it: run again with <code>--sans-dhcp</code>. It is updated by the
+install script. Check: <code>systemctl list-timers mirador-collector-dhcp.timer</code>.</p>
 <h2 id="opnsense-telegraf-to-mirador">OPNsense (Telegraf) to mirador</h2>
 <p>OPNsense has no agent: it sends its metrics with Telegraf (plugin
 <code>os-telegraf</code>), in InfluxDB v2 format. mirador receives them directly

@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.35">0.35 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.36">0.36 releases</a>
+    <a href="#v0.35">0.35 releases</a>
     <a href="#v0.34">0.34 releases</a>
     <a href="#v0.33">0.33 releases</a>
     <a href="#v0.32">0.32 releases</a>
@@ -101,6 +102,14 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.36">0.36 releases</h2>
+<section class="version"><h3 id="v0.36.0">0.36.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.36.0">Files and notes</a></small></h3>
+<ul>
+<li><span>English interface: “Reports” and “Logins” tabs translated</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/239">#239</a></li>
+<li class="avec-points"><span>Domains, databases, Pangolin tunnels, Proxmox cluster, DHCP and cybersecurity</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/240">#240</a><ul><li>Domains: expiry, certificate, DNS servers, SPF, DKIM and DMARC of each name. Critical alert if the DNS servers change.</li><li>Databases: PostgreSQL, MySQL and MariaDB through their exporter, with a dashboard and five alerts.</li><li>Tunnels: state of the sites of your Pangolin servers, with an alert if a tunnel is down.</li><li>Proxmox cluster: quorum lost, node out, replication failed.</li><li>DHCP: range almost full, and unknown DHCP server on the network (to turn on when installing the collector).</li><li>Clock: warns when a machine stops synchronising its clock, before the time is wrong.</li><li>Cybersecurity: SSH keys and what they open, access to close when someone leaves, monthly report to print, age of each item.</li><li>Cybersecurity: missing backups, antivirus and encryption on Windows.</li><li>Off by default: certificates issued for your domains, and newer Docker images. They query outside services.</li><li>Update the server, the agents (with their root helper) and the collector.</li></ul></li>
+<li class="avec-points"><span>Mail: one message in four tabs, a list that updates by itself</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/241">#241</a><ul><li>Overview (what happened, in order), Logs, Antispam and Security.</li><li>Antispam: each rule, its points, and a plain sentence for the most common ones.</li><li>Security: SPF, DKIM, DMARC, encryption, blocklists, activity of the address over 7 days.</li><li>The list updates every 15 seconds while the page is visible.</li><li>Stalwart gives neither a score nor antispam rules.</li><li>Only the server needs updating.</li></ul></li>
+<li class="avec-points"><span>Full-width pages, mail and mirador health completed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/242">#242</a><ul><li>Every page uses the full width of the screen.</li><li>Mail: “spam” or “virus” label in the list; a click on “From” or “To” shows the other messages of that address.</li><li>Mail: “Outcome unknown” replaces an endless “in progress”.</li><li>DNSSEC: if the server&#x27;s DNS refuses the question, mirador tries the registry of the extension.</li><li>mirador health: eight more services (mail, DMARC reports, Pangolin tunnels, blocklists, Docker images…), in two columns on a large screen.</li><li>Only the server needs updating.</li></ul></li>
+</ul></section>
 <h2 id="v0.35">0.35 releases</h2>
 <section class="version"><h3 id="v0.35.2">0.35.2 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.35.2">Files and notes</a></small></h3>
 <ul>
@@ -636,6 +645,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.36">0.36 releases</a>
     <a href="#v0.35">0.35 releases</a>
     <a href="#v0.34">0.34 releases</a>
     <a href="#v0.33">0.33 releases</a>

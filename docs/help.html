@@ -79,10 +79,13 @@
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
+    <a href="#databases">Databases</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
@@ -99,6 +102,9 @@
     <a href="#probes">Probes</a>
     <a href="#probes-network-path">Probes: network path</a>
     <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
+    <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
+    <a href="#proxmox-cluster">Proxmox cluster</a>
+    <a href="#clock-synchronisation-of-machines">Clock synchronisation of machines</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</a>
     <a href="#collector-vmware-hosts-esxi-vcenter">Collector: VMware hosts (ESXi, vCenter)</a>
@@ -289,7 +295,14 @@ Your web server must let <code>/hook/</code> through from Stalwart. It keeps no 
 server has both)?</li>
 <li><strong>Duplicate messages or no subject (mailcow)</strong>: they have no Message-ID. In mailcow,
 <code>always_add_missing_headers = yes</code> in <code>data/conf/postfix/extra.cf</code>, then restart Postfix.</li>
-<li><strong>Kept</strong>: addresses, subject (mailcow, optional), size, score, replies; 7 days, 30 at most. Log lines: 7 days.
+<li><strong>One message, four tabs</strong>: Overview (what happened, in order), Logs, Antispam (each rule, what it counted and
+why), Security (SPF, DKIM, DMARC, country, blocklists, failed passwords from this address).</li>
+<li><strong>&quot;Outcome unknown&quot;</strong>: went through the antispam, then nothing for an hour. Usually a message older than the first
+read: mailcow no longer had its log lines.</li>
+<li><strong>The list updates by itself</strong> every 15 seconds. A mailcow message shows up within 30 seconds while the page is
+open; mirador reads once a minute the rest of the time.</li>
+<li><strong>Kept</strong>: addresses, subject (mailcow, optional), size, score, replies; 7 days, 30 at most. Log lines and
+antispam detail: 7 days.
 Never the content.</li>
 <li><strong>Actions</strong>: off by default. To release a message, retry the queue, block an address or cut off sending for a
 mailbox: Settings › Actions, with a write key. The mailcow one gives nearly all rights: only turn it on if
@@ -303,10 +316,57 @@ Reports › &quot;Read a mailbox&quot;. It is opened read-only. Or upload the fi
 <li><strong>Alerts</strong>: unusual sending, stolen password, emails waiting, mailbox full, DNS changed, emails failing DMARC,
 server silent.</li>
 </ul>
+<p><a id="tunnels"></a></p>
+<h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
+<ul>
+<li><strong>Page</strong>: menu › Tunnels, once a server is set. For the first one: Settings › Features, or Integrations. Five servers
+at most, one line per site: open, down, Newt version, traffic.</li>
+<li><strong>Self-hosted Pangolin</strong>: in <code>config.yml</code>, <code>flags: enable_integration_api: true</code>, then an https address to port 3003
+(Traefik example in the Pangolin documentation, &quot;Integration API&quot;). This address only needs to be open to the public
+IP address of the mirador server.</li>
+<li><strong>Key</strong>: in the organisation, &quot;API Keys&quot;, with only the &quot;List Sites&quot; permission. mirador uses no other.</li>
+<li><strong>Address to enter</strong>: the API one (<code>https://api.example.org</code>), not the dashboard one.</li>
+<li><strong>Alerts</strong>: <em>TunnelCoupe</em> (5 min, critical) and <em>PangolinIllisible</em> (15 min). A site that never connected, or is
+waiting for approval, raises no alert.</li>
+<li><strong>Is mirador itself behind this Pangolin?</strong> If the whole server goes down, mirador still warns you (it goes out without
+it), but its page can no longer be reached from outside.</li>
+</ul>
+<h2 id="domains">Domains</h2>
+<ul>
+<li><strong>Page</strong>: menu › Domains (under Probes). One line per name: expiry, certificate, DNS servers, email.</li>
+<li><strong>Where the names come from</strong>: probes, mail servers, and the list at the bottom of the page.</li>
+<li><strong>DNS servers changed</strong>: critical alert. If it was not you, the domain may have been stolen: sign in to the registrar,
+put the right servers back, change the password, turn on two-factor authentication.</li>
+<li><strong>Certificates issued for your domains</strong>: Settings › Features (off). Reads the public logs through
+<code>api.certspotter.com</code>, which receives your domain names. Warns if an authority never seen before issues one.
+Not reported: a certificate from your usual authority for a name already known.</li>
+<li><strong>Allowed authorities (CAA)</strong>: DNS record that says who may issue a certificate. Without it, any authority can. The line
+to add is suggested from your current certificate. If several authorities are used (subdomains included), list them all:
+a forgotten authority will no longer be able to renew.</li>
+<li><strong>DNSSEC &quot;no answer from the DNS&quot;</strong>: the server's DNS most likely refuses the question (<code>systemd-resolved</code>, set this way on
+Ubuntu). mirador then tries the registry of the extension, if outgoing port 53 is open. If it is filtered, give mirador
+your hosting provider's DNS servers, in its <code>docker-compose.yml</code>, under <code>mirador-server:</code>:
+<code>dns: [192.0.2.1, 192.0.2.2]</code> (example addresses), then <code>docker compose up -d mirador-server</code>. First check that a
+container can reach them: <code>docker run --rm --network NETWORK alpine nslookup example.org 192.0.2.1</code>.</li>
+</ul>
 <h2 id="cybersecurity">Cybersecurity</h2>
 <ul>
-<li><strong>Page</strong>: menu › Cybersecurity (administrators), in seven tabs. &quot;To handle&quot;: most serious
-first, with what to do.</li>
+<li><strong>Page</strong>: menu › Cybersecurity (administrators), in eight tabs. &quot;To handle&quot;: most serious
+first, with what to do; filter by topic, or arranged by machine.</li>
+<li><strong>Age</strong>: &quot;for 12 d&quot; on each item. &quot;For more than…&quot;: already there when mirador started counting.</li>
+<li><strong>Settled in the last 30 days</strong>: what has been gone for an hour and a half. A silent machine settles nothing.</li>
+<li><strong>SSH keys</strong> (Access tab): which key opens which machines. Give it a name to recognise it. The agent and its root
+helper must be up to date. Files set by <code>AuthorizedKeysFile</code> are read too. A machine where other keys may open
+(program, SSH certificates, <code>Match</code>) is listed under the table.</li>
+<li><strong>People</strong>: attach accounts, keys and mirador account to each person. &quot;Record their departure&quot;: everything still open,
+the command to close it, and a serious item until it is done. mirador closes nothing itself. Silent machine or stopped
+helper: the access stays &quot;open, not rechecked&quot;.</li>
+<li><strong>Monthly report</strong>: items fixed, new, open for more than 30 days, figures of the month. &quot;Print&quot; button (or PDF). A
+finished month no longer changes; kept two years.</li>
+<li><strong>Backups</strong>: machines with no backup, late, or with a single copy. Same data as the Backups page.</li>
+<li><strong>Windows</strong>: antivirus off or out of date, disk not encrypted.</li>
+<li><strong>Docker images</strong>: Settings › Features › &quot;Newer Docker images&quot; (off). Once a day mirador asks the registry whether the
+tag has newer content. Not compared: images from a private registry, built by you, or pinned with <code>@sha256</code>.</li>
 <li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.
 &quot;This is intended everywhere&quot;: the same item on all machines.</li>
 <li><strong>Seen from the Internet</strong>: enter your public addresses; the server tries their ports once a day
@@ -319,7 +379,7 @@ Installed software sometimes adds one: alert for information.</li>
 <code>sudo usermod -L -e 1 ACCOUNT</code>; to undo: <code>sudo usermod -U -e &quot;&quot; ACCOUNT</code>.</li>
 <li><strong>Blacklists</strong>: your public addresses are looked up once a day in six email lists. A list &quot;that does
 not answer&quot;: the server's DNS is public or shared, a local one is needed.</li>
-<li><strong>Fake emails (SPF, DKIM, DMARC)</strong>: enter your domains in &quot;Seen from the Internet&quot;.</li>
+<li><strong>Fake emails (SPF, DKIM, DMARC)</strong>: <a href="#domains">Domains</a> page.</li>
 <li><strong>HSTS</strong>: add <code>Strict-Transport-Security: max-age=31536000</code> once the whole site uses HTTPS.</li>
 <li><strong>Accounts and privileges</strong>: read from the logs of the machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
 <code>sudo</code>). The journal must be sent to mirador.</li>
@@ -385,6 +445,21 @@ local access only. Or an API key (UniFi OS).</p>
 </li>
 </ul>
 <p><a id="exporteurs"></a></p>
+<h2 id="databases">Databases</h2>
+<p>PostgreSQL, MySQL and MariaDB: <strong>Databases</strong> page (in the menu once a database is monitored; otherwise <code>/databases</code>).</p>
+<ul>
+<li><strong>Needed</strong>: a collector on the same local network, and the database exporter (<code>postgres_exporter</code> or
+<code>mysqld_exporter</code>). The commands and the &quot;Keep&quot; filter to paste are on the page, &quot;Monitor a database&quot;.</li>
+<li><strong>Shown</strong>: connections in use, transactions or queries per second, slow queries, share read from memory, deadlocks,
+size (PostgreSQL), replica delay.</li>
+<li><strong>Alerts ready to use</strong>: database unreachable, connections at 85%, replica stopped, replica more than 5 min late,
+transaction forgotten for more than 30 min.</li>
+<li><strong>&quot;unreachable&quot;</strong>: the exporter answers, not the database. <strong>&quot;no more readings&quot;</strong>: the exporter or the collector no
+longer answers.</li>
+<li><strong>PostgreSQL replica</strong>: if the primary stops while nothing was pending, the replica says &quot;up to date&quot;. &quot;Database
+unreachable&quot; on the primary is what warns you.</li>
+<li><strong>Not possible</strong>: a database on a VPS without a collector.</li>
+</ul>
 <h2 id="collector-prometheus-exporters">Collector: Prometheus exporters</h2>
 <p>Collector page › Collection tab › <strong>Prometheus exporters</strong> › &quot;+ Read an
 exporter&quot;.</p>
@@ -790,6 +865,35 @@ at a time, 1,024 at most.</li>
 service already monitored is not suggested again; the probe runs from
 the collector that found it.</li>
 <li>Refused by a collector with <code>MIRADOR_SONDES=non</code>.</li>
+</ul>
+<p><a id="ipam"></a></p>
+<h2 id="ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</h2>
+<ul>
+<li><strong>Range almost full</strong>: alert at 90 %, then at 100 %. Needs Leazone read by the collector. Addresses excluded in Leazone
+are not known: a range with exclusions may be full a little before 100 %.</li>
+<li><strong>Unknown DHCP server</strong>: every 15 min, the collector asks who hands out addresses. It never takes one. Turn it on by
+running its installation again with <code>--dhcp</code> (<code>--sans-dhcp</code> to stop).</li>
+<li><strong>The first time</strong>: your own server is &quot;unknown&quot;, unless it is Leazone. IPAM page, &quot;It's mine&quot;.</li>
+<li><strong>No answer</strong>: the firewall of the collector's machine must let UDP port 68 in.</li>
+<li><strong>Limits</strong>: only the networks where the collector has an interface (a VLAN without it is not seen). A fake server that
+copies the address of the real one is not told apart.</li>
+</ul>
+<p><a id="cluster-proxmox"></a></p>
+<h2 id="proxmox-cluster">Proxmox cluster</h2>
+<ul>
+<li><strong>Where</strong>: page of a node, &quot;Proxmox cluster&quot;. Nodes online, quorum, replications.</li>
+<li><strong>How</strong>: the agent's root helper reads the Proxmox files every 5 min. No command is run. It must be up to date
+(format 14).</li>
+<li><strong>Alerts</strong>: quorum lost (2 min, critical), node out (10 min), replication failed twice in a row.</li>
+<li><strong>Two-node cluster</strong>: a single stopped node loses the quorum. A &quot;QDevice&quot; on a third machine avoids it.</li>
+</ul>
+<p><a id="heure"></a></p>
+<h2 id="clock-synchronisation-of-machines">Clock synchronisation of machines</h2>
+<ul>
+<li><strong>Alert</strong> <em>HeureNonSynchronisee</em>: the system no longer synchronises its clock. It is sent before the time is wrong:
+Linux says so about 9 h after the last synchronisation.</li>
+<li><strong>What to do</strong>: <code>timedatectl</code>, then the service (chrony, systemd-timesyncd, ntpd) and outgoing UDP port 123.</li>
+<li><strong>Not concerned</strong>: containers (they use their host's clock), Windows, FreeBSD, Linux without systemd.</li>
 </ul>
 <p><a id="pbs"></a></p>
 <h2 id="proxmox-backup-server">Proxmox Backup Server</h2>
@@ -1216,10 +1320,13 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
+    <a href="#databases">Databases</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
@@ -1236,6 +1343,9 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#probes">Probes</a>
     <a href="#probes-network-path">Probes: network path</a>
     <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
+    <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
+    <a href="#proxmox-cluster">Proxmox cluster</a>
+    <a href="#clock-synchronisation-of-machines">Clock synchronisation of machines</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</a>
     <a href="#collector-vmware-hosts-esxi-vcenter">Collector: VMware hosts (ESXi, vCenter)</a>

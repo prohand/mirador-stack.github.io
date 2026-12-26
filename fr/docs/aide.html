@@ -79,10 +79,13 @@
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
     <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
+    <a href="#bases-de-données">Bases de données</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
@@ -99,6 +102,9 @@
     <a href="#sondes">Sondes</a>
     <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
     <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
+    <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
+    <a href="#cluster-proxmox">Cluster Proxmox</a>
+    <a href="#mise-à-lheure-des-machines">Mise à l'heure des machines</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</a>
     <a href="#collecteur--hôtes-vmware-esxi-vcenter">Collecteur : hôtes VMware (ESXi, vCenter)</a>
@@ -291,8 +297,14 @@ messages arrivent à partir de ce moment.</li>
 <li><strong>Clé refusée</strong> : clé bien copiée ? Adresse du serveur mirador autorisée (IPv4 et IPv6 si le serveur a les deux) ?</li>
 <li><strong>Messages en double ou sans sujet (mailcow)</strong> : ils n'ont pas de Message-ID. Dans mailcow,
 <code>always_add_missing_headers = yes</code> dans <code>data/conf/postfix/extra.cf</code>, puis redémarrer Postfix.</li>
+<li><strong>Un message, quatre onglets</strong> : Résumé (ce qui s'est passé, dans l'ordre), Journal, Antispam (chaque règle, ce
+qu'elle a compté et pourquoi), Sécurité (SPF, DKIM, DMARC, pays, listes noires, essais ratés depuis cette adresse).</li>
+<li><strong>« Suite inconnue »</strong> : passé par l'antispam, puis plus rien depuis une heure. Le plus souvent, un mail d'avant la
+première lecture : mailcow n'avait déjà plus ses lignes de journal.</li>
+<li><strong>La liste se met à jour seule</strong> toutes les 15 secondes. Un mail de mailcow apparaît en 30 secondes au plus quand la
+page est ouverte ; mirador lit une fois par minute le reste du temps.</li>
 <li><strong>Gardé</strong> : adresses, sujet (mailcow, facultatif), taille, score, réponses ; 7 jours, 30 au plus. Lignes de
-journal : 7 jours. Jamais le contenu.</li>
+journal et détail de l'antispam : 7 jours. Jamais le contenu.</li>
 <li><strong>Actions</strong> : éteintes au départ. Pour libérer un message, relancer la file, bloquer une adresse ou couper
 l'envoi d'une boîte : Réglages › Actions, avec une clé d'écriture. Celle de mailcow donne presque tous les
 droits : ne l'allumer que si besoin. Un code 2FA à chaque fois, tout est noté dans l'audit.</li>
@@ -305,10 +317,58 @@ Rapports › « Lire une boîte mail ». Elle est ouverte en lecture seule. Ou e
 <li><strong>Alertes</strong> : envois inhabituels, mot de passe volé, mails en attente, boîte pleine, DNS changé, mails recalés
 par DMARC, serveur muet.</li>
 </ul>
+<p><a id="tunnels"></a></p>
+<h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
+<ul>
+<li><strong>Page</strong> : menu › Tunnels, dès qu'un serveur est réglé. Pour le premier : Réglages › Fonctions, ou Intégrations. Cinq
+serveurs au plus, une ligne par site : ouvert, coupé, version de Newt, trafic.</li>
+<li><strong>Pangolin chez vous</strong> : dans <code>config.yml</code>, <code>flags: enable_integration_api: true</code>, puis une adresse en https vers le
+port 3003 (exemple Traefik dans la documentation de Pangolin, « Integration API »). Cette adresse n'a besoin d'être
+ouverte qu'à l'adresse IP publique du serveur mirador.</li>
+<li><strong>Clé</strong> : dans l'organisation, « API Keys », avec le seul droit « List Sites ». mirador n'en utilise pas d'autre.</li>
+<li><strong>Adresse à saisir</strong> : celle de l'API (<code>https://api.example.org</code>), pas celle du tableau de bord.</li>
+<li><strong>Alertes</strong> : <em>TunnelCoupe</em> (5 min, critique) et <em>PangolinIllisible</em> (15 min). Un site jamais connecté ou à approuver
+n'alerte pas.</li>
+<li><strong>mirador est lui-même derrière ce Pangolin ?</strong> Si le serveur entier tombe, mirador prévient toujours (il sort sans
+passer par lui), mais sa page n'est plus joignable de l'extérieur.</li>
+</ul>
+<h2 id="domaines">Domaines</h2>
+<ul>
+<li><strong>Page</strong> : menu › Domaines (sous Sondes). Une ligne par nom : expiration, certificat, serveurs DNS, mails.</li>
+<li><strong>D'où viennent les noms</strong> : des sondes, des serveurs de messagerie, et de la liste en bas de page.</li>
+<li><strong>Serveurs DNS changés</strong> : alerte critique. Si ce n'est pas vous, le domaine est peut-être volé : se connecter chez le
+bureau d'enregistrement, remettre les bons serveurs, changer le mot de passe, activer la double authentification.</li>
+<li><strong>Certificats créés pour vos domaines</strong> : Réglages › Fonctions (décoché). Lit les journaux publics par
+<code>api.certspotter.com</code>, qui reçoit le nom de vos domaines. Prévient si une autorité jamais vue en crée un.
+Pas signalé : un certificat de votre autorité habituelle pour un nom déjà connu.</li>
+<li><strong>Autorités permises (CAA)</strong> : enregistrement DNS qui dit qui a le droit de créer un certificat. Sans lui, toutes les
+autorités peuvent. La ligne à ajouter est proposée d'après votre certificat actuel. Si plusieurs autorités servent
+(sous-domaines compris), les mettre toutes : une autorité oubliée ne pourra plus renouveler.</li>
+<li><strong>DNSSEC « pas de réponse du DNS »</strong> : le DNS du serveur refuse sans doute la question (<code>systemd-resolved</code>, réglé ainsi sur
+Ubuntu). mirador essaie alors le registre de l'extension, si le port 53 est ouvert en sortie. S'il est filtré, donner à
+mirador les DNS de l'hébergeur, dans son <code>docker-compose.yml</code>, sous <code>mirador-server:</code> :
+<code>dns: [192.0.2.1, 192.0.2.2]</code> (adresses d'exemple), puis <code>docker compose up -d mirador-server</code>. Vérifier avant qu'un
+conteneur les joint : <code>docker run --rm --network RESEAU alpine nslookup example.org 192.0.2.1</code>.</li>
+</ul>
 <h2 id="cybersécurité">Cybersécurité</h2>
 <ul>
-<li><strong>Page</strong> : menu › Cybersécurité (administrateurs), en sept onglets. « À traiter » : le plus
-grave d'abord, avec quoi faire.</li>
+<li><strong>Page</strong> : menu › Cybersécurité (administrateurs), en huit onglets. « À traiter » : le plus
+grave d'abord, avec quoi faire ; filtre par sujet, ou rangé par machine.</li>
+<li><strong>Âge</strong> : « depuis 12 j » sur chaque point. « Depuis plus de… » : déjà là quand mirador a commencé à compter.</li>
+<li><strong>Réglés depuis 30 jours</strong> : ce qui a disparu depuis une heure et demie. Une machine muette ne règle rien.</li>
+<li><strong>Clés SSH</strong> (onglet Accès) : quelle clé ouvre quelles machines. Lui donner un nom pour la reconnaître. Il faut
+l'agent et son assistant root à jour. Les fichiers choisis par <code>AuthorizedKeysFile</code> sont lus aussi. Une machine où
+d'autres clés peuvent ouvrir (programme, certificats SSH, <code>Match</code>) est dite sous le tableau.</li>
+<li><strong>Personnes</strong> : rattacher à chacun ses comptes, ses clés et son compte de mirador. « Noter son départ » : tout ce qui
+reste ouvert, la commande pour fermer, et un point grave jusqu'à ce que ce soit fait. mirador ne ferme rien lui-même.
+Machine muette ou assistant arrêté : l'accès reste « ouvert, pas revérifié ».</li>
+<li><strong>Rapport du mois</strong> : points réglés, apparus, ouverts depuis plus de 30 jours, chiffres du mois. Bouton « Imprimer »
+(ou PDF). Un mois fini ne change plus ; gardé deux ans.</li>
+<li><strong>Sauvegardes</strong> : machines sans sauvegarde, en retard, ou avec une seule copie. Mêmes données que la page Sauvegardes.</li>
+<li><strong>Windows</strong> : antivirus arrêté ou pas à jour, disque pas chiffré.</li>
+<li><strong>Images Docker</strong> : Réglages › Fonctions › « Images Docker plus récentes » (décoché). mirador demande au registre, une
+fois par jour, si l'étiquette a un contenu plus récent. Pas comparé : image d'un registre privé, construite chez vous,
+ou fixée par <code>@sha256</code>.</li>
 <li><strong>« C'est voulu »</strong> : cache un point ; il reste dans « points acceptés » en bas de la carte.
 « C'est voulu partout » : le même point sur toutes les machines.</li>
 <li><strong>Vu d'Internet</strong> : écrire vos adresses publiques ; le serveur essaie leurs ports une fois par
@@ -322,7 +382,7 @@ par jour.</li>
 <code>sudo usermod -L -e 1 COMPTE</code> ; pour revenir : <code>sudo usermod -U -e &quot;&quot; COMPTE</code>.</li>
 <li><strong>Listes noires</strong> : vos adresses publiques sont cherchées une fois par jour dans six listes du
 mail. Une liste « qui ne répond pas » : le DNS du serveur est public ou partagé, il en faut un local.</li>
-<li><strong>Faux mails (SPF, DKIM, DMARC)</strong> : écrire vos domaines dans « Vu d'Internet ».</li>
+<li><strong>Faux mails (SPF, DKIM, DMARC)</strong> : page <a href="#domaines">Domaines</a>.</li>
 <li><strong>HSTS</strong> : ajouter <code>Strict-Transport-Security: max-age=31536000</code> une fois tout le site en HTTPS.</li>
 <li><strong>Comptes et droits</strong> : lus dans les logs de la machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
 <code>sudo</code>). Il faut que le journal soit envoyé à mirador.</li>
@@ -390,6 +450,20 @@ le journal de sécurité.</li>
 </li>
 </ul>
 <p><a id="exporteurs"></a></p>
+<h2 id="bases-de-données">Bases de données</h2>
+<p>PostgreSQL, MySQL et MariaDB : page <strong>Bases de données</strong> (menu, dès qu'une base est suivie ; sinon <code>/databases</code>).</p>
+<ul>
+<li><strong>Il faut</strong> : un collecteur sur le même réseau local, et l'exporteur de la base (<code>postgres_exporter</code> ou
+<code>mysqld_exporter</code>). Les commandes et le filtre « Garder » à coller sont sur la page, « Suivre une base ».</li>
+<li><strong>Montré</strong> : connexions prises, transactions ou requêtes par seconde, requêtes lentes, part lue en mémoire,
+interblocages, taille (PostgreSQL), retard des copies.</li>
+<li><strong>Alertes prêtes</strong> : base injoignable, connexions à 85 %, copie arrêtée, copie en retard de plus de 5 min, transaction
+oubliée depuis plus de 30 min.</li>
+<li><strong>« injoignable »</strong> : l'exporteur répond, pas la base. <strong>« plus de relevé »</strong> : l'exporteur ou le collecteur ne répond plus.</li>
+<li><strong>Copie PostgreSQL</strong> : si la base principale s'arrête alors que rien n'était en attente, la copie se dit « à jour ».
+C'est « base injoignable » qui prévient, sur la principale.</li>
+<li><strong>Pas possible</strong> : une base sur un VPS sans collecteur.</li>
+</ul>
 <h2 id="collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</h2>
 <p>Page du collecteur › onglet Collecte › <strong>Exporteurs Prometheus</strong> › « + Lire
 un exporteur ».</p>
@@ -822,6 +896,35 @@ envoyer ; 4 appareils à la fois, 1 024 au plus.</li>
 la sonde ; un service déjà surveillé n'est pas reproposé ; la sonde est
 faite depuis le collecteur qui l'a trouvé.</li>
 <li>Refusé par un collecteur qui a <code>MIRADOR_SONDES=non</code>.</li>
+</ul>
+<p><a id="ipam"></a></p>
+<h2 id="ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</h2>
+<ul>
+<li><strong>Plage presque pleine</strong> : alerte à 90 %, puis à 100 %. Il faut Leazone lu par le collecteur. Les adresses exclues dans
+Leazone ne sont pas connues : une plage avec des exclusions peut être pleine un peu avant 100 %.</li>
+<li><strong>Serveur DHCP inconnu</strong> : le collecteur demande, toutes les 15 min, qui distribue des adresses. Il n'en prend jamais.
+À allumer en relançant son installation avec <code>--dhcp</code> (<code>--sans-dhcp</code> pour arrêter).</li>
+<li><strong>La première fois</strong> : votre propre serveur est « inconnu », sauf si c'est Leazone. Page IPAM, « C'est le mien ».</li>
+<li><strong>Aucune réponse</strong> : le pare-feu de la machine du collecteur doit laisser entrer le port UDP 68.</li>
+<li><strong>Limites</strong> : seulement les réseaux où le collecteur a une carte (un VLAN sans lui n'est pas vu). Un faux serveur qui
+copie l'adresse du vrai n'est pas distingué.</li>
+</ul>
+<p><a id="cluster-proxmox"></a></p>
+<h2 id="cluster-proxmox">Cluster Proxmox</h2>
+<ul>
+<li><strong>Où</strong> : fiche d'un nœud, « Cluster Proxmox ». Nœuds en ligne, quorum, réplications.</li>
+<li><strong>Comment</strong> : l'assistant root de l'agent lit les fichiers de Proxmox toutes les 5 min. Aucune commande lancée. Il doit
+être à jour (format 14).</li>
+<li><strong>Alertes</strong> : quorum perdu (2 min, critique), nœud sorti (10 min), réplication ratée deux fois de suite.</li>
+<li><strong>Cluster de deux nœuds</strong> : un seul nœud arrêté fait perdre le quorum. Un « QDevice » sur une troisième machine l'évite.</li>
+</ul>
+<p><a id="heure"></a></p>
+<h2 id="mise-à-lheure-des-machines">Mise à l'heure des machines</h2>
+<ul>
+<li><strong>Alerte</strong> <em>HeureNonSynchronisee</em> : le système ne se met plus à l'heure. Elle part avant que l'heure soit fausse :
+Linux le dit environ 9 h après la dernière mise à l'heure.</li>
+<li><strong>Que faire</strong> : <code>timedatectl</code>, puis le service (chrony, systemd-timesyncd, ntpd) et le port UDP 123 en sortie.</li>
+<li><strong>Pas concernés</strong> : conteneurs (ils ont l'heure de leur hôte), Windows, FreeBSD, Linux sans systemd.</li>
 </ul>
 <p><a id="pbs"></a></p>
 <h2 id="proxmox-backup-server">Proxmox Backup Server</h2>
@@ -1290,10 +1393,13 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
     <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
+    <a href="#bases-de-données">Bases de données</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
@@ -1310,6 +1416,9 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#sondes">Sondes</a>
     <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
     <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
+    <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
+    <a href="#cluster-proxmox">Cluster Proxmox</a>
+    <a href="#mise-à-lheure-des-machines">Mise à l'heure des machines</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</a>
     <a href="#collecteur--hôtes-vmware-esxi-vcenter">Collecteur : hôtes VMware (ESXi, vCenter)</a>
