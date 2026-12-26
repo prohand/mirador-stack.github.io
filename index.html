@@ -153,7 +153,7 @@
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/machine-nuit.webp"><img src="assets/img/en/machine.webp" alt="Machine page with live CPU, memory, network and disk charts" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction ">
-        <div class="fonction-texte"><h3>Logs next to the metrics</h3><p>journald, Docker and Windows event logs, searched by machine, level or text. New patterns are flagged; secrets are masked before sending.</p></div>
+        <div class="fonction-texte"><h3>Logs next to the metrics</h3><p>journald, Docker and Windows event logs, searched by machine, level or text. New patterns are flagged; secrets are masked before sending. An alert opens the logs that triggered it.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/logs-nuit.webp"><img src="assets/img/en/logs.webp" alt="Log search with histogram and levels" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction ">
@@ -225,8 +225,8 @@
       <h3>Backup tools</h3>
       <p>Recognised by name, or through a ping URL (/start, /fail, size and file count).</p>
       <ul class="mots"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>restic</li><li>borg</li><li>borgmatic</li><li>kopia</li><li>rclone</li><li>rsync</li><li>Duplicati</li><li>pg_dump</li><li>Windows Server Backup</li><li>Veeam</li><li>Commvault</li><li>Hyper Backup</li><li>Healthchecks.io</li></ul>
-      <h3>Virtual machines and containers</h3>
-      <p>Found by the agent, or by the collector for VMware: state, resources and snapshots.</p>
+      <h3>Virtual machines, containers, databases</h3>
+      <p>Found by the agent, or by the collector for VMware: state, resources and snapshots. PostgreSQL, MySQL and MariaDB: connections, slow queries, replication and size.</p>
       <ul class="mots"><li>Proxmox VE</li><li>VMware ESXi</li><li>vCenter</li><li>Hyper-V</li><li>KVM (libvirt)</li><li>Incus</li><li>LXD</li><li>systemd-nspawn</li><li>Docker</li><li>Podman</li></ul>
     </div>
   </div>

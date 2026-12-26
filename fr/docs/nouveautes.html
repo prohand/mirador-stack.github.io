@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.37">Versions 0.37</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.38">Versions 0.38</a>
+    <a href="#v0.37">Versions 0.37</a>
     <a href="#v0.36">Versions 0.36</a>
     <a href="#v0.35">Versions 0.35</a>
     <a href="#v0.34">Versions 0.34</a>
@@ -103,6 +104,12 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.38">Versions 0.38</h2>
+<section class="version"><h3 id="v0.38.0">0.38.0 <small>26 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.38.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Bases de données sous Docker</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/246">#246</a><ul><li>PostgreSQL, MySQL et MariaDB en conteneur sont trouvées toutes seules. Un bloc à coller par base suffit pour la suivre, sans collecteur ni port ouvert ; aucun mot de passe de base ne passe par mirador.</li><li>Page Bases de données : version sans correctifs, machine sans sauvegarde connue, taille de chaque base PostgreSQL et progression en 7 jours, liens vers le conteneur et ses logs.</li><li>Nouvelle alerte : « Base qui grossit vite ».</li><li>Téléphone : la flèche des sous-menus réagit sur toute la hauteur de la ligne.</li><li>Mettre à jour le serveur, puis l&#x27;agent des machines Docker.</li></ul></li>
+<li class="avec-points"><span>Menu en groupes, et d&#x27;une alerte à ses logs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/247">#247</a><ul><li>Menu de gauche : quatre accès directs (Vue d&#x27;ensemble, Alertes, Logs, Cybersécurité) et quatre groupes à déplier (Infrastructure, Réseau, Analyse, Configuration). Un groupe fermé montre le total de ses compteurs ; le choix est retenu.</li><li>Page d&#x27;une alerte : bouton « Logs qui ont déclenché l&#x27;alerte », sur la bonne machine, la bonne adresse et la bonne heure (attaques web, connexions SSH et Windows, mot de passe de messagerie volé, alertes écrites depuis les logs, conteneurs).</li><li>S&#x27;il ne reste aucune ligne, la page le dit au lieu d&#x27;ouvrir une page vide.</li><li>Seul le serveur est à mettre à jour.</li></ul></li>
+</ul></section>
 <h2 id="v0.37">Versions 0.37</h2>
 <section class="version"><h3 id="v0.37.1">0.37.1 <small>26 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.37.1">Fichiers et notes</a></small></h3>
 <ul>
@@ -655,6 +662,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.38">Versions 0.38</a>
     <a href="#v0.37">Versions 0.37</a>
     <a href="#v0.36">Versions 0.36</a>
     <a href="#v0.35">Versions 0.35</a>

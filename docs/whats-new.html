@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.37">0.37 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.38">0.38 releases</a>
+    <a href="#v0.37">0.37 releases</a>
     <a href="#v0.36">0.36 releases</a>
     <a href="#v0.35">0.35 releases</a>
     <a href="#v0.34">0.34 releases</a>
@@ -103,6 +104,12 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.38">0.38 releases</h2>
+<section class="version"><h3 id="v0.38.0">0.38.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.38.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Databases under Docker</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/246">#246</a><ul><li>PostgreSQL, MySQL and MariaDB in containers are found automatically. One block to paste per database is enough to monitor it, with no collector and no open port; no database password goes through mirador.</li><li>Databases page: version without fixes, machine with no known backup, size of each PostgreSQL database and growth over 7 days, links to the container and its logs.</li><li>New alert: “Database growing fast”.</li><li>Phone: the submenu arrow responds over the full height of the line.</li><li>Update the server, then the agent on Docker machines.</li></ul></li>
+<li class="avec-points"><span>Menu in groups, and from an alert to its logs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/247">#247</a><ul><li>Left menu: four direct links (Overview, Alerts, Logs, Cybersecurity) and four groups to unfold (Infrastructure, Network, Analysis, Configuration). A closed group shows the total of its counters; the choice is remembered.</li><li>Alert page: “Logs that triggered the alert” button, on the right machine, address and time (web attacks, SSH and Windows logins, stolen mail password, alerts written from the logs, containers).</li><li>If no line is left, the page says so instead of opening an empty page.</li><li>Only the server needs updating.</li></ul></li>
+</ul></section>
 <h2 id="v0.37">0.37 releases</h2>
 <section class="version"><h3 id="v0.37.1">0.37.1 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.37.1">Files and notes</a></small></h3>
 <ul>
@@ -655,6 +662,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.38">0.38 releases</a>
     <a href="#v0.37">0.37 releases</a>
     <a href="#v0.36">0.36 releases</a>
     <a href="#v0.35">0.35 releases</a>
