@@ -151,6 +151,8 @@ no size limit (a few MiB per year).</li>
 <li>Only one duration per data type: a duration per group, per machine or
 per log type is not possible with the current storage engines (one
 retention per database, SPEC § 18.6).</li>
+<li><strong>Mail</strong> (administrators): the trace of messages is kept 1 to 30 days, server by server. It is the same setting as on
+the Mail page. Lowering it deletes the oldest ones within the hour (2FA code required).</li>
 </ul>
 <p><a id="installation-agent"></a></p>
 <h2 id="install-an-agent">Install an agent</h2>
@@ -311,6 +313,9 @@ needed. A 2FA code each time, everything is written in the audit log.</li>
 the person; otherwise change the password and check their forwarding rules.</li>
 <li><strong>DMARC and TLS reports</strong>: create a mailbox used only for this, write it in the DNS (<code>rua=mailto:…</code>), then
 Reports › &quot;Read a mailbox&quot;. It is opened read-only. Or upload the files by hand.</li>
+<li><strong>Settings of this mailbox</strong>: how often (15 min to 24 h), messages per read, reading at start, and what to do next:
+nothing, mark as read, or delete. Deleting is permanent (2FA code) and only touches messages whose reports are all
+in mirador.</li>
 <li><strong>&quot;Internal&quot;</strong>: from one of your mailboxes to another.</li>
 <li><strong>Export (CSV)</strong>: the messages with the chosen filters, 10,000 at most.</li>
 <li><strong>Alerts</strong>: unusual sending, stolen password, emails waiting, mailbox full, DNS changed, emails failing DMARC,
@@ -319,6 +324,8 @@ server silent.</li>
 <p><a id="tunnels"></a></p>
 <h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
 <ul>
+<li><strong>Turn off</strong> without losing the settings: Settings › Features, as for mail. Nothing is read any more, no alert is
+sent, the page leaves the menu.</li>
 <li><strong>Page</strong>: menu › Tunnels, once a server is set. For the first one: Settings › Features, or Integrations. Five servers
 at most, one line per site: open, down, Newt version, traffic.</li>
 <li><strong>Self-hosted Pangolin</strong>: in <code>config.yml</code>, <code>flags: enable_integration_api: true</code>, then an https address to port 3003
@@ -370,7 +377,8 @@ tag has newer content. Not compared: images from a private registry, built by yo
 <li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.
 &quot;This is intended everywhere&quot;: the same item on all machines.</li>
 <li><strong>Seen from the Internet</strong>: enter your public addresses; the server tries their ports once a day
-(TCP). Do not block the address of the mirador server on these firewalls.</li>
+(TCP). Do not block the address of the mirador server on these firewalls.
+&quot;No answer&quot;: often, everything is closed. A second try, one hour later, confirms it.</li>
 <li><strong>Tasks and services</strong>: cron, systemd services placed in <code>/etc</code>, <code>rc.local</code>, <code>ld.so.preload</code>.
 Installed software sometimes adds one: alert for information.</li>
 <li><strong>sudo without a password</strong>: <code>NOPASSWD</code> rules. Only the account name is sent.</li>
