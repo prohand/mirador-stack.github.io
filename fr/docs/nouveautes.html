@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.38">Versions 0.38</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.39">Versions 0.39</a>
+    <a href="#v0.38">Versions 0.38</a>
     <a href="#v0.37">Versions 0.37</a>
     <a href="#v0.36">Versions 0.36</a>
     <a href="#v0.35">Versions 0.35</a>
@@ -104,6 +105,11 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.39">Versions 0.39</h2>
+<section class="version"><h3 id="v0.39.0">0.39.0 <small>26 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.39.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Mise à l&#x27;heure (NTP) du parc, bases SQLite et DuckDB</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/248">#248</a><ul><li>Machines › Inventaire : colonne « Heure (NTP) » avec l&#x27;état, l&#x27;écart et le serveur de temps de chaque machine, un filtre, la recherche et l&#x27;export. Linux (chrony, systemd-timesyncd, ntpd) et Windows.</li><li>Alerte « le système ne se met plus à l&#x27;heure » : Windows aussi.</li><li>Bases de données : SQLite et DuckDB, trouvées toutes seules sous Linux, conteneurs Docker compris. Taille, progression en 7 jours, journal, dernière écriture, machine sans sauvegarde connue. Les données ne sont jamais lues.</li><li>Deux nouvelles alertes : base en fichier qui grossit vite, journal de base jamais vidé.</li><li>Pour trouver ces bases, le service root de l&#x27;agent lit la liste des fichiers ouverts ; MIRADOR_BASES_FICHIERS=non l&#x27;en empêche.</li><li>Mettre à jour le serveur, puis les agents et leur service root.</li></ul></li>
+</ul></section>
 <h2 id="v0.38">Versions 0.38</h2>
 <section class="version"><h3 id="v0.38.0">0.38.0 <small>26 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.38.0">Fichiers et notes</a></small></h3>
 <ul>
@@ -662,6 +668,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.39">Versions 0.39</a>
     <a href="#v0.38">Versions 0.38</a>
     <a href="#v0.37">Versions 0.37</a>
     <a href="#v0.36">Versions 0.36</a>
