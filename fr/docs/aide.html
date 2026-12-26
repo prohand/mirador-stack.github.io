@@ -433,6 +433,9 @@ ligne.</li>
 <code>mirador_check_http_code</code>… avec l'étiquette <code>modele=&quot;…&quot;</code>.</li>
 <li>« Remplace » : nom d'une règle importée qui se tait sur les machines du
 modèle (évite les alertes en double).</li>
+<li>« Marge de retour » : dans l'unité du seuil ; l'alerte ne se ferme qu'une
+fois la valeur revenue de cette marge (évite les alertes qui clignotent).</li>
+<li>« Rythme » : la règle est évaluée à cet intervalle (vide : 1 min).</li>
 </ul>
 <p><a id="heartbeat"></a></p>
 <h2 id="notifications--heartbeat">Notifications : heartbeat</h2>
@@ -626,6 +629,12 @@ ou en alias dans UniFi. UniFi : la table des MAC des ports suffit (le
 contrôleur ne liste pas une passerelle d'un autre fabricant).</li>
 <li><strong>LAG</strong> (ports agrégés UniFi) : un seul lien « Port 12+13 », vitesses
 et débits additionnés.</li>
+<li><strong>Téléphone IP</strong> (vu par LLDP) : le poste branché sur sa prise est
+dessiné derrière lui.</li>
+<li><strong>Même nom sur deux appareils</strong> (deux <code>raspberrypi</code>…) : chacun est
+dessiné, reconnu par son adresse MAC. Deux équipements UniFi de même
+nom : le contrôleur ne dit pas duquel viennent les mesures des ports,
+donc ni vitesse ni débit ; leur donner des noms différents dans UniFi.</li>
 </ul>
 </li>
 <li><strong>Alerte</strong> <em>LienPlusLent</em> (avertissement) : port branché dont la

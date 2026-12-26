@@ -144,6 +144,10 @@ MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://
 <td>l'inverse ; sans ces options, relancer le script garde les choix déjà en place</td>
 </tr>
 <tr>
+<td><code>--docker</code>, <code>--pare-feu</code>, <code>--smart</code> <code>oui|non|auto</code></td>
+<td>imposer ou refuser une collecte (défaut : détection) ; le choix est gardé quand le script est relancé, <code>auto</code> pour revenir à la détection</td>
+</tr>
+<tr>
 <td><code>--ca FICHIER</code></td>
 <td>autorité de certification interne (PEM), si le certificat du serveur vient d'une PKI d'entreprise ; copiée dans <code>/etc/mirador-agent/ca.pem</code></td>
 </tr>
@@ -169,6 +173,10 @@ MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://
 binaire dans <code>/var/lib/mirador-agent/bin</code>, configuration dans
 <code>/etc/mirador-agent</code>, service systemd durci, petit assistant root (toutes
 les 15 min) pour les mesures réservées à root.</p>
+<p>Relancer le script (ou celui de Windows, de FreeBSD, du collecteur) garde les
+réglages ajoutés à la main dans <code>agent.conf</code> (<code>MIRADOR_CHECKS=non</code>,
+<code>MIRADOR_MASQUAGE_PLANCHER</code>…) et les cite à l'écran. Un réglage inconnu de la
+version installée est retiré, avec un message : il empêcherait le démarrage.</p>
 <h3 id="mises-à-jour-en-attente">Mises à jour en attente</h3>
 <p>L'agent compte les paquets à mettre à jour avec l'outil de la machine :
 <code>apt</code> (Debian, Ubuntu), <code>dnf</code> (RHEL, Rocky, Alma, Fedora) ou <code>zypper</code>
@@ -177,6 +185,12 @@ Le cache est tenu à jour par le système (tâches <code>apt</code>, <code>dnf-m
 <code>zypper</code>) : rien à faire.</p>
 <p>Avec <code>dnf</code> 5 ou <code>zypper</code>, la limite mémoire du service passe de 150 à
 300 Mo (ces outils prennent ~150 Mo quelques secondes).</p>
+<h3 id="charge-load-dans-un-lxc-ou-un-conteneur">Charge (load) dans un LXC ou un conteneur</h3>
+<p>Un conteneur voit en général la charge de <strong>son hôte</strong>, pas la sienne. L'agent
+le reconnaît et ne l'envoie pas : pas de courbe de charge, et pas de fausse
+alerte. L'hôte, lui, envoie la sienne. CPU et mémoire ne changent pas.</p>
+<p>Pour avoir la charge propre à chaque LXC, <code>lxcfs</code> doit tourner avec l'option
+<code>-l</code> sur le Proxmox ; l'agent l'envoie alors tout seul.</p>
 <h3 id="selinux">SELinux</h3>
 <p>Sous SELinux « enforcing » (RHEL, Rocky, Alma, Fedora), le script étiquette
 les dossiers des binaires (<code>bin_t</code>), sinon systemd refuse de lancer l'agent.
@@ -209,7 +223,8 @@ MSI</strong>) ou depuis la page des versions (<code>mirador-agent-VERSION-window
 <pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org:9440 JETON=mirador_enrol_…
 </code></pre>
 <p>Propriétés : <code>SERVEUR</code>, <code>JETON</code>, <code>NOM</code>, <code>SITE</code>, <code>ENV</code>, <code>CA</code> (fichier PEM),
-<code>PROXY</code> (proxy sortant), <code>SANSLOGS=1</code>, <code>SANSMETRIQUES=1</code>. Ni le jeton ni le
+<code>PROXY</code> (proxy sortant), <code>SANSLOGS=1</code>, <code>SANSMETRIQUES=1</code> (<code>0</code> : l'inverse ; sans
+elles, une réinstallation garde le choix en place). Ni le jeton ni le
 proxy ne sont écrits dans le journal de msiexec.</p>
 <p><strong>GPO</strong> (installation de logiciel, qui ne passe pas de propriétés) : poser à
 côté du MSI, sur le même partage, un fichier <code>mirador-deploiement.conf</code>
@@ -219,7 +234,9 @@ MIRADOR_JETON=mirador_enrol_…
 </code></pre>
 <p>Clés possibles : <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
 <code>MIRADOR_SITE</code>, <code>MIRADOR_ENV</code>, <code>MIRADOR_CA</code> (nom d'un fichier PEM posé à
-côté), <code>MIRADOR_PROXY</code>, <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.</p>
+côté), <code>MIRADOR_PROXY</code>, <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.
+Enlever une ligne <code>=non</code> garde le choix en place : écrire <code>=oui</code> pour revenir
+en arrière.</p>
 <p><strong>Mise à jour</strong> : déployer le MSI de la nouvelle version, sans propriété :
 la configuration est gardée. <strong>Retrait</strong> : désinstaller le produit
 « mirador-agent » (la configuration reste dans <code>C:\ProgramData\mirador-agent</code>).</p>

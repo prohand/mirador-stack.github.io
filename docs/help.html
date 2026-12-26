@@ -427,6 +427,9 @@ labels become <code>exported_…</code>.</p>
 <code>mirador_check_http_code</code>… with the label <code>modele=&quot;…&quot;</code>.</li>
 <li>&quot;Replaces&quot;: name of an imported rule that goes silent on the
 template's machines (avoids duplicate alerts).</li>
+<li>&quot;Recovery margin&quot;: in the threshold's unit; the alert only closes once the
+value is back past the threshold by this margin (avoids flapping alerts).</li>
+<li>&quot;Pace&quot;: how often the rule is evaluated (empty: 1 min).</li>
 </ul>
 <p><a id="heartbeat"></a></p>
 <h2 id="notifications-heartbeat">Notifications: heartbeat</h2>

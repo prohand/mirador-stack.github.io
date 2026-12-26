@@ -115,7 +115,10 @@ l'agent) et le jeton dans <code>/var/db/mirador-agent/</code> (agent seulement) 
 <code>--ca FICHIER</code> (autorité interne), <code>--proxy URL</code> (proxy sortant, voir
 <a href="agents.html#proxy">Installer les agents</a>), <code>--binaire FICHIER</code> (installer un fichier
 déjà téléchargé), <code>--sha256 EMPREINTE</code> (refuser un binaire d'une autre
-empreinte), <code>--afficher-config</code>, <code>--desinstaller</code>, <code>--langue fr|en</code>.</p>
+empreinte), <code>--afficher-config</code>, <code>--desinstaller</code>, <code>--langue fr|en</code>.
+Relancer le script garde les choix en place (<code>--avec-logs</code>,
+<code>--avec-metriques</code> pour revenir en arrière) et les réglages ajoutés à la main
+dans <code>agent.conf</code>.</p>
 <h2 id="service">Service</h2>
 <p>Le service lance l'agent par <code>daemon(8)</code> : relancé 10 s après un arrêt,
 sous le compte <code>mirador-agent</code>, ses messages dans syslog (étiquette
@@ -128,7 +131,7 @@ grep mirador-agent /var/log/messages | tail -30
 </code></pre>
 <h2 id="ce-qui-est-relevé">Ce qui est relevé</h2>
 <p>Mêmes noms de métriques que sous Linux : tableaux de bord et règles servent
-aux deux. Tout est lu par <code>sysctl</code> et <code>getfsstat</code>, sans programme externe
+aux deux. Tout est lu par <code>sysctl</code>, <code>getfsstat</code> et <code>statfs</code>, sans programme externe
 ni droit root.</p>
 <table>
 <thead>
@@ -160,7 +163,7 @@ ni droit root.</p>
 </tr>
 <tr>
 <td><code>node_filesystem_size/free/avail_bytes</code>, <code>files</code>, <code>files_free</code>, <code>readonly</code></td>
-<td><code>getfsstat</code> (devfs, tmpfs, nullfs, procfs… ignorés)</td>
+<td><code>getfsstat</code> (liste) et <code>statfs</code> (chiffres du moment) ; devfs, tmpfs, nullfs, procfs… ignorés</td>
 </tr>
 <tr>
 <td><code>node_network_*</code> (octets, paquets, erreurs, pertes, état, vitesse)</td>
@@ -177,7 +180,7 @@ des agents</em>, comme sous Linux.</p>
 <p>Pas (encore) sous FreeBSD : activité des disques, températures, SMART,
 ZFS (état des pools), pare-feu pf, services rc.d, paquets à mettre à jour,
 certificats, Docker, processus, ports ouverts, IPAM, relevé en direct,
-mises à jour automatiques.</p>
+mises à jour automatiques, checks « processus » et « ping ».</p>
 <p><strong>Logs</strong> : <code>/var/log/messages</code> (lisible par tous avec les réglages par
 défaut de FreeBSD), lu toutes les 2 s ; la rotation par <code>newsyslog</code> est
 suivie. Format syslog BSD : <code>ident</code> = programme (ex. <code>sshd</code>), niveau
