@@ -152,7 +152,8 @@ no size limit (a few MiB per year).</li>
 per log type is not possible with the current storage engines (one
 retention per database, SPEC § 18.6).</li>
 <li><strong>Mail</strong> (administrators): the trace of messages is kept 1 to 30 days, server by server. It is the same setting as on
-the Mail page. Lowering it deletes the oldest ones within the hour (2FA code required).</li>
+the Mail page. Lowering it deletes the oldest ones within the hour, with no way to cancel
+(confirmation and 2FA code required). &quot;Default values&quot; leaves it as is.</li>
 </ul>
 <p><a id="installation-agent"></a></p>
 <h2 id="install-an-agent">Install an agent</h2>
@@ -919,7 +920,8 @@ Proxmox VE node of the fleet knows it.</li>
 8 days, the group is taken as abandoned (VM deleted): no more alert.
 Weekly backups: raise the threshold in Rules.</li>
 <li>PBS tasks (garbage collection, verify, prune, sync) are already on the
-Scheduled tasks page.</li>
+Scheduled tasks page. “syncjob A → B”: copy between two datastores of the
+same PBS; “server/A ↔ B”: with another PBS.</li>
 </ul>
 <p><a id="bmc"></a></p>
 <h2 id="collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</h2>
