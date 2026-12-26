@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.36">0.36 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.37">0.37 releases</a>
+    <a href="#v0.36">0.36 releases</a>
     <a href="#v0.35">0.35 releases</a>
     <a href="#v0.34">0.34 releases</a>
     <a href="#v0.33">0.33 releases</a>
@@ -102,6 +103,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.37">0.37 releases</h2>
+<section class="version"><h3 id="v0.37.0">0.37.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.37.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Backup timeline, DMARC report mailbox, switches</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/244">#244</a><ul><li>Backups: “Timeline” tab over 24 hours, 7 or 30 days, with the runs planned for the coming days.</li><li>DMARC report mailbox: how often, messages per read, reading at start; after reading, change nothing (default), mark as read or delete.</li><li>Deleting is permanent, requires a 2FA code, and only touches messages whose reports are all in mirador.</li><li>Settings › Features: a switch for the status page, single sign-on, mail and tunnels too. Turning off keeps the settings.</li><li>Data retention: how long messages are kept, server by server.</li><li>Fixed: squeezed lines in mirador health, place of “Domains” in the menu, false failure of “Ports seen from the Internet” after a first try with no answer.</li><li>Only the server needs updating.</li></ul></li>
+</ul></section>
 <h2 id="v0.36">0.36 releases</h2>
 <section class="version"><h3 id="v0.36.0">0.36.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.36.0">Files and notes</a></small></h3>
 <ul>
@@ -645,6 +651,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.37">0.37 releases</a>
     <a href="#v0.36">0.36 releases</a>
     <a href="#v0.35">0.35 releases</a>
     <a href="#v0.34">0.34 releases</a>
