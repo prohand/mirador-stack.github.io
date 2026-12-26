@@ -73,7 +73,8 @@ python3 -m http.server 8000   # puis http://localhost:8000
 Mêmes pages, en 1440 × 900 (image × 1,5), langue de l'interface en anglais puis
 en français : vue d'ensemble, page d'une machine, logs, alertes, tableau
 « Serveurs Linux », Schéma réseau, Trafic web (onglet Trafic en direct,
-graphique plein après 60 s ; onglet Requêtes HTTP), Sauvegardes. Sur téléphone
+graphique plein après 60 s ; onglet Requêtes HTTP), Cybersécurité, Messagerie,
+Sauvegardes. Sur téléphone
 (390 × 844, image × 2, fichiers `phone-*.webp`) : vue d'ensemble et Sondes.
 Bandeau « Mode administration » masqué, aucun jeton visible.
 

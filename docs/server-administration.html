@@ -617,7 +617,8 @@ at night is not requested again (if it failed, it waits for the button).</p>
 <h3 id="installation-once">Installation (once)</h3>
 <p>The very first version that contains this service (0.6.0) is still
 installed by hand (<code>docker pull</code> then restart). After that, on the VPS, in
-the folder of the <code>docker-compose.yml</code>:</p>
+the folder of the <code>docker-compose.yml</code> (not in <code>/home</code>, <code>/root</code> or <code>/tmp</code>,
+hidden from the service: the script refuses them; <code>/opt/mirador</code> for example):</p>
 <ol>
 <li>
 <p>In <code>docker-compose.yml</code>, service <code>mirador-server</code>: the line
@@ -667,6 +668,9 @@ script), on purpose: they drive a root service.</p>
 <p>If something goes wrong: <code>journalctl -u mirador-maj-serveur</code> (full
 progress); the database from before each update stays in
 <code>/var/lib/mirador-maj-serveur/avant-VERSION-DATE/</code>.</p>
+<p>VPS restarted during an update: the update is resumed at startup (the new
+version is kept if it starts, otherwise the old one is restored). Service
+installed before this feature: run <code>installer-maj-serveur.sh</code> again once.</p>
 <p>Turn off: <code>MIRADOR_MAJ_DEMANDE=non</code> in <code>server.conf</code>, or
 <code>systemctl disable --now mirador-maj-serveur.path</code>.</p>
 <h2 id="backups">Backups</h2>
@@ -763,7 +767,9 @@ MSI notif-reglages - &lt; notif.json
 </code></pre>
 <p><strong>Quiet hours</strong> (0.6.36): from 10 pm to 7 am by default, warnings and
 info messages go out <strong>silently</strong>; critical ones always make a sound.
-Nothing is delayed. Settings › Notifications › &quot;When to notify&quot;, or in
+Nothing is delayed. On ntfy, Gotify and Pushover, where the priority decides
+the sound, it is lowered during these hours (the end of a critical alert
+too). Settings › Notifications › &quot;When to notify&quot;, or in
 the JSON: <code>&quot;heures_calmes&quot;: {&quot;actif&quot;: true, &quot;debut&quot;: &quot;22:00&quot;, &quot;fin&quot;: &quot;07:00&quot;}</code>
 (time in the messages' time zone). To go back to an older server version:
 remove this key first (the old server refuses a field it does not know).</p>

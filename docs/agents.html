@@ -143,6 +143,10 @@ MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://
 <td>the opposite; without these options, running the script again keeps the current choices</td>
 </tr>
 <tr>
+<td><code>--docker</code>, <code>--pare-feu</code>, <code>--smart</code> <code>oui|non|auto</code></td>
+<td>force (<code>oui</code>) or refuse (<code>non</code>) a collection (default: detection); the choice is kept when the script is run again, <code>auto</code> to go back to detection</td>
+</tr>
+<tr>
 <td><code>--ca FILE</code></td>
 <td>internal certificate authority (PEM), when the server certificate comes from a company PKI; copied to <code>/etc/mirador-agent/ca.pem</code></td>
 </tr>
@@ -168,6 +172,10 @@ MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://
 binary in <code>/var/lib/mirador-agent/bin</code>, configuration in
 <code>/etc/mirador-agent</code>, hardened systemd service, small root helper (every
 15 min) for the measurements that need root.</p>
+<p>Running the script again (or the Windows, FreeBSD or collector one) keeps the
+settings added by hand in <code>agent.conf</code> (<code>MIRADOR_CHECKS=non</code>,
+<code>MIRADOR_MASQUAGE_PLANCHER</code>…) and lists them on screen. A setting unknown to
+the installed version is removed, with a message: it would prevent startup.</p>
 <h3 id="pending-updates">Pending updates</h3>
 <p>The agent counts the packages to update with the machine's own tool: <code>apt</code>
 (Debian, Ubuntu), <code>dnf</code> (RHEL, Rocky, Alma, Fedora) or <code>zypper</code> (openSUSE).
@@ -176,6 +184,12 @@ keeps the cache up to date (<code>apt</code>, <code>dnf-makecache</code>, <code>
 to do.</p>
 <p>With <code>dnf</code> 5 or <code>zypper</code>, the memory limit of the service goes from 150 to
 300 MB (these tools take ~150 MB for a few seconds).</p>
+<h3 id="load-average-in-an-lxc-or-a-container">Load average in an LXC or a container</h3>
+<p>A container usually sees the load of <strong>its host</strong>, not its own. The agent
+detects this and does not send it: no load chart, and no false alert. The host
+still sends its own. CPU and memory do not change.</p>
+<p>To get the load of each LXC, <code>lxcfs</code> must run with the <code>-l</code> option on the
+Proxmox host; the agent then sends it by itself.</p>
 <h3 id="selinux">SELinux</h3>
 <p>With SELinux &quot;enforcing&quot; (RHEL, Rocky, Alma, Fedora), the script labels the
 binary folders (<code>bin_t</code>); otherwise systemd refuses to start the agent. The
@@ -208,7 +222,8 @@ the releases page (<code>mirador-agent-VERSION-windows-amd64.msi</code>).</p>
 </code></pre>
 <p>Properties: <code>SERVEUR</code> (server), <code>JETON</code> (token), <code>NOM</code> (name), <code>SITE</code>,
 <code>ENV</code>, <code>CA</code> (PEM file), <code>PROXY</code> (outgoing proxy), <code>SANSLOGS=1</code> (no logs),
-<code>SANSMETRIQUES=1</code> (no metrics). Neither the token nor the proxy is written to
+<code>SANSMETRIQUES=1</code> (no metrics); <code>0</code> for the opposite; without them, a
+reinstallation keeps the current choice. Neither the token nor the proxy is written to
 the msiexec log.</p>
 <p><strong>GPO</strong> (software installation, which passes no properties): put a
 <code>mirador-deploiement.conf</code> file next to the MSI, on the same share (the
@@ -218,7 +233,8 @@ MIRADOR_JETON=mirador_enrol_…
 </code></pre>
 <p>Possible keys: <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
 <code>MIRADOR_SITE</code>, <code>MIRADOR_ENV</code>, <code>MIRADOR_CA</code> (name of a PEM file next to the
-MSI), <code>MIRADOR_PROXY</code>, <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.</p>
+MSI), <code>MIRADOR_PROXY</code>, <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.
+Removing a <code>=non</code> line keeps the current choice: write <code>=oui</code> (yes) to undo it.</p>
 <p><strong>Update</strong>: deploy the MSI of the new version, without properties: the
 configuration is kept. <strong>Removal</strong>: uninstall the &quot;mirador-agent&quot; product
 (the configuration stays in <code>C:\ProgramData\mirador-agent</code>).</p>

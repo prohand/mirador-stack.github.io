@@ -620,7 +620,8 @@ la nuit n'est pas redemandée (en cas d'échec, elle attend le bouton).</p>
 <h3 id="installation-une-fois">Installation (une fois)</h3>
 <p>La toute première version qui contient ce service (0.6.0) s'installe encore
 à la main (<code>docker pull</code> puis redémarrage). Ensuite, sur le VPS, dans le
-dossier du <code>docker-compose.yml</code> :</p>
+dossier du <code>docker-compose.yml</code> (pas dans <code>/home</code>, <code>/root</code> ni <code>/tmp</code>, cachés
+au service : le script le refuse ; <code>/opt/mirador</code> par exemple) :</p>
 <ol>
 <li>
 <p>Dans <code>docker-compose.yml</code>, service <code>mirador-server</code> : la ligne
@@ -670,6 +671,10 @@ le script), volontairement : ils pilotent un service root.</p>
 <p>En cas de souci : <code>journalctl -u mirador-maj-serveur</code> (déroulé complet) ;
 la base d'avant chaque mise à jour reste dans
 <code>/var/lib/mirador-maj-serveur/avant-VERSION-DATE/</code>.</p>
+<p>VPS redémarré pendant une mise à jour : elle est reprise au démarrage (la
+nouvelle version est gardée si elle démarre, sinon retour à l'ancienne).
+Service installé avant cette fonction : relancer <code>installer-maj-serveur.sh</code>
+une fois.</p>
 <p>Désactiver : <code>MIRADOR_MAJ_DEMANDE=non</code> dans <code>server.conf</code>, ou
 <code>systemctl disable --now mirador-maj-serveur.path</code>.</p>
 <h2 id="sauvegardes">Sauvegardes</h2>
@@ -766,8 +771,9 @@ MSI notif-reglages - &lt; notif.json
 </code></pre>
 <p><strong>Heures calmes</strong> (0.6.36) : de 22 h à 7 h par défaut, les avertissements
 et les infos partent <strong>sans son</strong> ; les critiques sonnent toujours. Rien
-n'est retardé. Réglages › Notifications › « Quand prévenir », ou dans le
-JSON : <code>&quot;heures_calmes&quot;: {&quot;actif&quot;: true, &quot;debut&quot;: &quot;22:00&quot;, &quot;fin&quot;: &quot;07:00&quot;}</code>
+n'est retardé. Sur ntfy, Gotify et Pushover, où la priorité décide du son,
+elle est baissée pendant ces heures (la fin d'une alerte critique aussi).
+Réglages › Notifications › « Quand prévenir », ou dans le JSON : <code>&quot;heures_calmes&quot;: {&quot;actif&quot;: true, &quot;debut&quot;: &quot;22:00&quot;, &quot;fin&quot;: &quot;07:00&quot;}</code>
 (heure du fuseau des messages). Revenir à une version plus ancienne du
 serveur : retirer d'abord cette clé (l'ancien serveur refuse un champ
 qu'il ne connaît pas).</p>

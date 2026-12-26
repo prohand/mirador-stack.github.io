@@ -43,6 +43,8 @@ T = {
         "c_statut": ("A status page to share", "The state of the applications you pick, 90 days of availability and recent incidents, at a secret address and with no account. It never shows a machine name, an IP address or a log.", "Public status page: services and 90 days of availability"),
         "c_web": ("What your web servers really receive", "nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs read by the agent: requests, errors, response times (p95) and volume per site, live and over 7 days, with rankings kept for 30 days. Optional module.", "Live web traffic: requests per second by response code, p95 and sent rate"),
         "c_requetes": ("Every request, live", "Filter by machine, site, code, method, path, client, country or slowness. Create an alert from a filter, or block an address with ready-to-copy nft or iptables commands.", "Live list of HTTP requests with filters"),
+        "c_cyber": ("What to fix first, for security", "Vulnerabilities already exploited, root SSH access, ports open to the Internet, suspicious logins, forgotten administrators: most serious first, with what to do. Read only: nothing is changed on your machines.", "Cybersecurity page: items to handle, most serious first"),
+        "c_mail": ("Your mail server too", "mailcow and Stalwart: messages, queue, mailboxes, SPF, DKIM and DMARC, with alerts for a possibly stolen password or unusual sending. Message contents are never stored. Optional module.", "Mail page: messages, queue and filters"),
         "c_sauvegardes": ("Every backup, whatever the tool", ("Proxmox VE and Backup Server, systemd timers, containers, Windows Server Backup and Veeam Agent are read by the agent; Veeam and Commvault servers by the LAN collector. Any other tool uses a ping URL compatible with Healthchecks.io.", "You are told about a failure, a delay, an unusual duration or size, and machines with no backup at all."), "Backups page: tracked backups, last run, next run and status"),
         "c_outils": ("Backup tools", "Recognised by name, or through a ping URL (/start, /fail, size and file count)."),
         "c_virtu": ("Virtual machines and containers", "Found by the agent, or by the collector for VMware: state, resources and snapshots."),
@@ -121,6 +123,8 @@ T = {
         "c_statut": ("Une page de statut à partager", "L'état des applications choisies, leur disponibilité sur 90 jours et les incidents récents, à une adresse secrète et sans compte. Jamais de nom de machine, d'adresse IP ni de log.", "Page de statut publique : services et disponibilité sur 90 jours"),
         "c_web": ("Ce que vos serveurs web reçoivent vraiment", "Journaux d'accès de nginx, Apache, Traefik, Caddy, HAProxy et Nginx Proxy Manager lus par l'agent : requêtes, erreurs, temps de réponse (p95) et volume par site, en direct et sur 7 jours, avec des classements gardés 30 jours. Module à activer.", "Trafic web en direct : requêtes par seconde par code de réponse, p95 et débit envoyé"),
         "c_requetes": ("Chaque requête, en direct", "Filtres par machine, site, code, méthode, chemin, client, pays ou lenteur. Une alerte créée depuis un filtre, ou une adresse bloquée avec les commandes nft ou iptables prêtes à copier.", "Liste des requêtes HTTP en direct avec filtres"),
+        "c_cyber": ("Quoi corriger d'abord, côté sécurité", "Failles déjà exploitées, SSH ouvert à root, ports visibles d'Internet, connexions suspectes, administrateurs oubliés : le plus grave d'abord, avec quoi faire. Lecture seule : rien n'est changé sur vos machines.", "Page Cybersécurité : points à traiter, le plus grave d'abord"),
+        "c_mail": ("Votre serveur mail aussi", "mailcow et Stalwart : messages, file d'attente, boîtes, SPF, DKIM et DMARC, avec une alerte si un mot de passe semble volé ou si les envois sont inhabituels. Le contenu des messages n'est jamais gardé. Module à activer.", "Page Messagerie : messages, file d'attente et filtres"),
         "c_sauvegardes": ("Toutes les sauvegardes, quel que soit l'outil", ("Proxmox VE et Backup Server, timers systemd, conteneurs, Windows Server Backup et Veeam Agent sont lus par l'agent ; les serveurs Veeam et Commvault, par le collecteur. Tout autre outil passe par une adresse de signal compatible Healthchecks.io.", "Vous êtes prévenu d'un échec, d'un retard, d'une durée ou d'une taille inhabituelle, et des machines sans aucune sauvegarde."), "Page Sauvegardes : sauvegardes suivies, dernière et prochaine exécution, état"),
         "c_outils": ("Outils de sauvegarde", "Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers)."),
         "c_virtu": ("Machines virtuelles et conteneurs", "Trouvés par l'agent, ou par le collecteur pour VMware : état, ressources et instantanés."),
@@ -318,6 +322,8 @@ def page(langue):
 {fonction('c_statut', 'status-page')}
 {fonction('c_web', 'web-traffic')}
 {fonction('c_requetes', 'web-requests')}
+{fonction('c_cyber', 'cybersecurity')}
+{fonction('c_mail', 'mail')}
 {fonction('c_sauvegardes', 'backups', 'large')}
 {fonction('c_tableaux', 'dashboard', 'large inverse')}
     </div>
