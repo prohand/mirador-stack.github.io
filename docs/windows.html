@@ -186,6 +186,14 @@ the script (service, rights, configuration); amd64 only.</p>
 <td><code>windows_service_running{name, start_mode}</code></td>
 <td>1 if running, 0 if not, for each service</td>
 </tr>
+<tr>
+<td><code>mirador_windows_antivirus_ok</code>, <code>mirador_windows_antivirus_signatures_timestamp_seconds</code></td>
+<td>Security Center (Defender service on a server), signature date</td>
+</tr>
+<tr>
+<td><code>mirador_windows_disque_chiffre</code></td>
+<td>BitLocker on the system drive</td>
+</tr>
 </tbody>
 </table>
 <p>Not on Windows (yet): load average, swap, temperatures, SMART, firewall,
