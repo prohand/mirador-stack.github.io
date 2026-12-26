@@ -152,7 +152,8 @@ fois par jour, sans plafond de taille (quelques Mio par an).</li>
 ou par type de log n'est pas possible avec les moteurs de stockage
 actuels (une rétention par base, SPEC § 18.6).</li>
 <li><strong>Messagerie</strong> (administrateurs) : la trace des messages se garde de 1 à 30 jours, serveur par serveur. C'est le
-même réglage que sur la page Messagerie. Le baisser efface les plus anciens dans l'heure (code 2FA demandé).</li>
+même réglage que sur la page Messagerie. Le baisser efface les plus anciens dans l'heure, sans annulation (confirmation et
+code 2FA demandés). « Valeurs par défaut » n'y touche pas.</li>
 </ul>
 <p><a id="installation-agent"></a></p>
 <h2 id="installer-un-agent">Installer un agent</h2>
@@ -951,7 +952,8 @@ nœud Proxmox VE du parc la connaît.</li>
 supprimée) : plus d'alerte. Sauvegarde hebdomadaire : allonger le seuil
 dans Règles.</li>
 <li>Les tâches de PBS (nettoyage, vérification, élagage, synchronisation)
-sont déjà sur la page Tâches planifiées.</li>
+sont déjà sur la page Tâches planifiées. « syncjob A → B » : copie entre
+deux datastores du même PBS ; « serveur/A ↔ B » : avec un autre PBS.</li>
 </ul>
 <p><a id="bmc"></a></p>
 <h2 id="collecteur--cartes-de-gestion-idrac-ilo-ipmi">Collecteur : cartes de gestion (iDRAC, iLO, IPMI)</h2>
