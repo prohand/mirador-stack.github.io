@@ -283,7 +283,11 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Bases de données</td>
-<td>PostgreSQL, MySQL et MariaDB lus par leur exporteur : état, connexions, requêtes lentes, copies ; courbes ; SQLite et DuckDB trouvés par l'agent : taille, progression, dernière écriture (SPEC § 427) ; aide pour suivre une base. Au menu dès qu'il y en a une (SPEC § 406, <a href="aide.html#bases-de-donn%C3%A9es">aide</a>)</td>
+<td>PostgreSQL, MySQL, MariaDB, MongoDB, Redis et Valkey lus par leur exporteur : état, connexions, mémoire, copies, dernier export (SPEC § 430 et 431) ; courbes ; SQLite et DuckDB trouvés par l'agent : taille, progression, dernière écriture (SPEC § 427) ; aide pour suivre une base. Au menu dès qu'il y en a une (SPEC § 406, <a href="aide.html#bases-de-donn%C3%A9es">aide</a>)</td>
+</tr>
+<tr>
+<td>Consommation électrique</td>
+<td>watts des onduleurs et des cartes de gestion, kWh et coût par mois, courbe sur 30 jours ; prix du kWh et puissance des onduleurs à régler. Au menu dès qu'un appareil donne sa consommation (SPEC § 433, <a href="aide.html#consommation">aide</a>)</td>
 </tr>
 <tr>
 <td>Sauvegardes</td>
@@ -311,7 +315,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Règles</td>
-<td>liste par groupe (repliés, sauf ceux qui ont une alerte ou une erreur), recherche et filtres (en alerte, désactivées, en erreur, avec machines exclues) ; modèles, formulaire, test sur 24 h ; <strong>machines exclues</strong> d'une règle, ou un groupe / un site entier qui suit le parc (bouton « Exclure… », ou « Ne plus alerter pour cette machine » sur une alerte : pas de date de fin, aussi pour les règles des modèles) ; onglets Import / export YAML et Modifications</td>
+<td>liste par groupe (repliés, sauf ceux qui ont une alerte ou une erreur), recherche et filtres (en alerte, désactivées, en erreur, avec machines exclues) ; modèles, formulaire, test sur 24 h ou 7 jours, comparé à la règle enregistrée (SPEC § 428) ; <strong>machines exclues</strong> d'une règle, ou un groupe / un site entier qui suit le parc (bouton « Exclure… », ou « Ne plus alerter pour cette machine » sur une alerte : pas de date de fin, aussi pour les règles des modèles) ; onglets Import / export YAML et Modifications</td>
 </tr>
 <tr>
 <td>Logs</td>

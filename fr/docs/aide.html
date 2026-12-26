@@ -88,9 +88,11 @@
     <a href="#suivi-des-incidents">Suivi des incidents</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
     <a href="#bases-de-données">Bases de données</a>
+    <a href="#consommation-électrique">Consommation électrique</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
+    <a href="#coupure-de-courant">Coupure de courant</a>
     <a href="#notifications--heartbeat">Notifications : heartbeat</a>
     <a href="#tableaux--requêtes-dun-panneau">Tableaux : requêtes d'un panneau</a>
     <a href="#notifications--application-push">Notifications : application (push)</a>
@@ -269,7 +271,8 @@ Pas de numéro de série.</li>
 Une VM affiche ce que son hyperviseur annonce (« QEMU », « VMware »…).</li>
 <li>Page <strong>Machines › Inventaire</strong> : tout le parc, recherche (modèle,
 système, BIOS, serveur de temps…), <a href="#heure">mise à l'heure</a> de chaque
-machine, export CSV. Windows : système et mise à l'heure seulement.</li>
+machine, export CSV.</li>
+<li><strong>Windows</strong> : les mêmes informations, lues dans le registre (agent 0.40 ou plus).</li>
 <li><strong>Garantie et fin de support</strong> (fiche machine, onglet Système) : la fin de
 support est trouvée d'après le système (Debian, Ubuntu, Red Hat et
 dérivés, Proxmox, Windows…) ; une date saisie passe devant. La garantie se
@@ -383,6 +386,8 @@ reste ouvert, la commande pour fermer, et un point grave jusqu'à ce que ce soit
 Machine muette ou assistant arrêté : l'accès reste « ouvert, pas revérifié ».</li>
 <li><strong>Rapport du mois</strong> : points réglés, apparus, ouverts depuis plus de 30 jours, chiffres du mois. Bouton « Imprimer »
 (ou PDF). Un mois fini ne change plus ; gardé deux ans.</li>
+<li><strong>Mots de passe dans les logs</strong> : quel programme en écrit, et de quel genre. mirador ne connaît jamais le secret :
+l'agent le masque et compte. Le point part deux jours après la dernière ligne.</li>
 <li><strong>Sauvegardes</strong> : machines sans sauvegarde, en retard, ou avec une seule copie. Mêmes données que la page Sauvegardes.</li>
 <li><strong>Windows</strong> : antivirus arrêté ou pas à jour, disque pas chiffré.</li>
 <li><strong>Images Docker</strong> : Réglages › Fonctions › « Images Docker plus récentes » (décoché). mirador demande au registre, une
@@ -479,7 +484,7 @@ ou les lignes sont déjà effacées (Réglages › Conservation).</li>
 </ul>
 <p><a id="exporteurs"></a></p>
 <h2 id="bases-de-données">Bases de données</h2>
-<p>PostgreSQL, MySQL, MariaDB, SQLite et DuckDB : page <strong>Bases de données</strong> (menu, dès qu'une base est connue ; sinon <code>/databases</code>).</p>
+<p>PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey, SQLite et DuckDB : page <strong>Bases de données</strong> (menu, dès qu'une base est connue ; sinon <code>/databases</code>).</p>
 <ul>
 <li><strong>Sous Docker</strong> : rien à régler. L'agent de la machine trouve les bases, et la page donne <strong>un seul bloc à coller</strong>
 (« Trouvées sous Docker »). Il crée un compte qui ne voit que l'état de la base et lance un petit conteneur, l'exporteur.
@@ -491,13 +496,21 @@ Ni port ouvert, ni collecteur ; marche aussi sur un VPS.
 <li>Ne plus suivre une base : <code>docker rm -f mirador-NOM</code>, puis supprimer le compte <code>mirador</code> dans la base.</li>
 </ul>
 </li>
-<li><strong>Hors Docker, il faut</strong> : un collecteur sur le même réseau local, et l'exporteur de la base (<code>postgres_exporter</code> ou
-<code>mysqld_exporter</code>). Les commandes et le filtre « Garder » à coller sont sur la page, « Suivre une base ».</li>
+<li><strong>Hors Docker, il faut</strong> : un collecteur sur le même réseau local, et l'exporteur de la base (<code>postgres_exporter</code>,
+<code>mysqld_exporter</code>, <code>mongodb_exporter</code> ou <code>redis_exporter</code>). Les commandes et le filtre « Garder » à coller sont sur la page, « Suivre une base ».</li>
 <li><strong>Montré</strong> : connexions prises, transactions ou requêtes par seconde, requêtes lentes, part lue en mémoire,
 interblocages, taille de chaque base et sa progression en 7 jours (PostgreSQL), retard des copies, version qui ne
 reçoit plus de correctifs, machine sans sauvegarde connue.</li>
 <li><strong>Alertes prêtes</strong> : base injoignable, connexions à 85 %, copie arrêtée, copie en retard de plus de 5 min, transaction
 oubliée depuis plus de 30 min, base PostgreSQL qui prend plus de la moitié de sa taille (et 2 Go) en un jour.</li>
+<li><strong>MongoDB</strong> : connexions, opérations, cache, taille, membres du groupe de copies et leur retard. Alertes : membre perdu,
+copie en retard de plus de 5 min.</li>
+<li><strong>Redis et Valkey</strong> : mémoire et sa limite, clés chassées faute de place, dernière écriture sur le disque, copie. Alertes :
+mémoire à 90 % quand Redis n'a pas le droit d'effacer des clés, écriture ratée, copie coupée. Pas encore suivis : rangés
+à part, repliés. C'est souvent un simple cache.</li>
+<li><strong>Export de la base</strong> : une sauvegarde faite pour la base elle-même (<code>pg_dump</code>, <code>mysqldump</code>, <code>mongodump</code>…), reconnue parmi
+celles que mirador suit déjà. « Aucun connu » n'est pas une alerte : la copie de la machine reste une sauvegarde. Sous
+Docker, « Faire un export chaque nuit » donne le script. mirador n'exporte rien lui-même.</li>
 <li><strong>« injoignable »</strong> : l'exporteur répond, pas la base. <strong>« plus de relevé »</strong> : l'exporteur, le collecteur ou l'agent ne répond plus.</li>
 <li><strong>Copie PostgreSQL</strong> : si la base principale s'arrête alors que rien n'était en attente, la copie se dit « à jour ».
 C'est « base injoignable » qui prévient, sur la principale.</li>
@@ -510,12 +523,27 @@ C'est « base injoignable » qui prévient, sur la principale.</li>
 <li><strong>Jamais lu</strong> : les données. Seuls la taille et les 16 premiers octets (le type du fichier) sont regardés.</li>
 <li><strong>Il en manque une ?</strong> Elle n'est ouverte que de temps en temps : donner son chemin dans <code>/etc/mirador-agent/agent.conf</code>,
 par exemple <code>MIRADOR_BASES_CHEMINS=/srv/app/ventes.duckdb</code> (plusieurs : séparés par des virgules, <code>*</code> accepté).</li>
-<li><strong>Aucune ?</strong> L'agent et son service root doivent être à jour : relancer la commande d'installation sur la machine.</li>
+<li><strong>Aucune, ou il manque celle d'un conteneur ?</strong> Voir « Pas cherchées, ou pas partout » sous le tableau : les machines sans
+assistant root, ou dont l'assistant est trop ancien ou n'a pas tous ses droits, et la commande à relancer.</li>
 <li><strong>Alertes</strong> : base qui prend plus de la moitié de sa taille (et 2 Go) en un jour ; journal de plus de 1 Go jamais vidé
 depuis 6 h. Dans ce cas, redémarrer l'application ; ne jamais effacer le fichier <code>-wal</code> ou <code>.wal</code>, il contient des données.</li>
 <li><strong>Ne pas les chercher</strong> : <code>MIRADOR_BASES_FICHIERS=non</code> dans le même fichier.</li>
 <li><strong>Conteneurs LXC, Incus</strong> : installer un agent dedans, celui de l'hôte ne regarde pas à l'intérieur.</li>
 <li><strong>Pas trouvées</strong> : bases chiffrées, navigateurs (exprès), 30 bases par machine au plus (les plus grosses).</li>
+</ul>
+<p><a id="consommation"></a></p>
+<h2 id="consommation-électrique">Consommation électrique</h2>
+<p>Menu › <strong>Consommation</strong>, dès qu'un appareil donne ses watts (sinon <code>/energy</code>).</p>
+<ul>
+<li><strong>Sources</strong> : onduleur branché sur un NAS Synology relevé en SNMP ; carte de gestion d'un serveur (iDRAC, iLO…) ;
+onduleur suivi par NUT, avec <code>nut_exporter</code> lu par le collecteur.</li>
+<li><strong>Montré</strong> : watts en ce moment, moyenne sur 24 h, kWh et coût par mois et par an, courbe sur 30 jours.</li>
+<li><strong>Coût</strong> : donner le prix du kWh dans les réglages de la page.</li>
+<li><strong>« Puissance à donner »</strong> : l'onduleur ne dit que sa charge en %. Donner sa puissance maximale en <strong>watts</strong> (pas en VA).</li>
+<li><strong>Total</strong> : dès qu'un onduleur est là, les cartes de gestion ne sont pas ajoutées, pour ne pas compter deux fois un
+serveur branché derrière. À changer par appareil.</li>
+<li><strong>Couper la page</strong> : Réglages › Fonctions › « Consommation électrique ». Rien n'est alors calculé ; les réglages sont gardés.</li>
+<li><strong>Précision</strong> : un onduleur se trompe souvent de 5 à 10 %. Ce n'est pas un compteur.</li>
 </ul>
 <h2 id="collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</h2>
 <p>Page du collecteur › onglet Collecte › <strong>Exporteurs Prometheus</strong> › « + Lire
@@ -565,6 +593,18 @@ fois la valeur revenue de cette marge (évite les alertes qui clignotent).</li>
 <li>« Rythme » : la règle est évaluée à cet intervalle (vide : 1 min).</li>
 </ul>
 <p><a id="heartbeat"></a></p>
+<h2 id="coupure-de-courant">Coupure de courant</h2>
+<ul>
+<li><strong>Une seule alerte par site</strong> : quand un onduleur passe sur batterie, les machines du même site qui se taisent sont ajoutées à son
+alerte « Coupure de courant », au lieu d'un message chacune. Un message au retour, avec celles encore éteintes.</li>
+<li><strong>Il faut</strong> : un onduleur branché sur un NAS Synology relevé en SNMP, et le même <strong>site</strong> réglé sur le NAS (ou son collecteur) et
+sur les machines. Sans site, rien n'est regroupé.</li>
+<li><strong>NAS éteint, batterie vide</strong> : mirador ne dit pas « courant revenu ». Il attend que l'onduleur réponde de nouveau, 24 h au plus.</li>
+<li><strong>Machines éteintes l'une après l'autre</strong> : un message toutes les 15 min au plus.</li>
+<li><strong>Autre onduleur</strong> (NUT…) : créer la règle, par exemple <code>network_ups_tools_ups_status{flag=&quot;OB&quot;} == 1</code>, puis ajouter son nom dans
+Alertes › Silences et maintenances › Dépendances, « Règles qui veulent dire « onduleur sur batterie » ».</li>
+<li><strong>Voir</strong> : Alertes › Coupures.</li>
+</ul>
 <h2 id="notifications--heartbeat">Notifications : heartbeat</h2>
 <ul>
 <li>Un simple GET vers l'adresse réglée, à chaque intervalle.</li>
@@ -1478,9 +1518,11 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#suivi-des-incidents">Suivi des incidents</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
     <a href="#bases-de-données">Bases de données</a>
+    <a href="#consommation-électrique">Consommation électrique</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
+    <a href="#coupure-de-courant">Coupure de courant</a>
     <a href="#notifications--heartbeat">Notifications : heartbeat</a>
     <a href="#tableaux--requêtes-dun-panneau">Tableaux : requêtes d'un panneau</a>
     <a href="#notifications--application-push">Notifications : application (push)</a>

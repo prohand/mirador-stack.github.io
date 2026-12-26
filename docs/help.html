@@ -88,9 +88,11 @@
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#databases">Databases</a>
+    <a href="#power-consumption">Power consumption</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
+    <a href="#power-cut">Power cut</a>
     <a href="#notifications-heartbeat">Notifications: heartbeat</a>
     <a href="#dashboards-panel-queries">Dashboards: panel queries</a>
     <a href="#notifications-app-push">Notifications: app (push)</a>
@@ -266,8 +268,8 @@ No serial number.</li>
 <li>Empty or placeholder values (&quot;To Be Filled By O.E.M.&quot;) are dropped. A VM
 shows what its hypervisor reports (&quot;QEMU&quot;, &quot;VMware&quot;…).</li>
 <li><strong>Machines › Inventory</strong> page: the whole fleet, search (model, OS,
-BIOS, time server…), <a href="#heure">clock sync</a> of each machine, CSV export.
-Windows: system and clock sync only.</li>
+BIOS, time server…), <a href="#heure">clock sync</a> of each machine, CSV export.</li>
+<li><strong>Windows</strong>: the same information, read from the registry (agent 0.40 or later).</li>
 <li><strong>Warranty and end of support</strong> (machine page, System tab): the end of
 support is found from the OS (Debian, Ubuntu, Red Hat and derivatives,
 Proxmox, Windows…); a date you enter takes precedence. The warranty is
@@ -382,6 +384,8 @@ the command to close it, and a serious item until it is done. mirador closes not
 helper: the access stays &quot;open, not rechecked&quot;.</li>
 <li><strong>Monthly report</strong>: items fixed, new, open for more than 30 days, figures of the month. &quot;Print&quot; button (or PDF). A
 finished month no longer changes; kept two years.</li>
+<li><strong>Passwords in the logs</strong>: which program writes them, and of what kind. mirador never knows the secret: the agent masks
+it and counts. The item goes away two days after the last line.</li>
 <li><strong>Backups</strong>: machines with no backup, late, or with a single copy. Same data as the Backups page.</li>
 <li><strong>Windows</strong>: antivirus off or out of date, disk not encrypted.</li>
 <li><strong>Docker images</strong>: Settings › Features › &quot;Newer Docker images&quot; (off). Once a day mirador asks the registry whether the
@@ -474,7 +478,7 @@ local access only. Or an API key (UniFi OS).</p>
 </ul>
 <p><a id="exporteurs"></a></p>
 <h2 id="databases">Databases</h2>
-<p>PostgreSQL, MySQL, MariaDB, SQLite and DuckDB: <strong>Databases</strong> page (in the menu once a database is known; otherwise <code>/databases</code>).</p>
+<p>PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey, SQLite and DuckDB: <strong>Databases</strong> page (in the menu once a database is known; otherwise <code>/databases</code>).</p>
 <ul>
 <li><strong>In Docker</strong>: nothing to set up. The machine's agent finds the databases, and the page gives <strong>a single block to paste</strong>
 (&quot;Found in Docker&quot;). It creates an account that only sees the state of the database and starts a small container, the
@@ -486,13 +490,21 @@ exporter. No open port, no collector; also works on a VPS.
 <li>To stop monitoring a database: <code>docker rm -f mirador-NAME</code>, then drop the <code>mirador</code> account in the database.</li>
 </ul>
 </li>
-<li><strong>Outside Docker, needed</strong>: a collector on the same local network, and the database exporter (<code>postgres_exporter</code> or
-<code>mysqld_exporter</code>). The commands and the &quot;Keep&quot; filter to paste are on the page, &quot;Monitor a database&quot;.</li>
+<li><strong>Outside Docker, needed</strong>: a collector on the same local network, and the database exporter (<code>postgres_exporter</code>,
+<code>mysqld_exporter</code>, <code>mongodb_exporter</code> or <code>redis_exporter</code>). The commands and the &quot;Keep&quot; filter to paste are on the page, &quot;Monitor a database&quot;.</li>
 <li><strong>Shown</strong>: connections in use, transactions or queries per second, slow queries, share read from memory, deadlocks,
 size of each database and its growth over 7 days (PostgreSQL), replica delay, version that no longer gets fixes,
 machine without a known backup.</li>
 <li><strong>Alerts ready to use</strong>: database unreachable, connections at 85%, replica stopped, replica more than 5 min late,
 transaction forgotten for more than 30 min, PostgreSQL database growing by more than half its size (and 2 GB) in a day.</li>
+<li><strong>MongoDB</strong>: connections, operations, cache, size, replica set members and their delay. Alerts: member lost, replica more
+than 5 min late.</li>
+<li><strong>Redis and Valkey</strong>: memory and its limit, keys evicted for lack of room, last write to disk, replica. Alerts: memory at
+90% when Redis is not allowed to remove keys, failed write, replica cut off. Not monitored yet: kept apart, folded. It is
+often a plain cache.</li>
+<li><strong>Database export</strong>: a backup made for the database itself (<code>pg_dump</code>, <code>mysqldump</code>, <code>mongodump</code>…), recognised among those
+mirador already follows. &quot;None known&quot; is not an alert: the machine's copy is still a backup. In Docker, &quot;Make an export
+every night&quot; gives the script. mirador exports nothing itself.</li>
 <li><strong>&quot;unreachable&quot;</strong>: the exporter answers, not the database. <strong>&quot;no more readings&quot;</strong>: the exporter, the collector
 or the agent no longer answers.</li>
 <li><strong>PostgreSQL replica</strong>: if the primary stops while nothing was pending, the replica says &quot;up to date&quot;. &quot;Database
@@ -506,12 +518,27 @@ unreachable&quot; on the primary is what warns you.</li>
 <li><strong>Never read</strong>: the data. Only the size and the first 16 bytes (the file type) are looked at.</li>
 <li><strong>One is missing?</strong> It is only opened now and then: give its path in <code>/etc/mirador-agent/agent.conf</code>, for example
 <code>MIRADOR_BASES_CHEMINS=/srv/app/ventes.duckdb</code> (several: separated by commas, <code>*</code> allowed).</li>
-<li><strong>None at all?</strong> The agent and its root service must be up to date: run the install command again on the machine.</li>
+<li><strong>None at all, or a container's is missing?</strong> See &quot;Not searched, or not everywhere&quot; under the table: machines without a
+root helper, or whose helper is too old or lacks a permission, and the command to run again.</li>
 <li><strong>Alerts</strong>: database growing by more than half its size (and 2 GB) in a day; journal over 1 GB not emptied for 6 h.
 In that case restart the application; never delete the <code>-wal</code> or <code>.wal</code> file, it contains data.</li>
 <li><strong>Do not look for them</strong>: <code>MIRADOR_BASES_FICHIERS=non</code> in the same file.</li>
 <li><strong>LXC, Incus containers</strong>: install an agent inside, the host's agent does not look into them.</li>
 <li><strong>Not found</strong>: encrypted databases, browsers (on purpose), at most 30 databases per machine (the largest).</li>
+</ul>
+<p><a id="consommation"></a></p>
+<h2 id="power-consumption">Power consumption</h2>
+<p>Menu › <strong>Consumption</strong>, as soon as a device reports its watts (otherwise <code>/energy</code>).</p>
+<ul>
+<li><strong>Sources</strong>: UPS plugged into a Synology NAS read over SNMP; a server's management card (iDRAC, iLO…); UPS monitored by
+NUT, with <code>nut_exporter</code> read by the collector.</li>
+<li><strong>Shown</strong>: watts right now, 24 h average, kWh and cost per month and per year, 30-day curve.</li>
+<li><strong>Cost</strong>: give the price per kWh in the page settings.</li>
+<li><strong>&quot;Power to be given&quot;</strong>: the UPS only tells its load in %. Give its maximum power in <strong>watts</strong> (not VA).</li>
+<li><strong>Total</strong>: once there is a UPS, management cards are not added, so that a server behind it is not counted twice. Can be
+changed for each device.</li>
+<li><strong>Turn the page off</strong>: Settings › Features › &quot;Power consumption&quot;. Nothing is computed then; the settings are kept.</li>
+<li><strong>Accuracy</strong>: a UPS is often off by 5 to 10%. It is not a meter.</li>
 </ul>
 <h2 id="collector-prometheus-exporters">Collector: Prometheus exporters</h2>
 <p>Collector page › Collection tab › <strong>Prometheus exporters</strong> › &quot;+ Read an
@@ -560,6 +587,18 @@ value is back past the threshold by this margin (avoids flapping alerts).</li>
 <li>&quot;Pace&quot;: how often the rule is evaluated (empty: 1 min).</li>
 </ul>
 <p><a id="heartbeat"></a></p>
+<h2 id="power-cut">Power cut</h2>
+<ul>
+<li><strong>One alert per site</strong>: when a UPS switches to battery, machines of the same site that go silent are added to its &quot;Power cut&quot; alert
+instead of sending one message each. One message when power is back, with those still off.</li>
+<li><strong>Needed</strong>: a UPS plugged into a Synology NAS read over SNMP, and the same <strong>site</strong> set on the NAS (or its collector) and on the
+machines. Without a site, nothing is gathered.</li>
+<li><strong>NAS off, empty battery</strong>: mirador does not say &quot;power is back&quot;. It waits until the UPS answers again, 24 h at most.</li>
+<li><strong>Machines going off one after the other</strong>: one message every 15 min at most.</li>
+<li><strong>Another UPS</strong> (NUT…): create the rule, for example <code>network_ups_tools_ups_status{flag=&quot;OB&quot;} == 1</code>, then add its name in
+Alerts › Mutes and maintenance › Dependencies, &quot;Rules that mean &quot;UPS on battery&quot;&quot;.</li>
+<li><strong>See</strong>: Alerts › Outages.</li>
+</ul>
 <h2 id="notifications-heartbeat">Notifications: heartbeat</h2>
 <ul>
 <li>A simple GET to the set address, at each interval.</li>
@@ -1405,9 +1444,11 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#databases">Databases</a>
+    <a href="#power-consumption">Power consumption</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
+    <a href="#power-cut">Power cut</a>
     <a href="#notifications-heartbeat">Notifications: heartbeat</a>
     <a href="#dashboards-panel-queries">Dashboards: panel queries</a>
     <a href="#notifications-app-push">Notifications: app (push)</a>
