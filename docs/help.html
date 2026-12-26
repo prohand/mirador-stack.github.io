@@ -69,6 +69,7 @@
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#security-admin-mode">Security: admin mode</a>
     <a href="#security-allowed-addresses">Security: allowed addresses</a>
+    <a href="#left-menu">Left menu</a>
     <a href="#data-retention">Data retention</a>
     <a href="#install-an-agent">Install an agent</a>
     <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
@@ -82,6 +83,7 @@
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
+    <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
@@ -141,6 +143,14 @@ the page), otherwise the old list comes back: you cannot lock yourself
 out by mistake.</li>
 </ul>
 <p><a id="conservation-plafonds"></a></p>
+<h2 id="left-menu">Left menu</h2>
+<ul>
+<li><strong>Always visible</strong>: Overview, Alerts, Logs, Cybersecurity.</li>
+<li><strong>Groups to unfold</strong>: Infrastructure, Network, Analysis, Configuration. A click on the line opens or closes it; the choice
+is kept in this browser. The group of the current page opens by itself.</li>
+<li><strong>Badge of a closed group</strong>: total of the counters of its pages (details on hover).</li>
+<li><strong>&quot;Edit the menu&quot;</strong>: change the order inside a group, hide a page. &quot;Default&quot; restores the original order.</li>
+</ul>
 <h2 id="data-retention">Data retention</h2>
 <ul>
 <li>Durations: <code>7d</code>, <code>30d</code>, <code>720h</code>, <code>1y</code>…</li>
@@ -327,7 +337,7 @@ server silent.</li>
 <ul>
 <li><strong>Turn off</strong> without losing the settings: Settings › Features, as for mail. Nothing is read any more, no alert is
 sent, the page leaves the menu.</li>
-<li><strong>Page</strong>: menu › Tunnels, once a server is set. For the first one: Settings › Features, or Integrations. Five servers
+<li><strong>Page</strong>: menu › Network › Tunnels, once a server is set. For the first one: Settings › Features, or Integrations. Five servers
 at most, one line per site: open, down, Newt version, traffic.</li>
 <li><strong>Self-hosted Pangolin</strong>: in <code>config.yml</code>, <code>flags: enable_integration_api: true</code>, then an https address to port 3003
 (Traefik example in the Pangolin documentation, &quot;Integration API&quot;). This address only needs to be open to the public
@@ -341,7 +351,7 @@ it), but its page can no longer be reached from outside.</li>
 </ul>
 <h2 id="domains">Domains</h2>
 <ul>
-<li><strong>Page</strong>: menu › Domains (under Probes). One line per name: expiry, certificate, DNS servers, email.</li>
+<li><strong>Page</strong>: menu › Network › Domains. One line per name: expiry, certificate, DNS servers, email.</li>
 <li><strong>Where the names come from</strong>: probes, mail servers, and the list at the bottom of the page.</li>
 <li><strong>DNS servers changed</strong>: critical alert. If it was not you, the domain may have been stolen: sign in to the registrar,
 put the right servers back, change the password, turn on two-factor authentication.</li>
@@ -423,6 +433,14 @@ lists once a day; it sends no address. Allow outgoing access to: <code>www.spamh
 <li><strong>Windows</strong>: failed logins, locked or created accounts, remote desktop, log cleared. Run the
 agent's install command again once: it adds the right to read the security log.</li>
 </ul>
+<h2 id="alert-see-the-original-logs">Alert: see the original logs</h2>
+<ul>
+<li><strong>&quot;Logs that triggered the alert&quot;</strong> on an alert page: web attacks, SSH and Windows logins, stolen mail password, and your
+log alerts. The machine, the address (or your search) and the time are already chosen.</li>
+<li><strong>Container</strong>: &quot;Container logs at that time&quot;, from 15 min before the alert to 1 h after.</li>
+<li><strong>&quot;Original lines not in the Logs page&quot;</strong>: the log is read and counted on the machine without being sent (web server file),
+or the lines are already deleted (Settings › Retention).</li>
+</ul>
 <h2 id="log-alerts">Log alerts</h2>
 <ul>
 <li>Logs page: do a search, then &quot;Alert&quot; › &quot;Alert on this search&quot;.</li>
@@ -457,17 +475,28 @@ local access only. Or an API key (UniFi OS).</p>
 <h2 id="databases">Databases</h2>
 <p>PostgreSQL, MySQL and MariaDB: <strong>Databases</strong> page (in the menu once a database is monitored; otherwise <code>/databases</code>).</p>
 <ul>
-<li><strong>Needed</strong>: a collector on the same local network, and the database exporter (<code>postgres_exporter</code> or
+<li><strong>In Docker</strong>: nothing to set up. The machine's agent finds the databases, and the page gives <strong>a single block to paste</strong>
+(&quot;Found in Docker&quot;). It creates an account that only sees the state of the database and starts a small container, the
+exporter. No open port, no collector; also works on a VPS.
+<ul>
+<li>Nothing shows up? Agent too old, or Docker not read (Containers page empty).</li>
+<li>&quot;Access denied&quot; with MySQL or MariaDB: the root password changed since the container was created. Create the account by hand.</li>
+<li>Exporter started by hand: add the label <code>mirador.base=CONTAINER_NAME</code>. <code>mirador.base=non</code>: the agent does not read it.</li>
+<li>To stop monitoring a database: <code>docker rm -f mirador-NAME</code>, then drop the <code>mirador</code> account in the database.</li>
+</ul>
+</li>
+<li><strong>Outside Docker, needed</strong>: a collector on the same local network, and the database exporter (<code>postgres_exporter</code> or
 <code>mysqld_exporter</code>). The commands and the &quot;Keep&quot; filter to paste are on the page, &quot;Monitor a database&quot;.</li>
 <li><strong>Shown</strong>: connections in use, transactions or queries per second, slow queries, share read from memory, deadlocks,
-size (PostgreSQL), replica delay.</li>
+size of each database and its growth over 7 days (PostgreSQL), replica delay, version that no longer gets fixes,
+machine without a known backup.</li>
 <li><strong>Alerts ready to use</strong>: database unreachable, connections at 85%, replica stopped, replica more than 5 min late,
-transaction forgotten for more than 30 min.</li>
-<li><strong>&quot;unreachable&quot;</strong>: the exporter answers, not the database. <strong>&quot;no more readings&quot;</strong>: the exporter or the collector no
-longer answers.</li>
+transaction forgotten for more than 30 min, PostgreSQL database growing by more than half its size (and 2 GB) in a day.</li>
+<li><strong>&quot;unreachable&quot;</strong>: the exporter answers, not the database. <strong>&quot;no more readings&quot;</strong>: the exporter, the collector
+or the agent no longer answers.</li>
 <li><strong>PostgreSQL replica</strong>: if the primary stops while nothing was pending, the replica says &quot;up to date&quot;. &quot;Database
 unreachable&quot; on the primary is what warns you.</li>
-<li><strong>Not possible</strong>: a database on a VPS without a collector.</li>
+<li><strong>Not possible</strong>: a database on a VPS without a collector and outside Docker.</li>
 </ul>
 <h2 id="collector-prometheus-exporters">Collector: Prometheus exporters</h2>
 <p>Collector page › Collection tab › <strong>Prometheus exporters</strong> › &quot;+ Read an
@@ -1320,6 +1349,7 @@ curl -s http://127.0.0.1/nginx_status
     <p class="doc-titre-page">On this page</p>
     <a href="#security-admin-mode">Security: admin mode</a>
     <a href="#security-allowed-addresses">Security: allowed addresses</a>
+    <a href="#left-menu">Left menu</a>
     <a href="#data-retention">Data retention</a>
     <a href="#install-an-agent">Install an agent</a>
     <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
@@ -1333,6 +1363,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
+    <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
