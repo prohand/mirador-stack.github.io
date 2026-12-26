@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.35">Versions 0.35</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.36">Versions 0.36</a>
+    <a href="#v0.35">Versions 0.35</a>
     <a href="#v0.34">Versions 0.34</a>
     <a href="#v0.33">Versions 0.33</a>
     <a href="#v0.32">Versions 0.32</a>
@@ -101,6 +102,14 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.36">Versions 0.36</h2>
+<section class="version"><h3 id="v0.36.0">0.36.0 <small>26 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.36.0">Fichiers et notes</a></small></h3>
+<ul>
+<li><span>Interface en anglais : onglets « Reports » et « Logins » traduits</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/239">#239</a></li>
+<li class="avec-points"><span>Domaines, bases de données, tunnels Pangolin, cluster Proxmox, DHCP et cybersécurité</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/240">#240</a><ul><li>Domaines : expiration, certificat, serveurs DNS, SPF, DKIM et DMARC de chaque nom. Alerte critique si les serveurs DNS changent.</li><li>Bases de données : PostgreSQL, MySQL et MariaDB par leur exporteur, avec un tableau de bord et cinq alertes.</li><li>Tunnels : état des sites de vos serveurs Pangolin, avec une alerte si un tunnel est coupé.</li><li>Cluster Proxmox : quorum perdu, nœud sorti, réplication en échec.</li><li>DHCP : plage presque pleine, et serveur DHCP inconnu sur le réseau (à allumer à l&#x27;installation du collecteur).</li><li>Heure : prévient quand une machine ne se met plus à l&#x27;heure, avant que l&#x27;heure soit fausse.</li><li>Cybersécurité : clés SSH et ce qu&#x27;elles ouvrent, accès à fermer au départ d&#x27;une personne, rapport du mois à imprimer, âge de chaque point.</li><li>Cybersécurité : sauvegardes manquantes, antivirus et chiffrement sous Windows.</li><li>Décochés au départ : certificats créés pour vos domaines, et images Docker plus récentes. Ils interrogent des services extérieurs.</li><li>Serveur, agents (avec leur assistant root) et collecteur à mettre à jour.</li></ul></li>
+<li class="avec-points"><span>Messagerie : un message en quatre onglets, liste qui s&#x27;actualise seule</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/241">#241</a><ul><li>Résumé (ce qui s&#x27;est passé, dans l&#x27;ordre), Journal, Antispam et Sécurité.</li><li>Antispam : chaque règle, ses points et une phrase simple pour les plus courantes.</li><li>Sécurité : SPF, DKIM, DMARC, chiffrement, listes noires, activité de l&#x27;adresse en 7 jours.</li><li>La liste s&#x27;actualise toutes les 15 secondes tant que la page est visible.</li><li>Stalwart ne donne ni score ni règles antispam.</li><li>Seul le serveur est à mettre à jour.</li></ul></li>
+<li class="avec-points"><span>Pages en pleine largeur, messagerie et Santé de mirador complétées</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/242">#242</a><ul><li>Toutes les pages prennent la largeur de l&#x27;écran.</li><li>Messagerie : étiquette « spam » ou « virus » dans la liste ; un clic sur « De » ou « À » montre les autres messages de cette adresse.</li><li>Messagerie : « Suite inconnue » remplace un « en cours » sans fin.</li><li>DNSSEC : si le DNS du serveur refuse la question, mirador essaie le registre de l&#x27;extension.</li><li>Santé de mirador : huit services de plus (messagerie, rapports DMARC, tunnels Pangolin, listes noires, images Docker…), en deux colonnes sur grand écran.</li><li>Seul le serveur est à mettre à jour.</li></ul></li>
+</ul></section>
 <h2 id="v0.35">Versions 0.35</h2>
 <section class="version"><h3 id="v0.35.2">0.35.2 <small>26 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.35.2">Fichiers et notes</a></small></h3>
 <ul>
@@ -636,6 +645,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.36">Versions 0.36</a>
     <a href="#v0.35">Versions 0.35</a>
     <a href="#v0.34">Versions 0.34</a>
     <a href="#v0.33">Versions 0.33</a>
