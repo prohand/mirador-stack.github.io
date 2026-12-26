@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.39">0.39 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.40">0.40 releases</a>
+    <a href="#v0.39">0.39 releases</a>
     <a href="#v0.38">0.38 releases</a>
     <a href="#v0.37">0.37 releases</a>
     <a href="#v0.36">0.36 releases</a>
@@ -105,6 +106,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.40">0.40 releases</h2>
+<section class="version"><h3 id="v0.40.0">0.40.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.40.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Power cuts, power consumption, Redis and MongoDB, security review</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/249">#249</a><ul><li>Power cut: one alert per site instead of one per machine, then one message when power is back with the machines still off</li><li>New Consumption page: watts, kWh and cost of UPSes and servers; it can be turned off in Settings › Features</li><li>Databases: Redis, Valkey and MongoDB; last known export of each database</li><li>SQLite and DuckDB: the page tells which machines are not fully searched, and the command to run again</li><li>Alert rules: “Test over 7 days” button before saving</li><li>Cybersecurity: which program writes passwords in its logs; the secret never leaves the machine</li><li>Inventory: hardware of Windows machines</li><li>Security: more passwords masked in logs, hardened Windows installation and install scripts. Update the server, agents and collector</li></ul></li>
+</ul></section>
 <h2 id="v0.39">0.39 releases</h2>
 <section class="version"><h3 id="v0.39.0">0.39.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.39.0">Files and notes</a></small></h3>
 <ul>
@@ -668,6 +674,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.40">0.40 releases</a>
     <a href="#v0.39">0.39 releases</a>
     <a href="#v0.38">0.38 releases</a>
     <a href="#v0.37">0.37 releases</a>

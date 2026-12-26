@@ -284,7 +284,11 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Databases</td>
-<td>PostgreSQL, MySQL and MariaDB read through their exporter: state, connections, slow queries, replicas; graphs; SQLite and DuckDB found by the agent: size, growth, last write (SPEC § 427); help to monitor a database. In the menu as soon as there is one (SPEC § 406, <a href="help.html#databases">help</a>)</td>
+<td>PostgreSQL, MySQL, MariaDB, MongoDB, Redis and Valkey read through their exporter: state, connections, memory, replicas, last export (SPEC § 430 and 431); graphs; SQLite and DuckDB found by the agent: size, growth, last write (SPEC § 427); help to monitor a database. In the menu as soon as there is one (SPEC § 406, <a href="help.html#databases">help</a>)</td>
+</tr>
+<tr>
+<td>Power consumption</td>
+<td>watts from UPSes and management cards, kWh and cost per month, 30-day curve; price per kWh and UPS power to be set. In the menu as soon as a device reports its consumption (SPEC § 433, <a href="help.html#consommation">help</a>)</td>
 </tr>
 <tr>
 <td>Backups</td>
@@ -312,7 +316,7 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Rules</td>
-<td>list by group (collapsed, except those with an alert or an error), search and filters (alerting, disabled, in error, with excluded machines); templates, form, test over 24 h; <strong>excluded machines</strong> of a rule, or a whole group / site that follows the fleet (&quot;Exclude…&quot; button, or &quot;Stop alerting for this machine&quot; on an alert: no end date, also for template rules); YAML Import / export and Changes tabs</td>
+<td>list by group (collapsed, except those with an alert or an error), search and filters (alerting, disabled, in error, with excluded machines); templates, form, test over 24 h or 7 days, compared with the saved rule (SPEC § 428); <strong>excluded machines</strong> of a rule, or a whole group / site that follows the fleet (&quot;Exclude…&quot; button, or &quot;Stop alerting for this machine&quot; on an alert: no end date, also for template rules); YAML Import / export and Changes tabs</td>
 </tr>
 <tr>
 <td>Logs</td>
