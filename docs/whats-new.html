@@ -111,6 +111,10 @@
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
 <h2 id="v0.44">0.44 releases</h2>
+<section class="version"><h3 id="v0.44.2">0.44.2 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.2">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Each website and each Proxmox backup counted separately</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/259">#259</a><ul><li>Web traffic: if the machine had a location in its record, all its sites were mixed together under that location&#x27;s name, and some requests were lost. Each site now has its own figures</li><li>Proxmox Backup: if the machine had a group in its record, all its backups were seen as a single one, and the “No backup for more than 36 h” alert could stay silent. Check it after the update</li><li>Lost points do not come back; the old name stays visible for up to 7 days in Web traffic</li><li>mailcow help: its internal servers also log the request duration, and the setting can be kept after an update</li><li>Update the server only</li></ul></li>
+</ul></section>
 <section class="version"><h3 id="v0.44.1">0.44.1 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.1">Files and notes</a></small></h3>
 <ul>
 <li class="avec-points"><span>Machines back to green once their alerts are being handled</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/258">#258</a><ul><li>A machine turns green again when all its alerts are being handled: overview, Machines, wall display and network map. A critical alert keeps it red</li><li>Web traffic: the “Response time” chart says “requests without duration” instead of “no request” when the log gives no duration, and names the machines</li><li>Web traffic over 24 h and 7 days: the number of requests per minute next to the time is corrected</li><li>Update the server only</li></ul></li>

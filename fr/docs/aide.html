@@ -1483,15 +1483,40 @@ modèles, sur la machine de mailcow :</p>
 grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
     log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
 FIN
-sed -i 's|^access_log /var/log/nginx/access.log;|access_log /var/log/nginx/access.log mirador;|' sites-default.conf.j2
+sed -i -E 's#access_log +/var/log/nginx/access.log( +main)?;#access_log /var/log/nginx/access.log mirador;#' nginx.conf.j2 sites-default.conf.j2
 cd /opt/mailcow-dockerized &amp;&amp; docker compose restart nginx-mailcow
 docker compose exec nginx-mailcow nginx -t
 </code></pre>
 <ul>
 <li>Revenir en arrière : <code>git checkout data/conf/nginx/templates</code> (efface aussi vos autres changements dans ce dossier), puis redémarrer
-<code>nginx-mailcow</code>.</li>
-<li>Une mise à jour de mailcow peut remettre ses modèles : refaire alors ces commandes.</li>
+<code>nginx-mailcow</code>. Après une mise à jour de mailcow, elle a enregistré vos changements : écrire alors
+<code>git checkout origin/master -- data/conf/nginx/templates</code>. Supprimer aussi <code>post_update_hook.sh</code>, s'il ne sert qu'à cela.</li>
+<li>Déjà fait avant le 28/12 : relancer ces commandes. Les serveurs internes de mailcow (ports 8081, 9081, 9082) restaient sans durée.</li>
 <li>Vider ensuite le format personnalisé dans mirador : ce format est reconnu d'office.</li>
+</ul>
+<p><strong>Garder ce réglage après une mise à jour de mailcow.</strong> <code>update.sh</code> garde vos changements, sauf si mailcow a modifié les mêmes lignes. Pour
+ce cas, mailcow lance <code>post_update_hook.sh</code> à la fin de chaque mise à jour, si ce fichier existe. Regarder d'abord s'il existe déjà : la
+commande suivante le remplacerait (ajouter alors son contenu à la main).</p>
+<pre><code class="language-bash">ls -l /opt/mailcow-dockerized/post_update_hook.sh
+</code></pre>
+<pre><code class="language-bash">cat &gt; /opt/mailcow-dockerized/post_update_hook.sh &lt;&lt;'HOOK'
+#!/bin/bash
+# Remet la durée des requêtes dans le journal de nginx (pour mirador).
+cd &quot;$(dirname &quot;$0&quot;)/data/conf/nginx/templates&quot; || exit 0
+avant=$(cat nginx.conf.j2 sites-default.conf.j2 | sha256sum)
+grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+FIN
+# Format absent : ne rien changer, sinon nginx ne démarrerait plus.
+grep -q 'log_format mirador' nginx.conf.j2 || exit 0
+sed -i -E 's#access_log +/var/log/nginx/access.log( +main)?;#access_log /var/log/nginx/access.log mirador;#' nginx.conf.j2 sites-default.conf.j2
+apres=$(cat nginx.conf.j2 sites-default.conf.j2 | sha256sum)
+[ &quot;$avant&quot; = &quot;$apres&quot; ] || { cd ../../../.. &amp;&amp; docker compose restart nginx-mailcow; }
+HOOK
+</code></pre>
+<ul>
+<li>L'essayer : <code>bash /opt/mailcow-dockerized/post_update_hook.sh</code>. Rien ne s'affiche si le réglage est déjà en place.</li>
+<li>Il ne redémarre nginx que s'il a changé quelque chose, et ne touche à rien si mailcow a trop changé ses modèles.</li>
 </ul>
 <h3 id="format-personnalisé">Format personnalisé</h3>
 <p>Ce champ dit à mirador comment lire le journal : il ne change pas la configuration du serveur web.</p>
