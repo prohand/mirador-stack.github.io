@@ -331,6 +331,10 @@ Never the content.</li>
 <li><strong>Actions</strong>: off by default. To release a message, retry the queue, block an address or cut off sending for a
 mailbox: Settings › Actions, with a write key. The mailcow one gives nearly all rights: only turn it on if
 needed. A 2FA code each time, everything is written in the audit log.</li>
+<li><strong>Hacked mailbox</strong> (mailcow): &quot;Cut off sending&quot; only blocks its main password. Also remove its app passwords in
+mailcow: they have their own rights.</li>
+<li><strong>IMAP, POP3, SMTP, Sieve</strong> under a mailcow mailbox: green dot, open; struck through, closed for the main
+password. &quot;TLS required&quot;: an exchange without encryption is refused.</li>
 <li><strong>Password possibly stolen</strong>: several failed attempts, then a successful sign-in from a network never seen. Ask
 the person; otherwise change the password and check their forwarding rules.</li>
 <li><strong>DMARC and TLS reports</strong>: create a mailbox used only for this, write it in the DNS (<code>rua=mailto:…</code>), then
@@ -1318,7 +1322,7 @@ others larger. Zooming in 24 h or 7 days shows more points. The page link keeps 
 (or dotted line, if short): no request at that time, or requests without duration (it says which): their log does not give it. A
 sentence under the chart names the machines. Gap: nothing was collected. Coloured area: between the median and the p95; the
 value written is the highest. Next to the time: requests per minute (a p95 over three requests is not worth much). The duration of
-WebSockets is not counted.</li>
+WebSockets is not counted, nor that of mirador agents waiting for their configuration (40 s, on purpose).</li>
 </ul>
 <h3 id="seeing-every-request-live">Seeing every request live</h3>
 <p><strong>HTTP requests</strong> tab: requests come in one by one, newest at the top
