@@ -111,6 +111,10 @@
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
 <h2 id="v0.44">Versions 0.44</h2>
+<section class="version"><h3 id="v0.44.1">0.44.1 <small>27 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.1">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Machines en vert une fois les alertes prises en charge</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/258">#258</a><ul><li>Une machine repasse en vert quand toutes ses alertes sont prises en charge : vue d&#x27;ensemble, Machines, écran mural et schéma réseau. Une alerte critique la laisse en rouge</li><li>Trafic web : la courbe « Temps de réponse » dit « requêtes sans durée » au lieu de « aucune requête » quand le journal ne donne pas la durée, avec les machines concernées</li><li>Trafic web sur 24 h et 7 jours : le nombre de requêtes par minute à côté de l&#x27;heure est corrigé</li><li>Mettre à jour le serveur seulement</li></ul></li>
+</ul></section>
 <section class="version"><h3 id="v0.44.0">0.44.0 <small>27 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.0">Fichiers et notes</a></small></h3>
 <ul>
 <li class="avec-points"><span>Interface plus soignée, temps de réponse plus lisibles</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/256">#256</a><ul><li>Même bandeau de chiffres en haut des pages : Machines, Cybersécurité, Sauvegardes, Trafic web…</li><li>Flux bloqués › Liste de blocage : l&#x27;état, la courbe des 30 jours et les chiffres dans un seul panneau, adresses rangées par hébergeur</li><li>Trafic web : la courbe « Temps de réponse » montre en gris les moments sans requête, et la valeur la plus haute est écrite</li><li>« Disque plein dans… » : plus de fausse alerte pour le cache d&#x27;un datastore PBS sur S3, et le disque concerné est nommé</li><li>Mettre à jour le serveur seulement</li></ul></li>
