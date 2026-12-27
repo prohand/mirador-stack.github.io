@@ -827,6 +827,9 @@ none; VPS: throughput of their card.</li>
 </li>
 </ul>
 <p><a id="schema-export"></a></p>
+<h3 id="missing-vlan-number">Missing VLAN number</h3>
+<p>The number comes from Leazone. If it is missing: IPAM › the subnet › “VLAN number” (administrator). The number entered takes precedence
+over Leazone; empty: back to automatic.</p>
 <h2 id="network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</h2>
 <ul>
 <li><strong>Zoom</strong>: − and + buttons above the map, or Ctrl + wheel; &quot;Fit&quot; goes
@@ -1304,6 +1307,8 @@ more or fewer requests, slow responses. These are not alerts: no message is sent
 <li><strong>Charts</strong>: hover (or tap) to read the values; drag to zoom, double-click to go back; click a code (2xx, 5xx…) to hide it and see the
 others larger. Zooming in 24 h or 7 days shows more points. The page link keeps the zoom. Full screen, PNG and CSV at the top right.</li>
 <li><strong>15 min and 1 h</strong>: figures, charts and sites reloaded every minute.</li>
+<li><strong>Response time</strong>: “&gt; 30 s” = longer than the largest range measured (“&gt; 2.5 s” until the agent is updated). Dotted: no request at that
+time. Gap: nothing was collected. The duration of WebSockets is not counted.</li>
 </ul>
 <h3 id="seeing-every-request-live">Seeing every request live</h3>
 <p><strong>HTTP requests</strong> tab: requests come in one by one, newest at the top
@@ -1387,9 +1392,26 @@ CustomLog ${APACHE_LOG_DIR}/access.log mirador
 <li><strong>HAProxy</strong> (in the <code>frontend</code>): <code>option httplog</code> and
 <code>http-request capture req.hdr(Host) len 64</code> (site name).</li>
 </ul>
+<h3 id="mailcows-nginx">mailcow's nginx</h3>
+<p>Its log is set in each site: adding a <code>site.*.custom</code> file would count every request twice. Its two templates must be changed, on the
+mailcow machine:</p>
+<pre><code class="language-bash">cd /opt/mailcow-dockerized/data/conf/nginx/templates
+grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+FIN
+sed -i 's|^access_log /var/log/nginx/access.log;|access_log /var/log/nginx/access.log mirador;|' sites-default.conf.j2
+cd /opt/mailcow-dockerized &amp;&amp; docker compose restart nginx-mailcow
+docker compose exec nginx-mailcow nginx -t
+</code></pre>
+<ul>
+<li>To undo: <code>git checkout data/conf/nginx/templates</code> (also discards your other changes in that folder), then restart <code>nginx-mailcow</code>.</li>
+<li>A mailcow update may restore its templates: run these commands again.</li>
+<li>Then clear the custom format in mirador: this format is recognised out of the box.</li>
+</ul>
 <h3 id="custom-format">Custom format</h3>
+<p>This field tells mirador how to read the log: it does not change the web server's configuration.</p>
 <p>An nginx or Apache log with a home-made format: paste its <code>log_format</code>
-line (the quoted part) or <code>LogFormat</code> into “Or enter its format”, in the
+or <code>LogFormat</code> line (whole, or the quoted part) into “Or enter its format”, in the
 source's “To fix” card (Sources page, administrators). The format is checked straight away, then sent
 to the agent, which tries it before the built-in formats.</p>
 <ul>

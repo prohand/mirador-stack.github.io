@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.41">0.41 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.42">0.42 releases</a>
+    <a href="#v0.41">0.41 releases</a>
     <a href="#v0.40">0.40 releases</a>
     <a href="#v0.39">0.39 releases</a>
     <a href="#v0.38">0.38 releases</a>
@@ -107,6 +108,15 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.42">0.42 releases</h2>
+<section class="version"><h3 id="v0.42.1">0.42.1 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.42.1">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Acknowledged alerts: the overview turns green</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/252">#252</a><ul><li>A machine whose alerts are all acknowledged is no longer listed as needing attention; if nothing is left, the banner says “Nothing to handle”</li><li>An acknowledged critical alert keeps the machine in the banner</li><li>Update the server only</li></ul></li>
+</ul></section>
+<section class="version"><h3 id="v0.42.0">0.42.0 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.42.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Site response times up to 30 s, mailcow&#x27;s nginx, VLAN number</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/251">#251</a><ul><li>Web traffic: response time measured up to 30 s instead of 2.5 s; the duration of WebSockets no longer distorts the figure</li><li>Web traffic: dotted line when there is no request, a gap only when nothing was collected</li><li>Web traffic › Sources: commands to copy for mailcow&#x27;s nginx; a whole log_format line is accepted</li><li>IPAM: VLAN number to enter on a subnet&#x27;s page, used by the network map</li><li>Running the agent&#x27;s installer again no longer raises one alert per machine, if its services are identical to the original</li><li>Update the server, then the agents</li></ul></li>
+</ul></section>
 <h2 id="v0.41">0.41 releases</h2>
 <section class="version"><h3 id="v0.41.0">0.41.0 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.41.0">Files and notes</a></small></h3>
 <ul>
@@ -680,6 +690,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.42">0.42 releases</a>
     <a href="#v0.41">0.41 releases</a>
     <a href="#v0.40">0.40 releases</a>
     <a href="#v0.39">0.39 releases</a>
