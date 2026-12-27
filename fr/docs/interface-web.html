@@ -291,7 +291,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Sauvegardes</td>
-<td>toutes les sauvegardes, quelle que soit la source : Proxmox VE et Backup Server, timers systemd et conteneurs (restic, borg, pg_dump…, reconnus par leur nom), signal par adresse (format Healthchecks.io et Uptime Kuma : <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, taille <code>octets=</code> et <code>fichiers=</code>), fichiers contrôlés, Windows Server Backup et Veeam Agent (agent Windows). Filtre « En problème », par site, chronologie (une pastille par exécution sur 24 h, 7 ou 30 jours : réussies, échecs, retards, et celles des prochains jours ; SPEC § 417), sauvegardes détectées à suivre, machines sans aucune sauvegarde (« Ne pas surveiller »), place des datastores PBS (cache S3 reconnu) avec leur dernière vérification et leur dernier nettoyage, dernière copie par VM ou machine (quand, où, combien de copies), essais de restauration à noter avec rappel (SPEC § 279), rapport de la semaine désactivable, guide « Ajouter une sauvegarde » par outil. Réglage « Sauvegarde » (automatique / oui / non) de chaque tâche. Module désactivable (Réglages › Fonctions). mirador ne lance ni ne restaure rien (SPEC § 236)</td>
+<td>toutes les sauvegardes, à ce seul endroit (elles ne sont plus dans Tâches planifiées, SPEC § 452), quelle que soit la source : Proxmox VE et Backup Server, timers systemd et conteneurs (restic, borg, pg_dump…, reconnus par leur nom), signal par adresse (format Healthchecks.io et Uptime Kuma : <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, taille <code>octets=</code> et <code>fichiers=</code>), fichiers contrôlés, Windows Server Backup et Veeam Agent (agent Windows). Filtre « En problème », par site, chronologie (une pastille par exécution sur 24 h, 7 ou 30 jours : réussies, échecs, retards, et celles des prochains jours ; SPEC § 417), sauvegardes détectées à suivre, machines sans aucune sauvegarde (« Ne pas surveiller »), place des datastores PBS (cache S3 reconnu) avec leur dernière vérification et leur dernier nettoyage, dernière copie par VM ou machine (quand, où, combien de copies), essais de restauration à noter avec rappel (SPEC § 279), rapport de la semaine désactivable, guide « Ajouter une sauvegarde » par outil. Réglage « Sauvegarde » (automatique / oui / non) de chaque tâche. Module désactivable (Réglages › Fonctions). mirador ne lance ni ne restaure rien (SPEC § 236)</td>
 </tr>
 <tr>
 <td>Domaines</td>
@@ -315,7 +315,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Règles</td>
-<td>liste par groupe (repliés, sauf ceux qui ont une alerte ou une erreur), recherche et filtres (en alerte, désactivées, en erreur, avec machines exclues) ; modèles, formulaire, test sur 24 h ou 7 jours, comparé à la règle enregistrée (SPEC § 428) ; <strong>machines exclues</strong> d'une règle, ou un groupe / un site entier qui suit le parc (bouton « Exclure… », ou « Ne plus alerter pour cette machine » sur une alerte : pas de date de fin, aussi pour les règles des modèles) ; onglets Import / export YAML et Modifications</td>
+<td>liste par groupe (repliés, sauf ceux qui ont une alerte ou une erreur), recherche et filtres (en alerte, désactivées, en erreur, avec machines exclues) ; modèles, formulaire, test sur 24 h ou 7 jours, comparé à la règle enregistrée (SPEC § 428) ; <strong>machines exclues</strong> d'une règle, ou un groupe / un site entier qui suit le parc (bouton « Exclure… », ou « Ne plus alerter pour cette machine » sur une alerte : pas de date de fin, aussi pour les règles des modèles) ; onglets Import / export YAML et Modifications (journal d'audit filtré sur les règles)</td>
 </tr>
 <tr>
 <td>Logs</td>
@@ -326,12 +326,16 @@ toutes les sessions (elles sont en mémoire).</p>
 <td>Serveurs Linux, Proxmox, OPNsense, Synology, UniFi, Certificats (convertis des tableaux Grafana), et ceux créés ici ; tous modifiables (§ 9)</td>
 </tr>
 <tr>
+<td>Flux bloqués</td>
+<td>au menu, dans Réseau (SPEC § 452) : flux bloqués par les pare-feu, en direct, sur une carte du monde et sur « Mon réseau » ; liste de blocage (<a href="administration-serveur.html">détail</a>)</td>
+</tr>
+<tr>
 <td>Écran mural</td>
 <td><code>/wall</code> (menu, sous Tableaux) : pour un écran au mur, même bandeau que la vue d'ensemble, machines à regarder en tête, jauges, texte des alertes dans les tuiles, bouton Plein écran ; tient à l'écran même avec des centaines de machines ; <code>/wall?site=…</code> pour un seul site (SPEC § 235)</td>
 </tr>
 <tr>
 <td>Réglages</td>
-<td>fonctions (tout ce qui s'active ou se coupe : modules, IPAM, GéoIP, failles des mises à jour, Explorer, page de statut, connexion unique, messagerie, tunnels ; ce qui sort du serveur est écrit), notifications, (Olvid), conservation, sauvegardes, sites / types / groupes de configuration, interface (fuseau, langue, adresses, apparence), export / import ; mêmes noms et même ordre dans les onglets et les cartes. En bas, « Ailleurs dans mirador » : les réglages rangés avec ce qu'ils concernent (configuration et mises à jour des agents dans Machines, silences dans Alertes, utilisateurs, sécurité, audit)</td>
+<td>fonctions (tout ce qui s'active ou se coupe : modules, IPAM, GéoIP, failles des mises à jour, Explorer, page de statut, connexion unique, messagerie, tunnels ; ce qui sort du serveur est écrit), notifications, (Olvid), conservation, sauvegarde de mirador, sites / types / groupes de configuration, accès (utilisateurs, sécurité, connexion unique, audit : SPEC § 452), interface (fuseau, langue, adresses, apparence), export / import ; mêmes noms et même ordre dans les onglets et les cartes. En bas, « Ailleurs dans mirador » : les réglages rangés avec ce qu'ils concernent (configuration et mises à jour des agents dans Machines, silences dans Alertes, éléments et étiquettes)</td>
 </tr>
 <tr>
 <td>Configuration des agents</td>
@@ -347,7 +351,7 @@ toutes les sessions (elles sont en mémoire).</p>
 </tr>
 <tr>
 <td>Utilisateurs, Sécurité, Audit</td>
-<td>comptes, sessions, verrouillage, liste d'adresses, journal d'audit (compte « lecture » : boîtes, adresses IP et comptes venus des pages réservées aux administrateurs masqués par « ••• »)</td>
+<td>Réglages › Accès (SPEC § 452) : comptes, sessions, verrouillage, liste d'adresses, journal d'audit (compte « lecture » : boîtes, adresses IP et comptes venus des pages réservées aux administrateurs masqués par « ••• »)</td>
 </tr>
 <tr>
 <td>Santé de mirador</td>
@@ -579,7 +583,9 @@ d'autorisation), avec l'<strong>adresse de retour</strong> affichée par la page
 (<code>https://VOTRE-CONSOLE/login/oidc/callback</code>).</li>
 <li>Dans mirador : adresse du fournisseur (émetteur, ex.
 <code>https://idp.exemple.fr/realms/maison</code>), identifiant et secret du
-client, adresse de l'interface, cocher « Activer ».</li>
+client, cocher « Activer ». L'adresse de l'interface se saisit une seule
+fois, dans Réglages › Interface (SPEC § 452) : la changer demande le code
+2FA et change l'adresse de retour à déclarer.</li>
 <li>Un bouton apparaît sur la page de connexion.</li>
 </ol>
 <p>Comptes :</p>
