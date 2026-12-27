@@ -292,7 +292,7 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Backups</td>
-<td>every backup, whatever the source: Proxmox VE and Backup Server, systemd timers and containers (restic, borg, pg_dump…, recognised by name), ping URL (Healthchecks.io and Uptime Kuma format: <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, size <code>octets=</code> and file count <code>fichiers=</code>), checked files, Windows Server Backup and Veeam Agent (Windows agent). &quot;With problems&quot; filter, per site, timeline (one dot per run over 24 h, 7 or 30 days: successful, failed, late, and those of the coming days; SPEC § 417), detected backups to follow, machines with no backup at all (&quot;Do not monitor&quot;), PBS datastore space (S3 cache recognised) with their latest verification and cleanup, latest copy per VM or machine (when, where, how many copies), restore tests to record, with a reminder (SPEC § 279), weekly report that can be turned off, &quot;Add a backup&quot; guide per tool. &quot;Backup&quot; setting (automatic / yes / no) in each task's settings. Module can be turned off (Settings › Features). mirador never starts nor restores anything (SPEC § 236)</td>
+<td>every backup, only here (no longer on the Scheduled tasks page, SPEC § 452), whatever the source: Proxmox VE and Backup Server, systemd timers and containers (restic, borg, pg_dump…, recognised by name), ping URL (Healthchecks.io and Uptime Kuma format: <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, size <code>octets=</code> and file count <code>fichiers=</code>), checked files, Windows Server Backup and Veeam Agent (Windows agent). &quot;With problems&quot; filter, per site, timeline (one dot per run over 24 h, 7 or 30 days: successful, failed, late, and those of the coming days; SPEC § 417), detected backups to follow, machines with no backup at all (&quot;Do not monitor&quot;), PBS datastore space (S3 cache recognised) with their latest verification and cleanup, latest copy per VM or machine (when, where, how many copies), restore tests to record, with a reminder (SPEC § 279), weekly report that can be turned off, &quot;Add a backup&quot; guide per tool. &quot;Backup&quot; setting (automatic / yes / no) in each task's settings. Module can be turned off (Settings › Features). mirador never starts nor restores anything (SPEC § 236)</td>
 </tr>
 <tr>
 <td>Domains</td>
@@ -316,7 +316,7 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Rules</td>
-<td>list by group (collapsed, except those with an alert or an error), search and filters (alerting, disabled, in error, with excluded machines); templates, form, test over 24 h or 7 days, compared with the saved rule (SPEC § 428); <strong>excluded machines</strong> of a rule, or a whole group / site that follows the fleet (&quot;Exclude…&quot; button, or &quot;Stop alerting for this machine&quot; on an alert: no end date, also for template rules); YAML Import / export and Changes tabs</td>
+<td>list by group (collapsed, except those with an alert or an error), search and filters (alerting, disabled, in error, with excluded machines); templates, form, test over 24 h or 7 days, compared with the saved rule (SPEC § 428); <strong>excluded machines</strong> of a rule, or a whole group / site that follows the fleet (&quot;Exclude…&quot; button, or &quot;Stop alerting for this machine&quot; on an alert: no end date, also for template rules); YAML Import / export and Changes tabs (audit log filtered on the rules)</td>
 </tr>
 <tr>
 <td>Logs</td>
@@ -327,12 +327,16 @@ sessions (they are in memory).</p>
 <td>Linux servers, Proxmox, OPNsense, Synology, UniFi, Certificates (converted from Grafana dashboards), and those created here; all editable (§ 9)</td>
 </tr>
 <tr>
+<td>Blocked flows</td>
+<td>in the menu, under Network (SPEC § 452): flows blocked by the firewalls, live, on a world map and on &quot;My network&quot;; block list (<a href="server-administration.html">details</a>)</td>
+</tr>
+<tr>
 <td>Wall display</td>
 <td><code>/wall</code> (menu, under Dashboards): for a wall display, same banner as the overview, machines to look at first, gauges, alert text in the tiles, Full screen button; fits the screen even with hundreds of machines; <code>/wall?site=…</code> for a single site (SPEC § 235)</td>
 </tr>
 <tr>
 <td>Settings</td>
-<td>features (everything that can be turned on or off: modules, IPAM, GeoIP, vulnerabilities of updates, Explorer, status page, single sign-on, mail, tunnels; what leaves the server is stated), notifications, (Olvid), retention, backups, sites / types / configuration groups, interface (time zone, language, addresses, appearance), export / import; same names and same order in the tabs and the cards. At the bottom, &quot;Elsewhere in mirador&quot;: the settings stored with what they relate to (agent configuration and updates in Machines, silences in Alerts, users, security, audit)</td>
+<td>features (everything that can be turned on or off: modules, IPAM, GeoIP, vulnerabilities of updates, Explorer, status page, single sign-on, mail, tunnels; what leaves the server is stated), notifications, (Olvid), retention, mirador backup, sites / types / configuration groups, access (users, security, single sign-on, audit: SPEC § 452), interface (time zone, language, addresses, appearance), export / import; same names and same order in the tabs and the cards. At the bottom, &quot;Elsewhere in mirador&quot;: the settings stored with what they relate to (agent configuration and updates in Machines, silences in Alerts, users, security, audit)</td>
 </tr>
 <tr>
 <td>Agent configuration</td>
@@ -348,7 +352,7 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Users, Security, Audit</td>
-<td>accounts, sessions, lockout, address list, audit log</td>
+<td>Settings › Access (SPEC § 452): accounts, sessions, lockout, address list, audit log</td>
 </tr>
 <tr>
 <td>Mirador health</td>
@@ -573,8 +577,10 @@ Everything is set in <strong>Settings › Single sign-on</strong> (2FA code aske
 with the <strong>redirect URI</strong> shown on the page
 (<code>https://YOUR-CONSOLE/login/oidc/callback</code>).</li>
 <li>In mirador: provider address (issuer, e.g.
-<code>https://idp.example.com/realms/home</code>), client ID and secret, interface
-address, tick &quot;Enable&quot;.</li>
+<code>https://idp.example.com/realms/home</code>), client ID and secret, tick
+&quot;Enable&quot;. The interface address is entered only once, in Settings ›
+Interface (SPEC § 452): changing it asks for the 2FA code and changes the
+return address to declare.</li>
 <li>A button appears on the login page.</li>
 </ol>
 <p>Accounts:</p>

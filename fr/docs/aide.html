@@ -71,6 +71,7 @@
     <a href="#sécurité--adresses-autorisées">Sécurité : adresses autorisées</a>
     <a href="#menu-de-gauche">Menu de gauche</a>
     <a href="#conservation-des-données">Conservation des données</a>
+    <a href="#disque-du-serveur-mirador-plein">Disque du serveur mirador plein</a>
     <a href="#installer-un-agent">Installer un agent</a>
     <a href="#machines-en-attente-dapprobation">Machines en attente d'approbation</a>
     <a href="#mises-à-jour--clé-publique-de-signature">Mises à jour : clé publique de signature</a>
@@ -169,6 +170,13 @@ même réglage que sur la page Messagerie. Le baisser efface les plus anciens da
 code 2FA demandés). « Valeurs par défaut » n'y touche pas.</li>
 </ul>
 <p><a id="installation-agent"></a></p>
+<h2 id="disque-du-serveur-mirador-plein">Disque du serveur mirador plein</h2>
+<ul>
+<li>Les agents gardent leurs mesures et les renvoient dès qu'il y a de la place. Rien à redémarrer.</li>
+<li>La page de connexion est refusée : mirador doit noter le code 2FA utilisé. Une page déjà ouverte marche encore.</li>
+<li>Libérer de la place sur la machine (vieilles images Docker, journaux), puis raccourcir la conservation des
+données dans Réglages.</li>
+</ul>
 <h2 id="installer-un-agent">Installer un agent</h2>
 <ul>
 <li>Adresse utilisée par le script : celle d'<strong>ingestion</strong> (vhost des
@@ -631,8 +639,8 @@ Alertes › Silences et maintenances › Dépendances, « Règles qui veulent di
 <li>Un simple GET vers l'adresse réglée, à chaque intervalle.</li>
 <li>Indépendant des canaux : il s'arrête si le serveur ne peut plus évaluer
 ses règles, et le service externe te prévient alors.</li>
-<li>Service sur ton réseau local (Uptime Kuma…) : cocher « Autoriser … une
-adresse privée » plus haut dans la page.</li>
+<li>Service sur ton réseau local (Uptime Kuma…) : cocher « Autoriser les
+adresses privées » en haut de la page (une seule case pour tous les canaux).</li>
 </ul>
 <p><a id="panneau-requetes"></a></p>
 <h2 id="tableaux--requêtes-dun-panneau">Tableaux : requêtes d'un panneau</h2>
@@ -1556,6 +1564,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#sécurité--adresses-autorisées">Sécurité : adresses autorisées</a>
     <a href="#menu-de-gauche">Menu de gauche</a>
     <a href="#conservation-des-données">Conservation des données</a>
+    <a href="#disque-du-serveur-mirador-plein">Disque du serveur mirador plein</a>
     <a href="#installer-un-agent">Installer un agent</a>
     <a href="#machines-en-attente-dapprobation">Machines en attente d'approbation</a>
     <a href="#mises-à-jour--clé-publique-de-signature">Mises à jour : clé publique de signature</a>
