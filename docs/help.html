@@ -92,6 +92,7 @@
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
+    <a href="#ups-with-a-network-card">UPS with a network card</a>
     <a href="#power-cut">Power cut</a>
     <a href="#notifications-heartbeat">Notifications: heartbeat</a>
     <a href="#dashboards-panel-queries">Dashboards: panel queries</a>
@@ -478,6 +479,12 @@ local access only. Or an API key (UniFi OS).</p>
 </ul>
 <p><a id="exporteurs"></a></p>
 <h2 id="databases">Databases</h2>
+<ul>
+<li><strong>At the top</strong>: databases followed, total size, exports, then &quot;To do&quot;: what is missing, said once, with the databases concerned.</li>
+<li><strong>Charts</strong>: choose the measure (activity, connections, memory, size) and the period (1 h to 30 days) for all databases. Drag to zoom:
+every database shows the same moment. Double-click to go back. Red line: the limit, when the database gets close to it.</li>
+<li><strong>Red or orange edge</strong>: the database itself has a problem. A backup or an old version stays in &quot;To do&quot;.</li>
+</ul>
 <p>PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey, SQLite and DuckDB: <strong>Databases</strong> page (in the menu once a database is known; otherwise <code>/databases</code>).</p>
 <ul>
 <li><strong>In Docker</strong>: nothing to set up. The machine's agent finds the databases, and the page gives <strong>a single block to paste</strong>
@@ -530,11 +537,12 @@ In that case restart the application; never delete the <code>-wal</code> or <cod
 <h2 id="power-consumption">Power consumption</h2>
 <p>Menu › <strong>Consumption</strong>, as soon as a device reports its watts (otherwise <code>/energy</code>).</p>
 <ul>
-<li><strong>Sources</strong>: UPS plugged into a Synology NAS read over SNMP; a server's management card (iDRAC, iLO…); UPS monitored by
+<li><strong>Sources</strong>: UPS plugged into a Synology NAS read over SNMP; UPS with a network card read over SNMP; a server's management card (iDRAC, iLO…); UPS monitored by
 NUT, with <code>nut_exporter</code> read by the collector.</li>
 <li><strong>Shown</strong>: watts right now, 24 h average, kWh and cost per month and per year, 30-day curve.</li>
 <li><strong>Cost</strong>: give the price per kWh in the page settings.</li>
 <li><strong>&quot;Power to be given&quot;</strong>: the UPS only tells its load in %. Give its maximum power in <strong>watts</strong> (not VA).</li>
+<li><strong>Same UPS seen twice</strong> (USB on the NAS and network card): it is counted twice. Set one to &quot;no&quot; in the settings.</li>
 <li><strong>Total</strong>: once there is a UPS, management cards are not added, so that a server behind it is not counted twice. Can be
 changed for each device.</li>
 <li><strong>Turn the page off</strong>: Settings › Features › &quot;Power consumption&quot;. Nothing is computed then; the settings are kept.</li>
@@ -586,12 +594,24 @@ template's machines (avoids duplicate alerts).</li>
 value is back past the threshold by this margin (avoids flapping alerts).</li>
 <li>&quot;Pace&quot;: how often the rule is evaluated (empty: 1 min).</li>
 </ul>
-<p><a id="heartbeat"></a></p>
+<p><a id="onduleur-reseau"></a></p>
+<h2 id="ups-with-a-network-card">UPS with a network card</h2>
+<ul>
+<li><strong>Add it</strong>: collector page, SNMP reading, &quot;onduleur&quot; preset; address of the card and read-only community (v3 when possible).</li>
+<li><strong>Works with</strong> cards that follow the UPS standard (UPS-MIB, RFC 1628, most of them) and APC cards.</li>
+<li><strong>Read</strong>: mains or battery, battery charge and runtime, temperature, load, watts, voltages, alarms. Read-only: mirador cannot switch
+off or restart an outlet.</li>
+<li><strong>Nothing shows up?</strong> Turn SNMP on in the card and allow the collector's address.</li>
+<li><strong>Alerts and charts</strong> provided; the UPS also counts in &quot;Consumption&quot; and &quot;Power cut&quot;.</li>
+<li><strong>Update the collector first</strong>: an old one refuses this preset.</li>
+</ul>
+<p><a id="coupure-courant"></a></p>
 <h2 id="power-cut">Power cut</h2>
 <ul>
 <li><strong>One alert per site</strong>: when a UPS switches to battery, machines of the same site that go silent are added to its &quot;Power cut&quot; alert
 instead of sending one message each. One message when power is back, with those still off.</li>
-<li><strong>Needed</strong>: a UPS plugged into a Synology NAS read over SNMP, and the same <strong>site</strong> set on the NAS (or its collector) and on the
+<li><strong>Needed</strong>: a UPS read over SNMP (its network card, or the Synology NAS it is plugged into), and the same <strong>site</strong> set on the UPS
+or the NAS (or its collector) and on the
 machines. Without a site, nothing is gathered.</li>
 <li><strong>NAS off, empty battery</strong>: mirador does not say &quot;power is back&quot;. It waits until the UPS answers again, 24 h at most.</li>
 <li><strong>Machines going off one after the other</strong>: one message every 15 min at most.</li>
@@ -599,6 +619,7 @@ machines. Without a site, nothing is gathered.</li>
 Alerts › Mutes and maintenance › Dependencies, &quot;Rules that mean &quot;UPS on battery&quot;&quot;.</li>
 <li><strong>See</strong>: Alerts › Outages.</li>
 </ul>
+<p><a id="heartbeat"></a></p>
 <h2 id="notifications-heartbeat">Notifications: heartbeat</h2>
 <ul>
 <li>A simple GET to the set address, at each interval.</li>
@@ -1274,6 +1295,16 @@ Containers: nothing to do if the access log goes to standard output.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="needs-attention-and-comparison-with-the-day-before">Needs attention, and comparison with the day before</h3>
+<ul>
+<li><strong>Compared with</strong>: the same time yesterday (15 min, 1 h), the 24 h before, the 7 days before. Nothing is shown when the site was
+unknown or had almost no visit.</li>
+<li><strong>&quot;Needs attention&quot;</strong>: site that no longer receives anything (its log still being read), more than 5% of 5xx errors, three times
+more or fewer requests, slow responses. These are not alerts: no message is sent.</li>
+<li><strong>Charts</strong>: hover (or tap) to read the values; drag to zoom, double-click to go back; click a code (2xx, 5xx…) to hide it and see the
+others larger. Zooming in 24 h or 7 days shows more points. The page link keeps the zoom. Full screen, PNG and CSV at the top right.</li>
+<li><strong>15 min and 1 h</strong>: figures, charts and sites reloaded every minute.</li>
+</ul>
 <h3 id="seeing-every-request-live">Seeing every request live</h3>
 <p><strong>HTTP requests</strong> tab: requests come in one by one, newest at the top
 (the last 1,000 stay on screen).</p>
@@ -1448,6 +1479,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
+    <a href="#ups-with-a-network-card">UPS with a network card</a>
     <a href="#power-cut">Power cut</a>
     <a href="#notifications-heartbeat">Notifications: heartbeat</a>
     <a href="#dashboards-panel-queries">Dashboards: panel queries</a>

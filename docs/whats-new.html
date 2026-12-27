@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.40">0.40 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.41">0.41 releases</a>
+    <a href="#v0.40">0.40 releases</a>
     <a href="#v0.39">0.39 releases</a>
     <a href="#v0.38">0.38 releases</a>
     <a href="#v0.37">0.37 releases</a>
@@ -106,6 +107,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.41">0.41 releases</h2>
+<section class="version"><h3 id="v0.41.0">0.41.0 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.41.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Interactive charts, network UPSes, security before login</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/250">#250</a><ul><li>Web traffic: interactive charts (values under the cursor, zoom, codes hidden with a click, full screen, PNG, CSV); “Needs attention”, difference with the day before, updates by itself on 15 min and 1 h</li><li>Databases: one interactive chart per database (activity, connections, memory, size; 1 h to 30 days), same moment for all of them; figures and “To do” at the top</li><li>UPSes with a network card: read over SNMP by the collector (UPS-MIB standard and APC cards), seven alerts, consumption and power cuts</li><li>Security: login page and webhooks better protected against floods; a wrong password no longer blocks the account&#x27;s passkey</li><li>False alarm fixed: the Pangolin login page is no longer taken for a readable .env file</li><li>Project public key and its fingerprint in the README</li><li>Update the server, then the agent on machines with a web proxy, and the collector for UPSes</li></ul></li>
+</ul></section>
 <h2 id="v0.40">0.40 releases</h2>
 <section class="version"><h3 id="v0.40.0">0.40.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.40.0">Files and notes</a></small></h3>
 <ul>
@@ -674,6 +680,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.41">0.41 releases</a>
     <a href="#v0.40">0.40 releases</a>
     <a href="#v0.39">0.39 releases</a>
     <a href="#v0.38">0.38 releases</a>

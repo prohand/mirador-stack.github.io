@@ -92,6 +92,7 @@
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
+    <a href="#onduleur-avec-carte-réseau">Onduleur avec carte réseau</a>
     <a href="#coupure-de-courant">Coupure de courant</a>
     <a href="#notifications--heartbeat">Notifications : heartbeat</a>
     <a href="#tableaux--requêtes-dun-panneau">Tableaux : requêtes d'un panneau</a>
@@ -484,6 +485,12 @@ ou les lignes sont déjà effacées (Réglages › Conservation).</li>
 </ul>
 <p><a id="exporteurs"></a></p>
 <h2 id="bases-de-données">Bases de données</h2>
+<ul>
+<li><strong>En haut</strong> : bases suivies, taille totale, exports, puis « À faire » : ce qui manque, une seule fois, avec les bases concernées.</li>
+<li><strong>Courbes</strong> : choisir la mesure (activité, connexions, mémoire, taille) et la période (1 h à 30 jours) pour toutes les bases. Glisser
+pour zoomer : toutes les bases montrent le même moment. Double-clic pour revenir. Trait rouge : la limite, quand la base s'en approche.</li>
+<li><strong>Bord rouge ou orange</strong> : la base elle-même a un problème. Une sauvegarde ou une version ancienne reste dans « À faire ».</li>
+</ul>
 <p>PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey, SQLite et DuckDB : page <strong>Bases de données</strong> (menu, dès qu'une base est connue ; sinon <code>/databases</code>).</p>
 <ul>
 <li><strong>Sous Docker</strong> : rien à régler. L'agent de la machine trouve les bases, et la page donne <strong>un seul bloc à coller</strong>
@@ -535,11 +542,12 @@ depuis 6 h. Dans ce cas, redémarrer l'application ; ne jamais effacer le fichie
 <h2 id="consommation-électrique">Consommation électrique</h2>
 <p>Menu › <strong>Consommation</strong>, dès qu'un appareil donne ses watts (sinon <code>/energy</code>).</p>
 <ul>
-<li><strong>Sources</strong> : onduleur branché sur un NAS Synology relevé en SNMP ; carte de gestion d'un serveur (iDRAC, iLO…) ;
+<li><strong>Sources</strong> : onduleur branché sur un NAS Synology relevé en SNMP ; onduleur avec carte réseau relevé en SNMP ; carte de gestion d'un serveur (iDRAC, iLO…) ;
 onduleur suivi par NUT, avec <code>nut_exporter</code> lu par le collecteur.</li>
 <li><strong>Montré</strong> : watts en ce moment, moyenne sur 24 h, kWh et coût par mois et par an, courbe sur 30 jours.</li>
 <li><strong>Coût</strong> : donner le prix du kWh dans les réglages de la page.</li>
 <li><strong>« Puissance à donner »</strong> : l'onduleur ne dit que sa charge en %. Donner sa puissance maximale en <strong>watts</strong> (pas en VA).</li>
+<li><strong>Même onduleur vu deux fois</strong> (USB sur le NAS et carte réseau) : il est compté deux fois. En mettre un sur « non » dans les réglages.</li>
 <li><strong>Total</strong> : dès qu'un onduleur est là, les cartes de gestion ne sont pas ajoutées, pour ne pas compter deux fois un
 serveur branché derrière. À changer par appareil.</li>
 <li><strong>Couper la page</strong> : Réglages › Fonctions › « Consommation électrique ». Rien n'est alors calculé ; les réglages sont gardés.</li>
@@ -592,12 +600,24 @@ modèle (évite les alertes en double).</li>
 fois la valeur revenue de cette marge (évite les alertes qui clignotent).</li>
 <li>« Rythme » : la règle est évaluée à cet intervalle (vide : 1 min).</li>
 </ul>
-<p><a id="heartbeat"></a></p>
+<p><a id="onduleur-reseau"></a></p>
+<h2 id="onduleur-avec-carte-réseau">Onduleur avec carte réseau</h2>
+<ul>
+<li><strong>Ajouter</strong> : page du collecteur, relevé SNMP, préréglage « onduleur » ; adresse de la carte et communauté en lecture (v3 si possible).</li>
+<li><strong>Marche avec</strong> les cartes qui suivent la norme des onduleurs (UPS-MIB, RFC 1628, la plupart) et les cartes APC.</li>
+<li><strong>Lu</strong> : secteur ou batterie, charge et autonomie de la batterie, température, charge, watts, tensions, alarmes. Lecture seule :
+mirador ne peut ni couper ni redémarrer une prise.</li>
+<li><strong>Rien ne remonte ?</strong> Activer SNMP sur la carte et y autoriser l'adresse du collecteur.</li>
+<li><strong>Alertes et courbes</strong> fournies ; l'onduleur compte aussi dans « Consommation » et « Coupure de courant ».</li>
+<li><strong>Collecteur</strong> à mettre à jour d'abord : un ancien refuse ce préréglage.</li>
+</ul>
+<p><a id="coupure-courant"></a></p>
 <h2 id="coupure-de-courant">Coupure de courant</h2>
 <ul>
 <li><strong>Une seule alerte par site</strong> : quand un onduleur passe sur batterie, les machines du même site qui se taisent sont ajoutées à son
 alerte « Coupure de courant », au lieu d'un message chacune. Un message au retour, avec celles encore éteintes.</li>
-<li><strong>Il faut</strong> : un onduleur branché sur un NAS Synology relevé en SNMP, et le même <strong>site</strong> réglé sur le NAS (ou son collecteur) et
+<li><strong>Il faut</strong> : un onduleur relevé en SNMP (sa carte réseau, ou le NAS Synology sur lequel il est branché), et le même <strong>site</strong> réglé
+sur l'onduleur ou le NAS (ou son collecteur) et
 sur les machines. Sans site, rien n'est regroupé.</li>
 <li><strong>NAS éteint, batterie vide</strong> : mirador ne dit pas « courant revenu ». Il attend que l'onduleur réponde de nouveau, 24 h au plus.</li>
 <li><strong>Machines éteintes l'une après l'autre</strong> : un message toutes les 15 min au plus.</li>
@@ -605,6 +625,7 @@ sur les machines. Sans site, rien n'est regroupé.</li>
 Alertes › Silences et maintenances › Dépendances, « Règles qui veulent dire « onduleur sur batterie » ».</li>
 <li><strong>Voir</strong> : Alertes › Coupures.</li>
 </ul>
+<p><a id="heartbeat"></a></p>
 <h2 id="notifications--heartbeat">Notifications : heartbeat</h2>
 <ul>
 <li>Un simple GET vers l'adresse réglée, à chaque intervalle.</li>
@@ -1344,6 +1365,17 @@ standard.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="à-regarder-et-comparaison-avec-la-veille">À regarder, et comparaison avec la veille</h3>
+<ul>
+<li><strong>Comparé à</strong> : la même heure hier (15 min, 1 h), les 24 h d'avant, les 7 jours d'avant. Rien n'est écrit si le site était inconnu
+ou presque sans visite.</li>
+<li><strong>« À regarder »</strong> : site qui ne reçoit plus rien (son journal étant toujours lu), plus de 5 % d'erreurs 5xx, trois fois plus ou trois
+fois moins de requêtes, réponses lentes. Ce ne sont pas des alertes : aucun message n'est envoyé.</li>
+<li><strong>Courbes</strong> : passer la souris (ou toucher) pour lire les valeurs ; glisser pour zoomer, double-clic pour revenir ; cliquer un code
+(2xx, 5xx…) pour le masquer et voir les autres en grand. Un zoom sur 24 h ou 7 jours montre plus de points. Le lien de la page garde
+le zoom. Plein écran, PNG et CSV en haut à droite.</li>
+<li><strong>15 min et 1 h</strong> : chiffres, courbes et sites rechargés chaque minute.</li>
+</ul>
 <h3 id="voir-chaque-requête-en-direct">Voir chaque requête en direct</h3>
 <p>Onglet <strong>Requêtes HTTP</strong> : les requêtes arrivent une à une, la plus
 récente en haut (les 1 000 dernières restent à l'écran).</p>
@@ -1522,6 +1554,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
+    <a href="#onduleur-avec-carte-réseau">Onduleur avec carte réseau</a>
     <a href="#coupure-de-courant">Coupure de courant</a>
     <a href="#notifications--heartbeat">Notifications : heartbeat</a>
     <a href="#tableaux--requêtes-dun-panneau">Tableaux : requêtes d'un panneau</a>

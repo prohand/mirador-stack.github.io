@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.40">Versions 0.40</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.41">Versions 0.41</a>
+    <a href="#v0.40">Versions 0.40</a>
     <a href="#v0.39">Versions 0.39</a>
     <a href="#v0.38">Versions 0.38</a>
     <a href="#v0.37">Versions 0.37</a>
@@ -106,6 +107,11 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.41">Versions 0.41</h2>
+<section class="version"><h3 id="v0.41.0">0.41.0 <small>27 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.41.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Courbes interactives, onduleurs en réseau, sécurité avant connexion</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/250">#250</a><ul><li>Trafic web : courbes interactives (valeurs sous le curseur, zoom, codes que l&#x27;on masque d&#x27;un clic, plein écran, PNG, CSV) ; « À regarder », écart avec la veille, mise à jour toute seule sur 15 min et 1 h</li><li>Bases de données : une courbe interactive par base (activité, connexions, mémoire, taille ; 1 h à 30 jours), même moment pour toutes ; chiffres et « À faire » en haut</li><li>Onduleurs avec carte réseau : relevés en SNMP par le collecteur (norme UPS-MIB et cartes APC), sept alertes, consommation et coupure de courant</li><li>Sécurité : page de connexion et webhooks mieux protégés contre les envois massifs ; se tromper de mot de passe ne bloque plus la passkey du compte</li><li>Fausse alerte corrigée : la page de connexion de Pangolin n&#x27;est plus prise pour un fichier .env lisible</li><li>Clé publique du projet et son empreinte dans le README</li><li>Mettre à jour le serveur, puis l&#x27;agent des machines qui ont un proxy web, et le collecteur pour les onduleurs</li></ul></li>
+</ul></section>
 <h2 id="v0.40">Versions 0.40</h2>
 <section class="version"><h3 id="v0.40.0">0.40.0 <small>26 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.40.0">Fichiers et notes</a></small></h3>
 <ul>
@@ -674,6 +680,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.41">Versions 0.41</a>
     <a href="#v0.40">Versions 0.40</a>
     <a href="#v0.39">Versions 0.39</a>
     <a href="#v0.38">Versions 0.38</a>
