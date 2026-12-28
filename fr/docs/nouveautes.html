@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.45">Versions 0.45</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.46">Versions 0.46</a>
+    <a href="#v0.45">Versions 0.45</a>
     <a href="#v0.44">Versions 0.44</a>
     <a href="#v0.43">Versions 0.43</a>
     <a href="#v0.42">Versions 0.42</a>
@@ -111,6 +112,18 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.46">Versions 0.46</h2>
+<section class="version"><h3 id="v0.46.0">0.46.0 <small>28 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.46.0">Fichiers et notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Domaines et rapports de messagerie plus clairs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/264">#264</a><ul><li>Domaines : date d&#x27;expiration à saisir pour les extensions qui ne la donnent pas (.eu, .de, .io, .be…), avec les mêmes alertes à 30 et 7 jours</li><li>Domaines : « C&#x27;est voulu » sur chaque point de « À faire », export et import de la liste et des notes</li><li>Messagerie › Rapports : quatre chiffres, les lignes DNS qui manquent, les messages par jour et un tableau par domaine</li></ul></li>
+<li class="avec-points"><span>Messagerie : vue d&#x27;Internet, transferts, graphiques</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/265">#265</a><ul><li>Vu d&#x27;Internet : nom inverse de vos adresses et certificat de chaque port, avec une alerte</li><li>Alerte quand une boîte mailcow se met à transférer ses mails vers une adresse jamais vue</li><li>Onglet Graphiques : messages, indésirables, mots de passe refusés, délai de livraison, file d&#x27;attente, boîtes les plus pleines</li><li>Réglage automatique des logiciels de messagerie : ce qui manque, avec la ligne DNS à copier</li><li>Page d&#x27;un message : transféré, jeté, refusé ou réponse d&#x27;absence</li><li>Quarantaine : recherche, domaine et tri par score</li></ul></li>
+<li class="avec-points"><span>Messagerie : bloquer une adresse ou plusieurs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/266">#266</a><ul><li>« Bloquer » à côté des adresses qui essaient le plus de mots de passe, et cases à cocher pour en bloquer plusieurs</li><li>« Bloquer dans mailcow » (ou Stalwart) : ce serveur de messagerie seulement. « Bloquer dans mirador » : la liste lue par vos pare-feu et vos VPS</li><li>Vos propres adresses ne peuvent pas être bloquées</li></ul></li>
+<li class="avec-points"><span>Liste de blocage : vos utilisateurs sont protégés</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/267">#267</a><ul><li>Le réseau d&#x27;où un utilisateur de la messagerie se connecte n&#x27;est pas bloqué, sauf si vous cochez une case</li><li>Les adresses avec 20 mots de passe de messagerie refusés sont proposées au blocage, jamais publiées sans votre accord</li><li>Pays des adresses, et boîtes mail les plus visées</li></ul></li>
+<li class="avec-points"><span>Alerte en cas d&#x27;attaque sur la messagerie</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/268">#268</a><ul><li>Alerte quand les mots de passe refusés dépassent de loin l&#x27;habitude, une par jour au plus</li><li>Le réseau d&#x27;où quelqu&#x27;un se sert de mirador est protégé du blocage lui aussi</li><li>Une adresse déjà bloquée par erreur est signalée, avec « Retirer »</li></ul></li>
+<li class="avec-points"><span>Cybersécurité : attaques de partout, boîtes mail des personnes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/269">#269</a><ul><li>Attaques : SSH, messagerie, connexions à mirador, sites web et paquets bloqués dans un seul tableau</li><li>Personnes : une boîte mail encore ouverte après un départ est signalée</li><li>« Redire dans 30 jours » à côté de « C&#x27;est voulu »</li><li>Rapport du mois comparé au mois d&#x27;avant</li></ul></li>
+<li class="avec-points"><span>Cybersécurité : départs prévus, comptes et boîtes oubliés, message du mois</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/270">#270</a><ul><li>Départ prévu : notez le dernier jour d&#x27;une personne ; un message sept jours avant, puis un le lendemain avec ce qui reste ouvert</li><li>Comptes de mirador et boîtes mailcow sans connexion depuis trois mois</li><li>Un message le 1er du mois avec les chiffres du rapport de sécurité</li><li>Page d&#x27;une adresse : ses attaques web y sont maintenant</li></ul></li>
+<li class="avec-points"><span>Cybersécurité : comptes sans 2FA, transferts de mails, mailcow pas à jour</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/271">#271</a><ul><li>Un compte de mirador qui n&#x27;a pas créé sa 2FA est signalé après une semaine</li><li>Les transferts de mails vers l&#x27;extérieur restent signalés jusqu&#x27;à « C&#x27;est voulu »</li><li>Fiche d&#x27;une personne : copies de mails envoyées dehors et alias livrés dans sa boîte</li><li>mailcow pas à jour : signalé dans « À traiter »</li><li>Rapport du mois : bouton « Envoyer maintenant »</li><li>Mettre à jour le serveur seulement</li></ul></li>
+</ul></section>
 <h2 id="v0.45">Versions 0.45</h2>
 <section class="version"><h3 id="v0.45.0">0.45.0 <small>28 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.45.0">Fichiers et notes</a></small></h3>
 <ul>
@@ -721,6 +734,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.46">Versions 0.46</a>
     <a href="#v0.45">Versions 0.45</a>
     <a href="#v0.44">Versions 0.44</a>
     <a href="#v0.43">Versions 0.43</a>
