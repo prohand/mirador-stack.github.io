@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.47">0.47 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.48">0.48 releases</a>
+    <a href="#v0.47">0.47 releases</a>
     <a href="#v0.46">0.46 releases</a>
     <a href="#v0.45">0.45 releases</a>
     <a href="#v0.44">0.44 releases</a>
@@ -113,6 +114,20 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.48">0.48 releases</h2>
+<section class="version"><h3 id="v0.48.0">0.48.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.48.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">CrowdSec comes to mirador: see who attacks, who is banned, and act from the same place as everything else. And every block now has its own icon, so you find your way at a glance.</p>
+<p class="maj">Update the server only. To delete alerts or see the metrics, one setting must be changed in CrowdSec (see the help).</p>
+<ul class="changements">
+<li class="avec-points"><span>CrowdSec in mirador, and an icon on every block</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/278">#278</a><ul><li>CrowdSec page: map of countries, addresses banned right now, alerts with their details, allowlists. It can replace CrowdSec Web UI <a class="lien-aide" href="help.html#crowdsec" aria-label="Help : CrowdSec page">Help&nbsp;›</a></li><li>Ban or unban an address from mirador, with the 2FA code. Refused for your machines and your own address <a class="lien-aide" href="help.html#crowdsec" aria-label="Help : Ban or unban an address from mirador, with the 2FA code. Ref">Help&nbsp;›</a></li><li>A typed search (country:FR, -machine:mail), saved searches, and up to ten CrowdSec servers on the same page <a class="lien-aide" href="help.html#crowdsec" aria-label="Help : A typed search (country:FR, -machine:mail), saved searches, ">Help&nbsp;›</a></li><li>Metrics: the logs CrowdSec reads, the ones it does not understand, and the bouncers listening <a class="lien-aide" href="help.html#crowdsec" aria-label="Help : Metrics">Help&nbsp;›</a></li><li>Three alerts: CrowdSec no longer answers, no longer sees anything, or sees a peak of attacks <a class="lien-aide" href="help.html#crowdsec" aria-label="Help : Three alerts">Help&nbsp;›</a></li><li>CrowdSec can be disabled in one click, without losing the connection or the history <a class="lien-aide" href="help.html#crowdsec" aria-label="Help : CrowdSec can be disabled in one click, without losing the co">Help&nbsp;›</a></li><li>An icon in front of every block, on all pages and in all eight appearances</li><li>“The server disk is filling up fast”: a single large copy no longer triggers the alert</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/crowdsec.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/crowdsec-nuit.webp"><img src="../assets/img/en/crowdsec.webp" alt="CrowdSec: attacks, country by country" loading="lazy" width="1000" height="667"></picture></a><figcaption>CrowdSec: attacks, country by country</figcaption></figure>
+<figure><a href="../assets/img/en/crowdsec-bans.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/crowdsec-bans-nuit.webp"><img src="../assets/img/en/crowdsec-bans.webp" alt="Current bans, and when they end" loading="lazy" width="1000" height="667"></picture></a><figcaption>Current bans, and when they end</figcaption></figure>
+<figure><a href="../assets/img/en/crowdsec-alerts.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/crowdsec-alerts-nuit.webp"><img src="../assets/img/en/crowdsec-alerts.webp" alt="Alerts, one by one or by address" loading="lazy" width="1000" height="667"></picture></a><figcaption>Alerts, one by one or by address</figcaption></figure>
+<figure><a href="../assets/img/en/crowdsec-metrics.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/crowdsec-metrics-nuit.webp"><img src="../assets/img/en/crowdsec-metrics.webp" alt="Metrics: logs read, understood or not" loading="lazy" width="1000" height="667"></picture></a><figcaption>Metrics: logs read, understood or not</figcaption></figure>
+</div></div></section>
 <h2 id="v0.47">0.47 releases</h2>
 <section class="version"><h3 id="v0.47.0">0.47.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.47.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -907,6 +922,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.48">0.48 releases</a>
     <a href="#v0.47">0.47 releases</a>
     <a href="#v0.46">0.46 releases</a>
     <a href="#v0.45">0.45 releases</a>
