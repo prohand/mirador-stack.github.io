@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.45">0.45 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.46">0.46 releases</a>
+    <a href="#v0.45">0.45 releases</a>
     <a href="#v0.44">0.44 releases</a>
     <a href="#v0.43">0.43 releases</a>
     <a href="#v0.42">0.42 releases</a>
@@ -111,6 +112,18 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.46">0.46 releases</h2>
+<section class="version"><h3 id="v0.46.0">0.46.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.46.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Clearer domains and mail reports</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/264">#264</a><ul><li>Domains: expiry date to enter for extensions that do not give it (.eu, .de, .io, .be…), with the same alerts at 30 and 7 days</li><li>Domains: “This is intended” on each “To do” item, export and import of the list and notes</li><li>Mail › Reports: four figures, the missing DNS records, messages per day and a table per domain</li></ul></li>
+<li class="avec-points"><span>Mail: seen from the Internet, forwards, charts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/265">#265</a><ul><li>Seen from the Internet: reverse name of your addresses and certificate of each port, with an alert</li><li>Alert when a mailcow mailbox starts forwarding its mail to an address never seen before</li><li>Charts tab: messages, spam, refused passwords, delivery time, queue, fullest mailboxes</li><li>Automatic setup of mail programs: what is missing, with the DNS record to copy</li><li>Page of a message: forwarded, discarded, refused or out-of-office reply</li><li>Quarantine: search, domain and sort by score</li></ul></li>
+<li class="avec-points"><span>Mail: block one address or several</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/266">#266</a><ul><li>“Block” next to the addresses that try the most passwords, and checkboxes to block several</li><li>“Block in mailcow” (or Stalwart): this mail server only. “Block in mirador”: the list read by your firewalls and VPS</li><li>Your own addresses cannot be blocked</li></ul></li>
+<li class="avec-points"><span>Blocklist: your users are protected</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/267">#267</a><ul><li>The network a mail user logs in from is not blocked, unless you tick a box</li><li>Addresses with 20 refused mail passwords are suggested for blocking, never published without your approval</li><li>Country of the addresses, and most targeted mailboxes</li></ul></li>
+<li class="avec-points"><span>Alert when mail is under attack</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/268">#268</a><ul><li>Alert when refused passwords go far beyond the usual, once a day at most</li><li>The network someone uses mirador from is protected from blocking too</li><li>An address already blocked by mistake is pointed out, with “Remove”</li></ul></li>
+<li class="avec-points"><span>Cybersecurity: attacks from everywhere, people&#x27;s mailboxes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/269">#269</a><ul><li>Attacks: SSH, mail, logins to mirador, websites and blocked packets in a single table</li><li>People: a mailbox still open after someone leaves is reported</li><li>“Remind in 30 days” next to “This is intended”</li><li>Monthly report compared with the month before</li></ul></li>
+<li class="avec-points"><span>Cybersecurity: planned departures, forgotten accounts and mailboxes, monthly message</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/270">#270</a><ul><li>Planned departure: enter someone&#x27;s last day; a message seven days before, then one the day after with what is still open</li><li>mirador accounts and mailcow mailboxes with no login for three months</li><li>A message on the 1st of the month with the figures of the security report</li><li>Page of an address: its web attacks are now there</li></ul></li>
+<li class="avec-points"><span>Cybersecurity: accounts without 2FA, mail forwards, mailcow not up to date</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/271">#271</a><ul><li>A mirador account that has not created its 2FA is reported after a week</li><li>Mail forwards to the outside stay reported until “This is intended”</li><li>Page of a person: mail copies sent outside and aliases delivered to their mailbox</li><li>mailcow not up to date: reported in “To handle”</li><li>Monthly report: “Send now” button</li><li>Update the server only</li></ul></li>
+</ul></section>
 <h2 id="v0.45">0.45 releases</h2>
 <section class="version"><h3 id="v0.45.0">0.45.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.45.0">Files and notes</a></small></h3>
 <ul>
@@ -721,6 +734,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.46">0.46 releases</a>
     <a href="#v0.45">0.45 releases</a>
     <a href="#v0.44">0.44 releases</a>
     <a href="#v0.43">0.43 releases</a>

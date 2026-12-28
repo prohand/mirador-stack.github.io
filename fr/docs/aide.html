@@ -341,14 +341,53 @@ principal. « TLS exigé » : un échange sans chiffrement est refusé.</li>
 <li><strong>Mot de passe peut-être volé</strong> : plusieurs essais ratés, puis une ouverture réussie depuis un réseau jamais vu.
 Demander à la personne ; sinon changer le mot de passe et vérifier ses règles de transfert.</li>
 <li><strong>Rapports DMARC et TLS</strong> : créer une boîte qui ne sert qu'à ça, l'écrire dans le DNS (<code>rua=mailto:…</code>), puis
-Rapports › « Lire une boîte mail ». Elle est ouverte en lecture seule. Ou envoyer les fichiers à la main.</li>
+Rapports › « Lire une boîte mail ». Elle est ouverte en lecture seule. Ou envoyer les fichiers à la main.
+Boîte réglée : « À faire » donne, pour chaque domaine, la ligne DNS qui manque, avec votre adresse. Boîte sur un autre
+domaine : il faut aussi une ligne d'accord chez lui (<code>DOMAINE._report._dmarc.…</code>), sinon rien n'arrive. Premier rapport :
+un à deux jours après.</li>
+<li><strong>« Ne plus compter »</strong> (Rapports) : pour une liste de diffusion ou un transfert connus, que vous ne pouvez pas
+corriger. L'adresse reste visible à part. Elle n'est pas autorisée pour autant : avec « quarantine » ou « reject »,
+ses messages qui échouent sont mis de côté ou refusés.</li>
+<li><strong>Vu d'Internet</strong> (onglet État) : nom inverse de vos adresses, et certificat servi par les ports 25, 465, 587 et 993. Lu une
+fois par jour. Tout de suite : page Domaines, « Relire maintenant ».</li>
+<li><strong>Nom inverse (PTR)</strong> : se règle chez l'hébergeur de l'adresse, pas dans votre DNS. Sans lui, Gmail et d'autres refusent
+vos mails. En IPv6 aussi.</li>
+<li><strong>Certificat déjà renouvelé, mais l'ancien est encore servi</strong> : relancer Postfix et Dovecot.</li>
+<li><strong>« Pas de réponse » sur le port 25</strong> : souvent fermé en sortie chez l'hébergeur de mirador. Pas une panne, pas d'alerte.</li>
+<li><strong>Règles de tri</strong> : sur la page d'un message, « transféré à », « jeté », « refusé », « réponse d'absence ». Lu dans les
+journaux de Dovecot, gardés 7 jours. Un transfert que la personne ne connaît pas : boîte peut-être piratée.</li>
+<li><strong>Graphiques</strong> : messages, indésirables et refusés, mots de passe refusés, délai de livraison, file d'attente, boîtes les
+plus pleines, principaux correspondants. Sur 24 heures, 7 ou 30 jours. Les refus faits avant l'analyse antispam n'y sont pas.
+Sous « Mots de passe refusés » : les cinq adresses les plus insistantes, avec « Bloquer ».</li>
+<li><strong>Bloquer plusieurs adresses</strong> : onglet Protection, cocher les lignes, puis « Bloquer dans mailcow ». Vos adresses
+n'ont pas de case : « à vous ». Si l'une des adresses choisies est à vous, rien n'est bloqué.</li>
+<li><strong>Portée du blocage</strong> : il est fait par mailcow ou Stalwart, pour ce serveur de messagerie seulement, sans date de fin. Vos autres machines ne
+bloquent pas l'adresse.</li>
+<li><strong>Pays</strong> : drapeau devant l'adresse, si « Pays des adresses (GéoIP) » est allumé (Réglages › Fonctions).</li>
+<li><strong>Boîtes les plus visées</strong> (Protection) : les dix premières sur 7 jours, avec le nombre d'adresses IP. « N'existe pas » : ni boîte ni
+alias (mailcow), l'inconnu devine des noms. Une seule adresse IP : souvent un appareil resté avec l'ancien mot de passe.</li>
+<li><strong>« Bloquer dans mirador »</strong> (Protection, « Mots de passe refusés ») : met les adresses cochées dans la liste de blocage, lue par
+vos pare-feu et vos VPS. 7 jours, puis 30 et 90 si elles reviennent. Pas besoin de la clé d'écriture de mailcow, mais la liste
+doit être allumée (Flux bloqués › Liste de blocage). Pour débloquer : même page.</li>
+<li><strong>« Réseau d'un utilisateur »</strong> : une boîte a déjà été ouverte avec succès depuis ce réseau (/24, ou /64 en IPv6). mirador refuse alors de
+bloquer l'adresse partout. Il faut une semaine de connexions vues avant le premier blocage. Un utilisateur jamais vu, en
+voyage par exemple, reste possible : regarder l'hébergeur et les boîtes visées avant de bloquer.</li>
+<li><strong>Transferts vers l'extérieur</strong> (Protection, mailcow) : chaque règle de tri qui envoie les mails d'une boîte dehors.
+Première semaine : mirador apprend, sans alerte. Ensuite, il prévient à chaque adresse jamais vue. Une redirection faite par un
+alias de mailcow n'est pas une règle de tri : elle n'apparaît pas ici.</li>
+<li><strong>Adresses qui envoient vos mails</strong> (État) : celles à vous que les rapports DMARC ont vues. Leur nom inverse est vérifié aussi.
+Il faut des rapports DMARC.</li>
+<li><strong>Réglage automatique des logiciels</strong> (État) : <code>autoconfig</code> et <code>autodiscover</code> de chaque domaine, avec la ligne DNS à
+copier. Facultatif. Le certificat du serveur doit aussi contenir ces noms.</li>
+<li><strong>Quarantaine</strong> : recherche, domaine et tri par score. « Tout cocher » ne prend que les lignes affichées.</li>
 <li><strong>Réglages de cette boîte</strong> : fréquence (15 min à 24 h), messages par lecture, lecture au démarrage, et quoi faire
 après : rien, marquer comme lus, ou effacer. Effacer est définitif (code 2FA) et ne touche que les messages dont
 tous les rapports sont dans mirador.</li>
 <li><strong>« Interne »</strong> : d'une de vos boîtes à une autre.</li>
 <li><strong>Exporter (CSV)</strong> : les messages avec les filtres choisis, 10 000 au plus.</li>
+<li><strong>Alerte « Attaque sur la messagerie »</strong> : 50 mots de passe refusés ou plus en une heure, et trois fois l'habitude. Une par jour au plus.</li>
 <li><strong>Alertes</strong> : envois inhabituels, mot de passe volé, mails en attente, boîte pleine, DNS changé, mails recalés
-par DMARC, serveur muet.</li>
+par DMARC, nouveau transfert vers l'extérieur, nom inverse absent, certificat bientôt expiré, serveur muet.</li>
 </ul>
 <p><a id="tunnels"></a></p>
 <h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
@@ -382,10 +421,15 @@ transfert, changer le mot de passe, remettre le verrou. Le verrou n'est pas lisi
 <li><strong>Adresse d'un site changée</strong> (avertissement) : un site mène à une adresse qui n'est à aucune de vos machines. Nouvel
 hébergeur ou CDN : « C'est voulu » dans Cybersécurité. Vos autres adresses s'écrivent dans Cybersécurité › Vu d'Internet.</li>
 <li><strong>Sous-domaine qui mène à un nom disparu</strong> : retirer l'alias (CNAME) du DNS, quelqu'un d'autre pourrait reprendre ce nom.</li>
+<li><strong>« C'est voulu »</strong> : sur un point de « À faire », il n'est plus montré, ici et dans Cybersécurité. Le remettre :
+Cybersécurité, « points acceptés ».</li>
+<li><strong>Date d'expiration inconnue</strong> : certaines extensions (<code>.eu</code>, <code>.de</code>, <code>.io</code>, <code>.be</code>…) ne la donnent pas. L'écrire dans les
+notes du domaine, champ « Expire le » : mêmes alertes, 30 jours puis 7 jours avant. À changer après chaque renouvellement.</li>
+<li><strong>Déménager</strong> : Réglages › Export / import, partie « Domaines » : la liste et les notes.</li>
 <li><strong>D'où viennent les noms</strong> : des sondes, des serveurs de messagerie, et de la liste en bas de page.</li>
 <li><strong>Serveurs DNS changés</strong> : alerte critique. Si ce n'est pas vous, le domaine est peut-être volé : se connecter chez le
 bureau d'enregistrement, remettre les bons serveurs, changer le mot de passe, activer la double authentification.</li>
-<li><strong>Certificats créés pour vos domaines</strong> : Réglages › Fonctions (décoché). Lit les journaux publics par
+<li><strong>Certificats à vérifier</strong> : Réglages › Fonctions (décoché). Lit les journaux publics par
 <code>api.certspotter.com</code>, qui reçoit le nom de vos domaines. Prévient si une autorité jamais vue en crée un.
 Pas signalé : un certificat de votre autorité habituelle pour un nom déjà connu.</li>
 <li><strong>Autorités permises (CAA)</strong> : enregistrement DNS qui dit qui a le droit de créer un certificat. Sans lui, toutes les
@@ -403,14 +447,27 @@ conteneur les joint : <code>docker run --rm --network RESEAU alpine nslookup exa
 grave d'abord, avec quoi faire ; filtre par sujet, ou rangé par machine.</li>
 <li><strong>Âge</strong> : « depuis 12 j » sur chaque point. « Depuis plus de… » : déjà là quand mirador a commencé à compter.</li>
 <li><strong>Réglés depuis 30 jours</strong> : ce qui a disparu depuis une heure et demie. Une machine muette ne règle rien.</li>
+<li><strong>Attaques</strong> : les adresses les plus insistantes depuis hier : SSH, messagerie, connexions à mirador, attaques web, paquets
+bloqués. Moins de 5 mots de passe faux (messagerie et mirador) : une faute de frappe, pas montrée.</li>
 <li><strong>Clés SSH</strong> (onglet Accès) : quelle clé ouvre quelles machines. Lui donner un nom pour la reconnaître. Il faut
 l'agent et son assistant root à jour. Les fichiers choisis par <code>AuthorizedKeysFile</code> sont lus aussi. Une machine où
 d'autres clés peuvent ouvrir (programme, certificats SSH, <code>Match</code>) est dite sous le tableau.</li>
-<li><strong>Personnes</strong> : rattacher à chacun ses comptes, ses clés et son compte de mirador. « Noter son départ » : tout ce qui
+<li><strong>Personnes</strong> : rattacher à chacun ses comptes, ses clés, ses boîtes mail et son compte de mirador. « Noter son départ » : tout ce qui
 reste ouvert, la commande pour fermer, et un point grave jusqu'à ce que ce soit fait. mirador ne ferme rien lui-même.
-Machine muette ou assistant arrêté : l'accès reste « ouvert, pas revérifié ».</li>
+Machine muette ou assistant arrêté : l'accès reste « ouvert, pas revérifié ». Boîte mail : relue chaque heure ; fermée
+si elle est désactivée, sans connexion permise (mailcow) ou supprimée.</li>
+<li><strong>Départ prévu</strong> : mettre son dernier jour à côté de « Noter son départ ». Un point et un message sept jours avant, puis un
+message le lendemain avec ce qui reste ouvert. Rien n'est signalé à fermer avant.</li>
+<li><strong>Ses mails</strong> (sur sa fiche) : les copies envoyées dehors par une règle de tri (mailcow), et les autres adresses livrées dans
+sa boîte, à donner à quelqu'un d'autre.</li>
+<li><strong>Transferts de mails</strong> (mailcow) : un point par boîte qui envoie des copies dehors, jusqu'à « C'est voulu », ou 30 jours après la
+dernière copie.</li>
+<li><strong>Compte de mirador sans 2FA</strong> : signalé après une semaine. Le premier qui a le mot de passe la crée à sa place.</li>
+<li><strong>mailcow pas à jour</strong> : pour information, à traiter dès deux mois de retard. Stalwart ne dit pas sa version.</li>
 <li><strong>Rapport du mois</strong> : points réglés, apparus, ouverts depuis plus de 30 jours, chiffres du mois. Bouton « Imprimer »
-(ou PDF). Un mois fini ne change plus ; gardé deux ans.</li>
+(ou PDF). Un mois fini ne change plus ; gardé deux ans. En petit : le mois
+d'avant (mois en cours : les mêmes jours). Un message part le 1er, avec les chiffres et le lien : Réglages ›
+Notifications, sous « Résumé de la semaine » (coché). « Envoyer maintenant » pour le voir tout de suite.</li>
 <li><strong>Mots de passe dans les logs</strong> : quel programme en écrit, et de quel genre. mirador ne connaît jamais le secret :
 l'agent le masque et compte. Le point part deux jours après la dernière ligne.</li>
 <li><strong>Sauvegardes</strong> : machines sans sauvegarde, en retard, ou avec une seule copie. Mêmes données que la page Sauvegardes.</li>
@@ -420,6 +477,7 @@ fois par jour, si l'étiquette a un contenu plus récent. Pas comparé : image d
 ou fixée par <code>@sha256</code>.</li>
 <li><strong>« C'est voulu »</strong> : cache un point ; il reste dans « points acceptés » en bas de la carte.
 « C'est voulu partout » : le même point sur toutes les machines.</li>
+<li><strong>« Redire dans 30 jours »</strong> : cache le point, puis il revient tout seul. « Remettre » pour le revoir avant.</li>
 <li><strong>Vu d'Internet</strong> : écrire vos adresses publiques ; le serveur essaie leurs ports une fois par
 jour (TCP). Ne pas bloquer l'adresse du serveur mirador sur ces pare-feu.
 « Aucune réponse » : souvent, tout est fermé. Un second essai, une heure après, le confirme.</li>
@@ -429,7 +487,8 @@ Un logiciel installé en pose parfois : alerte pour information.</li>
 <li><strong>HTTPS trop ancien</strong> : sites des sondes qui acceptent encore TLS 1.0 ou 1.1, testés une fois
 par jour.</li>
 <li><strong>Comptes oubliés</strong> : comptes administrateurs sans connexion depuis 90 jours. Pour en bloquer un :
-<code>sudo usermod -L -e 1 COMPTE</code> ; pour revenir : <code>sudo usermod -U -e &quot;&quot; COMPTE</code>.</li>
+<code>sudo usermod -L -e 1 COMPTE</code> ; pour revenir : <code>sudo usermod -U -e &quot;&quot; COMPTE</code>.
+Aussi : les comptes de mirador, et les boîtes mail ouvertes (mailcow seulement, Stalwart ne donne pas la date).</li>
 <li><strong>Listes noires</strong> : vos adresses publiques sont cherchées une fois par jour dans six listes du
 mail. Une liste « qui ne répond pas » : le DNS du serveur est public ou partagé, il en faut un local.</li>
 <li><strong>Faux mails (SPF, DKIM, DMARC)</strong> : page <a href="#domaines">Domaines</a>.</li>
@@ -1445,6 +1504,11 @@ reste à confirmer, avec le nom de la machine.
 <strong>Plages</strong> : dès 3 adresses insistantes du même réseau, le <code>/24</code> (IPv4) ou
 le <code>/64</code> (IPv6) est proposé. Une plage bloque aussi les voisins : toujours à
 confirmer, et jamais proposée si une adresse protégée est dedans.
+<strong>Messagerie</strong> : une adresse avec 20 mots de passe refusés ou plus est proposée aussi (nombre au choix dans les réglages, 0 : non).
+Toujours à confirmer.
+<strong>Réseau d'un utilisateur</strong> : une boîte a été ouverte de là avec succès dans les 30 derniers jours, ou quelqu'un se sert de mirador de là
+(session ouverte, appareil resté connecté). Jamais publiée toute seule ; déjà publiée : dit en haut de « Adresses publiées », avec « Retirer » ;
+bloquer à la main demande de cocher « Bloquer même le réseau d'un utilisateur ».
 <strong>Durée</strong> : 1, 7, 30 jours, toujours, ou auto (7 jours, puis 30 et 90 si
 l'adresse revient). L'<strong>hébergeur</strong> est écrit à côté de chaque adresse.
 Chiffres en haut de la page, barre sous chaque nombre : part du plus bloqué de la liste.

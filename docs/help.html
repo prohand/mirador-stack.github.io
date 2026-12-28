@@ -338,14 +338,52 @@ password. &quot;TLS required&quot;: an exchange without encryption is refused.</
 <li><strong>Password possibly stolen</strong>: several failed attempts, then a successful sign-in from a network never seen. Ask
 the person; otherwise change the password and check their forwarding rules.</li>
 <li><strong>DMARC and TLS reports</strong>: create a mailbox used only for this, write it in the DNS (<code>rua=mailto:…</code>), then
-Reports › &quot;Read a mailbox&quot;. It is opened read-only. Or upload the files by hand.</li>
+Reports › &quot;Read a mailbox&quot;. It is opened read-only. Or upload the files by hand.
+Once the mailbox is set: &quot;To do&quot; gives, for each domain, the missing DNS record, with your address. Mailbox on another
+domain: it also needs a permission record there (<code>DOMAIN._report._dmarc.…</code>), otherwise nothing arrives. First report:
+one to two days later.</li>
+<li><strong>&quot;Stop counting&quot;</strong> (Reports): for a known mailing list or forwarding that you cannot fix. The address is still shown
+separately. It is not allowed for all that: with &quot;quarantine&quot; or &quot;reject&quot;, its failing messages are set aside or refused.</li>
+<li><strong>Seen from the Internet</strong> (Status tab): reverse name of your addresses, and certificate served by ports 25, 465, 587
+and 993. Read once a day. Right away: Domains page, &quot;Read again now&quot;.</li>
+<li><strong>Reverse name (PTR)</strong>: set at the hosting provider of the address, not in your DNS. Without it, Gmail and others refuse
+your emails. For IPv6 too.</li>
+<li><strong>Certificate already renewed, but the old one is still served</strong>: restart Postfix and Dovecot.</li>
+<li><strong>&quot;No answer&quot; on port 25</strong>: often closed for outgoing traffic at mirador's hosting provider. Not a failure, no alert.</li>
+<li><strong>Sorting rules</strong>: on the page of a message, &quot;forwarded to&quot;, &quot;discarded&quot;, &quot;refused&quot;, &quot;out-of-office reply&quot;. Read from the
+Dovecot logs, kept for 7 days. A forwarding the person does not know about: the mailbox may be hacked.</li>
+<li><strong>Charts</strong>: messages, junk and rejected, rejected passwords, delivery time, queue, fullest mailboxes, main correspondents.
+Over 24 hours, 7 or 30 days. Messages rejected before the spam analysis are not included.
+Under &quot;Rejected passwords&quot;: the five most insistent addresses, with &quot;Block&quot;.</li>
+<li><strong>Block several addresses</strong>: Protection tab, tick the rows, then &quot;Block in mailcow&quot;. Your own addresses have
+no box: &quot;yours&quot;. If one of the chosen addresses is yours, nothing is blocked.</li>
+<li><strong>Scope of the block</strong>: it is done by mailcow or Stalwart, for this mail server only, with no end date. Your other machines do not block the
+address.</li>
+<li><strong>Country</strong>: flag before the address, if &quot;Country of addresses (GeoIP)&quot; is on (Settings › Features).</li>
+<li><strong>Most targeted mailboxes</strong> (Protection): the first ten over 7 days, with the number of IP addresses. &quot;Does not exist&quot;: neither a
+mailbox nor an alias (mailcow), the stranger guesses names. A single IP address: often a device still using the old password.</li>
+<li><strong>&quot;Block in mirador&quot;</strong> (Protection, &quot;Rejected passwords&quot;): puts the ticked addresses in the block list, read by your firewalls and
+VPSes. 7 days, then 30 and 90 if they come back. The mailcow write key is not needed, but the list must be turned on (Blocked
+flows › Block list). To unblock: same page.</li>
+<li><strong>&quot;A user's network&quot;</strong>: a mailbox has already been opened from this network (/24, or /64 in IPv6). mirador then refuses to block the
+address everywhere. A week of sign-ins must have been seen before the first block. A user never seen before, travelling for
+example, is still possible: look at the hosting provider and the targeted mailboxes before blocking.</li>
+<li><strong>Forwarding to the outside</strong> (Protection, mailcow): each filter rule that sends the emails of a mailbox outside. First
+week: mirador learns, without alerts. Then it warns for each address never seen before. A redirection made by a mailcow
+alias is not a filter rule: it does not appear here.</li>
+<li><strong>Addresses that send your emails</strong> (Status): yours, as seen in the DMARC reports. Their reverse name is checked too.
+DMARC reports are needed.</li>
+<li><strong>Automatic setup of mail apps</strong> (Status): <code>autoconfig</code> and <code>autodiscover</code> of each domain, with the DNS record to copy.
+Optional. The server certificate must also contain these names.</li>
+<li><strong>Quarantine</strong>: search, domain and sort by score. &quot;Select all&quot; only takes the lines shown.</li>
 <li><strong>Settings of this mailbox</strong>: how often (15 min to 24 h), messages per read, reading at start, and what to do next:
 nothing, mark as read, or delete. Deleting is permanent (2FA code) and only touches messages whose reports are all
 in mirador.</li>
 <li><strong>&quot;Internal&quot;</strong>: from one of your mailboxes to another.</li>
 <li><strong>Export (CSV)</strong>: the messages with the chosen filters, 10,000 at most.</li>
+<li><strong>Alert &quot;Attack on the mail server&quot;</strong>: 50 rejected passwords or more in one hour, and three times the usual. One a day at most.</li>
 <li><strong>Alerts</strong>: unusual sending, stolen password, emails waiting, mailbox full, DNS changed, emails failing DMARC,
-server silent.</li>
+new forwarding to the outside, reverse name missing, certificate about to expire, server silent.</li>
 </ul>
 <p><a id="tunnels"></a></p>
 <h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
@@ -378,10 +416,15 @@ back. The lock cannot be read for country extensions (<code>.fr</code>…).</li>
 <li><strong>Address of a website changed</strong> (warning): a website points to an address that belongs to none of your machines. New hosting
 provider or CDN: &quot;This is intended&quot; in Cybersecurity. Your other addresses are written in Cybersecurity › Seen from the Internet.</li>
 <li><strong>Subdomain pointing to a name that is gone</strong>: remove the alias (CNAME) from the DNS, someone else could take over that name.</li>
+<li><strong>&quot;This is intended&quot;</strong>: on a &quot;To do&quot; item, it is no longer shown, here and in Cybersecurity. To bring it back:
+Cybersecurity, &quot;accepted items&quot;.</li>
+<li><strong>Unknown expiry date</strong>: some extensions (<code>.eu</code>, <code>.de</code>, <code>.io</code>, <code>.be</code>…) do not give it. Write it in the domain's notes, field
+&quot;Expires on&quot;: same alerts, 30 days then 7 days before. Change it after each renewal.</li>
+<li><strong>Moving</strong>: Settings › Export / import, &quot;Domains&quot; part: the list and the notes.</li>
 <li><strong>Where the names come from</strong>: probes, mail servers, and the list at the bottom of the page.</li>
 <li><strong>DNS servers changed</strong>: critical alert. If it was not you, the domain may have been stolen: sign in to the registrar,
 put the right servers back, change the password, turn on two-factor authentication.</li>
-<li><strong>Certificates issued for your domains</strong>: Settings › Features (off). Reads the public logs through
+<li><strong>Certificates to check</strong>: Settings › Features (off). Reads the public logs through
 <code>api.certspotter.com</code>, which receives your domain names. Warns if an authority never seen before issues one.
 Not reported: a certificate from your usual authority for a name already known.</li>
 <li><strong>Allowed authorities (CAA)</strong>: DNS record that says who may issue a certificate. Without it, any authority can. The line
@@ -399,14 +442,26 @@ container can reach them: <code>docker run --rm --network NETWORK alpine nslooku
 first, with what to do; filter by topic, or arranged by machine.</li>
 <li><strong>Age</strong>: &quot;for 12 d&quot; on each item. &quot;For more than…&quot;: already there when mirador started counting.</li>
 <li><strong>Settled in the last 30 days</strong>: what has been gone for an hour and a half. A silent machine settles nothing.</li>
+<li><strong>Attacks</strong>: the most persistent addresses since yesterday: SSH, mail, logins to mirador, web attacks, blocked packets.
+Fewer than 5 wrong passwords (mail and mirador): a typo, not shown.</li>
 <li><strong>SSH keys</strong> (Access tab): which key opens which machines. Give it a name to recognise it. The agent and its root
 helper must be up to date. Files set by <code>AuthorizedKeysFile</code> are read too. A machine where other keys may open
 (program, SSH certificates, <code>Match</code>) is listed under the table.</li>
-<li><strong>People</strong>: attach accounts, keys and mirador account to each person. &quot;Record their departure&quot;: everything still open,
+<li><strong>People</strong>: attach accounts, keys, mailboxes and mirador account to each person. &quot;Record their departure&quot;: everything still open,
 the command to close it, and a serious item until it is done. mirador closes nothing itself. Silent machine or stopped
-helper: the access stays &quot;open, not rechecked&quot;.</li>
+helper: the access stays &quot;open, not rechecked&quot;. Mailbox: read again every hour; closed if disabled, not allowed to log
+in (mailcow) or deleted.</li>
+<li><strong>Planned departure</strong>: enter the last day next to &quot;Record their departure&quot;. An item and a message seven days before, then
+a message the day after with what is still open. Nothing is reported as to be closed before.</li>
+<li><strong>Their mail</strong> (on the person's page): copies sent outside by a filter rule (mailcow), and the other addresses delivered to
+their mailbox, to give to someone else.</li>
+<li><strong>Mail forwards</strong> (mailcow): one item per mailbox that sends copies outside, until &quot;This is intended&quot;, or 30 days after the
+last copy.</li>
+<li><strong>mirador account without 2FA</strong>: reported after a week. Whoever has the password first creates it instead of the person.</li>
+<li><strong>mailcow not up to date</strong>: for information, to handle from two months behind. Stalwart does not give its version.</li>
 <li><strong>Monthly report</strong>: items fixed, new, open for more than 30 days, figures of the month. &quot;Print&quot; button (or PDF). A
-finished month no longer changes; kept two years.</li>
+finished month no longer changes; kept two years. In small: the month before (current month: the same days).
+A message is sent on the 1st, with the figures and the link: Settings › Notifications, under &quot;Weekly summary&quot; (on). &quot;Send now&quot; to see it straight away.</li>
 <li><strong>Passwords in the logs</strong>: which program writes them, and of what kind. mirador never knows the secret: the agent masks
 it and counts. The item goes away two days after the last line.</li>
 <li><strong>Backups</strong>: machines with no backup, late, or with a single copy. Same data as the Backups page.</li>
@@ -415,6 +470,7 @@ it and counts. The item goes away two days after the last line.</li>
 tag has newer content. Not compared: images from a private registry, built by you, or pinned with <code>@sha256</code>.</li>
 <li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.
 &quot;This is intended everywhere&quot;: the same item on all machines.</li>
+<li><strong>&quot;Remind in 30 days&quot;</strong>: hides the item, then it comes back by itself. &quot;Put back&quot; to see it earlier.</li>
 <li><strong>Seen from the Internet</strong>: enter your public addresses; the server tries their ports once a day
 (TCP). Do not block the address of the mirador server on these firewalls.
 &quot;No answer&quot;: often, everything is closed. A second try, one hour later, confirms it.</li>
@@ -423,7 +479,8 @@ Installed software sometimes adds one: alert for information.</li>
 <li><strong>sudo without a password</strong>: <code>NOPASSWD</code> rules. Only the account name is sent.</li>
 <li><strong>Outdated HTTPS</strong>: sites of your probes that still accept TLS 1.0 or 1.1, tested once a day.</li>
 <li><strong>Forgotten accounts</strong>: administrator accounts with no login for 90 days. To lock one:
-<code>sudo usermod -L -e 1 ACCOUNT</code>; to undo: <code>sudo usermod -U -e &quot;&quot; ACCOUNT</code>.</li>
+<code>sudo usermod -L -e 1 ACCOUNT</code>; to undo: <code>sudo usermod -U -e &quot;&quot; ACCOUNT</code>.
+Also: mirador accounts, and open mailboxes (mailcow only, Stalwart does not give the date).</li>
 <li><strong>Blacklists</strong>: your public addresses are looked up once a day in six email lists. A list &quot;that does
 not answer&quot;: the server's DNS is public or shared, a local one is needed.</li>
 <li><strong>Fake emails (SPF, DKIM, DMARC)</strong>: <a href="#domains">Domains</a> page.</li>
@@ -1370,7 +1427,12 @@ confirmed, with the name of the machine.
 <strong>Ranges</strong>: from 3 persistent addresses in the same network, the <code>/24</code>
 (IPv4) or <code>/64</code> (IPv6) is suggested. A range also blocks the neighbours: it
 is always to be confirmed, and never suggested when it holds a protected
-address. <strong>Duration</strong>: 1, 7,
+address.
+<strong>Mail</strong>: an address with 20 rejected passwords or more is suggested too (number set in the settings, 0: no). Always to be confirmed.
+<strong>A user's network</strong>: a mailbox was opened from there in the last 30 days, or someone uses mirador from there (open session, device kept
+signed in). Never published on its own; already published: said above &quot;Published addresses&quot;, with &quot;Remove&quot;; blocking by hand requires
+ticking &quot;Block even a user's network&quot;.
+<strong>Duration</strong>: 1, 7,
 30 days, always, or auto (7 days, then 30 and 90 if the address comes back).
 The <strong>hosting provider</strong> is written next to each address. Figures at the top
 of the page; bar under each number: share of the most blocked one in the list. <strong>Who reads the
