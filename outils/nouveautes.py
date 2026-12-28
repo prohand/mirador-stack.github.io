@@ -13,6 +13,8 @@ repris, nettoyé. Une longue phrase d'avant est coupée en points à l'affichage
 jour de dépendances (Dependabot) deviennent une seule ligne.
 Une PR absente des notes GitHub d'une version (version ratée entre deux,
 comme la 0.7.6) s'ajoute avec « _ajouts » dans nouveautes.json.
+« _versions » y ajoute, par version, un résumé, ce qu'il faut mettre à jour
+et des captures. Un point peut mener à la page Aide ({"texte", "aide"}).
 """
 import html
 import json
@@ -40,6 +42,7 @@ TEXTES = {
         "anciennes": "Versions {} à {} ({} – {}) : premières versions, avant la publication des notes. "
                      "Le détail est dans <a href=\"{}/commits/main\">l'historique du dépôt</a>.",
         "toutes": "Toutes les versions sur GitHub",
+        "aide": "Aide", "page_aide": "aide", "agrandir": "voir en grand",
     },
     "en": {
         "titre": "What's new",
@@ -50,6 +53,7 @@ TEXTES = {
         "anciennes": "Releases {} to {} ({} – {}): early releases, before release notes were published. "
                      "Details are in the <a href=\"{}/commits/main\">repository history</a>.",
         "toutes": "All releases on GitHub",
+        "aide": "Help", "page_aide": "help", "agrandir": "enlarge",
     },
 }
 
@@ -57,6 +61,12 @@ LIGNE_PR = re.compile(r"^\* (.+) by @(\S+) in https://github\.com/\S+/pull/(\d+)
 
 # PR à ajouter à une version, par tag (« _ajouts » de nouveautes.json).
 AJOUTS = {}
+
+# Résumé, mise à jour à faire et captures, par tag (« _versions »).
+VERSIONS = {}
+
+# Point qui dit seulement quoi mettre à jour : mis à part, sous les autres.
+MISE_A_JOUR = re.compile(r"^(Mettre à jour|Seul le serveur|Le serveur est à|Serveur, agents|Update |Only the server|The server|Server, agents|Just the server)")
 
 
 def telecharger():
@@ -128,6 +138,41 @@ def decouper(texte):
     return titre, points
 
 
+def point(x, t, langue):
+    """Un point en HTML : texte, et lien vers l'aide s'il y en a un."""
+    texte, aide = (x["texte"], x.get("aide")) if isinstance(x, dict) else (x, None)
+    lien = ""
+    if aide:
+        lien = (f' <a class="lien-aide" href="{t["page_aide"]}.html#{html.escape(aide)}"'
+                f' aria-label="{t["aide"]} : {html.escape(texte.split(" : ")[0].split(": ")[0][:60])}">{t["aide"]}&nbsp;›</a>')
+    classe = ' class="maj"' if MISE_A_JOUR.match(texte) else ""
+    return f"<li{classe}>{html.escape(texte)}{lien}</li>"
+
+
+def tete(tag, langue):
+    """Résumé d'une version et mise à jour à faire (ou rien)."""
+    x = VERSIONS.get(tag, {}).get(langue)
+    if not x:
+        return ""
+    out = f'<p class="resume">{html.escape(x["resume"])}</p>\n'
+    if x.get("maj"):
+        out += f'<p class="maj">{html.escape(x["maj"])}</p>\n'
+    return out
+
+
+def captures(tag, t, langue):
+    """Vignettes d'une version ; un clic ouvre l'image en grand."""
+    img = ("../" if langue == "en" else "../../") + f"assets/img/{langue}/"
+    figures = ""
+    for c in VERSIONS.get(tag, {}).get("captures", []):
+        nom, texte = c["image"], html.escape(c[langue])
+        figures += (f'<figure><a href="{img}{nom}.webp" title="{t["agrandir"]}"><picture>'
+                    f'<source media="(prefers-color-scheme: dark)" srcset="{img}{nom}-nuit.webp">'
+                    f'<img src="{img}{nom}.webp" alt="{texte}" loading="lazy" width="1000" height="667"></picture></a>'
+                    f"<figcaption>{texte}</figcaption></figure>\n")
+    return f'\n<div class="captures">\n{figures}</div>' if figures else ""
+
+
 def lignes(version, langue, textes_pr):
     """Lignes HTML d'une version (liste vide : rien à montrer)."""
     t = TEXTES[langue]
@@ -154,7 +199,7 @@ def lignes(version, langue, textes_pr):
             texte = texte.get(langue) or texte["fr"]
         attr = f' lang="{lang}"' if lang != langue else ""
         titre, points = decouper(texte)
-        suite = "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in points) + "</ul>" if points else ""
+        suite = "<ul>" + "".join(point(x, t, langue) for x in points) + "</ul>" if points else ""
         classe = ' class="avec-points"' if points and len(titre) <= 130 else ""
         out.append(f'<li{attr}{classe}><span>{html.escape(titre)}</span> '
                    f'<a class="numero-pr" href="{DEPOT}/pull/{pr}">#{pr}</a>{suite}</li>')
@@ -187,7 +232,8 @@ def corps(versions, langue, textes_pr):
         parties.append(f'<section class="version"><h3 id="{html.escape(tag)}">{html.escape(court)} '
                        f'<small>{date(v["published_at"], langue)}<br>'
                        f'<a href="{html.escape(v["html_url"])}">{t["telecharger"]}</a></small></h3>')
-        parties.append('<ul>\n' + "\n".join(li) + "\n</ul></section>")
+        parties.append('<div class="version-corps">\n' + tete(tag, langue) + '<ul class="changements">\n'
+                       + "\n".join(li) + "\n</ul>" + captures(tag, t, langue) + "</div></section>")
     if anciennes:
         premiere, derniere = anciennes[-1], anciennes[0]
         parties.append("<p class=\"doux\">" + t["anciennes"].format(
@@ -204,4 +250,6 @@ def textes_pr():
     d.pop("_lisez-moi", None)
     AJOUTS.clear()
     AJOUTS.update(d.pop("_ajouts", {}))
+    VERSIONS.clear()
+    VERSIONS.update(d.pop("_versions", {}))
     return d

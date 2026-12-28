@@ -85,11 +85,20 @@
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>
+    <a href="#rapport-du-mois">Rapport du mois</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
     <a href="#bases-de-données">Bases de données</a>
     <a href="#consommation-électrique">Consommation électrique</a>
+    <a href="#docker--place-à-récupérer">Docker : place à récupérer</a>
+    <a href="#copie-hors-du-site">Copie hors du site</a>
+    <a href="#disques">Disques</a>
+    <a href="#taille-des-vm">Taille des VM</a>
+    <a href="#comparer-deux-machines">Comparer deux machines</a>
+    <a href="#échéances">Échéances</a>
+    <a href="#si-cette-machine-sarrête">Si cette machine s'arrête</a>
+    <a href="#dossier-de-reprise">Dossier de reprise</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
@@ -101,11 +110,13 @@
     <a href="#notifications--destinataires-par-site-ou-groupe">Notifications : destinataires par site ou groupe</a>
     <a href="#notifications--modèles-des-messages">Notifications : modèles des messages</a>
     <a href="#page-de-statut-publique">Page de statut publique</a>
+    <a href="#carnet-dinterventions">Carnet d'interventions</a>
     <a href="#changements">Changements</a>
     <a href="#inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</a>
     <a href="#schéma-réseau">Schéma réseau</a>
     <a href="#schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</a>
     <a href="#sondes">Sondes</a>
+    <a href="#connexion-internet">Connexion Internet</a>
     <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
     <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
     <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
@@ -461,7 +472,7 @@ message le lendemain avec ce qui reste ouvert. Rien n'est signalé à fermer ava
 <li><strong>Ses mails</strong> (sur sa fiche) : les copies envoyées dehors par une règle de tri (mailcow), et les autres adresses livrées dans
 sa boîte, à donner à quelqu'un d'autre.</li>
 <li><strong>Transferts de mails</strong> (mailcow) : un point par boîte qui envoie des copies dehors, jusqu'à « C'est voulu », ou 30 jours après la
-dernière copie.</li>
+dernière copie. Les alias qui livrent chez un autre hébergeur sont dits aussi (« dehors » dans Messagerie › Boîtes).</li>
 <li><strong>Compte de mirador sans 2FA</strong> : signalé après une semaine. Le premier qui a le mot de passe la crée à sa place.</li>
 <li><strong>mailcow pas à jour</strong> : pour information, à traiter dès deux mois de retard. Stalwart ne dit pas sa version.</li>
 <li><strong>Rapport du mois</strong> : points réglés, apparus, ouverts depuis plus de 30 jours, chiffres du mois. Bouton « Imprimer »
@@ -535,6 +546,17 @@ messagerie volé, et vos alertes sur les logs. La machine, l'adresse (ou votre r
 <li><strong>Conteneur</strong> : « Logs du conteneur à ce moment », de 15 min avant l'alerte à 1 h après.</li>
 <li><strong>« Lignes d'origine absentes »</strong> : le journal est lu et compté sur la machine sans être envoyé (fichier d'un serveur web),
 ou les lignes sont déjà effacées (Réglages › Conservation).</li>
+</ul>
+<p><a id="rapport-du-mois"></a></p>
+<h2 id="rapport-du-mois">Rapport du mois</h2>
+<ul>
+<li><strong>Où</strong> : Alertes › Historique › <strong>Rapport du mois</strong>. Le mois de tout le parc sur une page, à imprimer ou à garder en PDF.</li>
+<li><strong>Dedans</strong> : disponibilité, coupures, alertes, tâches et sauvegardes en échec, disques, mises à jour, connexion Internet, échéances des 3 mois suivants.</li>
+<li><strong>Mois en cours</strong> : calculé à l'ouverture.</li>
+<li><strong>Mois fini</strong> : écrit une seule fois, le 1er du mois suivant, puis ne change plus. 24 mois gardés.</li>
+<li><strong>Premier rapport</strong> : le mois d'avant l'installation de cette version est écrit s'il reste ses mesures. Les suivants viennent tout seuls.</li>
+<li><strong>Départs</strong> : pas dans ce rapport, tous les comptes peuvent le lire.</li>
+<li><strong>Aucun message envoyé</strong> : la page se lit ou s'imprime.</li>
 </ul>
 <h2 id="alertes-sur-les-logs">Alertes sur les logs</h2>
 <ul>
@@ -635,6 +657,109 @@ onduleur suivi par NUT, avec <code>nut_exporter</code> lu par le collecteur.</li
 serveur branché derrière. À changer par appareil.</li>
 <li><strong>Couper la page</strong> : Réglages › Fonctions › « Consommation électrique ». Rien n'est alors calculé ; les réglages sont gardés.</li>
 <li><strong>Précision</strong> : un onduleur se trompe souvent de 5 à 10 %. Ce n'est pas un compteur.</li>
+</ul>
+<p><a id="place-docker"></a></p>
+<h2 id="docker--place-à-récupérer">Docker : place à récupérer</h2>
+<ul>
+<li><strong>Où</strong> : Conteneurs › <strong>Place à récupérer</strong>. Images et volumes sans aucun conteneur, même arrêté, et cache de construction.</li>
+<li><strong>À faire une fois</strong> : relancer le script d'installation de l'agent sur la machine (la page donne la commande). Il met l'agent à
+jour et ouvre trois lectures de plus au relais Docker, qui reste en lecture seule. Réglages et clé gardés.</li>
+<li><strong>Relevé</strong> : une fois par heure. Après un ménage, attendre le relevé suivant.</li>
+<li><strong>mirador n'efface rien</strong> : il donne les commandes à copier, avec chaque nom écrit.</li>
+<li><strong>Images</strong> : sans risque si elles viennent d'un registre, Docker les télécharge à nouveau. Une image faite sur place serait à refaire.</li>
+<li><strong>Volumes</strong> : ils contiennent des données. L'effacement est définitif : regarder dedans et sauvegarder avant.</li>
+<li><strong>Taille des volumes</strong> : pas relevée, Docker devrait lire tous leurs fichiers. Une commande à copier la donne.</li>
+<li><strong>Relais à vous</strong> (<code>--docker-proxy</code>) : permettre en plus <code>GET /images/json</code>, <code>/volumes</code> et <code>/system/df</code>
+(relais tecnativa : <code>IMAGES=1</code>, <code>VOLUMES=1</code>, <code>SYSTEM=1</code>).</li>
+<li><strong>Podman</strong> : même page, commandes <code>podman</code>. Pas de cache de construction.</li>
+</ul>
+<p><a id="hors-site"></a></p>
+<h2 id="copie-hors-du-site">Copie hors du site</h2>
+<ul>
+<li><strong>Où</strong> : Sauvegardes › <strong>Hors du site</strong>. Chaque VM ou machine a-t-elle une copie ailleurs, et de quand date-t-elle ?</li>
+<li><strong>Tout seul</strong> : un endroit est « ailleurs » si le serveur PBS qui le garde est sur un autre site que la machine (site réglé sur la page de chaque machine).</li>
+<li><strong>À dire vous-même</strong> : stockage S3, partage réseau, restic ou borg vers un autre lieu. Choisir « ailleurs » dans le tableau du bas.</li>
+<li><strong>En orange</strong> : aucune copie ailleurs, ou une copie de plus de 8 jours.</li>
+<li><strong>Rien n'est compté</strong> tant qu'aucun endroit n'est ailleurs : la page le dit, sans pastille.</li>
+<li><strong>Rapport des sauvegardes</strong> : une ligne avec ce qui n'a pas de copie récente dehors. Pas d'alerte.</li>
+<li><strong>Limite</strong> : mirador sait qu'une copie existe, pas qu'elle se restaure. Voir l'onglet Essais.</li>
+</ul>
+<p><a id="disques"></a></p>
+<h2 id="disques">Disques</h2>
+<ul>
+<li><strong>Où</strong> : Machines › Inventaire › <strong>Disques</strong>. Tous les disques du parc, les plus abîmés en tête.</li>
+<li><strong>D'où ça vient</strong> : l'assistant root de l'agent (SMART, avec <code>smartmontools</code>) sur les machines physiques ; les NAS Synology relevés en SNMP.</li>
+<li><strong>« À remplacer »</strong> : des secteurs que le disque n'arrive plus à lire, une hausse des secteurs remplacés sur 28 jours, ou une réserve de SSD presque finie.</li>
+<li><strong>« À surveiller »</strong> : quelques secteurs remplacés mais stables, un disque chaud, ou des erreurs de câble en hausse (changer d'abord le câble).</li>
+<li><strong>Commandes</strong> : <code>smartctl -t long</code> lance un test de plusieurs heures, sans danger ; <code>smartctl -a</code> montre le résultat. mirador ne les lance pas.</li>
+<li><strong>Alertes</strong> (modèle « Physique ») : secteurs illisibles, nouvelles erreurs non corrigées, réserve NVMe sous 20 % (réglable).</li>
+<li><strong>Disque en veille</strong> : il n'est pas réveillé pour être lu. La page montre ses dernières valeurs connues, pendant 7 jours.</li>
+<li><strong>Derrière une carte RAID</strong> : la carte cache souvent les disques. Regarder alors la page de la carte de gestion (iDRAC, iLO…).</li>
+<li><strong>Limite</strong> : un disque peut lâcher sans aucun signe. Garder des sauvegardes.</li>
+</ul>
+<p><a id="taille-des-vm"></a></p>
+<h2 id="taille-des-vm">Taille des VM</h2>
+<ul>
+<li><strong>Où</strong> : Machines › Inventaire › <strong>Taille des VM</strong>.</li>
+<li><strong>Ce que c'est</strong> : ce que chaque VM ou conteneur a reçu, comparé à sa demi-heure la plus chargée sur 30 jours.</li>
+<li><strong>Sources</strong> : Proxmox (agent et assistant root sur le nœud), ESXi, Hyper-V, libvirt.</li>
+<li><strong>Mémoire d'une VM</strong> : lue par l'agent installé dedans. Sans agent, elle n'est pas jugée : l'hôte compte aussi le cache, le chiffre serait trop haut.</li>
+<li><strong>« Trop tôt »</strong> : il faut 7 jours de mesures à la taille d'aujourd'hui. Après un changement de taille, on recommence à compter. Mieux : attendre 30 jours.</li>
+<li><strong>Commandes</strong> : à copier, pour Proxmox seulement. Une VM demande un arrêt complet puis un démarrage. mirador ne change rien.</li>
+<li><strong>Avant de réduire</strong> : penser aux travaux rares (clôture de l'année, grosse mise à jour).</li>
+<li><strong>Calcul</strong> : gardé une heure.</li>
+</ul>
+<p><a id="comparer"></a></p>
+<h2 id="comparer-deux-machines">Comparer deux machines</h2>
+<ul>
+<li><strong>Où</strong> : Machines › Inventaire › <strong>Comparer</strong>, ou le bouton « Comparer » de la page d'une machine.</li>
+<li><strong>À quoi ça sert</strong> : deux machines devraient être pareilles, et l'une va moins bien.</li>
+<li><strong>Comparé</strong> : système, noyau, matériel, agent, mises à jour, services lancés au démarrage, conteneurs et leur image. Pour les administrateurs : ports ouverts à tout le réseau et réglages de l'agent.</li>
+<li><strong>Usage</strong> (7 jours) : montré à côté, jamais compté comme une différence.</li>
+<li><strong>Pas comparé</strong> : la liste de tous les paquets installés (l'agent ne l'envoie pas), et les réglages qui peuvent contenir un secret : sondes des modèles, collecteur, masquage des logs.</li>
+<li><strong>Il faut un agent</strong> sur les deux machines.</li>
+</ul>
+<p><a id="echeances"></a></p>
+<h2 id="échéances">Échéances</h2>
+<ul>
+<li><strong>Où</strong> : Machines › Inventaire › <strong>Échéances</strong>. Tout ce qui a une date de fin, de la plus proche à la plus lointaine.</li>
+<li><strong>Dedans</strong> : certificats (sondes HTTPS et fichiers lus par l'agent), domaines, fins de support, garanties, versions de bases de données, départs prévus.</li>
+<li><strong>Départs</strong> : montrés aux administrateurs seulement. À régler dans Cybersécurité › Personnes.</li>
+<li><strong>Garantie</strong> : à écrire sur la page de la machine. Finie depuis plus de 30 jours, elle n'est plus montrée.</li>
+<li><strong>Couleurs</strong> : rouge à moins de 7 jours ou dépassé, orange à moins de 30 jours (14 pour un certificat, souvent renouvelé tout seul).</li>
+<li><strong>« Renouvelé tout seul »</strong> : ce que vous avez noté sur la page du domaine.</li>
+<li><strong>Une date fausse</strong> : la corriger sur la page d'origine (lien dans la ligne).</li>
+</ul>
+<h3 id="contrats-licences-abonnements">Contrats, licences, abonnements</h3>
+<ul>
+<li><strong>Où</strong> : en bas de la page Échéances, « Ajouter un contrat, une licence, un abonnement » (administrateurs).</li>
+<li><strong>Alerte</strong> : 7 à 90 jours avant, au choix (30 par défaut), ou aucune. Elle passe par vos notifications (règle <code>EcheanceProche</code>, avertissement).</li>
+<li><strong>« Se renouvelle tout seul »</strong> : l'alerte part quand même, pour pouvoir résilier à temps.</li>
+<li><strong>« + 1 an »</strong> : renouvelée, même jour l'année suivante. L'alerte se ferme toute seule.</li>
+<li><strong>Jamais renouvelée</strong> : l'alerte s'arrête 7 jours après la date. La ligne reste en rouge sur la page.</li>
+<li><strong>À ne pas y mettre</strong> : mot de passe, clé de licence. Tous les comptes qui voient la page lisent ces lignes.</li>
+</ul>
+<p><a id="si-elle-s-arrete"></a></p>
+<h2 id="si-cette-machine-sarrête">Si cette machine s'arrête</h2>
+<ul>
+<li><strong>Où</strong> : page d'une machine › <strong>Si elle s'arrête</strong>. À regarder avant une maintenance.</li>
+<li><strong>Dedans</strong> : machines et VM qui tombent avec elle, applications, conteneurs, sondes, copies de sauvegarde hors d'accès, sauvegardes prévues dans les 24 heures.</li>
+<li><strong>D'où ça vient</strong> : hôtes des VM, schéma réseau, dossiers partagés montés (NFS, SMB), dépendances écrites dans Silences.</li>
+<li><strong>Applications</strong> : « en panne » si un élément clé tombe, « dégradée » sinon.</li>
+<li><strong>Limites</strong> : un second câble, un cluster qui déplace les VM ou un second DNS ne sont pas connus. La page montre donc le pire cas.</li>
+<li><strong>Il manque un lien</strong> : l'écrire dans Silences › Dépendances.</li>
+<li>Rien n'est arrêté ni commandé : mirador lit seulement.</li>
+</ul>
+<p><a id="dossier-de-reprise"></a></p>
+<h2 id="dossier-de-reprise">Dossier de reprise</h2>
+<ul>
+<li><strong>Où</strong> : Machines › Inventaire › <strong>Reprise</strong> (administrateurs).</li>
+<li><strong>À quoi ça sert</strong> : tout est éteint, mirador aussi. Ce papier dit dans quel ordre rallumer, avec les adresses, les copies et vos notes.</li>
+<li><strong>À faire</strong> : le télécharger ou l'imprimer, et le garder ailleurs. mirador montre la date du dernier téléchargement, en orange après 90 jours.</li>
+<li><strong>Ordre</strong> : onduleurs et réseau, stockage, hôtes des VM, DNS et annuaire, bases de données, le reste. Une machine n'est jamais avant ce dont elle a besoin.</li>
+<li><strong>Changer l'étape d'une machine</strong> : le choix sur sa ligne. Ce choix passe avant ce que mirador a trouvé.</li>
+<li><strong>Consignes</strong> : votre texte, écrit en tête (où sont les clés, qui appeler). Pas de mot de passe.</li>
+<li><strong>Papier sensible</strong> : il contient les adresses et les notes de toutes les machines. Chaque téléchargement est noté dans l'audit.</li>
 </ul>
 <h2 id="collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</h2>
 <p>Page du collecteur › onglet Collecte › <strong>Exporteurs Prometheus</strong> › « + Lire
@@ -818,6 +943,17 @@ l'ancienne inutilisable. Décocher « Activée » coupe la page.</li>
 <li><strong>Disponibilité</strong> : calculée depuis l'historique des alertes
 « Application en panne » (une période « perturbée » compte comme
 disponible, mais colore le jour en orange).</li>
+</ul>
+<p><a id="carnet"></a></p>
+<h2 id="carnet-dinterventions">Carnet d'interventions</h2>
+<ul>
+<li><strong>Où</strong> : page d'une machine › Activité › <strong>Carnet d'interventions</strong>.</li>
+<li><strong>À noter</strong> : ce que mirador ne voit pas seul : disque changé, câble déplacé, réglage du pare-feu.</li>
+<li><strong>Où ça se voit</strong> : en pointillés sur les courbes de la machine, et dans « Changements avant l'alerte » (24 h avant).</li>
+<li><strong>Date</strong> : maintenant par défaut, ou une date passée (« noté plus tard » est alors écrit).</li>
+<li><strong>Qui</strong> : les administrateurs écrivent et retirent. Tous les comptes qui voient la machine lisent : pas de mot de passe dedans.</li>
+<li><strong>Limites</strong> : 500 caractères par ligne, 2 000 lignes par machine.</li>
+<li><strong>Gardé</strong> : jusqu'à la suppression de la machine. Dans la sauvegarde du serveur, pas dans l'export de configuration.</li>
 </ul>
 <p><a id="changements"></a></p>
 <h2 id="changements">Changements</h2>
@@ -1056,6 +1192,18 @@ vérifier » ;</li>
 reste possible en tapant l'adresse.</li>
 </ul>
 </li>
+</ul>
+<p><a id="connexion-internet"></a></p>
+<h2 id="connexion-internet">Connexion Internet</h2>
+<ul>
+<li><strong>Où</strong> : Sondes › <strong>Connexion Internet</strong>. Une carte par site.</li>
+<li><strong>À faire une fois</strong> : deux sondes ping par site, faites par le collecteur du site, vers deux opérateurs différents (par exemple <code>1.1.1.1</code> et <code>9.9.9.9</code>).</li>
+<li><strong>Deux cibles</strong> : à chaque heure, la meilleure compte. Une cible en panne n'accuse donc pas la connexion.</li>
+<li><strong>Paquets perdus</strong> : moins de 0,5 %, bon ; 2 % ou plus, mauvais. Un essai sans réponse compte comme tout perdu.</li>
+<li><strong>« Les mauvaises heures »</strong> : une case par heure de la semaine. Une bande chaque soir : ligne pleine à ce moment-là, chez vous ou chez l'opérateur.</li>
+<li><strong>Avant d'appeler l'opérateur</strong> : comparer avec une sonde ping vers la box. Si la box perd aussi, le souci est chez vous (câble, Wi-Fi).</li>
+<li><strong>Dossier à envoyer</strong> : choisir 30 jours, puis « Imprimer ».</li>
+<li><strong>Pas mesuré</strong> : le débit. Un test régulier remplirait la ligne et gênerait les utilisateurs.</li>
 </ul>
 <p><a id="chemin-reseau"></a></p>
 <h2 id="sondes--chemin-réseau">Sondes : chemin réseau</h2>
@@ -1687,11 +1835,20 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>
+    <a href="#rapport-du-mois">Rapport du mois</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
     <a href="#collecteur--contrôleur-unifi">Collecteur : contrôleur UniFi</a>
     <a href="#bases-de-données">Bases de données</a>
     <a href="#consommation-électrique">Consommation électrique</a>
+    <a href="#docker--place-à-récupérer">Docker : place à récupérer</a>
+    <a href="#copie-hors-du-site">Copie hors du site</a>
+    <a href="#disques">Disques</a>
+    <a href="#taille-des-vm">Taille des VM</a>
+    <a href="#comparer-deux-machines">Comparer deux machines</a>
+    <a href="#échéances">Échéances</a>
+    <a href="#si-cette-machine-sarrête">Si cette machine s'arrête</a>
+    <a href="#dossier-de-reprise">Dossier de reprise</a>
     <a href="#collecteur--exporteurs-prometheus">Collecteur : exporteurs Prometheus</a>
     <a href="#modèles-personnels--listes-à-tester">Modèles personnels : listes à tester</a>
     <a href="#modèles-personnels--règles">Modèles personnels : règles</a>
@@ -1703,11 +1860,13 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#notifications--destinataires-par-site-ou-groupe">Notifications : destinataires par site ou groupe</a>
     <a href="#notifications--modèles-des-messages">Notifications : modèles des messages</a>
     <a href="#page-de-statut-publique">Page de statut publique</a>
+    <a href="#carnet-dinterventions">Carnet d'interventions</a>
     <a href="#changements">Changements</a>
     <a href="#inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</a>
     <a href="#schéma-réseau">Schéma réseau</a>
     <a href="#schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</a>
     <a href="#sondes">Sondes</a>
+    <a href="#connexion-internet">Connexion Internet</a>
     <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
     <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
     <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
