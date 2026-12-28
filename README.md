@@ -53,6 +53,11 @@ PR dans ce fichier, puis relancer le script. Une PR absente des notes
 GitHub d'une version (version ratée entre deux, comme la 0.7.6) s'ajoute
 dans `_ajouts` (`{"v0.7.7": ["154"]}`).
 
+Un point peut mener à la page Aide : `{"texte": "…", "aide": "disques"}` (ancre
+de la page). `_versions` ajoute à une version un résumé, ce qu'il faut mettre
+à jour (`maj`) et des captures (`assets/img/<langue>/<image>.webp` et
+`-nuit.webp`, 1000 × 667, prises sans le menu).
+
 Pages publiées et ordre du menu : liste `PAGES` en tête du script. Les
 guides propres à une installation (migration, Olvid, Pangolin) et le cahier
 des charges restent seulement dans le dépôt : leurs liens mènent à GitHub.

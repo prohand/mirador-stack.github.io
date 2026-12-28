@@ -348,9 +348,17 @@ footer { padding: 56px 0 36px; font-size: .95rem; border-top: 1px solid var(--tr
 .version { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 8px 28px; padding: 28px 0; border-top: 1px solid var(--trait); }
 .version h3 { font-family: var(--titres); font-weight: 400; font-size: 1.75rem; line-height: 1.1; margin: 0; }
 .version h3 small { display: block; font-family: "Inter", system-ui, sans-serif; font-size: .9rem; line-height: 1.6; color: var(--pale); margin-top: 8px; }
-.version > ul { list-style: none; padding: 0; margin: 0; }
-.version > ul > li { margin: 0 0 14px; }
-.version > ul > li:last-child { margin-bottom: 0; }
+.version .changements { list-style: none; padding: 0; margin: 0; }
+.version .changements > li { margin: 0 0 14px; }
+.version .changements > li:last-child { margin-bottom: 0; }
+.version .resume { font-size: 1.1rem; line-height: 1.6; margin: 0 0 16px; }
+.version p.maj { border-left: 3px solid var(--bleu); padding: 2px 0 2px 14px; margin: 0 0 20px; color: var(--doux); }
+.version li.maj { font-style: italic; }
+.version .lien-aide { white-space: nowrap; }
+.captures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 28px 0 0; }
+.captures figure { margin: 0; }
+.captures img { display: block; width: 100%; height: auto; border: 1px solid var(--trait); border-radius: 8px; }
+.captures figcaption { font-size: .92rem; color: var(--doux); margin-top: 8px; }
 .version .avec-points { margin-bottom: 22px; }
 .version .avec-points > span { font-weight: 600; font-size: 1.06rem; }
 .version li ul { color: var(--doux); margin: 6px 0 0; }

@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.46">0.46 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.47">0.47 releases</a>
+    <a href="#v0.46">0.46 releases</a>
     <a href="#v0.45">0.45 releases</a>
     <a href="#v0.44">0.44 releases</a>
     <a href="#v0.43">0.43 releases</a>
@@ -112,9 +113,32 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.47">0.47 releases</h2>
+<section class="version"><h3 id="v0.47.0">0.47.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.47.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">A release about planning ahead: which disks to replace, which VMs to resize, what goes down if a machine stops, and in which order to turn everything back on after an outage. Nine more pages, mostly built on what the agents already sent.</p>
+<p class="maj">Update the server. On machines with Docker, also run the agent&#x27;s install script again.</p>
+<ul class="changements">
+<li class="avec-points"><span>Cybersecurity: aliases that send mail outside</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/272">#272</a><ul><li>A mailcow alias that delivers to an outside address is reported in “To do”, until “This is intended”</li><li>Mail › Mailboxes: an “outside” badge next to the alias</li></ul></li>
+<li class="avec-points"><span>Five new pages</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/274">#274</a><ul><li>Disks: the health of every disk in the fleet, those to replace first, with the reason and the commands to check. Three more alerts <a class="lien-aide" href="help.html#disques" aria-label="Help : Disks">Help&nbsp;›</a></li><li>VM sizing: what they are given, compared with what they really used over 30 days. Too large or too small, with the Proxmox command to copy <a class="lien-aide" href="help.html#taille-des-vm" aria-label="Help : VM sizing">Help&nbsp;›</a></li><li>Internet connection: loss, response times and bad hours of each site, to print for your provider <a class="lien-aide" href="help.html#connexion-internet" aria-label="Help : Internet connection">Help&nbsp;›</a></li><li>Deadlines: certificates, domains, end of support and warranties on a single page <a class="lien-aide" href="help.html#echeances" aria-label="Help : Deadlines">Help&nbsp;›</a></li><li>Monthly report: availability, outages, alerts, disks and updates of the whole fleet, on one page to print <a class="lien-aide" href="help.html#rapport-du-mois" aria-label="Help : Monthly report">Help&nbsp;›</a></li></ul></li>
+<li class="avec-points"><span>Docker: space to reclaim</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/275">#275</a><ul><li>Images and volumes used by no container, and build cache, machine by machine <a class="lien-aide" href="help.html#place-docker" aria-label="Help : Images and volumes used by no container, and build cache, ma">Help&nbsp;›</a></li><li>Commands to copy, with every image and volume named. mirador deletes nothing itself</li><li>The agent&#x27;s install script must be run again on machines with Docker: the page gives the command</li></ul></li>
+<li class="avec-points"><span>Off-site copy, logbook, comparing two machines</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/276">#276</a><ul><li>Backups › Off-site: for each VM or machine, the latest copy kept somewhere else. Orange when there is none, or when it is over 8 days old <a class="lien-aide" href="help.html#hors-site" aria-label="Help : Backups › Off-site">Help&nbsp;›</a></li><li>Logbook: write down what you did on a machine. The date also shows on its charts, and in the changes before an alert <a class="lien-aide" href="help.html#carnet" aria-label="Help : Logbook">Help&nbsp;›</a></li><li>Compare two machines side by side: system, hardware, services, containers, updates. Differences are marked <a class="lien-aide" href="help.html#comparer" aria-label="Help : Compare two machines side by side">Help&nbsp;›</a></li></ul></li>
+<li class="avec-points"><span>Plan for an outage or a shutdown</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/277">#277</a><ul><li>“If it stops”, on a machine page: the VMs, applications, containers, probes and backup copies that go down with it, and why. Check it before a maintenance <a class="lien-aide" href="help.html#si-elle-s-arrete" aria-label="Help : “If it stops”, on a machine page">Help&nbsp;›</a></li><li>Recovery file: the order in which to turn everything back on after an outage, site by site, with addresses, backup copies and your notes. Print or download it beforehand <a class="lien-aide" href="help.html#dossier-de-reprise" aria-label="Help : Recovery file">Help&nbsp;›</a></li><li>Deadlines you enter yourself: contracts, licences, subscriptions, with an alert 7 to 90 days before <a class="lien-aide" href="help.html#echeances" aria-label="Help : Deadlines you enter yourself">Help&nbsp;›</a></li><li>Thirteen bugs fixed before release: a sleeping disk stays in the list, an enlarged VM is no longer judged on its old size, a slow Docker no longer holds up the agent</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/disks.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/disks-nuit.webp"><img src="../assets/img/en/disks.webp" alt="Disks: those to replace come first" loading="lazy" width="1000" height="667"></picture></a><figcaption>Disks: those to replace come first</figcaption></figure>
+<figure><a href="../assets/img/en/vm-sizing.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/vm-sizing-nuit.webp"><img src="../assets/img/en/vm-sizing.webp" alt="VM sizing: what is given, what is used" loading="lazy" width="1000" height="667"></picture></a><figcaption>VM sizing: what is given, what is used</figcaption></figure>
+<figure><a href="../assets/img/en/impact.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/impact-nuit.webp"><img src="../assets/img/en/impact.webp" alt="What goes down if a machine stops" loading="lazy" width="1000" height="667"></picture></a><figcaption>What goes down if a machine stops</figcaption></figure>
+<figure><a href="../assets/img/en/recovery.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/recovery-nuit.webp"><img src="../assets/img/en/recovery.webp" alt="Recovery file: the order to turn things back on" loading="lazy" width="1000" height="667"></picture></a><figcaption>Recovery file: the order to turn things back on</figcaption></figure>
+<figure><a href="../assets/img/en/docker-space.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/docker-space-nuit.webp"><img src="../assets/img/en/docker-space.webp" alt="Docker: space to reclaim" loading="lazy" width="1000" height="667"></picture></a><figcaption>Docker: space to reclaim</figcaption></figure>
+<figure><a href="../assets/img/en/monthly-report.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/monthly-report-nuit.webp"><img src="../assets/img/en/monthly-report.webp" alt="Monthly report of the whole fleet" loading="lazy" width="1000" height="667"></picture></a><figcaption>Monthly report of the whole fleet</figcaption></figure>
+</div></div></section>
 <h2 id="v0.46">0.46 releases</h2>
 <section class="version"><h3 id="v0.46.0">0.46.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.46.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<p class="resume">Mail and cybersecurity go further: your mail server as seen from the Internet, attacks blocked in one click without touching your users, and what is still open after someone leaves.</p>
+<p class="maj">Update the server only.</p>
+<ul class="changements">
 <li class="avec-points"><span>Clearer domains and mail reports</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/264">#264</a><ul><li>Domains: expiry date to enter for extensions that do not give it (.eu, .de, .io, .be…), with the same alerts at 30 and 7 days</li><li>Domains: “This is intended” on each “To do” item, export and import of the list and notes</li><li>Mail › Reports: four figures, the missing DNS records, messages per day and a table per domain</li></ul></li>
 <li class="avec-points"><span>Mail: seen from the Internet, forwards, charts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/265">#265</a><ul><li>Seen from the Internet: reverse name of your addresses and certificate of each port, with an alert</li><li>Alert when a mailcow mailbox starts forwarding its mail to an address never seen before</li><li>Charts tab: messages, spam, refused passwords, delivery time, queue, fullest mailboxes</li><li>Automatic setup of mail programs: what is missing, with the DNS record to copy</li><li>Page of a message: forwarded, discarded, refused or out-of-office reply</li><li>Quarantine: search, domain and sort by score</li></ul></li>
 <li class="avec-points"><span>Mail: block one address or several</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/266">#266</a><ul><li>“Block” next to the addresses that try the most passwords, and checkboxes to block several</li><li>“Block in mailcow” (or Stalwart): this mail server only. “Block in mirador”: the list read by your firewalls and VPS</li><li>Your own addresses cannot be blocked</li></ul></li>
@@ -122,201 +146,259 @@
 <li class="avec-points"><span>Alert when mail is under attack</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/268">#268</a><ul><li>Alert when refused passwords go far beyond the usual, once a day at most</li><li>The network someone uses mirador from is protected from blocking too</li><li>An address already blocked by mistake is pointed out, with “Remove”</li></ul></li>
 <li class="avec-points"><span>Cybersecurity: attacks from everywhere, people&#x27;s mailboxes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/269">#269</a><ul><li>Attacks: SSH, mail, logins to mirador, websites and blocked packets in a single table</li><li>People: a mailbox still open after someone leaves is reported</li><li>“Remind in 30 days” next to “This is intended”</li><li>Monthly report compared with the month before</li></ul></li>
 <li class="avec-points"><span>Cybersecurity: planned departures, forgotten accounts and mailboxes, monthly message</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/270">#270</a><ul><li>Planned departure: enter someone&#x27;s last day; a message seven days before, then one the day after with what is still open</li><li>mirador accounts and mailcow mailboxes with no login for three months</li><li>A message on the 1st of the month with the figures of the security report</li><li>Page of an address: its web attacks are now there</li></ul></li>
-<li class="avec-points"><span>Cybersecurity: accounts without 2FA, mail forwards, mailcow not up to date</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/271">#271</a><ul><li>A mirador account that has not created its 2FA is reported after a week</li><li>Mail forwards to the outside stay reported until “This is intended”</li><li>Page of a person: mail copies sent outside and aliases delivered to their mailbox</li><li>mailcow not up to date: reported in “To handle”</li><li>Monthly report: “Send now” button</li><li>Update the server only</li></ul></li>
-</ul></section>
+<li class="avec-points"><span>Cybersecurity: accounts without 2FA, mail forwards, mailcow not up to date</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/271">#271</a><ul><li>A mirador account that has not created its 2FA is reported after a week</li><li>Mail forwards to the outside stay reported until “This is intended”</li><li>Page of a person: mail copies sent outside and aliases delivered to their mailbox</li><li>mailcow not up to date: reported in “To handle”</li><li>Monthly report: “Send now” button</li><li class="maj">Update the server only</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/cybersecurity.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/cybersecurity-nuit.webp"><img src="../assets/img/en/cybersecurity.webp" alt="Cybersecurity: what to fix first" loading="lazy" width="1000" height="667"></picture></a><figcaption>Cybersecurity: what to fix first</figcaption></figure>
+<figure><a href="../assets/img/en/mail.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/mail-nuit.webp"><img src="../assets/img/en/mail.webp" alt="Mail: messages, queue, protection" loading="lazy" width="1000" height="667"></picture></a><figcaption>Mail: messages, queue, protection</figcaption></figure>
+</div></div></section>
 <h2 id="v0.45">0.45 releases</h2>
 <section class="version"><h3 id="v0.45.0">0.45.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.45.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Full Domains page, reworked display, fewer calls to the server</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/262">#262</a><ul><li>Domains: “To do” at the top of the page, most serious first, with the DNS record to copy when mirador knows it</li><li>Domains: alert when a domain may have been transferred (registrar changed, lock removed, transfer in progress) or when a website points to an unknown address</li><li>Domains: a page per domain, with its websites and subdomains, email, certificates and your notes (price, renewal, who looks after it)</li><li>Display reworked on phones, tablets and large screens</li><li>31 defects fixed: alerts after a power cut, server update, configuration import, charts, databases</li><li>Up to six times fewer requests per agent and per collector. An ordinary log line arrives within 10 s, instead of 2; journal errors stay at 2 s</li><li>Update the server, then the agents, the collector and mirador-maj-serveur</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">The Domains page tells you what to fix and gives the DNS line to copy. Many bugs fixed, and agents that call the server far less often.</p>
+<ul class="changements">
+<li class="avec-points"><span>Full Domains page, reworked display, fewer calls to the server</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/262">#262</a><ul><li>Domains: “To do” at the top of the page, most serious first, with the DNS record to copy when mirador knows it</li><li>Domains: alert when a domain may have been transferred (registrar changed, lock removed, transfer in progress) or when a website points to an unknown address</li><li>Domains: a page per domain, with its websites and subdomains, email, certificates and your notes (price, renewal, who looks after it)</li><li>Display reworked on phones, tablets and large screens</li><li>31 defects fixed: alerts after a power cut, server update, configuration import, charts, databases</li><li>Up to six times fewer requests per agent and per collector. An ordinary log line arrives within 10 s, instead of 2; journal errors stay at 2 s</li><li class="maj">Update the server, then the agents, the collector and mirador-maj-serveur</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/domains.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/domains-nuit.webp"><img src="../assets/img/en/domains.webp" alt="Domains: what to do, most serious first" loading="lazy" width="1000" height="667"></picture></a><figcaption>Domains: what to do, most serious first</figcaption></figure>
+</div></div></section>
 <h2 id="v0.44">0.44 releases</h2>
 <section class="version"><h3 id="v0.44.3">0.44.3 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.3">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>False alerts fixed, protocols of mailcow mailboxes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/261">#261</a><ul><li>Web traffic: a mirador agent waiting for its configuration is no longer counted as a slow response. No more response time stuck at “&gt; 30 s”, nor false “Slow website” alert for mirador behind a proxy</li><li>Docker: the “container stopped” alert closes as soon as the container is started again, and a quick restart no longer triggers one</li><li>Alerts: the next check is always visible, on phones too</li><li>mailcow mail: IMAP, POP3, SMTP, Sieve and required TLS under each mailbox</li><li>mailcow mail: “sending cut off” was shown by mistake. “Cut off sending” only closes the main password; app passwords keep their own rights</li><li>Update the server, the agent of the proxy in front of mirador, then the agents of the Docker machines</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>False alerts fixed, protocols of mailcow mailboxes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/261">#261</a><ul><li>Web traffic: a mirador agent waiting for its configuration is no longer counted as a slow response. No more response time stuck at “&gt; 30 s”, nor false “Slow website” alert for mirador behind a proxy</li><li>Docker: the “container stopped” alert closes as soon as the container is started again, and a quick restart no longer triggers one</li><li>Alerts: the next check is always visible, on phones too</li><li>mailcow mail: IMAP, POP3, SMTP, Sieve and required TLS under each mailbox</li><li>mailcow mail: “sending cut off” was shown by mistake. “Cut off sending” only closes the main password; app passwords keep their own rights</li><li class="maj">Update the server, the agent of the proxy in front of mirador, then the agents of the Docker machines</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.44.2">0.44.2 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.2">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Each website and each Proxmox backup counted separately</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/259">#259</a><ul><li>Web traffic: if the machine had a location in its record, all its sites were mixed together under that location&#x27;s name, and some requests were lost. Each site now has its own figures</li><li>Proxmox Backup: if the machine had a group in its record, all its backups were seen as a single one, and the “No backup for more than 36 h” alert could stay silent. Check it after the update</li><li>Lost points do not come back; the old name stays visible for up to 7 days in Web traffic</li><li>mailcow help: its internal servers also log the request duration, and the setting can be kept after an update</li><li>Update the server only</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Each website and each Proxmox backup counted separately</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/259">#259</a><ul><li>Web traffic: if the machine had a location in its record, all its sites were mixed together under that location&#x27;s name, and some requests were lost. Each site now has its own figures</li><li>Proxmox Backup: if the machine had a group in its record, all its backups were seen as a single one, and the “No backup for more than 36 h” alert could stay silent. Check it after the update</li><li>Lost points do not come back; the old name stays visible for up to 7 days in Web traffic</li><li>mailcow help: its internal servers also log the request duration, and the setting can be kept after an update</li><li class="maj">Update the server only</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.44.1">0.44.1 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.1">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Machines back to green once their alerts are being handled</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/258">#258</a><ul><li>A machine turns green again when all its alerts are being handled: overview, Machines, wall display and network map. A critical alert keeps it red</li><li>Web traffic: the “Response time” chart says “requests without duration” instead of “no request” when the log gives no duration, and names the machines</li><li>Web traffic over 24 h and 7 days: the number of requests per minute next to the time is corrected</li><li>Update the server only</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Machines back to green once their alerts are being handled</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/258">#258</a><ul><li>A machine turns green again when all its alerts are being handled: overview, Machines, wall display and network map. A critical alert keeps it red</li><li>Web traffic: the “Response time” chart says “requests without duration” instead of “no request” when the log gives no duration, and names the machines</li><li>Web traffic over 24 h and 7 days: the number of requests per minute next to the time is corrected</li><li class="maj">Update the server only</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.44.0">0.44.0 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>More polished interface, clearer response times</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/256">#256</a><ul><li>Same row of figures at the top of the pages: Machines, Cybersecurity, Backups, Web traffic…</li><li>Blocked flows › Blocklist: status, 30-day chart and figures in a single panel, addresses grouped by hosting provider</li><li>Web traffic: the “Response time” chart shows periods without requests in grey, and the highest value is written on it</li><li>“Disk full in…”: no more false alert for the cache of a PBS datastore on S3, and the disk is named</li><li>Update the server only</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">A more consistent interface from page to page, and clearer response times.</p>
+<ul class="changements">
+<li class="avec-points"><span>More polished interface, clearer response times</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/256">#256</a><ul><li>Same row of figures at the top of the pages: Machines, Cybersecurity, Backups, Web traffic…</li><li>Blocked flows › Blocklist: status, 30-day chart and figures in a single panel, addresses grouped by hosting provider</li><li>Web traffic: the “Response time” chart shows periods without requests in grey, and the highest value is written on it</li><li>“Disk full in…”: no more false alert for the cache of a PBS datastore on S3, and the disk is named</li><li class="maj">Update the server only</li></ul></li>
+</ul></div></section>
 <h2 id="v0.43">0.43 releases</h2>
 <section class="version"><h3 id="v0.43.0">0.43.0 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.43.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Lighter interface, phone display</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/254">#254</a><ul><li>Open charts: up to five times fewer requests to the server over 24 h and 7 days</li><li>Lighter first visit: styles and scripts are sent without their comments</li><li>Agent: 20% less computing per collection</li><li>Logs opened from a mail or from Cybersecurity: the requested period is applied</li><li>Tables: shortened numbers (“12 k”, “1.2 M”) are sorted correctly</li><li>Phone: overflowing texts and buttons fixed, no more zoom when typing on iPhone</li><li>Update the server, then the agents (not urgent)</li></ul></li>
-<li class="avec-points"><span>Shorter menu, duplicate settings removed, stability</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/255">#255</a><ul><li>Menu: 26 entries instead of 29. Blocked flows has its own; Users, Security and the Audit log are in Settings › Access</li><li>Alerts: 4 tabs instead of 7</li><li>A backup is now shown and counted in one place only: the Backups page</li><li>The interface address is entered only once, in Settings › Interface; single sign-on uses it</li><li>Server disk full: the sign-in page says what to do</li><li>Page addresses do not change, your bookmarks still work</li><li>Update the server only</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">A shorter menu, a lighter interface over 24 h and 7 days, and a reworked phone display.</p>
+<ul class="changements">
+<li class="avec-points"><span>Lighter interface, phone display</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/254">#254</a><ul><li>Open charts: up to five times fewer requests to the server over 24 h and 7 days</li><li>Lighter first visit: styles and scripts are sent without their comments</li><li>Agent: 20% less computing per collection</li><li>Logs opened from a mail or from Cybersecurity: the requested period is applied</li><li>Tables: shortened numbers (“12 k”, “1.2 M”) are sorted correctly</li><li>Phone: overflowing texts and buttons fixed, no more zoom when typing on iPhone</li><li class="maj">Update the server, then the agents (not urgent)</li></ul></li>
+<li class="avec-points"><span>Shorter menu, duplicate settings removed, stability</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/255">#255</a><ul><li>Menu: 26 entries instead of 29. Blocked flows has its own; Users, Security and the Audit log are in Settings › Access</li><li>Alerts: 4 tabs instead of 7</li><li>A backup is now shown and counted in one place only: the Backups page</li><li>The interface address is entered only once, in Settings › Interface; single sign-on uses it</li><li>Server disk full: the sign-in page says what to do</li><li>Page addresses do not change, your bookmarks still work</li><li class="maj">Update the server only</li></ul></li>
+</ul></div></section>
 <h2 id="v0.42">0.42 releases</h2>
 <section class="version"><h3 id="v0.42.1">0.42.1 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.42.1">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Acknowledged alerts: the overview turns green</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/252">#252</a><ul><li>A machine whose alerts are all acknowledged is no longer listed as needing attention; if nothing is left, the banner says “Nothing to handle”</li><li>An acknowledged critical alert keeps the machine in the banner</li><li>Update the server only</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Acknowledged alerts: the overview turns green</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/252">#252</a><ul><li>A machine whose alerts are all acknowledged is no longer listed as needing attention; if nothing is left, the banner says “Nothing to handle”</li><li>An acknowledged critical alert keeps the machine in the banner</li><li class="maj">Update the server only</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.42.0">0.42.0 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.42.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Site response times up to 30 s, mailcow&#x27;s nginx, VLAN number</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/251">#251</a><ul><li>Web traffic: response time measured up to 30 s instead of 2.5 s; the duration of WebSockets no longer distorts the figure</li><li>Web traffic: dotted line when there is no request, a gap only when nothing was collected</li><li>Web traffic › Sources: commands to copy for mailcow&#x27;s nginx; a whole log_format line is accepted</li><li>IPAM: VLAN number to enter on a subnet&#x27;s page, used by the network map</li><li>Running the agent&#x27;s installer again no longer raises one alert per machine, if its services are identical to the original</li><li>Update the server, then the agents</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">Response times measured up to 30 seconds, mailcow&#x27;s nginx, and the VLAN number of each subnet.</p>
+<ul class="changements">
+<li class="avec-points"><span>Site response times up to 30 s, mailcow&#x27;s nginx, VLAN number</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/251">#251</a><ul><li>Web traffic: response time measured up to 30 s instead of 2.5 s; the duration of WebSockets no longer distorts the figure</li><li>Web traffic: dotted line when there is no request, a gap only when nothing was collected</li><li>Web traffic › Sources: commands to copy for mailcow&#x27;s nginx; a whole log_format line is accepted</li><li>IPAM: VLAN number to enter on a subnet&#x27;s page, used by the network map</li><li>Running the agent&#x27;s installer again no longer raises one alert per machine, if its services are identical to the original</li><li class="maj">Update the server, then the agents</li></ul></li>
+</ul></div></section>
 <h2 id="v0.41">0.41 releases</h2>
 <section class="version"><h3 id="v0.41.0">0.41.0 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.41.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Interactive charts, network UPSes, security before login</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/250">#250</a><ul><li>Web traffic: interactive charts (values under the cursor, zoom, codes hidden with a click, full screen, PNG, CSV); “Needs attention”, difference with the day before, updates by itself on 15 min and 1 h</li><li>Databases: one interactive chart per database (activity, connections, memory, size; 1 h to 30 days), same moment for all of them; figures and “To do” at the top</li><li>UPSes with a network card: read over SNMP by the collector (UPS-MIB standard and APC cards), seven alerts, consumption and power cuts</li><li>Security: login page and webhooks better protected against floods; a wrong password no longer blocks the account&#x27;s passkey</li><li>False alarm fixed: the Pangolin login page is no longer taken for a readable .env file</li><li>Project public key and its fingerprint in the README</li><li>Update the server, then the agent on machines with a web proxy, and the collector for UPSes</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">Charts you can zoom into, networked UPSs, and a better protected login page.</p>
+<ul class="changements">
+<li class="avec-points"><span>Interactive charts, network UPSes, security before login</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/250">#250</a><ul><li>Web traffic: interactive charts (values under the cursor, zoom, codes hidden with a click, full screen, PNG, CSV); “Needs attention”, difference with the day before, updates by itself on 15 min and 1 h</li><li>Databases: one interactive chart per database (activity, connections, memory, size; 1 h to 30 days), same moment for all of them; figures and “To do” at the top</li><li>UPSes with a network card: read over SNMP by the collector (UPS-MIB standard and APC cards), seven alerts, consumption and power cuts</li><li>Security: login page and webhooks better protected against floods; a wrong password no longer blocks the account&#x27;s passkey</li><li>False alarm fixed: the Pangolin login page is no longer taken for a readable .env file</li><li>Project public key and its fingerprint in the README</li><li class="maj">Update the server, then the agent on machines with a web proxy, and the collector for UPSes</li></ul></li>
+</ul></div></section>
 <h2 id="v0.40">0.40 releases</h2>
 <section class="version"><h3 id="v0.40.0">0.40.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.40.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<p class="resume">A power cut gives a single alert per site. Power use gets its own page, and Redis, Valkey and MongoDB are monitored.</p>
+<ul class="changements">
 <li class="avec-points"><span>Power cuts, power consumption, Redis and MongoDB, security review</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/249">#249</a><ul><li>Power cut: one alert per site instead of one per machine, then one message when power is back with the machines still off</li><li>New Consumption page: watts, kWh and cost of UPSes and servers; it can be turned off in Settings › Features</li><li>Databases: Redis, Valkey and MongoDB; last known export of each database</li><li>SQLite and DuckDB: the page tells which machines are not fully searched, and the command to run again</li><li>Alert rules: “Test over 7 days” button before saving</li><li>Cybersecurity: which program writes passwords in its logs; the secret never leaves the machine</li><li>Inventory: hardware of Windows machines</li><li>Security: more passwords masked in logs, hardened Windows installation and install scripts. Update the server, agents and collector</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.39">0.39 releases</h2>
 <section class="version"><h3 id="v0.39.0">0.39.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.39.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Clock sync (NTP) across the fleet, SQLite and DuckDB databases</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/248">#248</a><ul><li>Machines › Inventory: “Clock (NTP)” column with the state, offset and time server of each machine, a filter, search and export. Linux (chrony, systemd-timesyncd, ntpd) and Windows.</li><li>“The system no longer synchronises its clock” alert: Windows too.</li><li>Databases: SQLite and DuckDB, found automatically on Linux, Docker containers included. Size, growth over 7 days, journal, last write, machine with no known backup. The data is never read.</li><li>Two new alerts: file database growing fast, database journal never emptied.</li><li>To find these databases, the agent&#x27;s root service reads the list of open files; MIRADOR_BASES_FICHIERS=non prevents it.</li><li>Update the server, then the agents and their root service.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">Every machine&#x27;s clock checked, and SQLite and DuckDB databases found on their own.</p>
+<ul class="changements">
+<li class="avec-points"><span>Clock sync (NTP) across the fleet, SQLite and DuckDB databases</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/248">#248</a><ul><li>Machines › Inventory: “Clock (NTP)” column with the state, offset and time server of each machine, a filter, search and export. Linux (chrony, systemd-timesyncd, ntpd) and Windows.</li><li>“The system no longer synchronises its clock” alert: Windows too.</li><li>Databases: SQLite and DuckDB, found automatically on Linux, Docker containers included. Size, growth over 7 days, journal, last write, machine with no known backup. The data is never read.</li><li>Two new alerts: file database growing fast, database journal never emptied.</li><li>To find these databases, the agent&#x27;s root service reads the list of open files; MIRADOR_BASES_FICHIERS=non prevents it.</li><li class="maj">Update the server, then the agents and their root service.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.38">0.38 releases</h2>
 <section class="version"><h3 id="v0.38.0">0.38.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.38.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Databases under Docker</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/246">#246</a><ul><li>PostgreSQL, MySQL and MariaDB in containers are found automatically. One block to paste per database is enough to monitor it, with no collector and no open port; no database password goes through mirador.</li><li>Databases page: version without fixes, machine with no known backup, size of each PostgreSQL database and growth over 7 days, links to the container and its logs.</li><li>New alert: “Database growing fast”.</li><li>Phone: the submenu arrow responds over the full height of the line.</li><li>Update the server, then the agent on Docker machines.</li></ul></li>
-<li class="avec-points"><span>Menu in groups, and from an alert to its logs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/247">#247</a><ul><li>Left menu: four direct links (Overview, Alerts, Logs, Cybersecurity) and four groups to unfold (Infrastructure, Network, Analysis, Configuration). A closed group shows the total of its counters; the choice is remembered.</li><li>Alert page: “Logs that triggered the alert” button, on the right machine, address and time (web attacks, SSH and Windows logins, stolen mail password, alerts written from the logs, containers).</li><li>If no line is left, the page says so instead of opening an empty page.</li><li>Only the server needs updating.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">Databases in containers found on their own, a menu in groups, and a direct jump from an alert to its logs.</p>
+<ul class="changements">
+<li class="avec-points"><span>Databases under Docker</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/246">#246</a><ul><li>PostgreSQL, MySQL and MariaDB in containers are found automatically. One block to paste per database is enough to monitor it, with no collector and no open port; no database password goes through mirador.</li><li>Databases page: version without fixes, machine with no known backup, size of each PostgreSQL database and growth over 7 days, links to the container and its logs.</li><li>New alert: “Database growing fast”.</li><li>Phone: the submenu arrow responds over the full height of the line.</li><li class="maj">Update the server, then the agent on Docker machines.</li></ul></li>
+<li class="avec-points"><span>Menu in groups, and from an alert to its logs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/247">#247</a><ul><li>Left menu: four direct links (Overview, Alerts, Logs, Cybersecurity) and four groups to unfold (Infrastructure, Network, Analysis, Configuration). A closed group shows the total of its counters; the choice is remembered.</li><li>Alert page: “Logs that triggered the alert” button, on the right machine, address and time (web attacks, SSH and Windows logins, stolen mail password, alerts written from the logs, containers).</li><li>If no line is left, the page says so instead of opening an empty page.</li><li class="maj">Only the server needs updating.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.37">0.37 releases</h2>
 <section class="version"><h3 id="v0.37.1">0.37.1 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.37.1">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Proxmox Backup Server, probes and data retention</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/245">#245</a><ul><li>mirador health: a line for Proxmox Backup Server and one for databases.</li><li>Proxmox Backup Server tasks: readable names, on the pages and in alert texts; a copy between two datastores of the same server is described as such.</li><li>Probes: groups and the menu fold with one click, and the choice is remembered; a group opens on its probes.</li><li>Data retention: mail is now with the rest, with a single “Save” button. Keeping messages for less time asks for a confirmation.</li><li>Only the server needs updating.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Proxmox Backup Server, probes and data retention</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/245">#245</a><ul><li>mirador health: a line for Proxmox Backup Server and one for databases.</li><li>Proxmox Backup Server tasks: readable names, on the pages and in alert texts; a copy between two datastores of the same server is described as such.</li><li>Probes: groups and the menu fold with one click, and the choice is remembered; a group opens on its probes.</li><li>Data retention: mail is now with the rest, with a single “Save” button. Keeping messages for less time asks for a confirmation.</li><li class="maj">Only the server needs updating.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.37.0">0.37.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.37.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Backup timeline, DMARC report mailbox, switches</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/244">#244</a><ul><li>Backups: “Timeline” tab over 24 hours, 7 or 30 days, with the runs planned for the coming days.</li><li>DMARC report mailbox: how often, messages per read, reading at start; after reading, change nothing (default), mark as read or delete.</li><li>Deleting is permanent, requires a 2FA code, and only touches messages whose reports are all in mirador.</li><li>Settings › Features: a switch for the status page, single sign-on, mail and tunnels too. Turning off keeps the settings.</li><li>Data retention: how long messages are kept, server by server.</li><li>Fixed: squeezed lines in mirador health, place of “Domains” in the menu, false failure of “Ports seen from the Internet” after a first try with no answer.</li><li>Only the server needs updating.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<p class="resume">Backups on a timeline, past and to come, and settings for the DMARC report mailbox.</p>
+<ul class="changements">
+<li class="avec-points"><span>Backup timeline, DMARC report mailbox, switches</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/244">#244</a><ul><li>Backups: “Timeline” tab over 24 hours, 7 or 30 days, with the runs planned for the coming days.</li><li>DMARC report mailbox: how often, messages per read, reading at start; after reading, change nothing (default), mark as read or delete.</li><li>Deleting is permanent, requires a 2FA code, and only touches messages whose reports are all in mirador.</li><li>Settings › Features: a switch for the status page, single sign-on, mail and tunnels too. Turning off keeps the settings.</li><li>Data retention: how long messages are kept, server by server.</li><li>Fixed: squeezed lines in mirador health, place of “Domains” in the menu, false failure of “Ports seen from the Internet” after a first try with no answer.</li><li class="maj">Only the server needs updating.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.36">0.36 releases</h2>
 <section class="version"><h3 id="v0.36.0">0.36.0 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.36.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<p class="resume">A big release: domains, databases, Pangolin tunnels, Proxmox clusters, DHCP, and a message followed from end to end in the mail pages.</p>
+<ul class="changements">
 <li><span>English interface: “Reports” and “Logins” tabs translated</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/239">#239</a></li>
-<li class="avec-points"><span>Domains, databases, Pangolin tunnels, Proxmox cluster, DHCP and cybersecurity</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/240">#240</a><ul><li>Domains: expiry, certificate, DNS servers, SPF, DKIM and DMARC of each name. Critical alert if the DNS servers change.</li><li>Databases: PostgreSQL, MySQL and MariaDB through their exporter, with a dashboard and five alerts.</li><li>Tunnels: state of the sites of your Pangolin servers, with an alert if a tunnel is down.</li><li>Proxmox cluster: quorum lost, node out, replication failed.</li><li>DHCP: range almost full, and unknown DHCP server on the network (to turn on when installing the collector).</li><li>Clock: warns when a machine stops synchronising its clock, before the time is wrong.</li><li>Cybersecurity: SSH keys and what they open, access to close when someone leaves, monthly report to print, age of each item.</li><li>Cybersecurity: missing backups, antivirus and encryption on Windows.</li><li>Off by default: certificates issued for your domains, and newer Docker images. They query outside services.</li><li>Update the server, the agents (with their root helper) and the collector.</li></ul></li>
-<li class="avec-points"><span>Mail: one message in four tabs, a list that updates by itself</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/241">#241</a><ul><li>Overview (what happened, in order), Logs, Antispam and Security.</li><li>Antispam: each rule, its points, and a plain sentence for the most common ones.</li><li>Security: SPF, DKIM, DMARC, encryption, blocklists, activity of the address over 7 days.</li><li>The list updates every 15 seconds while the page is visible.</li><li>Stalwart gives neither a score nor antispam rules.</li><li>Only the server needs updating.</li></ul></li>
-<li class="avec-points"><span>Full-width pages, mail and mirador health completed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/242">#242</a><ul><li>Every page uses the full width of the screen.</li><li>Mail: “spam” or “virus” label in the list; a click on “From” or “To” shows the other messages of that address.</li><li>Mail: “Outcome unknown” replaces an endless “in progress”.</li><li>DNSSEC: if the server&#x27;s DNS refuses the question, mirador tries the registry of the extension.</li><li>mirador health: eight more services (mail, DMARC reports, Pangolin tunnels, blocklists, Docker images…), in two columns on a large screen.</li><li>Only the server needs updating.</li></ul></li>
-</ul></section>
+<li class="avec-points"><span>Domains, databases, Pangolin tunnels, Proxmox cluster, DHCP and cybersecurity</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/240">#240</a><ul><li>Domains: expiry, certificate, DNS servers, SPF, DKIM and DMARC of each name. Critical alert if the DNS servers change.</li><li>Databases: PostgreSQL, MySQL and MariaDB through their exporter, with a dashboard and five alerts.</li><li>Tunnels: state of the sites of your Pangolin servers, with an alert if a tunnel is down.</li><li>Proxmox cluster: quorum lost, node out, replication failed.</li><li>DHCP: range almost full, and unknown DHCP server on the network (to turn on when installing the collector).</li><li>Clock: warns when a machine stops synchronising its clock, before the time is wrong.</li><li>Cybersecurity: SSH keys and what they open, access to close when someone leaves, monthly report to print, age of each item.</li><li>Cybersecurity: missing backups, antivirus and encryption on Windows.</li><li>Off by default: certificates issued for your domains, and newer Docker images. They query outside services.</li><li class="maj">Update the server, the agents (with their root helper) and the collector.</li></ul></li>
+<li class="avec-points"><span>Mail: one message in four tabs, a list that updates by itself</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/241">#241</a><ul><li>Overview (what happened, in order), Logs, Antispam and Security.</li><li>Antispam: each rule, its points, and a plain sentence for the most common ones.</li><li>Security: SPF, DKIM, DMARC, encryption, blocklists, activity of the address over 7 days.</li><li>The list updates every 15 seconds while the page is visible.</li><li>Stalwart gives neither a score nor antispam rules.</li><li class="maj">Only the server needs updating.</li></ul></li>
+<li class="avec-points"><span>Full-width pages, mail and mirador health completed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/242">#242</a><ul><li>Every page uses the full width of the screen.</li><li>Mail: “spam” or “virus” label in the list; a click on “From” or “To” shows the other messages of that address.</li><li>Mail: “Outcome unknown” replaces an endless “in progress”.</li><li>DNSSEC: if the server&#x27;s DNS refuses the question, mirador tries the registry of the extension.</li><li>mirador health: eight more services (mail, DMARC reports, Pangolin tunnels, blocklists, Docker images…), in two columns on a large screen.</li><li class="maj">Only the server needs updating.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.35">0.35 releases</h2>
 <section class="version"><h3 id="v0.35.2">0.35.2 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.35.2">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Four fixes: badge, LXC load, packages, short certificates</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/238">#238</a><ul><li>Phone: the badge shows the same number as the menu.</li><li>LXC: the load is no longer sent when it is the host&#x27;s. A busy Proxmox no longer triggers alerts on all its LXCs.</li><li>Packages to update: the right tool and the right command (apt, dnf or zypper).</li><li>Short syslog certificate: the alert and the red color follow its lifetime.</li><li>To update: server, agents and collectors.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.35.1">0.35.1 <small>December 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.35.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Bug review of the whole stack: 99 fixes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/237">#237</a><ul><li>Alerts: a silence now only mutes the alert it targets. A rejected message no longer blocks the others.</li><li>Security updates: a PC turned off every night is reported at last.</li><li>Agent: a dead network share no longer freezes the other checks. No more false “out of memory” alert on every LXC.</li><li>Collector: renaming a device no longer stops its readings.</li><li>Failed SSH logins: one attempt counts only once.</li><li>Server update: it resumes after an interruption.</li><li>Interface: menu counters match the pages, complete printing, typed text kept when the page reloads.</li><li>Audit: a “read” account sees “•••” instead of mailboxes and IP addresses.</li><li>To update: server, agents and collectors. On the VPS, run installer-maj-serveur.sh once more.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.35.0">0.35.0 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.35.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Mail (mailcow and Stalwart), cybersecurity, &quot;Ink&quot; look</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/236">#236</a><ul><li>New Mail tab, for mailcow, Stalwart, or both: messages, queue, quarantine (mailcow), mailboxes, statistics, blocks, DNS status.</li><li>DMARC and TLS reports: read from a mailbox or uploaded by hand, with advice for each domain.</li><li>Mail actions: queue, quarantine, blocking an address. Off by default, 2FA code required.</li><li>Mail alerts: sending spike, password possibly stolen, DNS changed, emails not going out.</li><li>&quot;Web attacks&quot; alert: the page shows the requests made and the site&#x27;s answer.</li><li>Cybersecurity: added tasks and services, ports seen from the Internet, sudo without a password, forgotten admin accounts, outdated HTTPS, sites without HSTS, blacklisted addresses, fake emails in your name.</li><li>&quot;This is intended&quot; also works on containers, and can apply to all machines.</li><li>Eighth look: &quot;Ink&quot;. Switches and checkboxes drawn for each look.</li><li>To update: server, then agents and collector.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.34">0.34 releases</h2>
 <section class="version"><h3 id="v0.34.1">0.34.1 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.34.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Phone: more room on every page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/235">#235</a><ul><li>Admin mode: next to the search button, instead of an extra line.</li><li>The help for a page opens with the &quot;?&quot; next to the title.</li><li>Filters are tucked behind a button, with the current choices beside it.</li><li>Settings: a single row of tabs.</li><li>Agent updates, Blocked flows, Inventory, dashboards: figures on one line.</li><li>Uptime: shorter cards; &quot;⋯&quot; shows the target and the outages.</li><li>Incident: the timeline becomes a list, in time order.</li><li>To update: server only.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.34.0">0.34.0 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.34.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Cybersecurity: timeline, log alerts, Windows</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/234">#234</a><ul><li>Timeline: everything that happened on a machine or for an IP address, on a single timeline.</li><li>Suspicious chain of actions: an abnormal login, then a sensitive change within the hour, give a single critical alert.</li><li>Log alerts: a search, a number of lines, a duration (&quot;10 lines in 5 min&quot;).</li><li>Web attacks are counted, with an alert if a sensitive file seems readable from the Internet (&quot;Web traffic&quot; enabled).</li><li>Known malicious addresses: five public lists, to enable in Settings › Features. No address is sent, nothing is blocked. Alert if a machine calls one.</li><li>SSH login at an unusual hour.</li><li>Windows: failed logins, accounts, remote desktop, security log cleared.</li><li>Incidents: &quot;I&#x27;m on it&quot;, &quot;Close&quot;, &quot;Reopen&quot;, with notes.</li><li>To update: server and agents. Windows: run the agent&#x27;s install command again, for the right to read the security log.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.33">0.33 releases</h2>
 <section class="version"><h3 id="v0.33.0">0.33.0 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.33.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Cybersecurity page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/233">#233</a><ul><li>New &quot;Cybersecurity&quot; page (administrators) in five tabs: To handle, Machines, Addresses, Logins, Changes. Most serious first, with what to do; the menu shows the number of serious items.</li><li>New alerts: SSH login after many failures, already exploited vulnerability to fix, account or privileges changed, sudo refused, sensitive file changed.</li><li>Page of an IP address: country, blocks, SSH logins, failed requests, &quot;Block&quot; button.</li><li>Docker containers with too many rights, recently opened ports, failed logins to mirador.</li><li>Phone: shorter page headers.</li><li>To update: server and agents. To watch SSH keys, run the agent&#x27;s install command again on each Linux machine.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.32">0.32 releases</h2>
 <section class="version"><h3 id="v0.32.1">0.32.1 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.32.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Logs: exclude words and messages</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/232">#232</a><ul><li>Logs: an &quot;Exclude&quot; field next to &quot;Search&quot; hides the lines that contain a word or an &quot;exact text&quot; (&quot;*&quot; stands for anything).</li><li>-word in the search does the same.</li><li>&quot;Exclude this message&quot; in the details of a line and in grouped messages.</li><li>Each exclusion is removed with one click. Only the display changes: all logs are kept.</li><li>Page of a probe on a phone: half as long, the chart on the first screen.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.32.0">0.32.0 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.32.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Probes page: 24-hour bar and label filters</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/231">#231</a><ul><li>Each probe shows its last 24 hours, one box per hour: green, orange (a few failed checks), red (more than half), grey (no check).</li><li>Hover the bar to see the affected hours and their percentage.</li><li>Filter by label: those of the probe and of its machine.</li><li>Filters fit on a single row, which scrolls on a phone.</li><li>Phone: response time in large type, availability below.</li><li>&quot;List&quot; view: the table no longer overflows its card.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.31">0.31 releases</h2>
 <section class="version"><h3 id="v0.31.1">0.31.1 <small>December 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Phone: logs never cut off, more compact probe page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/230">#230</a><ul><li>Logs on a phone: a long container name wraps, so the level and the end of each line stay on screen.</li><li>Logs on a tablet: a long container name no longer squeezes the message.</li><li>iPhone: Safari no longer enlarges some lines of text on its own.</li><li>Probe page on a phone: &quot;See also&quot; links on one scrolling line, status not repeated, chart without empty space around it.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.31.0">0.31.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.31.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>mirador health: blocklist script and blocked flow reading</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/229">#229</a><ul><li>The mirador-blocage script has its own line: VPS names, list up to date, oldest reading, packets blocked in 7 days.</li><li>A script that no longer reads the list, or is too old, is reported.</li><li>Two more lines show who reads the blocked flows: the agents (iptables, nftables) and the collector (OPNsense).</li><li>A firewall that regularly sent blocks and has sent nothing for 24 h is reported. A machine that is rarely targeted is not.</li><li>Only the server needs updating. The VPS script does not change.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>mirador health: blocklist script and blocked flow reading</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/229">#229</a><ul><li>The mirador-blocage script has its own line: VPS names, list up to date, oldest reading, packets blocked in 7 days.</li><li>A script that no longer reads the list, or is too old, is reported.</li><li>Two more lines show who reads the blocked flows: the agents (iptables, nftables) and the collector (OPNsense).</li><li>A firewall that regularly sent blocks and has sent nothing for 24 h is reported. A machine that is rarely targeted is not.</li><li class="maj">Only the server needs updating. The VPS script does not change.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.30">0.30 releases</h2>
 <section class="version"><h3 id="v0.30.0">0.30.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.30.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>mirador health: the missing services and failures</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/228">#228</a><ul><li>Server, new lines: container memory (used, limit, files re-read from disk), blocked flows, blocklist, incoming webhooks, IP addresses (IPAM), country and hosting provider databases, vulnerabilities (OSV.dev), domain name expiry.</li><li>Collector, new lines: NetFlow, Prometheus exporters, management cards (iDRAC, iLO), VMware hosts, backup servers.</li><li>Failures now reported: the server can no longer write, log lines are lost or damaged, the heartbeat is failing, the container memory limit is too low.</li><li>A service you do not use stays in the folded “unused” line.</li><li>Only the server needs updating.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>mirador health: the missing services and failures</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/228">#228</a><ul><li>Server, new lines: container memory (used, limit, files re-read from disk), blocked flows, blocklist, incoming webhooks, IP addresses (IPAM), country and hosting provider databases, vulnerabilities (OSV.dev), domain name expiry.</li><li>Collector, new lines: NetFlow, Prometheus exporters, management cards (iDRAC, iLO), VMware hosts, backup servers.</li><li>Failures now reported: the server can no longer write, log lines are lost or damaged, the heartbeat is failing, the container memory limit is too low.</li><li>A service you do not use stays in the folded “unused” line.</li><li class="maj">Only the server needs updating.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.29">0.29 releases</h2>
 <section class="version"><h3 id="v0.29.0">0.29.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.29.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Logs: complete chart, faster Dashboards page, Synology UPS, container alerts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/227">#227</a><ul><li>Logs: the lines-over-time chart now counts the whole period, not just the 2,000 most recent lines. Line, error and warning counts are complete too.</li><li>Logs: “stderr” is no longer shown on info, notice or debug lines.</li><li>The Dashboards page opens without waiting for every calculation: it shows the last known figures, then updates by itself.</li><li>Synology: UPS status in plain words (“On mains”…), battery and UPS load, battery runtime in orange below 5 min instead of 15.</li><li>Alert about a container: its name is in the title. For a memory alert, the page shows its memory and its limit.</li><li>Documentation: excluding the agents&#x27; API from CrowdSec AppSec, in Traefik, Pangolin and nginx.</li><li>Update the server, and the collector too for the UPS load figures.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Logs: complete chart, faster Dashboards page, Synology UPS, container alerts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/227">#227</a><ul><li>Logs: the lines-over-time chart now counts the whole period, not just the 2,000 most recent lines. Line, error and warning counts are complete too.</li><li>Logs: “stderr” is no longer shown on info, notice or debug lines.</li><li>The Dashboards page opens without waiting for every calculation: it shows the last known figures, then updates by itself.</li><li>Synology: UPS status in plain words (“On mains”…), battery and UPS load, battery runtime in orange below 5 min instead of 15.</li><li>Alert about a container: its name is in the title. For a memory alert, the page shows its memory and its limit.</li><li>Documentation: excluding the agents&#x27; API from CrowdSec AppSec, in Traefik, Pangolin and nginx.</li><li class="maj">Update the server, and the collector too for the UPS load figures.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.28">0.28 releases</h2>
 <section class="version"><h3 id="v0.28.0">0.28.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.28.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Blocklist: never block HetrixTools probes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/226">#226</a><ul><li>New box in the list settings, off by default: HetrixTools monitoring addresses are no longer suggested or published.</li><li>Their official list is read again every day (outbound HTTPS to hetrixtools.com). If the download fails, the last good list is kept and the page says why.</li><li>Only the server needs updating.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Blocklist: never block HetrixTools probes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/226">#226</a><ul><li>New box in the list settings, off by default: HetrixTools monitoring addresses are no longer suggested or published.</li><li>Their official list is read again every day (outbound HTTPS to hetrixtools.com). If the download fails, the last good list is kept and the page says why.</li><li class="maj">Only the server needs updating.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.27">0.27 releases</h2>
 <section class="version"><h3 id="v0.27.0">0.27.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.27.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Blocklist: look up an address, group by hosting provider, failed SSH logins, chart</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/225">#225</a><ul><li>“Is this address blocked?”: the answer, by which range, until when and by whom, with a button to block or unblock.</li><li>Addresses to confirm are grouped by hosting provider, with one box for the whole group.</li><li>Addresses that often fail to log in over SSH are suggested too (20 times in 7 days, can be changed), always to confirm.</li><li>A script that is too old is flagged in “Who reads the list”. The one from 0.26.0 is enough.</li><li>Packets blocked per day over 30 days, in total and per VPS.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.26">0.26 releases</h2>
 <section class="version"><h3 id="v0.26.1">0.26.1 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.26.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Blocklist: hosting providers downloaded sooner, and the page says why they are missing</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/224">#224</a><ul><li>The hosting provider database is requested one minute after the server starts, instead of five to six.</li><li>If names are missing, the page says why: GeoIP setting off, download in progress, or error.</li><li>“Download now” (Settings › Features) also requests this database.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.26.0">0.26.0 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.26.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Blocklist: alert when a VPS stops reading it, choice of duration, hosting providers, results per VPS</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/223">#223</a><ul><li>Alert when a VPS or firewall that used to read the list stops reading it. “Stop tracking” for a machine that is gone.</li><li>Choice of duration: 1, 7, 30 days, always, or auto (7 days, then 30 and 90 if the address comes back).</li><li>Number of addresses and ranges to confirm, on the tab and in the weekly summary.</li><li>Name of the hosting provider next to each address (free DB-IP database, 7 MB on disk).</li><li>Packets blocked by each VPS over 7 days: run the script again on the VPSs to get it.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.25">0.25 releases</h2>
 <section class="version"><h3 id="v0.25.4">0.25.4 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.4">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Blocklist: read through the agents&#x27; address, suggested ranges</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/222">#222</a><ul><li>The list can also be read on the ingestion address (the agents&#x27; one): no more login page in the way behind Pangolin or Authelia.</li><li>New: ranges to confirm, when at least 3 persistent addresses come from the same network (/24 for IPv4, /64 for IPv6).</li><li>A range is never published without confirmation, and never suggested if it touches one of your addresses.</li><li>Old scripts keep working. To read ranges as they are: create a new read address, then run the script again on the VPSs.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.25.3">0.25.3 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.3">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Blocklist: its own tab, one address per line, guided setup</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/221">#221</a><ul><li>Fixed: “Never blocked” accepts one address per line, with an optional note after “#”. A wrong line is reported with its number.</li><li>The blocklist has its own tab in Blocked flows, next to “My network”, with a three-step setup.</li><li>Addresses to confirm: “select all”, country, and an “It&#x27;s mine: never block” button.</li><li>New: who reads the list and when, published addresses, addresses already protected.</li><li>Only the server needs updating. The VPS script does not change.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Blocklist: its own tab, one address per line, guided setup</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/221">#221</a><ul><li>Fixed: “Never blocked” accepts one address per line, with an optional note after “#”. A wrong line is reported with its number.</li><li>The blocklist has its own tab in Blocked flows, next to “My network”, with a three-step setup.</li><li>Addresses to confirm: “select all”, country, and an “It&#x27;s mine: never block” button.</li><li>New: who reads the list and when, published addresses, addresses already protected.</li><li class="maj">Only the server needs updating. The VPS script does not change.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.25.2">0.25.2 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.2">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Blocklist: the VPS script also protects Docker containers</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/220">#220</a><ul><li>Addresses in the list are now also blocked towards the ports published by Docker, not only towards the services of the VPS.</li><li>To do after the update: run the script again on each VPS where it is already installed.</li><li>Before that, add your own addresses to “Never blocked”: a mistake would also cut access to the containers.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.25.1">0.25.1 <small>December 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Security update: secrets masked, limits per machine and per account</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/219">#219</a><ul><li>Recommended for everyone. Only the server needs updating.</li><li>Secrets: credentials and tokens in probe addresses are no longer shown in alerts, messages and the audit log. What was already there is masked at the first start.</li><li>One machine or one account can no longer take all the room: alerts, tasks, log searches and live pages each have a limit.</li><li>A machine only speaks for itself: probes, sites, IP addresses and backup copies are checked.</li><li>The 2FA code is asked for in more places: approving a machine, renaming a site, “Back up now”, message templates, web traffic.</li><li>Accounts limited to a site or a group: nothing from an old machine with the same name is shown.</li><li>To do after the update: copy docker-compose.yml again (log size now limited) and reinstall the blocklist script on your VPSs.</li><li>To check: single sign-on, S3, SFTP and certificates no longer reach 127.0.0.1. Use the network address. A VPS with several public addresses: add the others to “Never blocked”.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.25.0">0.25.0 <small>December 23, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.25.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Security update: better bounded agent data, confirmed blocklist</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/217">#217</a><ul><li>Recommended for everyone: it limits what an agent or a webhook with a stolen token could do. Only the server needs updating.</li><li>Blocklist: mirador suggests the addresses, an administrator ticks the ones to block (7 days). “Publish without confirmation” is still possible, with a 2FA code.</li><li>To do after the update, if the list is already published: confirm the addresses in Blocked flows › My network. Until then, only those added by hand stay blocked.</li><li>Public DNS resolvers (Cloudflare, Google, Quad9) are never blocked.</li><li>Logs, metrics, web traffic and webhooks: a generous limit per machine or per webhook. A machine that overflows no longer disturbs the others.</li><li>Logs: the size cap also holds during the current hour.</li><li>Scheduled tasks and backups: the whole fleet is read, even with more than 2,000 series.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.24">0.24 releases</h2>
 <section class="version"><h3 id="v0.24.2">0.24.2 <small>December 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.24.2">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Probes: interactive chart and aligned status</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/215">#215</a><ul><li>Probe page: hover over the response time chart to read a value, drag to zoom; the scale follows the measurements.</li><li>The “slow” threshold shown is the one set for the probe.</li><li>Application and container pages: same interactive chart.</li><li>Probes and Scheduled tasks pages: statuses and latest runs are properly aligned on a computer.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.24.1">0.24.1 <small>December 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.24.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Documentation and status page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/212">#212</a><ul><li>Agent installation: the examples give the right port (9440); quick start completed.</li><li>Status page: the logo is drawn instead of an empty square.</li><li>Probes: the column now reads “Run from” instead of “Since”.</li></ul></li>
 <li class="avec-points"><span>Live NVMe temperature, display fixes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/213">#213</a><ul><li>“Hot disk” alert: the temperature of an NVMe disk is read every minute; a short peak no longer sets it off.</li><li>UniFi controller installed on a machine with an agent: its page also shows CPU, memory and disks.</li><li>Scheduled tasks: the next run also shows for timers such as “every 15 minutes”.</li><li>Probes: a very fast response reads “0.3 ms” instead of “0 ms”.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.24.0">0.24.0 <small>December 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.24.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Three more appearances: Boreal, Terminal and Plum</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/209">#209</a><ul><li>Pick one in My account › Appearance; each has a day, a night and a phone version.</li><li>Text and field borders easier to read in every appearance.</li><li>Wide tables shown whole from 1,280 px; small buttons easier to tap on a phone.</li></ul></li>
 <li class="avec-points"><span>Printing and PDF export</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/210">#210</a><ul><li>A page always prints in day colours, even from a night theme, bars and gauges included.</li><li>Wide tables fit on a portrait A4 page, without buttons or empty frames.</li><li>Phones: a long machine name wraps onto the next line.</li></ul></li>
 <li class="avec-points"><span>Tablets, phones in landscape and high contrast</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/211">#211</a><ul><li>Tablets: the state of a backup, a task or a probe shows without scrolling the table.</li><li>Hive view regular at every width; handier menu with the phone in landscape.</li><li>Windows high contrast: gauges, hive, address map and open tab stay visible.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.23">0.23 releases</h2>
 <section class="version"><h3 id="v0.23.1">0.23.1 <small>December 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.23.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Phones: heat map and machine page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/208">#208</a><ul><li>The heat map cells, which had vanished on phones, are back.</li><li>Machine page: ‹ › buttons on the right edge, manufacturer written only once.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.23.0">0.23.0 <small>December 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.23.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Rules without metrics, bandwidth and probes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/199">#199</a><ul><li>A rule that no longer receives its metrics cannot fire: it is now reported.</li><li>Before you rename or delete a machine, a page shows what follows it and what goes away.</li><li>Bandwidth: always a volume over a period, always a rate when live. Probes are more compact on a phone.</li></ul></li>
 <li class="avec-points"><span>Restore tests, warranty and end of support</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/200">#200</a><ul><li>Backups › Tests: plan a restore test, record the result, get a reminder for the next one.</li><li>End of support found from the operating system, warranty typed in by hand; the module can be turned off.</li></ul></li>
 <li class="avec-points"><span>Alerts open for a long time</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/201">#201</a><ul><li>Alerts open for 7 days or more are grouped apart, with links to tune the rule or exclude the machine.</li></ul></li>
@@ -325,408 +407,499 @@
 <li class="avec-points"><span>Empty charts explained, and a full code review</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/204">#204</a><ul><li>Under “No data”, a sentence says why: silent machine, period too short, missing hardware, nothing to report.</li><li>Alerts: no more duplicate message after a restart or with a failing channel; after an outage, recent metrics go first.</li><li>Security: an account limited to a site or a group no longer sees names or links outside its scope.</li><li>Less memory for the metrics database (42 → 22 MB in our test).</li></ul></li>
 <li class="avec-points"><span>One way to write durations</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/205">#205</a><ul><li>The same form everywhere: pages, alert messages, charts and period buttons.</li><li>A time under one second no longer shows as “0 s”.</li><li>In your own rules, humanizeDuration now gives this form too.</li></ul></li>
 <li class="avec-points"><span>Tables on a phone: compact cards</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/206">#206</a><ul><li>Name and state on the first line, the other values after each other, empty cells hidden.</li><li>The Availability page is almost half as long; a delivery line is three times smaller.</li><li>Forms opened inside a card no longer overflow.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.22">0.22 releases</h2>
 <section class="version"><h3 id="v0.22.1">0.22.1 <small>December 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.22.1">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>General review: security, alerts and display</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/198">#198</a><ul><li>Security: an account limited to a site or a group no longer sees names of machines outside its scope; Veeam and Commvault responses limited in size; on a Proxmox Backup Server, the root helper no longer reads outside the datastore; at most 500 open alerts per incoming webhook.</li><li>Alerts: no more false “resolved” for a probe after a restart or a settings change; iDRAC, vSphere, Veeam, Commvault and Leazone values kept between two readings; tasks, tags and SSH addresses follow a renamed machine; staged update stopped if the test machine no longer responds; install scripts keep your choices when run again.</li><li>Display: ⋯ and ★ menus, search as you type, sorting of durations and dates, phones, English texts.</li><li>Update the server, the agents and the collectors, then run installer-maj-serveur.sh again on the server if it is installed there.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>General review: security, alerts and display</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/198">#198</a><ul><li>Security: an account limited to a site or a group no longer sees names of machines outside its scope; Veeam and Commvault responses limited in size; on a Proxmox Backup Server, the root helper no longer reads outside the datastore; at most 500 open alerts per incoming webhook.</li><li>Alerts: no more false “resolved” for a probe after a restart or a settings change; iDRAC, vSphere, Veeam, Commvault and Leazone values kept between two readings; tasks, tags and SSH addresses follow a renamed machine; staged update stopped if the test machine no longer responds; install scripts keep your choices when run again.</li><li>Display: ⋯ and ★ menus, search as you type, sorting of durations and dates, phones, English texts.</li><li class="maj">Update the server, the agents and the collectors, then run installer-maj-serveur.sh again on the server if it is installed there.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.22.0">0.22.0 <small>December 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.22.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Simpler console, page by page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/197">#197</a><ul><li>Bandwidth (“What / When”), machine page (tabs under the title, settings folded), Notifications, Backups, “Add a probe” like “Add a machine”, Machines, Scheduled tasks, Logs (a single bar), Rules, Alerts (severity filter, “Acknowledge ▾” and ⋯ menu, history folded), mirador health (problems as a clickable list), Integrations (suggestions folded, “Notified by N rules”), Items (grouped by state, what is fine folded).</li><li>On the other pages, explanation moved to the title tooltip, counters as pills, compact rows on phones.</li><li>Update the server.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Simpler console, page by page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/197">#197</a><ul><li>Bandwidth (“What / When”), machine page (tabs under the title, settings folded), Notifications, Backups, “Add a probe” like “Add a machine”, Machines, Scheduled tasks, Logs (a single bar), Rules, Alerts (severity filter, “Acknowledge ▾” and ⋯ menu, history folded), mirador health (problems as a clickable list), Integrations (suggestions folded, “Notified by N rules”), Items (grouped by state, what is fine folded).</li><li>On the other pages, explanation moved to the title tooltip, counters as pills, compact rows on phones.</li><li class="maj">Update the server.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.21">0.21 releases</h2>
 <section class="version"><h3 id="v0.21.0">0.21.0 <small>December 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.21.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Integrations page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/196">#196</a><ul><li>Errors first, cards to set up as short tiles, instant search, family summary, whole cards clickable.</li><li>“Notified by” on each card (rules watching it) or “Nothing notifies if it goes down”.</li><li>“Test” button for channels, heartbeat and incoming webhooks (fake alert that closes by itself within 3 min).</li><li>“Spotted on your machines”: software seen by the agents (Proxmox, PBS, Hyper-V, Docker, websites) not yet set up.</li><li>Hidden cards per account.</li><li>“Integrations in error” line in the weekly summary.</li><li>Touch-ups to the looks (Editorial, Plain, dashes in names).</li><li>Update the server.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Integrations page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/196">#196</a><ul><li>Errors first, cards to set up as short tiles, instant search, family summary, whole cards clickable.</li><li>“Notified by” on each card (rules watching it) or “Nothing notifies if it goes down”.</li><li>“Test” button for channels, heartbeat and incoming webhooks (fake alert that closes by itself within 3 min).</li><li>“Spotted on your machines”: software seen by the agents (Proxmox, PBS, Hyper-V, Docker, websites) not yet set up.</li><li>Hidden cards per account.</li><li>“Integrations in error” line in the weekly summary.</li><li>Touch-ups to the looks (Editorial, Plain, dashes in names).</li><li class="maj">Update the server.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.20">0.20 releases</h2>
 <section class="version"><h3 id="v0.20.0">0.20.0 <small>December 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.20.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Four looks to choose from in My account (Classic, Slate, Plain, Editorial), each with its night version</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/195">#195</a><ul><li>Design touch-ups on desktop and phone, “to validate” items easier to find.</li><li>Clearer network map: automatic colour per VLAN and “Networks” panel, thicker cable for faster links, silent machine in dashed red, CPU and memory bars, clickable switch front panel, port VLANs read through Q-BRIDGE.</li><li>Integrations page: catalogue of everything connected, by family (hypervisors and backups apart), with search.</li><li>Incoming webhooks (Uptime Kuma, Alertmanager, HetrixTools, plain JSON) that open and close alerts, IntegrationEnErreur alert.</li><li>Veeam Backup &amp; Replication and Commvault read through their API by the collector, like PBS: jobs, repositories and alerts.</li><li>Update the server, then the collector and the agents.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Four looks to choose from in My account (Classic, Slate, Plain, Editorial), each with its night version</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/195">#195</a><ul><li>Design touch-ups on desktop and phone, “to validate” items easier to find.</li><li>Clearer network map: automatic colour per VLAN and “Networks” panel, thicker cable for faster links, silent machine in dashed red, CPU and memory bars, clickable switch front panel, port VLANs read through Q-BRIDGE.</li><li>Integrations page: catalogue of everything connected, by family (hypervisors and backups apart), with search.</li><li>Incoming webhooks (Uptime Kuma, Alertmanager, HetrixTools, plain JSON) that open and close alerts, IntegrationEnErreur alert.</li><li>Veeam Backup &amp; Replication and Commvault read through their API by the collector, like PBS: jobs, repositories and alerts.</li><li class="maj">Update the server, then the collector and the agents.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.19">0.19 releases</h2>
 <section class="version"><h3 id="v0.19.0">0.19.0 <small>December 20, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.19.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Free-text notes per machine</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/193">#193</a><ul><li>System tab with summary tiles, security packages opened as soon as they are pending.</li><li>Hardware inventory (vendor, model, BIOS, OS, CPU), Machines › Inventory page with CSV export.</li><li>7-day timeline of a machine.</li><li>Monthly calendar of maintenances and silences.</li><li>“Colours and shapes” option (a sign on top of the colour) and checked contrasts.</li><li>Vulnerabilities (CVE) fixed by each security update, with their severity (OSV.dev, Debian and Ubuntu, off by default: Settings › Interface).</li><li>Network path (traceroute) of a probe that starts failing, traced by the server or the collector, “Trace the path” button.</li><li>Update the server, then the agents and the collector.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Free-text notes per machine</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/193">#193</a><ul><li>System tab with summary tiles, security packages opened as soon as they are pending.</li><li>Hardware inventory (vendor, model, BIOS, OS, CPU), Machines › Inventory page with CSV export.</li><li>7-day timeline of a machine.</li><li>Monthly calendar of maintenances and silences.</li><li>“Colours and shapes” option (a sign on top of the colour) and checked contrasts.</li><li>Vulnerabilities (CVE) fixed by each security update, with their severity (OSV.dev, Debian and Ubuntu, off by default: Settings › Interface).</li><li>Network path (traceroute) of a probe that starts failing, traced by the server or the collector, “Trace the path” button.</li><li class="maj">Update the server, then the agents and the collector.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.18">0.18 releases</h2>
 <section class="version"><h3 id="v0.18.0">0.18.0 <small>December 19, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.18.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Probes: table fits in its card</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/189">#189</a><ul><li>Probes set above 5 min right (state, alerts).</li><li>“two failures in a row” at any pace.</li><li>“No news” when the collector goes quiet.</li><li>3-echo ping with loss reported, IPv4 then IPv6.</li><li>HTTP “Must not contain”.</li><li>Pause button.</li><li>“Late” instead of “Next imminent”.</li><li>“Slowest” tile.</li><li>Update the server, then the collector.</li></ul></li>
-<li class="avec-points"><span>“Agent silent” alert right whatever the collection interval (capped at 1 min, slower settings brought back to 1 min)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/190">#190</a><ul><li>Built-in CPU rules over 2 min.</li><li>Lighter “Open” option for alerts on missing data.</li><li>Alerts restored with their values after a restart.</li><li>Scheduled backup at the set time zone&#x27;s hour.</li><li>Alert messages translated into English.</li><li>Logs-only agents and the collector: system version reported.</li><li>Update the server, then the agents and the collector.</li></ul></li>
-<li class="avec-points"><span>Live web traffic</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/191">#191</a><ul><li>Far less memory allocated each second (HTTP requests: 3,270 KB/s → 2 KB/s.</li><li>Map: 443 KB/s → 8 KB/s), less garbage collector work while a live page stays open.</li><li>Update the server only.</li></ul></li>
-<li class="avec-points"><span>Logs: All · System · Docker · Devices tabs, Unit or Container filter shown first depending on the tab</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/192">#192</a><ul><li>Each line shows its source (coloured badge) and its program (kernel, sshd…), « stderr » mark for containers.</li><li>Level of Docker lines guessed on arrival (level=error, &quot;level&quot;:&quot;warn&quot;, [warn], ERROR…): container errors are coloured, counted and caught by the “Errors” filter.</li><li>Update the server only.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Probes: table fits in its card</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/189">#189</a><ul><li>Probes set above 5 min right (state, alerts).</li><li>“two failures in a row” at any pace.</li><li>“No news” when the collector goes quiet.</li><li>3-echo ping with loss reported, IPv4 then IPv6.</li><li>HTTP “Must not contain”.</li><li>Pause button.</li><li>“Late” instead of “Next imminent”.</li><li>“Slowest” tile.</li><li class="maj">Update the server, then the collector.</li></ul></li>
+<li class="avec-points"><span>“Agent silent” alert right whatever the collection interval (capped at 1 min, slower settings brought back to 1 min)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/190">#190</a><ul><li>Built-in CPU rules over 2 min.</li><li>Lighter “Open” option for alerts on missing data.</li><li>Alerts restored with their values after a restart.</li><li>Scheduled backup at the set time zone&#x27;s hour.</li><li>Alert messages translated into English.</li><li>Logs-only agents and the collector: system version reported.</li><li class="maj">Update the server, then the agents and the collector.</li></ul></li>
+<li class="avec-points"><span>Live web traffic</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/191">#191</a><ul><li>Far less memory allocated each second (HTTP requests: 3,270 KB/s → 2 KB/s.</li><li>Map: 443 KB/s → 8 KB/s), less garbage collector work while a live page stays open.</li><li class="maj">Update the server only.</li></ul></li>
+<li class="avec-points"><span>Logs: All · System · Docker · Devices tabs, Unit or Container filter shown first depending on the tab</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/192">#192</a><ul><li>Each line shows its source (coloured badge) and its program (kernel, sshd…), « stderr » mark for containers.</li><li>Level of Docker lines guessed on arrival (level=error, &quot;level&quot;:&quot;warn&quot;, [warn], ERROR…): container errors are coloured, counted and caught by the “Errors” filter.</li><li class="maj">Update the server only.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.17">0.17 releases</h2>
 <section class="version"><h3 id="v0.17.0">0.17.0 <small>December 18, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.17.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Health page: garbage collector sentence fixed (no longer suggests raising a GOMEMLIMIT cap that is already at its safe maximum). Update the server only</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/187">#187</a></li>
-<li class="avec-points"><span>Web traffic: world map of requests by country (history and live, click a country → its requests)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/188">#188</a><ul><li>Physical diagram: VM linked to its host by its MAC, no more made-up “unmanaged switch”.</li><li>Update the server only.</li></ul></li>
-</ul></section>
+<li class="avec-points"><span>Web traffic: world map of requests by country (history and live, click a country → its requests)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/188">#188</a><ul><li>Physical diagram: VM linked to its host by its MAC, no more made-up “unmanaged switch”.</li><li class="maj">Update the server only.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.16">0.16 releases</h2>
 <section class="version"><h3 id="v0.16.1">0.16.1 <small>December 18, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.16.1">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Memory safeguard</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/186">#186</a><ul><li>The Health page warns when GOMEMLIMIT leaves less than 64 MiB under the container limit (the kernel killed the server with 260 MiB under 300m) and shows the advised value.</li><li>The cap computed by mirador never goes above it.</li><li>“Process killed” alert: rounded count (“1 process”).</li><li>Update the server only.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Memory safeguard</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/186">#186</a><ul><li>The Health page warns when GOMEMLIMIT leaves less than 64 MiB under the container limit (the kernel killed the server with 260 MiB under 300m) and shows the advised value.</li><li>The cap computed by mirador never goes above it.</li><li>“Process killed” alert: rounded count (“1 process”).</li><li class="maj">Update the server only.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.16.0">0.16.0 <small>December 18, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.16.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Lower CPU use</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/185">#185</a><ul><li>Rules that wait 5 min or more are evaluated at most once a minute (half the work and memory on the bench).</li><li>New “Garbage collector” line on the Health page (runs, memory, room before the GOMEMLIMIT cap).</li><li>Backups: verification and cleanup found again for PBS datastores with a dash in their name (s3-offsite…), and flagged when missing or too old; backups of deleted VMs or CTs hidden, “Ignore” button; “Manual backup” with a reminder for machines backed up by hand (firewall, NAS).</li><li>Update the server only.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Lower CPU use</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/185">#185</a><ul><li>Rules that wait 5 min or more are evaluated at most once a minute (half the work and memory on the bench).</li><li>New “Garbage collector” line on the Health page (runs, memory, room before the GOMEMLIMIT cap).</li><li>Backups: verification and cleanup found again for PBS datastores with a dash in their name (s3-offsite…), and flagged when missing or too old; backups of deleted VMs or CTs hidden, “Ignore” button; “Manual backup” with a reminder for machines backed up by hand (firewall, NAS).</li><li class="maj">Update the server only.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.15">0.15 releases</h2>
 <section class="version"><h3 id="v0.15.0">0.15.0 <small>December 17, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.15.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li lang="fr"><span>Doc : pages Sauvegardes et Écran mural</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/183">#183</a></li>
-<li class="avec-points"><span>Backups: module can be turned off (Settings › Interface › Modules)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/184">#184</a><ul><li>Latest copy per VM or machine (when, where, how many copies).</li><li>PBS datastore verification and cleanup shown in Storage.</li><li>PBS datastores on S3 recognised (local cache, no more wrong “full in”).</li><li>Weekly backups report that can be turned off (day, time, “Send now”).</li><li>VMs-without-backup block removed from Scheduled tasks.</li><li>Update the server; Linux agents on PBS hosts for S3; Windows agents so the module also stops reading their event logs.</li></ul></li>
-</ul></section>
+<li class="avec-points"><span>Backups: module can be turned off (Settings › Interface › Modules)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/184">#184</a><ul><li>Latest copy per VM or machine (when, where, how many copies).</li><li>PBS datastore verification and cleanup shown in Storage.</li><li>PBS datastores on S3 recognised (local cache, no more wrong “full in”).</li><li>Weekly backups report that can be turned off (day, time, “Send now”).</li><li>VMs-without-backup block removed from Scheduled tasks.</li><li class="maj">Update the server; Linux agents on PBS hosts for S3; Windows agents so the module also stops reading their event logs.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.14">0.14 releases</h2>
 <section class="version"><h3 id="v0.14.0">0.14.0 <small>December 17, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.14.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>New Backups menu</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/182">#182</a><ul><li>Every backup, whatever the source (Proxmox VE and Backup Server, restic, borg, pg_dump… timers and containers recognised by name, ping URL, checked files, Windows Server Backup and Veeam Agent).</li><li>“With problems” filter, per site, machines with no backup at all, PBS datastore space, “Add a backup” guide per tool.</li><li>Ping URL compatible with Healthchecks.io and Uptime Kuma (/start, /fail, size and file count).</li><li>Wall display in the menu and improved: machines to look at first, gauges, alerts in the tiles, one screen per site, full screen, large fleets.</li><li>Update the server; Windows agents only for Windows Server Backup and Veeam.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>New Backups menu</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/182">#182</a><ul><li>Every backup, whatever the source (Proxmox VE and Backup Server, restic, borg, pg_dump… timers and containers recognised by name, ping URL, checked files, Windows Server Backup and Veeam Agent).</li><li>“With problems” filter, per site, machines with no backup at all, PBS datastore space, “Add a backup” guide per tool.</li><li>Ping URL compatible with Healthchecks.io and Uptime Kuma (/start, /fail, size and file count).</li><li>Wall display in the menu and improved: machines to look at first, gauges, alerts in the tiles, one screen per site, full screen, large fleets.</li><li class="maj">Update the server; Windows agents only for Windows Server Backup and Veeam.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.13">0.13 releases</h2>
 <section class="version"><h3 id="v0.13.0">0.13.0 <small>December 17, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.13.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Log colouring</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/181">#181</a><ul><li>Addresses, numbers, strings, keys, dates, paths, methods, HTTP codes as badges (green, orange, red), error, warning and success words.</li><li>Syslog, nginx, Traefik and JSON formats recognised.</li><li>A “Colors” box to go back to plain text.</li><li>JSON messages formatted in a line&#x27;s details.</li><li>Live mode coloured.</li><li>Same colours in Web traffic › Requests.</li><li>Update the server only.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Log colouring</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/181">#181</a><ul><li>Addresses, numbers, strings, keys, dates, paths, methods, HTTP codes as badges (green, orange, red), error, warning and success words.</li><li>Syslog, nginx, Traefik and JSON formats recognised.</li><li>A “Colors” box to go back to plain text.</li><li>JSON messages formatted in a line&#x27;s details.</li><li>Live mode coloured.</li><li>Same colours in Web traffic › Requests.</li><li class="maj">Update the server only.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.12">0.12 releases</h2>
 <section class="version"><h3 id="v0.12.0">0.12.0 <small>December 17, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.12.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>New System updates tab under Machines</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/180">#180</a><ul><li>Pending packages on each machine (apt, dnf, zypper), by machine or by package, “Pending since” for each package, ready-to-copy command (mirador installs nothing), orange badge = machines with security updates.</li><li>Update the server only.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>New System updates tab under Machines</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/180">#180</a><ul><li>Pending packages on each machine (apt, dnf, zypper), by machine or by package, “Pending since” for each package, ready-to-copy command (mirador installs nothing), orange badge = machines with security updates.</li><li class="maj">Update the server only.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.11">0.11 releases</h2>
 <section class="version"><h3 id="v0.11.1">0.11.1 <small>December 17, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.11.1">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>“Next check in 13 s” right after “Check now” fixed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/179">#179</a><ul><li>Compute time card right after an update.</li><li>Full bug review: 30 fixes, including a lost end of a flapping alert, a false end when a rule&#x27;s severity changes, pending alerts resumed after a restart, log search blocked during a backup, a collector&#x27;s NetFlow settings changeable without a 2FA code.</li><li>Update the server, the agent and the collector.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>“Next check in 13 s” right after “Check now” fixed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/179">#179</a><ul><li>Compute time card right after an update.</li><li>Full bug review: 30 fixes, including a lost end of a flapping alert, a false end when a rule&#x27;s severity changes, pending alerts resumed after a restart, log search blocked during a backup, a collector&#x27;s NetFlow settings changeable without a 2FA code.</li><li class="maj">Update the server, the agent and the collector.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.11.0">0.11.0 <small>December 17, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.11.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Design reworked (top bar, overview, alerts, rules, settings); alerts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/178">#178</a><ul><li>Return margin, flapping alert announced once, daily digest of info alerts, Telegram buttons (silence 1 h, open), richer end message.</li><li>Filters kept in the address.</li><li>Deleting a machine cleans everything.</li><li>IPAM: global IPv6 of a LAN machine shown apart.</li><li>Bug review of 16/12 (log deletion, notifications, much faster IPAM, vSphere, Redfish…).</li><li>Update the server, the agent and the collector.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Design reworked (top bar, overview, alerts, rules, settings); alerts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/178">#178</a><ul><li>Return margin, flapping alert announced once, daily digest of info alerts, Telegram buttons (silence 1 h, open), richer end message.</li><li>Filters kept in the address.</li><li>Deleting a machine cleans everything.</li><li>IPAM: global IPv6 of a LAN machine shown apart.</li><li>Bug review of 16/12 (log deletion, notifications, much faster IPAM, vSphere, Redfish…).</li><li class="maj">Update the server, the agent and the collector.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.10">0.10 releases</h2>
 <section class="version"><h3 id="v0.10.1">0.10.1 <small>December 15, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.10.1">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Left menu and bottom bar</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/177">#177</a><ul><li>Counters (alerts, machines to approve, containers, probes…) refreshed on their own every 30 s, without reloading the page.</li><li>Short fade between pages.</li><li>Slow alert rules (long window and long wait) evaluated less often, so less CPU on the server.</li><li>Rules page: new “Most expensive rules” block.</li><li>Silent website alert: no more false alerts for a low-traffic site that gets its visits in bursts.</li><li>Update the server only.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Left menu and bottom bar</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/177">#177</a><ul><li>Counters (alerts, machines to approve, containers, probes…) refreshed on their own every 30 s, without reloading the page.</li><li>Short fade between pages.</li><li>Slow alert rules (long window and long wait) evaluated less often, so less CPU on the server.</li><li>Rules page: new “Most expensive rules” block.</li><li>Silent website alert: no more false alerts for a low-traffic site that gets its visits in bursts.</li><li class="maj">Update the server only.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.10.0">0.10.0 <small>December 14, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.10.0">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Web traffic split into three pages (Traffic, Sources, Settings); new HTTP requests tab</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/176">#176</a><ul><li>Every request live, with filters (machine, site, method, path, code, client, country, slowness) applied without reloading the page and folded on phones.</li><li>P95 per site.</li><li>“Create an alert” from a filter.</li><li>Ready-to-copy nft / iptables commands and adding an address to the blocklist (7 days).</li><li>5xx errors kept 24 h (option, off by default).</li><li>Clearer alert descriptions.</li><li>Update the server, then the agents.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Web traffic split into three pages (Traffic, Sources, Settings); new HTTP requests tab</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/176">#176</a><ul><li>Every request live, with filters (machine, site, method, path, code, client, country, slowness) applied without reloading the page and folded on phones.</li><li>P95 per site.</li><li>“Create an alert” from a filter.</li><li>Ready-to-copy nft / iptables commands and adding an address to the blocklist (7 days).</li><li>5xx errors kept 24 h (option, off by default).</li><li>Clearer alert descriptions.</li><li class="maj">Update the server, then the agents.</li></ul></li>
+</ul></div></section>
 <h2 id="v0.9">0.9 releases</h2>
 <section class="version"><h3 id="v0.9.0">0.9.0 <small>December 14, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.9.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>New Web traffic module (to enable, off by default)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/175">#175</a><ul><li>The agent reads nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy Manager access logs, on the host or in container output.</li><li>Per-minute counters per site, live view and scrolling feed, hourly rankings kept 30 days (paths, clients, countries, software, codes), 5 alerts, custom formats, fallback on metrics pages.</li><li>--trafic-web script.</li><li>Containers looping on the same failure: a single alert, on the cause.</li><li>Network map: no more invented unmanaged switch.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.8">0.8 releases</h2>
 <section class="version"><h3 id="v0.8.1">0.8.1 <small>December 13, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.8.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Editable silences and maintenance windows</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/174">#174</a><ul><li>Machine picker for large fleets, Edit button everywhere, inhibitions without PromQL.</li><li>Network map fixed: VPS in their site, VMs under their host, one throughput per port, direct Internet access, internal bridges ignored, OPNsense (Telegraf) as a router, LAG and UniFi MAC table.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.8.0">0.8.0 <small>December 13, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.8.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>New Network map page, drawn on its own</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/172">#172</a><ul><li>Logical view (IPAM subnets), Hosting (Proxmox, ESXi, Hyper-V, libvirt/KVM, Incus, LXD, LXC, nspawn, Docker, Podman), Physical (what is plugged into which port of which switch: LLDP, CDP, MAC table, UniFi) and live Throughput.</li><li>New LienPlusLent alert (port slower than usual).</li><li>Zoom, full screen, SVG, PNG, draw.io, GraphML, CSV and JSON exports.</li><li>Linux: the root helper also reads libvirt, Incus/LXD and nspawn.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.7">0.7 releases</h2>
 <section class="version"><h3 id="v0.7.17">0.7.17 <small>December 12, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.17">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Help: new section on probes (suggested names, last and next test, page with many probes, collectors to update before going above 50 probes)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/170">#170</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.16">0.7.16 <small>December 12, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.16">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Probes: up to 1,000 (50 before)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/169">#169</a><ul><li>Suggested names “SSH - machine”, port only when not standard (“SSH 2222 - nas”).</li><li>“Last test” and “Next around” under the state.</li><li>Above 30 probes, page grouped by machine (groups with a problem first, the others folded).</li><li>Update a collector before giving it more than 50 probes.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Probes: up to 1,000 (50 before)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/169">#169</a><ul><li>Suggested names “SSH - machine”, port only when not standard (“SSH 2222 - nas”).</li><li>“Last test” and “Next around” under the state.</li><li>Above 30 probes, page grouped by machine (groups with a problem first, the others folded).</li><li class="maj">Update a collector before giving it more than 50 probes.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.15">0.7.15 <small>December 12, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.15">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>The Alerts tab badge takes the colour of the most serious alert: red (critical), orange (warning) or blue (info only); before, it was always red</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/168">#168</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.14">0.7.14 <small>December 12, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.14">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>“Check” on the Alerts page works again (the request went to a page that does not exist); the colour dot of alert groups uses the theme colours again, in dark mode too</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/167">#167</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.13">0.7.13 <small>December 11, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.13">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li lang="fr"><span>README : fonctions récentes (sondes, matériel, SSO, FreeBSD, diagnostic)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/165">#165</a></li>
 <li class="avec-points"><span>Exclude machines from a rule (&quot;Exclude…&quot;</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/166">#166</a><ul><li>A machine, a whole group or site, no end date).</li><li>Simpler Rules page (collapsed groups, search, filters, Import / export tab).</li><li>Recipients per site or group: a team only receives the alerts of its machines (Telegram, e-mail, ntfy).</li><li>Default alert for a failed Proxmox backup.</li><li>&quot;Check&quot; on an alert shows the real cause of a refusal.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.12">0.7.12 <small>December 11, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.12">Files and notes</a></small></h3>
-<ul>
-<li class="avec-points"><span>Server management cards iDRAC, iLO, IPMI read by the collector (health, temperatures, fans, power supplies, power draw</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/164">#164</a><ul><li>Read only).</li><li>Proxmox Backup Server: last backup of each VM / container and datastore space, alert when too old.</li><li>Services found on the LAN suggested as probes.</li><li>“mirador-agent -diagnostic” tells why a machine no longer sends.</li><li>Sending outages recorded (when, why).</li><li>Agent tokens renewed on their own every 90 days.</li><li>“unusual for this time of day” band and change markers on charts.</li><li>Breadcrumbs, full Ctrl+K, faster pages (prefetch on hover, charts in the page).</li><li>Update the server, then the collector and the agents.</li></ul></li>
-</ul></section>
+<div class="version-corps">
+<ul class="changements">
+<li class="avec-points"><span>Server management cards iDRAC, iLO, IPMI read by the collector (health, temperatures, fans, power supplies, power draw</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/164">#164</a><ul><li>Read only).</li><li>Proxmox Backup Server: last backup of each VM / container and datastore space, alert when too old.</li><li>Services found on the LAN suggested as probes.</li><li>“mirador-agent -diagnostic” tells why a machine no longer sends.</li><li>Sending outages recorded (when, why).</li><li>Agent tokens renewed on their own every 90 days.</li><li>“unusual for this time of day” band and change markers on charts.</li><li>Breadcrumbs, full Ctrl+K, faster pages (prefetch on hover, charts in the page).</li><li class="maj">Update the server, then the collector and the agents.</li></ul></li>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.11">0.7.11 <small>December 11, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.11">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Security</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/163">#163</a><ul><li>Go 1.27.5 and golang.org/x/net v0.64.0, six vulnerabilities fixed (HTTP/2, net/http, JSON, multipart): update the server, then the agents.</li><li>Documentation: nginx virtual host example for agents in “Reverse proxy”.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.10">0.7.10 <small>December 10, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.10">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>Alerts page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/161">#161</a><ul><li>“Check” button on each row, result within seconds, and time of the next check.</li><li>The agent sees Docker containers live (stop, crash, out of memory, health check) instead of waiting for the next collection (run the agent install script again on Docker machines).</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.9">0.7.9 <small>December 10, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.9">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Machines page: the “Security updates” tile only counts machines with security packages (regular updates stay in small print below); new “Security updates” filter</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/159">#159</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.8">0.7.8 <small>December 10, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.8">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Machine page: new “System” tab (package updates, scheduled tasks, services); “Activity” keeps alerts, changes and logs; “Alert thresholds” button always at the top right</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/157">#157</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.7">0.7.7 <small>December 10, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.7">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>“Live” view resumes on its own after a server restart</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/154">#154</a><ul><li>OK, Failing and Slow tiles on the Probes page are clickable (filter).</li><li>“Alert thresholds” button on a machine page, and new thresholds that can be set per machine or per group (outgoing traffic, network errors, swap, disk I/O).</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.5">0.7.5 <small>December 10, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.5">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Security and bug review: fixes in the server, the agent and the release process</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/150">#150</a></li>
 <li class="avec-points"><span>Interface review</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/151">#151</a><ul><li>Dead links fixed, choices (period, view, sorting) kept per account, lighter pages, warning before leaving an edited form, alerts filtered by severity, printing, delivery history, wall display, keyboard shortcuts.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.4">0.7.4 <small>December 9, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.4">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li>Internal fixes</li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.3">0.7.3 <small>December 9, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.3">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>More reliable “disk full” forecast: none before 3 days of history (no more false alarm after a large copy); FreeBSD image cached in CI</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/145">#145</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.2">0.7.2 <small>December 9, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.2">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li lang="fr"><span>Playbook changement d&#x27;adresse : exiger la réponse de mirador</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/142">#142</a></li>
 <li><span>Address used by each machine, with a banner when it sends to another address; security review (MSI package, ingestion address, tokens, approval)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/143">#143</a></li>
 <li class="avec-points"><span>FreeBSD 14 and 15 agent</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/144">#144</a><ul><li>Outgoing HTTP(S) proxy for agents and the collector, set from the interface.</li><li>OpenID Connect single sign-on (Keycloak, Authentik, Entra ID…).</li><li>Read-only accounts limited to a site or a group.</li><li>Prometheus exporters read by the collector.</li></ul></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.1">0.7.1 <small>December 9, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>“Accept TLS 1.2” can be set in the interface (Security › Access), no restart needed; Ansible / Semaphore playbook to change the server address across the fleet</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/141">#141</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.7.0">0.7.0 <small>December 9, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.7.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li class="avec-points"><span>mirador for everyone</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/139">#139</a><ul><li>Neutral defaults and a first-run wizard, Windows agent and MSI package (GPO, Intune), every Linux distribution (dnf, zypper), ARMv7, documentation in English and French.</li></ul></li>
 <li><span>Docker image: Windows agent files included</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/140">#140</a></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.6">0.6 releases</h2>
 <section class="version"><h3 id="v0.6.52">0.6.52 <small>December 8, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.52">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>IPAM: Leazone fallback, name priority, manually entered names, manually created VLANs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/138">#138</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.51">0.6.51 <small>December 8, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.51">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>IPAM: UniFi clients; Health page: UniFi figures and Leazone row</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/137">#137</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.50">0.6.50 <small>December 8, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.50">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>IPAM: network neighbours, DHCP leases (Leazone), ping scan, “unknown device” alert</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/136">#136</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.49">0.6.49 <small>December 8, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.49">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Fix: the interface could freeze on the fleet list</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/135">#135</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.48">0.6.48 <small>December 8, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.48">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>English interface; IPAM (first part); Explorer page; machine deletion; vmalert removed (alerts evaluated by the server); agent heartbeat</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/134">#134</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.47">0.6.47 <small>December 8, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.47">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Deleted or renamed machine: its alerts close at once</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/133">#133</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.46">0.6.46 <small>December 7, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.46">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Machine page: (IPv4) / (IPv6) after the address, clearer message for refusals from a private address</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/132">#132</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.45">0.6.45 <small>December 6, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.45">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Olvid: “Check” button without false errors, plain-language cause, compose file check</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/131">#131</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.44">0.6.44 <small>December 4, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.44">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Health: “Server probes” shows where probes run</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/130">#130</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.43">0.6.43 <small>December 4, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.43">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li>Dependency updates</li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.42">0.6.42 <small>December 4, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.42">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>“All” dashboards; Health: Agents tile, CPU outside the interface</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/126">#126</a></li>
 <li>Dependency updates</li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.41">0.6.41 <small>December 4, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.41">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Explorer page: free PromQL queries for administrators, opt-in</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/125">#125</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.40">0.6.40 <small>December 4, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.40">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Alerts: a deleted probe closes its alert at once</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/124">#124</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.39">0.6.39 <small>November 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.39">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Bandwidth: hourly pre-computation (fast 24 h and 7-day views on a large fleet)</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/121">#121</a></li>
 <li>Dependency updates</li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.38">0.6.38 <small>November 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.38">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>“Chart” link to network charts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/117">#117</a></li>
 <li><span>Server: NetFlow key removed for an old collector</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/119">#119</a></li>
 <li><span>Bandwidth: “Live” and “15 min” period</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/120">#120</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.37">0.6.37 <small>November 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.37">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Bandwidth page (Docker, OPNsense NetFlow), slow-disk alert, bounded server memory</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/116">#116</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.36">0.6.36 <small>November 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.36">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Robustness: no more silently lost data, quiet hours for notifications, new agent measurements</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/115">#115</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.35">0.6.35 <small>November 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.35">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Security review: 1 high, 6 medium and 19 low findings fixed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/111">#111</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.34">0.6.34 <small>November 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.34">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Performance, bug and interface review</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/110">#110</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.33">0.6.33 <small>November 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.33">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Known SSH addresses: list in Settings › Security, per range and per machine</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/108">#108</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.32">0.6.32 <small>November 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.32">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Seven improvements: SSH, ports, blocklist, weekly summary, domain names, forecasts, “What to do”</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/107">#107</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.31">0.6.31 <small>November 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.31">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Blocked flows: rankings and sources per view</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/106">#106</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.30">0.6.30 <small>November 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.30">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Large fleets (up to 1,500 machines); blocked flows: rankings, firewall choice</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/105">#105</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.29">0.6.29 <small>November 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.29">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Blocked flows: per-machine firewall, outbound flows, redesigned map and “My network”</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/104">#104</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.28">0.6.28 <small>November 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.28">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Blocked flows: map in dashboards, “OPNsense sources” box</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/103">#103</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.27">0.6.27 <small>November 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.27">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Blocked flows: live map, world view and “My network”</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/102">#102</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.26">0.6.26 <small>November 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.26">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Dashboard cards as key figures; server compute time per part</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/101">#101</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.25">0.6.25 <small>November 26, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.25">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>New dashboard layout, long charts up to now, “Allow this address” button</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/100">#100</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.24">0.6.24 <small>November 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.24">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>To check: disk link to the Disks row</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/99">#99</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.23">0.6.23 <small>November 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.23">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>“To check”: reason and correct links</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/98">#98</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.22">0.6.22 <small>November 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.22">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Agent: a stuck connection to the server is renewed automatically</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/97">#97</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.21">0.6.21 <small>November 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.21">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Downloadable backup; “Do not monitor” a VM without a scheduled backup</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/96">#96</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.20">0.6.20 <small>November 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.20">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Docker relay limited to 64 MiB of memory</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/95">#95</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.19">0.6.19 <small>November 25, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.19">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>“Check now”, immediate return to normal, “All good” banner, accurate package updates</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/94">#94</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.18">0.6.18 <small>November 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.18">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Install script: Docker relay on its own fixed-address network</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/93">#93</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.17">0.6.17 <small>November 24, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.17">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Agent in a container: host hardware ignored</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/92">#92</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.16">0.6.16 <small>November 23, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.16">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Agent and root helper: clearer display</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/91">#91</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.15">0.6.15 <small>November 23, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.15">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Containers: new layout; application icon</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/90">#90</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.14">0.6.14 <small>November 23, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.14">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Applications redone, mirador Health, page for a machine without agent</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/89">#89</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.13">0.6.13 <small>November 23, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.13">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>mirador Health, live collector, processes seen by the root helper</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/88">#88</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.12">0.6.12 <small>November 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.12">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Token status, device gauges, collector Machine tab</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/87">#87</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.11">0.6.11 <small>November 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.11">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Fixes: duplicates, device tiles, OPNsense dashboard, 2FA fields</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/86">#86</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.10">0.6.10 <small>November 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.10">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Collector: its own measurements kept even with a different local name</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/85">#85</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.9">0.6.9 <small>November 22, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.9">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>New collector, Machines and overview pages</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/83">#83</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.8">0.6.8 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.8">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Collector reviewed and tested in real conditions, in-place restart</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/82">#82</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.7">0.6.7 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.7">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Interface review, server memory, agent and server leaks fixed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/81">#81</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.6">0.6.6 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.6">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Agent and collector review (30 fixes), limited rollback, administration mode</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/80">#80</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.5">0.6.5 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.5">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Probes on phones: clearer “Check now”</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/79">#79</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.4">0.6.4 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.4">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Renamable sites, types and groups, “Check now” for probes, audit log, Agent updates page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/78">#78</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.3">0.6.3 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.3">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Settings reworked; update page without errors during restart</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/77">#77</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.2">0.6.2 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.2">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Phones: forms stay valid when a session resumes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/76">#76</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.1">0.6.1 <small>November 21, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.1">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Data retention: page reworked</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/75">#75</a></li>
-</ul></section>
+</ul></div></section>
 <section class="version"><h3 id="v0.6.0">0.6.0 <small>November 20, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.6.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Live “Right now”, display, server update from the interface</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/74">#74</a></li>
-</ul></section>
+</ul></div></section>
 <h2 id="v0.5">0.5 releases</h2>
 <section class="version"><h3 id="v0.5.0">0.5.0 <small>November 20, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.5.0">Files and notes</a></small></h3>
-<ul>
+<div class="version-corps">
+<ul class="changements">
 <li><span>Scheduled tasks: next run and “See the error”</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/66">#66</a></li>
 <li><span>Scheduled tasks: history, anomalies, forgotten VMs, Proxmox Backup Server details</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/67">#67</a></li>
 <li><span>Alerts on phones: tabs, history, cards</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/68">#68</a></li>
 <li><span>“Live” on a machine page, top processes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/69">#69</a></li>
 <li><span>Outages seen at once, with their likely cause</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/70">#70</a></li>
 <li><span>Pushed live logs; disk buffer and lighter sending in the agent</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/71">#71</a></li>
-</ul></section>
+</ul></div></section>
 <p class="doux">Releases 0.2.8 to 0.4.3 (November 11, 2026 – November 20, 2026): early releases, before release notes were published. Details are in the <a href="https://github.com/prohand/mirador-stack/commits/main">repository history</a>.</p>
 <p><a href="https://github.com/prohand/mirador-stack/releases">All releases on GitHub ›</a></p>
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/releases">All releases on GitHub</a></p>
@@ -734,6 +907,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.47">0.47 releases</a>
     <a href="#v0.46">0.46 releases</a>
     <a href="#v0.45">0.45 releases</a>
     <a href="#v0.44">0.44 releases</a>

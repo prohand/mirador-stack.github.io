@@ -85,11 +85,20 @@
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
+    <a href="#monthly-report">Monthly report</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#databases">Databases</a>
     <a href="#power-consumption">Power consumption</a>
+    <a href="#docker-space-to-reclaim">Docker: space to reclaim</a>
+    <a href="#off-site-copy">Off-site copy</a>
+    <a href="#disks">Disks</a>
+    <a href="#vm-sizing">VM sizing</a>
+    <a href="#compare-two-machines">Compare two machines</a>
+    <a href="#deadlines">Deadlines</a>
+    <a href="#if-this-machine-goes-down">If this machine goes down</a>
+    <a href="#recovery-file">Recovery file</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
@@ -101,11 +110,13 @@
     <a href="#notifications-recipients-per-site-or-group">Notifications: recipients per site or group</a>
     <a href="#notifications-message-templates">Notifications: message templates</a>
     <a href="#public-status-page">Public status page</a>
+    <a href="#work-log">Work log</a>
     <a href="#changes">Changes</a>
     <a href="#unusual-for-this-time-of-day">Unusual for this time of day</a>
     <a href="#network-map">Network map</a>
     <a href="#network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</a>
     <a href="#probes">Probes</a>
+    <a href="#internet-connection">Internet connection</a>
     <a href="#probes-network-path">Probes: network path</a>
     <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
     <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
@@ -456,7 +467,7 @@ a message the day after with what is still open. Nothing is reported as to be cl
 <li><strong>Their mail</strong> (on the person's page): copies sent outside by a filter rule (mailcow), and the other addresses delivered to
 their mailbox, to give to someone else.</li>
 <li><strong>Mail forwards</strong> (mailcow): one item per mailbox that sends copies outside, until &quot;This is intended&quot;, or 30 days after the
-last copy.</li>
+last copy. Aliases that deliver to another provider are reported too (&quot;outside&quot; in Mail › Mailboxes).</li>
 <li><strong>mirador account without 2FA</strong>: reported after a week. Whoever has the password first creates it instead of the person.</li>
 <li><strong>mailcow not up to date</strong>: for information, to handle from two months behind. Stalwart does not give its version.</li>
 <li><strong>Monthly report</strong>: items fixed, new, open for more than 30 days, figures of the month. &quot;Print&quot; button (or PDF). A
@@ -525,6 +536,17 @@ log alerts. The machine, the address (or your search) and the time are already c
 <li><strong>Container</strong>: &quot;Container logs at that time&quot;, from 15 min before the alert to 1 h after.</li>
 <li><strong>&quot;Original lines not in the Logs page&quot;</strong>: the log is read and counted on the machine without being sent (web server file),
 or the lines are already deleted (Settings › Retention).</li>
+</ul>
+<p><a id="rapport-du-mois"></a></p>
+<h2 id="monthly-report">Monthly report</h2>
+<ul>
+<li><strong>Where</strong>: Alerts › History › <strong>Monthly report</strong>. The whole fleet's month on one page, to print or keep as PDF.</li>
+<li><strong>Inside</strong>: uptime, outages, alerts, failed tasks and backups, disks, updates, Internet connection, deadlines in the following 3 months.</li>
+<li><strong>Current month</strong>: calculated when opened.</li>
+<li><strong>Finished month</strong>: written once, on the 1st of the next month, then never changes. 24 months kept.</li>
+<li><strong>First report</strong>: the month before this version was installed is written if its measurements are still there. The next ones come by themselves.</li>
+<li><strong>Departures</strong>: not in this report, every account can read it.</li>
+<li><strong>No message sent</strong>: the page is read or printed.</li>
 </ul>
 <h2 id="log-alerts">Log alerts</h2>
 <ul>
@@ -626,6 +648,109 @@ NUT, with <code>nut_exporter</code> read by the collector.</li>
 changed for each device.</li>
 <li><strong>Turn the page off</strong>: Settings › Features › &quot;Power consumption&quot;. Nothing is computed then; the settings are kept.</li>
 <li><strong>Accuracy</strong>: a UPS is often off by 5 to 10%. It is not a meter.</li>
+</ul>
+<p><a id="place-docker"></a></p>
+<h2 id="docker-space-to-reclaim">Docker: space to reclaim</h2>
+<ul>
+<li><strong>Where</strong>: Containers › <strong>Space to reclaim</strong>. Images and volumes without any container, even a stopped one, and the build cache.</li>
+<li><strong>To do once</strong>: run the agent's install script again on the machine (the page gives the command). It updates the agent and
+opens three more reads on the Docker relay, which stays read-only. Settings and key are kept.</li>
+<li><strong>Reading</strong>: once an hour. After a clean-up, wait for the next reading.</li>
+<li><strong>mirador deletes nothing</strong>: it gives commands to copy, with every name written out.</li>
+<li><strong>Images</strong>: harmless if they come from a registry, Docker downloads them again. An image built locally would have to be rebuilt.</li>
+<li><strong>Volumes</strong>: they hold data. Deleting is permanent: look inside and back up first.</li>
+<li><strong>Volume sizes</strong>: not read, Docker would have to go through all their files. A command to copy gives them.</li>
+<li><strong>Your own relay</strong> (<code>--docker-proxy</code>): also allow <code>GET /images/json</code>, <code>/volumes</code> and <code>/system/df</code>
+(tecnativa relay: <code>IMAGES=1</code>, <code>VOLUMES=1</code>, <code>SYSTEM=1</code>).</li>
+<li><strong>Podman</strong>: same page, <code>podman</code> commands. No build cache.</li>
+</ul>
+<p><a id="hors-site"></a></p>
+<h2 id="off-site-copy">Off-site copy</h2>
+<ul>
+<li><strong>Where</strong>: Backups › <strong>Off-site</strong>. Does each VM or machine have a copy elsewhere, and how old is it?</li>
+<li><strong>On its own</strong>: a location is &quot;off-site&quot; if the PBS server keeping it is on another site than the machine (site set on each machine's page).</li>
+<li><strong>You have to say it</strong>: S3 storage, network share, restic or borg to another place. Choose &quot;off-site&quot; in the bottom table.</li>
+<li><strong>In orange</strong>: no off-site copy, or one older than 8 days.</li>
+<li><strong>Nothing is counted</strong> while no location is off-site: the page says so, with no badge.</li>
+<li><strong>Backup report</strong>: one line with what has no recent copy outside. No alert.</li>
+<li><strong>Limit</strong>: mirador knows a copy exists, not that it restores. See the Tests tab.</li>
+</ul>
+<p><a id="disques"></a></p>
+<h2 id="disks">Disks</h2>
+<ul>
+<li><strong>Where</strong>: Machines › Inventory › <strong>Disks</strong>. Every disk in the fleet, the most damaged first.</li>
+<li><strong>Source</strong>: the agent's root helper (SMART, with <code>smartmontools</code>) on physical machines; Synology NAS read over SNMP.</li>
+<li><strong>&quot;To replace&quot;</strong>: sectors the disk can no longer read, replaced sectors rising over 28 days, or an SSD spare almost used up.</li>
+<li><strong>&quot;To watch&quot;</strong>: a few replaced sectors but stable, a hot disk, or rising cable errors (change the cable first).</li>
+<li><strong>Commands</strong>: <code>smartctl -t long</code> starts a test lasting several hours, harmless; <code>smartctl -a</code> shows the result. mirador does not run them.</li>
+<li><strong>Alerts</strong> (&quot;Physical&quot; template): unreadable sectors, new uncorrected errors, NVMe spare below 20% (adjustable).</li>
+<li><strong>Sleeping disk</strong>: it is not woken up to be read. The page shows its last known values, for 7 days.</li>
+<li><strong>Behind a RAID card</strong>: the card often hides the disks. Look at the management card's page instead (iDRAC, iLO…).</li>
+<li><strong>Limit</strong>: a disk can fail without any sign. Keep backups.</li>
+</ul>
+<p><a id="taille-des-vm"></a></p>
+<h2 id="vm-sizing">VM sizing</h2>
+<ul>
+<li><strong>Where</strong>: Machines › Inventory › <strong>VM sizing</strong>.</li>
+<li><strong>What it is</strong>: what each VM or container was given, compared with its busiest half hour over 30 days.</li>
+<li><strong>Sources</strong>: Proxmox (agent and root helper on the node), ESXi, Hyper-V, libvirt.</li>
+<li><strong>A VM's memory</strong>: read by the agent installed inside. Without an agent it is not judged: the host also counts the cache, so the figure would be too high.</li>
+<li><strong>&quot;Too early&quot;</strong>: 7 days of measurements at today's size are needed. After a change of size, the count starts again. Better: wait 30 days.</li>
+<li><strong>Commands</strong>: to copy, for Proxmox only. A VM needs a full stop then a start. mirador changes nothing.</li>
+<li><strong>Before shrinking</strong>: think of rare jobs (year-end closing, big update).</li>
+<li><strong>Calculation</strong>: kept for one hour.</li>
+</ul>
+<p><a id="comparer"></a></p>
+<h2 id="compare-two-machines">Compare two machines</h2>
+<ul>
+<li><strong>Where</strong>: Machines › Inventory › <strong>Compare</strong>, or the &quot;Compare&quot; button on a machine's page.</li>
+<li><strong>What for</strong>: two machines should be the same, and one is doing worse.</li>
+<li><strong>Compared</strong>: system, kernel, hardware, agent, updates, services started at boot, containers and their image. For administrators: ports open to the whole network and agent settings.</li>
+<li><strong>Usage</strong> (7 days): shown side by side, never counted as a difference.</li>
+<li><strong>Not compared</strong>: the list of every installed package (the agent does not send it), and settings that may hold a secret: template checks, collector, log masking.</li>
+<li><strong>An agent is needed</strong> on both machines.</li>
+</ul>
+<p><a id="echeances"></a></p>
+<h2 id="deadlines">Deadlines</h2>
+<ul>
+<li><strong>Where</strong>: Machines › Inventory › <strong>Deadlines</strong>. Everything with an end date, nearest first.</li>
+<li><strong>Inside</strong>: certificates (HTTPS probes and files read by the agent), domains, end of support, warranties, database versions, planned departures.</li>
+<li><strong>Departures</strong>: shown to administrators only. Set them in Cybersecurity › People.</li>
+<li><strong>Warranty</strong>: to be entered on the machine's page. Once over for more than 30 days, it is no longer shown.</li>
+<li><strong>Colours</strong>: red under 7 days or overdue, orange under 30 days (14 for a certificate, often renewed by itself).</li>
+<li><strong>&quot;Renewed automatically&quot;</strong>: what you noted on the domain's page.</li>
+<li><strong>A wrong date</strong>: correct it on its own page (link in the row).</li>
+</ul>
+<h3 id="contracts-licences-subscriptions">Contracts, licences, subscriptions</h3>
+<ul>
+<li><strong>Where</strong>: at the bottom of the Deadlines page, &quot;Add a contract, a licence, a subscription&quot; (administrators).</li>
+<li><strong>Alert</strong>: 7 to 90 days before, your choice (30 by default), or none. It goes through your notifications (rule <code>EcheanceProche</code>, warning).</li>
+<li><strong>&quot;Renews by itself&quot;</strong>: the alert is still sent, so you can cancel in time.</li>
+<li><strong>&quot;+ 1 year&quot;</strong>: renewed, same day next year. The alert closes by itself.</li>
+<li><strong>Never renewed</strong>: the alert stops 7 days after the date. The line stays red on the page.</li>
+<li><strong>Do not write there</strong>: a password, a licence key. Every account that sees the page reads these lines.</li>
+</ul>
+<p><a id="si-elle-s-arrete"></a></p>
+<h2 id="if-this-machine-goes-down">If this machine goes down</h2>
+<ul>
+<li><strong>Where</strong>: page of a machine › <strong>If it goes down</strong>. To check before maintenance.</li>
+<li><strong>Inside</strong>: machines and VMs that go down with it, applications, containers, probes, backup copies out of reach, backups due in the next 24 hours.</li>
+<li><strong>Where it comes from</strong>: VM hosts, network map, mounted shared folders (NFS, SMB), dependencies written in Silences.</li>
+<li><strong>Applications</strong>: &quot;down&quot; if a key element goes down, &quot;degraded&quot; otherwise.</li>
+<li><strong>Limits</strong>: a second cable, a cluster that moves VMs or a second DNS are not known. The page therefore shows the worst case.</li>
+<li><strong>A link is missing</strong>: write it in Silences › Dependencies.</li>
+<li>Nothing is stopped or controlled: mirador only reads.</li>
+</ul>
+<p><a id="dossier-de-reprise"></a></p>
+<h2 id="recovery-file">Recovery file</h2>
+<ul>
+<li><strong>Where</strong>: Machines › Inventory › <strong>Recovery</strong> (administrators).</li>
+<li><strong>What it is for</strong>: everything is off, mirador too. This paper says in which order to switch things back on, with addresses, copies and your notes.</li>
+<li><strong>What to do</strong>: download or print it, and keep it elsewhere. mirador shows the date of the last download, in orange after 90 days.</li>
+<li><strong>Order</strong>: UPS and network, storage, VM hosts, DNS and directory, databases, the rest. A machine never comes before what it needs.</li>
+<li><strong>Change the step of a machine</strong>: the choice on its line. It wins over what mirador found.</li>
+<li><strong>Instructions</strong>: your text, written at the top (where the keys are, who to call). No password.</li>
+<li><strong>Sensitive paper</strong>: it holds the addresses and notes of every machine. Each download is written in the audit.</li>
 </ul>
 <h2 id="collector-prometheus-exporters">Collector: Prometheus exporters</h2>
 <p>Collector page › Collection tab › <strong>Prometheus exporters</strong> › &quot;+ Read an
@@ -804,6 +929,17 @@ account), even outside the allowed address list. &quot;New address&quot; makes
 the old one unusable. Unticking &quot;Enabled&quot; turns the page off.</li>
 <li><strong>Uptime</strong>: computed from the history of &quot;Application down&quot; alerts
 (a &quot;degraded&quot; period counts as up, but colors the day orange).</li>
+</ul>
+<p><a id="carnet"></a></p>
+<h2 id="work-log">Work log</h2>
+<ul>
+<li><strong>Where</strong>: a machine's page › Activity › <strong>Work log</strong>.</li>
+<li><strong>What to note</strong>: what mirador cannot see by itself: disk replaced, cable moved, firewall setting.</li>
+<li><strong>Where it shows</strong>: as dotted lines on the machine's charts, and in &quot;Changes before the alert&quot; (24 h before).</li>
+<li><strong>Date</strong>: now by default, or a past date (&quot;noted later&quot; is then written).</li>
+<li><strong>Who</strong>: administrators write and remove. Every account that sees the machine can read: no password in it.</li>
+<li><strong>Limits</strong>: 500 characters per entry, 2,000 entries per machine.</li>
+<li><strong>Kept</strong>: until the machine is deleted. In the server backup, not in the configuration export.</li>
 </ul>
 <p><a id="changements"></a></p>
 <h2 id="changes">Changes</h2>
@@ -1019,6 +1155,18 @@ the site's name and untick &quot;Do not verify&quot;;</li>
 still possible by typing the address.</li>
 </ul>
 </li>
+</ul>
+<p><a id="connexion-internet"></a></p>
+<h2 id="internet-connection">Internet connection</h2>
+<ul>
+<li><strong>Where</strong>: Probes › <strong>Internet connection</strong>. One card per site.</li>
+<li><strong>To do once</strong>: two ping probes per site, run by the site's collector, to two different providers (for example <code>1.1.1.1</code> and <code>9.9.9.9</code>).</li>
+<li><strong>Two targets</strong>: for each hour, the best one counts. So a target that is down does not blame the connection.</li>
+<li><strong>Packets lost</strong>: less than 0.5%, good; 2% or more, bad. A try with no reply counts as all lost.</li>
+<li><strong>&quot;Bad hours&quot;</strong>: one box per hour of the week. A band every evening: the line is full at that time, at your place or at the provider's.</li>
+<li><strong>Before calling the provider</strong>: compare with a ping probe to your router. If the router loses packets too, the problem is on your side (cable, Wi-Fi).</li>
+<li><strong>File to send</strong>: choose 30 days, then &quot;Print&quot;.</li>
+<li><strong>Not measured</strong>: throughput. A regular test would fill the line and get in the users' way.</li>
 </ul>
 <p><a id="chemin-reseau"></a></p>
 <h2 id="probes-network-path">Probes: network path</h2>
@@ -1608,11 +1756,20 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
+    <a href="#monthly-report">Monthly report</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
     <a href="#collector-unifi-controller">Collector: UniFi controller</a>
     <a href="#databases">Databases</a>
     <a href="#power-consumption">Power consumption</a>
+    <a href="#docker-space-to-reclaim">Docker: space to reclaim</a>
+    <a href="#off-site-copy">Off-site copy</a>
+    <a href="#disks">Disks</a>
+    <a href="#vm-sizing">VM sizing</a>
+    <a href="#compare-two-machines">Compare two machines</a>
+    <a href="#deadlines">Deadlines</a>
+    <a href="#if-this-machine-goes-down">If this machine goes down</a>
+    <a href="#recovery-file">Recovery file</a>
     <a href="#collector-prometheus-exporters">Collector: Prometheus exporters</a>
     <a href="#custom-templates-lists-to-test">Custom templates: lists to test</a>
     <a href="#custom-templates-rules">Custom templates: rules</a>
@@ -1624,11 +1781,13 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#notifications-recipients-per-site-or-group">Notifications: recipients per site or group</a>
     <a href="#notifications-message-templates">Notifications: message templates</a>
     <a href="#public-status-page">Public status page</a>
+    <a href="#work-log">Work log</a>
     <a href="#changes">Changes</a>
     <a href="#unusual-for-this-time-of-day">Unusual for this time of day</a>
     <a href="#network-map">Network map</a>
     <a href="#network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</a>
     <a href="#probes">Probes</a>
+    <a href="#internet-connection">Internet connection</a>
     <a href="#probes-network-path">Probes: network path</a>
     <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
     <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
