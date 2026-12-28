@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.44">0.44 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.45">0.45 releases</a>
+    <a href="#v0.44">0.44 releases</a>
     <a href="#v0.43">0.43 releases</a>
     <a href="#v0.42">0.42 releases</a>
     <a href="#v0.41">0.41 releases</a>
@@ -110,6 +111,11 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.45">0.45 releases</h2>
+<section class="version"><h3 id="v0.45.0">0.45.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.45.0">Files and notes</a></small></h3>
+<ul>
+<li class="avec-points"><span>Full Domains page, reworked display, fewer calls to the server</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/262">#262</a><ul><li>Domains: “To do” at the top of the page, most serious first, with the DNS record to copy when mirador knows it</li><li>Domains: alert when a domain may have been transferred (registrar changed, lock removed, transfer in progress) or when a website points to an unknown address</li><li>Domains: a page per domain, with its websites and subdomains, email, certificates and your notes (price, renewal, who looks after it)</li><li>Display reworked on phones, tablets and large screens</li><li>31 defects fixed: alerts after a power cut, server update, configuration import, charts, databases</li><li>Up to six times fewer requests per agent and per collector. An ordinary log line arrives within 10 s, instead of 2; journal errors stay at 2 s</li><li>Update the server, then the agents, the collector and mirador-maj-serveur</li></ul></li>
+</ul></section>
 <h2 id="v0.44">0.44 releases</h2>
 <section class="version"><h3 id="v0.44.3">0.44.3 <small>December 27, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.44.3">Files and notes</a></small></h3>
 <ul>
@@ -715,6 +721,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.45">0.45 releases</a>
     <a href="#v0.44">0.44 releases</a>
     <a href="#v0.43">0.43 releases</a>
     <a href="#v0.42">0.42 releases</a>

@@ -45,6 +45,7 @@ T = {
         "c_requetes": ("Every request, live", "Filter by machine, site, code, method, path, client, country or slowness. Create an alert from a filter, or block an address with ready-to-copy nft or iptables commands.", "Live list of HTTP requests with filters"),
         "c_cyber": ("What to fix first, for security", "Vulnerabilities already exploited, root SSH access, ports open to the Internet, suspicious logins, forgotten administrators: most serious first, with what to do. Read only: nothing is changed on your machines.", "Cybersecurity page: items to handle, most serious first"),
         "c_mail": ("Your mail server too", "mailcow and Stalwart: messages, queue, mailboxes, SPF, DKIM and DMARC, with alerts for a possibly stolen password or unusual sending. Message contents are never stored. Optional module.", "Mail page: messages, queue and filters"),
+        "c_domaines": ("Your domain names, watched", ("Expiry, registrar, transfer lock, DNS servers, SPF, DKIM, DMARC and website addresses, read once a day. A page per domain keeps it all together, with your own notes.", "You are told when a domain may have been transferred, when its DNS servers change, or when a website points to an unknown address. When mirador knows the fix, the DNS record is ready to copy."), "Domains page: what to do first, with the DNS record to copy, then the list of domains"),
         "c_sauvegardes": ("Every backup, whatever the tool", ("Proxmox VE and Backup Server, systemd timers, containers, Windows Server Backup and Veeam Agent are read by the agent; Veeam and Commvault servers by the LAN collector. Any other tool uses a ping URL compatible with Healthchecks.io.", "You are told about a failure, a delay, an unusual duration or size, and machines with no backup at all. A timeline shows past runs and those of the coming days."), "Backups page: tracked backups, last run, next run and status"),
         "c_outils": ("Backup tools", "Recognised by name, or through a ping URL (/start, /fail, size and file count)."),
         "c_virtu": ("Virtual machines, containers, databases", "Found by the agent, or by the collector for VMware: state, resources and snapshots. PostgreSQL, MySQL and MariaDB: connections, slow queries, replication and size. Redis, Valkey and MongoDB: memory, connections and replication. SQLite and DuckDB: size and growth."),
@@ -125,6 +126,7 @@ T = {
         "c_requetes": ("Chaque requête, en direct", "Filtres par machine, site, code, méthode, chemin, client, pays ou lenteur. Une alerte créée depuis un filtre, ou une adresse bloquée avec les commandes nft ou iptables prêtes à copier.", "Liste des requêtes HTTP en direct avec filtres"),
         "c_cyber": ("Quoi corriger d'abord, côté sécurité", "Failles déjà exploitées, SSH ouvert à root, ports visibles d'Internet, connexions suspectes, administrateurs oubliés : le plus grave d'abord, avec quoi faire. Lecture seule : rien n'est changé sur vos machines.", "Page Cybersécurité : points à traiter, le plus grave d'abord"),
         "c_mail": ("Votre serveur mail aussi", "mailcow et Stalwart : messages, file d'attente, boîtes, SPF, DKIM et DMARC, avec une alerte si un mot de passe semble volé ou si les envois sont inhabituels. Le contenu des messages n'est jamais gardé. Module à activer.", "Page Messagerie : messages, file d'attente et filtres"),
+        "c_domaines": ("Vos noms de domaine, surveillés", ("Expiration, bureau d'enregistrement, verrou de transfert, serveurs DNS, SPF, DKIM, DMARC et adresse des sites, lus une fois par jour. Une fiche par domaine réunit tout, avec vos notes.", "Vous êtes prévenu si un domaine est peut-être transféré, si ses serveurs DNS changent, ou si un site mène à une adresse inconnue. Quand mirador connaît la correction, la ligne DNS est prête à copier."), "Page Domaines : quoi faire d'abord, avec la ligne DNS à copier, puis la liste des domaines"),
         "c_sauvegardes": ("Toutes les sauvegardes, quel que soit l'outil", ("Proxmox VE et Backup Server, timers systemd, conteneurs, Windows Server Backup et Veeam Agent sont lus par l'agent ; les serveurs Veeam et Commvault, par le collecteur. Tout autre outil passe par une adresse de signal compatible Healthchecks.io.", "Vous êtes prévenu d'un échec, d'un retard, d'une durée ou d'une taille inhabituelle, et des machines sans aucune sauvegarde. Une chronologie montre les exécutions passées et celles des prochains jours."), "Page Sauvegardes : sauvegardes suivies, dernière et prochaine exécution, état"),
         "c_outils": ("Outils de sauvegarde", "Reconnus par leur nom, ou par une adresse de signal (/start, /fail, taille et nombre de fichiers)."),
         "c_virtu": ("Machines virtuelles, conteneurs, bases de données", "Trouvés par l'agent, ou par le collecteur pour VMware : état, ressources et instantanés. PostgreSQL, MySQL et MariaDB : connexions, requêtes lentes, copies et taille. Redis, Valkey et MongoDB : mémoire, connexions et copies. SQLite et DuckDB : taille et progression."),
@@ -324,8 +326,9 @@ def page(langue):
 {fonction('c_requetes', 'web-requests')}
 {fonction('c_cyber', 'cybersecurity')}
 {fonction('c_mail', 'mail')}
-{fonction('c_sauvegardes', 'backups', 'large')}
-{fonction('c_tableaux', 'dashboard', 'large inverse')}
+{fonction('c_domaines', 'domains', 'large')}
+{fonction('c_sauvegardes', 'backups', 'large inverse')}
+{fonction('c_tableaux', 'dashboard', 'large')}
     </div>
   </div>
 </section>
