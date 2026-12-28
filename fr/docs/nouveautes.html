@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.47">Versions 0.47</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.48">Versions 0.48</a>
+    <a href="#v0.47">Versions 0.47</a>
     <a href="#v0.46">Versions 0.46</a>
     <a href="#v0.45">Versions 0.45</a>
     <a href="#v0.44">Versions 0.44</a>
@@ -113,6 +114,20 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.48">Versions 0.48</h2>
+<section class="version"><h3 id="v0.48.0">0.48.0 <small>28 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.48.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">CrowdSec entre dans mirador : voir qui attaque, qui est banni, et agir depuis la même page que le reste. Et chaque bloc a maintenant son icône, pour s&#x27;y retrouver d&#x27;un coup d&#x27;œil.</p>
+<p class="maj">Mettre à jour le serveur seulement. Pour effacer des alertes ou voir les mesures, un réglage est à faire dans CrowdSec (voir l&#x27;aide).</p>
+<ul class="changements">
+<li class="avec-points"><span>CrowdSec dans mirador, et une icône sur chaque bloc</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/278">#278</a><ul><li>Page CrowdSec : carte des pays, adresses bannies en ce moment, alertes avec leur détail, listes blanches. Elle peut remplacer CrowdSec Web UI <a class="lien-aide" href="aide.html#crowdsec" aria-label="Aide : Page CrowdSec">Aide&nbsp;›</a></li><li>Bannir ou débannir une adresse depuis mirador, avec le code 2FA. Refusé pour vos machines et votre propre adresse <a class="lien-aide" href="aide.html#crowdsec" aria-label="Aide : Bannir ou débannir une adresse depuis mirador, avec le code ">Aide&nbsp;›</a></li><li>Une recherche écrite (pays:FR, -machine:mail), des recherches enregistrées, et dix CrowdSec au plus sur la même page <a class="lien-aide" href="aide.html#crowdsec" aria-label="Aide : Une recherche écrite (pays:FR, -machine:mail), des recherche">Aide&nbsp;›</a></li><li>Mesures : les logs que CrowdSec lit, ceux qu&#x27;il ne comprend pas, et les bouncers à l&#x27;écoute <a class="lien-aide" href="aide.html#crowdsec" aria-label="Aide : Mesures">Aide&nbsp;›</a></li><li>Trois alertes : CrowdSec ne répond plus, ne voit plus rien, ou voit un pic d&#x27;attaques <a class="lien-aide" href="aide.html#crowdsec" aria-label="Aide : Trois alertes">Aide&nbsp;›</a></li><li>CrowdSec se désactive en un clic, sans perdre la connexion ni l&#x27;historique <a class="lien-aide" href="aide.html#crowdsec" aria-label="Aide : CrowdSec se désactive en un clic, sans perdre la connexion n">Aide&nbsp;›</a></li><li>Une icône devant chaque bloc, sur toutes les pages et dans les huit apparences</li><li>« Le disque du serveur se remplit vite » : une seule grosse copie ne déclenche plus l&#x27;alerte</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/crowdsec.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/crowdsec-nuit.webp"><img src="../../assets/img/fr/crowdsec.webp" alt="CrowdSec : les attaques, pays par pays" loading="lazy" width="1000" height="667"></picture></a><figcaption>CrowdSec : les attaques, pays par pays</figcaption></figure>
+<figure><a href="../../assets/img/fr/crowdsec-bans.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/crowdsec-bans-nuit.webp"><img src="../../assets/img/fr/crowdsec-bans.webp" alt="Les bannissements en cours, et jusqu&#x27;à quand" loading="lazy" width="1000" height="667"></picture></a><figcaption>Les bannissements en cours, et jusqu&#x27;à quand</figcaption></figure>
+<figure><a href="../../assets/img/fr/crowdsec-alerts.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/crowdsec-alerts-nuit.webp"><img src="../../assets/img/fr/crowdsec-alerts.webp" alt="Les alertes, une par une ou par adresse" loading="lazy" width="1000" height="667"></picture></a><figcaption>Les alertes, une par une ou par adresse</figcaption></figure>
+<figure><a href="../../assets/img/fr/crowdsec-metrics.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/crowdsec-metrics-nuit.webp"><img src="../../assets/img/fr/crowdsec-metrics.webp" alt="Mesures : les logs lus, compris ou non" loading="lazy" width="1000" height="667"></picture></a><figcaption>Mesures : les logs lus, compris ou non</figcaption></figure>
+</div></div></section>
 <h2 id="v0.47">Versions 0.47</h2>
 <section class="version"><h3 id="v0.47.0">0.47.0 <small>28 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.47.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -907,6 +922,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.48">Versions 0.48</a>
     <a href="#v0.47">Versions 0.47</a>
     <a href="#v0.46">Versions 0.46</a>
     <a href="#v0.45">Versions 0.45</a>

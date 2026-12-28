@@ -82,6 +82,7 @@
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
     <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#crowdsec">CrowdSec</a>
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>
@@ -417,6 +418,67 @@ n'alerte pas.</li>
 <li><strong>mirador est lui-même derrière ce Pangolin ?</strong> Si le serveur entier tombe, mirador prévient toujours (il sort sans
 passer par lui), mais sa page n'est plus joignable de l'extérieur.</li>
 </ul>
+<p><a id="crowdsec"></a></p>
+<h2 id="crowdsec">CrowdSec</h2>
+<ul>
+<li><strong>Page</strong> : menu › Réseau › CrowdSec (administrateurs), dès qu'il est réglé. Pour commencer : Réglages › Fonctions, ou Intégrations.
+Remplace CrowdSec Web UI : vue d'ensemble, bannissements, alertes avec leur détail, listes blanches, exports CSV.</li>
+<li><strong>Compte</strong>, sur le serveur CrowdSec, avec un long mot de passe à vous :</li>
+</ul>
+<pre><code class="language-bash">cscli machines add mirador --password 'VOTRE-MOT-DE-PASSE' -f /dev/null
+</code></pre>
+<ul>
+<li>CrowdSec dans un conteneur : même commande après <code>docker exec crowdsec</code>. Garder <code>-f /dev/null</code> : sans lui, la commande
+écrase les identifiants du CrowdSec local. Une clé de bouncer ne suffit pas, elle ne lit pas les alertes.</li>
+<li><strong>Adresse</strong> : celle de l'API locale (port 8080 d'habitude). Même machine en Docker : mettre les deux conteneurs sur un même
+réseau Docker, écrire <code>http://crowdsec:8080</code> et cocher « Réseau privé ». Autre machine : par le réseau local ou un VPN, avec la
+même case, ou en https. Ne pas ouvrir cette API sur Internet.</li>
+<li><strong>Plusieurs CrowdSec</strong> : Réglages de la page › « Suivre un autre CrowdSec », dix au plus. « Tous » ou un seul, en haut de la page.
+Un CrowdSec en panne ne gêne pas les autres.</li>
+<li><strong>Bannir</strong> : une adresse, un /24 ou un /64, avec le code 2FA, dans tous les CrowdSec ou un seul. Durée de la liste, ou « autre… » : <code>12h</code>, <code>3j</code>,
+<code>2 semaines</code>, d'une minute à un an. « Demander un captcha » au lieu de bannir : seulement si votre bouncer sait en montrer un. Aussi depuis la page d'une adresse IP.
+Refusé pour vos machines, votre adresse, les adresses « jamais bloquées » et les listes blanches de CrowdSec.</li>
+<li><strong>Débannir</strong> : une ou plusieurs adresses cochées. Si elle recommence, CrowdSec la bannit de nouveau : pour l'éviter, l'ajouter
+à une liste blanche.</li>
+<li><strong>Chercher</strong> (alertes et bannissements) : <code>ssh lyon</code> (les deux mots), <code>pays:FR</code>, <code>scenario=crowdsecurity/ssh-bf</code> (exactement), <code>-machine:mail</code>
+ou <code>SAUF mail</code>, <code>pays:(FR OU DE)</code>, <code>ip:203.0.113.0/24</code>, <code>date&gt;=2026-12-24</code>, <code>evenements&gt;50</code>. La liste des champs est sous « Comment chercher ».</li>
+<li><strong>Recherches enregistrées</strong> : bouton « ★ Recherches ». Chacun les siennes, 30 au plus. Même nom : la nouvelle remplace l'ancienne.</li>
+<li><strong>Effacer des alertes</strong> : cases à cocher dans « Une par une », ou bouton sur la page de l'alerte. Effacées aussi dans CrowdSec, sans retour. Refusé
+tant que l'adresse est bannie. CrowdSec ne l'accepte que depuis ses adresses de confiance, dans son <code>config.yaml</code> (puis le redémarrer) :</li>
+</ul>
+<pre><code class="language-yaml">api:
+  server:
+    trusted_ips:
+      - 127.0.0.1
+      - ::1
+      - ADRESSE-DU-SERVEUR-MIRADOR
+</code></pre>
+<ul>
+<li><strong>Mesures</strong> : ce que CrowdSec lit, comprend et transmet. « rien compris » : ce log est lu pour rien, il manque sans doute une collection.
+« plus rien lu » : fichier déplacé, ou service arrêté. CrowdSec ne montre cette page qu'à sa propre machine ; pour l'ouvrir au réseau privé
+(jamais à Internet), dans <code>config.yaml</code> :</li>
+</ul>
+<pre><code class="language-yaml">prometheus:
+  enabled: true
+  level: full
+  listen_addr: ADRESSE-PRIVÉE-DE-CETTE-MACHINE
+  listen_port: 6060
+</code></pre>
+<p>Puis, dans Réglages, une adresse par ligne (<code>http://10.0.0.5:6060/metrics</code>), une pour chaque machine qui lit des logs, 20 au plus en tout.</p>
+<ul>
+<li><strong>Listes blanches</strong> : à lire seulement. Pour en changer, sur le serveur CrowdSec : <code>cscli allowlists add NOM ADRESSE</code>.</li>
+<li><strong>Pas montré</strong> : les listes communautaires. Elles bloquent, mais ce sont des dizaines de milliers d'adresses.</li>
+<li><strong>Ailleurs dans mirador</strong> : page d'une adresse IP, Cybersécurité (Attaques, Chronologie), Flux bloqués, Santé de mirador.</li>
+<li><strong>Alertes</strong> : <em>CrowdsecIllisible</em> (15 min sans réponse), <em>CrowdsecSansAlerte</em> (plus rien depuis un jour, alors qu'il y en a
+d'habitude dix), <em>CrowdsecPic</em> (plus de 30 alertes en une heure et cinq fois la moyenne).</li>
+<li><strong>Désactiver</strong> : onglet Réglages de la page › « Désactiver CrowdSec », ou Réglages › Fonctions. Plus rien n'est lu, la page quitte le menu, aucune
+alerte ne part. Connexion et historique restent. CrowdSec lui-même continue. Pour la remettre : Réglages › Fonctions.</li>
+<li><strong>Gardé</strong> : 90 jours (détail : 30 jours) dans <code>crowdsec.db</code>, pas dans les sauvegardes : mirador relit ce que CrowdSec a encore.</li>
+<li><strong>Retirer CrowdSec Web UI</strong> : quand la page de mirador vous convient, arrêter son conteneur, puis supprimer son compte.
+Son nom est dans <code>cscli machines list</code> :</li>
+</ul>
+<pre><code class="language-bash">cscli machines delete NOM-DU-COMPTE
+</code></pre>
 <h2 id="domaines">Domaines</h2>
 <ul>
 <li><strong>Page</strong> : menu › Réseau › Domaines. « À faire » en haut, du plus grave au moins grave, avec la ligne à écrire dans le DNS
@@ -1832,6 +1894,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
     <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#crowdsec">CrowdSec</a>
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>

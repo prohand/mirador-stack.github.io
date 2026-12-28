@@ -82,6 +82,7 @@
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#crowdsec">CrowdSec</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
@@ -413,6 +414,66 @@ waiting for approval, raises no alert.</li>
 <li><strong>Is mirador itself behind this Pangolin?</strong> If the whole server goes down, mirador still warns you (it goes out without
 it), but its page can no longer be reached from outside.</li>
 </ul>
+<p><a id="crowdsec"></a></p>
+<h2 id="crowdsec">CrowdSec</h2>
+<ul>
+<li><strong>Page</strong>: menu › Network › CrowdSec (administrators), once it is set up. To start: Settings › Features, or Integrations.
+Replaces CrowdSec Web UI: overview, bans, alerts with their details, allowlists, CSV exports.</li>
+<li><strong>Account</strong>, on the CrowdSec server, with a long password of your own:</li>
+</ul>
+<pre><code class="language-bash">cscli machines add mirador --password 'YOUR-PASSWORD' -f /dev/null
+</code></pre>
+<ul>
+<li>CrowdSec in a container: same command after <code>docker exec crowdsec</code>. Keep <code>-f /dev/null</code>: without it, the command overwrites
+the credentials of the local CrowdSec. A bouncer key is not enough, it cannot read alerts.</li>
+<li><strong>Address</strong>: the one of the local API (usually port 8080). Same machine with Docker: put both containers on the same Docker
+network, enter <code>http://crowdsec:8080</code> and tick &quot;Private network&quot;. Another machine: through the local network or a VPN, with the
+same box, or with https. Do not open this API to the Internet.</li>
+<li><strong>Several CrowdSec servers</strong>: Settings of the page › &quot;Follow another CrowdSec&quot;, ten at most. &quot;All&quot; or a single one, at the top of the page.
+One that is down does not affect the others.</li>
+<li><strong>Ban</strong>: an address, a /24 or a /64, with the 2FA code, in every CrowdSec or a single one. Duration from the list, or &quot;other…&quot;: <code>12h</code>, <code>3d</code>,
+<code>2 weeks</code>, from one minute to one year. &quot;Require a captcha&quot; instead of a ban: only if your bouncer can show one. Also from the page of an IP address.
+Refused for your machines, your address, the &quot;never blocked&quot; addresses and the CrowdSec allowlists.</li>
+<li><strong>Unban</strong>: one or several ticked addresses. If it starts over, CrowdSec bans it again: to avoid that, add it to an allowlist.</li>
+<li><strong>Search</strong> (alerts and bans): <code>ssh lyon</code> (both words), <code>country:FR</code>, <code>scenario=crowdsecurity/ssh-bf</code> (exactly), <code>-machine:mail</code> or <code>NOT mail</code>,
+<code>country:(FR OR DE)</code>, <code>ip:203.0.113.0/24</code>, <code>date&gt;=2026-12-24</code>. The list of fields is under &quot;How to search&quot;.</li>
+<li><strong>Saved searches</strong>: &quot;★ Searches&quot; button. Each user has their own, 30 at most. Same name: the new one replaces the old one.</li>
+<li><strong>Deleting alerts</strong>: tick boxes in &quot;One by one&quot;, or the button on the page of the alert. Also deleted in CrowdSec, with no way back. Refused while
+the address is banned. CrowdSec only accepts this from its trusted addresses, in its <code>config.yaml</code> (then restart it):</li>
+</ul>
+<pre><code class="language-yaml">api:
+  server:
+    trusted_ips:
+      - 127.0.0.1
+      - ::1
+      - MIRADOR-SERVER-ADDRESS
+</code></pre>
+<ul>
+<li><strong>Metrics</strong>: what CrowdSec reads, understands and sends. &quot;nothing understood&quot;: this log is read for nothing, a collection is probably missing.
+&quot;nothing read any more&quot;: file moved, or service stopped. CrowdSec only shows this page to its own machine; to open it to the private network
+(never to the Internet), in <code>config.yaml</code>:</li>
+</ul>
+<pre><code class="language-yaml">prometheus:
+  enabled: true
+  level: full
+  listen_addr: PRIVATE-ADDRESS-OF-THIS-MACHINE
+  listen_port: 6060
+</code></pre>
+<p>Then, in Settings, one address per line (<code>http://10.0.0.5:6060/metrics</code>), one for each machine that reads logs, 20 at most in total.</p>
+<ul>
+<li><strong>Allowlists</strong>: read only. To change them, on the CrowdSec server: <code>cscli allowlists add NAME ADDRESS</code>.</li>
+<li><strong>Not shown</strong>: the community lists. They do block, but they are tens of thousands of addresses.</li>
+<li><strong>Elsewhere in mirador</strong>: page of an IP address, Cybersecurity (Attacks, Timeline), Blocked flows, mirador health.</li>
+<li><strong>Alerts</strong>: <em>CrowdsecIllisible</em> (15 min without an answer), <em>CrowdsecSansAlerte</em> (nothing for a day, although there are usually
+ten), <em>CrowdsecPic</em> (more than 30 alerts in one hour and five times the average).</li>
+<li><strong>Disable</strong>: Settings tab of the page › &quot;Disable CrowdSec&quot;, or Settings › Features. Nothing is read any more, the page leaves the menu, no alert is
+sent. Connection and history are kept. CrowdSec itself keeps running. To bring it back: Settings › Features.</li>
+<li><strong>Kept</strong>: 90 days (details: 30 days) in <code>crowdsec.db</code>, not in the backups: mirador reads again what CrowdSec still has.</li>
+<li><strong>Removing CrowdSec Web UI</strong>: once the mirador page suits you, stop its container, then delete its account. Its name is in
+<code>cscli machines list</code>:</li>
+</ul>
+<pre><code class="language-bash">cscli machines delete ACCOUNT-NAME
+</code></pre>
 <h2 id="domains">Domains</h2>
 <ul>
 <li><strong>Page</strong>: menu › Network › Domains. &quot;To do&quot; at the top, most serious first, with the record to write in the DNS when mirador
@@ -1753,6 +1814,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#crowdsec">CrowdSec</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>

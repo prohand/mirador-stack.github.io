@@ -79,9 +79,10 @@ Mêmes pages, en 1440 × 900 (image × 1,5), langue de l'interface en anglais pu
 en français : vue d'ensemble, page d'une machine, logs, alertes, tableau
 « Serveurs Linux », Schéma réseau, Trafic web (onglet Trafic en direct,
 graphique plein après 60 s ; onglet Requêtes HTTP), Cybersécurité, Messagerie,
-Domaines, Sauvegardes. Sur téléphone
+CrowdSec (vue d'ensemble sur 7 jours, Bannissements, Alertes, Mesures), Domaines,
+Sauvegardes. Sur téléphone
 (390 × 844, image × 2, fichiers `phone-*.webp`) : vue d'ensemble et Sondes.
-Bandeau « Mode administration » masqué, aucun jeton visible.
+Barre « Mode administration » et « Mode ombre » masquée, aucun jeton visible.
 
 La démo se lance depuis mirador-stack (`TestDemoInterface`, variable
 `DEMO_INTERFACE`) ; `DEMO_TRAFIC_WEB=1` ajoute trois serveurs web et des
