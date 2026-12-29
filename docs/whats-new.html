@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.48">0.48 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.49">0.49 releases</a>
+    <a href="#v0.48">0.48 releases</a>
     <a href="#v0.47">0.47 releases</a>
     <a href="#v0.46">0.46 releases</a>
     <a href="#v0.45">0.45 releases</a>
@@ -114,6 +115,21 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.49">0.49 releases</h2>
+<section class="version"><h3 id="v0.49.0">0.49.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.49.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Cybersecurity takes a big step forward: a live map of attacks, a security score for every machine, and an alert when an intruder leaves a trace or touches an important file.</p>
+<p class="maj">Update the server, then the agents. No install command to run again, unless a machine shows “Running programs not checked”.</p>
+<ul class="changements">
+<li class="avec-points"><span>Clearer blocklist</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/279">#279</a><ul><li>Packets blocked thanks to the list and blocks by your firewalls are no longer mixed up: each figure says where it comes from</li><li>Some texts left in French are now translated in the English interface</li></ul></li>
+<li class="avec-points"><span>Cybersecurity: attack map, check-up, signs of a break-in</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/280">#280</a><ul><li>Attack map: where attacks come from, and how many got through the firewall. Click a country to filter the list <a class="lien-aide" href="help.html#cybersecurity" aria-label="Help : Attack map">Help&nbsp;›</a></li><li>Live attacks, on a big screen. Addresses can be hidden <a class="lien-aide" href="help.html#cybersecurity" aria-label="Help : Live attacks, on a big screen. Addresses can be hidden">Help&nbsp;›</a></li><li>Security check-up: a score out of 100 for each Linux machine, up to 38 checks, and how to fix each item <a class="lien-aide" href="help.html#traces-et-bilan" aria-label="Help : Security check-up">Help&nbsp;›</a></li><li>Signs of a break-in: a program started from a temporary folder, a hidden account with root rights, a new file that grants them <a class="lien-aide" href="help.html#traces-et-bilan" aria-label="Help : Signs of a break-in">Help&nbsp;›</a></li><li>Watched files: an alert when a sensitive file changes. You can add your own files and folders, 20 per machine. Their contents are never sent <a class="lien-aide" href="help.html#traces-et-bilan" aria-label="Help : Watched files">Help&nbsp;›</a></li><li>“Looks like”: the type of attack, with its MITRE ATT&amp;CK® number. It is a resemblance, not proof <a class="lien-aide" href="help.html#traces-et-bilan" aria-label="Help : “Looks like”">Help&nbsp;›</a></li><li>Check-up, signs and watched files: on Linux, with the agent&#x27;s root helper, read every 15 minutes</li><li>Thirteen bugs fixed before release</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/attacks-live.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/attacks-live-nuit.webp"><img src="../assets/img/en/attacks-live.webp" alt="Live attacks, for a wall screen" loading="lazy" width="1000" height="667"></picture></a><figcaption>Live attacks, for a wall screen</figcaption></figure>
+<figure><a href="../assets/img/en/security-score.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/security-score-nuit.webp"><img src="../assets/img/en/security-score.webp" alt="A machine&#x27;s check-up: what to fix, and how" loading="lazy" width="1000" height="667"></picture></a><figcaption>A machine&#x27;s check-up: what to fix, and how</figcaption></figure>
+<figure><a href="../assets/img/en/security-machines.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/security-machines-nuit.webp"><img src="../assets/img/en/security-machines.webp" alt="What would raise the scores the most" loading="lazy" width="1000" height="667"></picture></a><figcaption>What would raise the scores the most</figcaption></figure>
+<figure><a href="../assets/img/en/security-timeline.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/security-timeline-nuit.webp"><img src="../assets/img/en/security-timeline.webp" alt="Timeline: what kind of attack it looks like" loading="lazy" width="1000" height="667"></picture></a><figcaption>Timeline: what kind of attack it looks like</figcaption></figure>
+</div></div></section>
 <h2 id="v0.48">0.48 releases</h2>
 <section class="version"><h3 id="v0.48.0">0.48.0 <small>December 28, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.48.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -922,6 +938,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.49">0.49 releases</a>
     <a href="#v0.48">0.48 releases</a>
     <a href="#v0.47">0.47 releases</a>
     <a href="#v0.46">0.46 releases</a>
