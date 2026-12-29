@@ -83,7 +83,7 @@ Attaques, Attaques en direct avec les adresses masquées, Machines, bilan d'une
 machine, Chronologie), Messagerie,
 CrowdSec (vue d'ensemble sur 7 jours, Bannissements, Alertes, Mesures), Domaines,
 Sauvegardes, Conteneurs, Flux bloqués, fiche d'une alerte,
-fiche d'une adresse IP. Attendre 15 minutes après le
+fiche d'une adresse IP, Machines (filtre Problèmes). Attendre 15 minutes après le
 lancement de la démo : avant, presque aucune alerte n'a sonné. Sur téléphone
 (390 × 844, image × 2, fichiers `phone-*.webp`) : vue d'ensemble et Sondes.
 Barre « Mode administration » et « Mode ombre » masquée, aucun jeton visible.
