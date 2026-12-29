@@ -67,7 +67,10 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.51">Versions 0.51</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.54">Versions 0.54</a>
+    <a href="#v0.53">Versions 0.53</a>
+    <a href="#v0.52">Versions 0.52</a>
+    <a href="#v0.51">Versions 0.51</a>
     <a href="#v0.50">Versions 0.50</a>
     <a href="#v0.49">Versions 0.49</a>
     <a href="#v0.48">Versions 0.48</a>
@@ -117,6 +120,44 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.54">Versions 0.54</h2>
+<section class="version"><h3 id="v0.54.0">0.54.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.54.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Mirador dit quand un VPS est lent à cause de son hébergeur. Les cartes Flux bloqués et Trafic web se lisent enfin bien en Europe. Et l&#x27;agent tient bon sur les machines qui ont des centaines de milliers de fichiers.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents Linux, surtout sur un serveur de mails ou de fichiers. Aucune commande d&#x27;installation à relancer. Si vous bloquez des adresses avec le script de mirador, relancez-le une fois par serveur (facultatif).</p>
+<ul class="changements">
+<li class="avec-points"><span>Cartes plus lisibles, liste de blocage plus patiente</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/290">#290</a><ul><li>Flux bloqués et Trafic web : un rond chiffré par pays, qui ne se couvrent plus, et l&#x27;Europe agrandie</li><li>Un clic sur un rond filtre la page sur ce pays</li><li>Script de la liste de blocage : cinq essais avant de se dire en échec. Une mise à jour du serveur ne donne plus d&#x27;alerte</li></ul></li>
+<li class="avec-points"><span>Processeur pris par l&#x27;hébergeur, agent plus solide</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/291">#291</a><ul><li>Nouvelle alerte « Processeur pris par l&#x27;hébergeur » : plus de 10 % pendant 5 minutes. Elle dit quoi envoyer à l&#x27;hébergeur <a class="lien-aide" href="aide.html#alerte--processeur-pris-par-lhébergeur-" aria-label="Aide : Nouvelle alerte « Processeur pris par l&#x27;hébergeur »">Aide&nbsp;›</a></li><li>« CPU élevé » et la charge disent la part prise par l&#x27;hébergeur et celle de la machine, dans le message aussi</li><li>Machines avec énormément de fichiers, comme un serveur de mails : l&#x27;agent n&#x27;est plus arrêté par sa propre limite de mémoire</li><li>Recherche de ce qui remplit un disque arrêtée en route : nouvel essai la nuit suivante, plus tous les quarts d&#x27;heure <a class="lien-aide" href="aide.html#place-disque" aria-label="Aide : Recherche de ce qui remplit un disque arrêtée en route">Aide&nbsp;›</a></li><li>La courbe de certaines alertes était en secondes : elle est en %</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/alert-steal.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/alert-steal-nuit.webp"><img src="../../assets/img/fr/alert-steal.webp" alt="L&#x27;alerte dit la part prise par l&#x27;hébergeur et celle de la machine" loading="lazy" width="1000" height="667"></picture></a><figcaption>L&#x27;alerte dit la part prise par l&#x27;hébergeur et celle de la machine</figcaption></figure>
+<figure><a href="../../assets/img/fr/blocked-map.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/blocked-map-nuit.webp"><img src="../../assets/img/fr/blocked-map.webp" alt="Flux bloqués : un rond par pays, l&#x27;Europe agrandie" loading="lazy" width="1000" height="667"></picture></a><figcaption>Flux bloqués : un rond par pays, l&#x27;Europe agrandie</figcaption></figure>
+</div></div></section>
+<h2 id="v0.53">Versions 0.53</h2>
+<section class="version"><h3 id="v0.53.0">0.53.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.53.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Une interface plus simple et des textes plus courts. La page Domaines dit quoi corriger, domaine par domaine. Et un plantage rare du serveur est corrigé.</p>
+<p class="maj">Mettre à jour le serveur seulement. Conseillé à tous : le plantage pouvait se produire jusqu&#x27;à la 0.52.0.</p>
+<ul class="changements">
+<li class="avec-points"><span>Domaines mieux rangés, textes plus courts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/288">#288</a><ul><li>Domaines : ce qu&#x27;il faut corriger, domaine par domaine, le plus grave d&#x27;abord</li><li>Les fins de domaine des 12 prochains mois, et le prix par an d&#x27;après vos notes</li><li>La page se met à jour toute seule après chaque lecture</li><li>Partout, des textes plus courts ; le détail est sous « En savoir plus »</li><li>Les mêmes mots d&#x27;une page à l&#x27;autre : jeton, silence, supprimer, retirer</li></ul></li>
+<li class="avec-points"><span>Interface plus simple, plantage corrigé</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/289">#289</a><ul><li>Corrigé : un arrêt rare du serveur, possible quand il restait des mesures d&#x27;une machine supprimée. Il redémarrait seul en une seconde</li><li>Cybersécurité : traiter plusieurs points d&#x27;un coup, avec des cases à cocher</li><li>Une seule action visible par ligne, le reste dans « ⋯ » : sondes, alertes, courbes</li><li>Fiche d&#x27;une machine et d&#x27;un domaine : les notes se lisent, « Modifier » ouvre le formulaire</li><li>Messagerie : le premier message s&#x27;ouvre tout seul sur grand écran</li><li>Au téléphone, les boutons sont plus faciles à toucher</li></ul></li>
+<li>Mises à jour des dépendances</li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/domains-todo.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/domains-todo-nuit.webp"><img src="../../assets/img/fr/domains-todo.webp" alt="Domaines : quoi corriger, le plus grave d&#x27;abord" loading="lazy" width="1000" height="667"></picture></a><figcaption>Domaines : quoi corriger, le plus grave d&#x27;abord</figcaption></figure>
+</div></div></section>
+<h2 id="v0.52">Versions 0.52</h2>
+<section class="version"><h3 id="v0.52.0">0.52.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.52.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Les pages se mettent à jour toutes seules, au moment où quelque chose change. Une panne est annoncée plus vite. Et les copies distantes des sauvegardes de mirador sont relues chaque mois.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents Linux pour voir les conteneurs en direct. Aucune commande d&#x27;installation à relancer.</p>
+<ul class="changements">
+<li class="avec-points"><span>Lien vers un bloc : le titre n&#x27;est plus caché</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/284">#284</a><ul><li>Un lien vers une partie d&#x27;une page s&#x27;arrête au bon endroit, sur ordinateur et sur téléphone</li></ul></li>
+<li class="avec-points"><span>Pages à jour toutes seules, pannes annoncées plus vite</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/285">#285</a><ul><li>Vue d&#x27;ensemble, alertes, machines, sondes, sauvegardes, tunnels… : ce qui change apparaît en quelques secondes, sans recharger. Rien ne bouge pendant une saisie <a class="lien-aide" href="aide.html#pages-a-jour" aria-label="Aide : Vue d&#x27;ensemble, alertes, machines, sondes, sauvegardes, tunn">Aide&nbsp;›</a></li><li>Conteneurs : processeur et mémoire chaque seconde, page ouverte <a class="lien-aide" href="aide.html#pages-a-jour" aria-label="Aide : Conteneurs">Aide&nbsp;›</a></li><li>Sondes : après un échec, second essai 20 secondes plus tard au lieu d&#x27;une minute <a class="lien-aide" href="aide.html#sondes" aria-label="Aide : Sondes">Aide&nbsp;›</a></li><li>Copies distantes (SFTP, S3) : la dernière est relue en entier chaque mois. Si elle est abîmée, une alerte critique part</li><li>CrowdSec : lu toutes les 15 secondes quand la page est ouverte <a class="lien-aide" href="aide.html#crowdsec" aria-label="Aide : CrowdSec">Aide&nbsp;›</a></li><li>Un incident de plusieurs jours montre les dates, et garde son début et sa fin</li><li>Le serveur utilise moins de mémoire, et les agents envoient un septième de mesures en moins</li><li>L&#x27;interface est maintenant essayée dans Firefox et avec le moteur de Safari à chaque changement</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/containers-live.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/containers-live-nuit.webp"><img src="../../assets/img/fr/containers-live.webp" alt="Conteneurs : processeur et mémoire chaque seconde" loading="lazy" width="1000" height="667"></picture></a><figcaption>Conteneurs : processeur et mémoire chaque seconde</figcaption></figure>
+</div></div></section>
 <h2 id="v0.51">Versions 0.51</h2>
 <section class="version"><h3 id="v0.51.0">0.51.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.51.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -965,6 +1006,9 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.54">Versions 0.54</a>
+    <a href="#v0.53">Versions 0.53</a>
+    <a href="#v0.52">Versions 0.52</a>
     <a href="#v0.51">Versions 0.51</a>
     <a href="#v0.50">Versions 0.50</a>
     <a href="#v0.49">Versions 0.49</a>

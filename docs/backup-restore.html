@@ -69,6 +69,7 @@
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#what-is-backed-up">What is backed up</a>
     <a href="#weekly-read-back-check">Weekly read-back check</a>
+    <a href="#read-back-of-remote-copies">Read-back of remote copies</a>
     <a href="#settings">Settings</a>
     <a href="#back-up-now">Back up now</a>
     <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
@@ -151,7 +152,18 @@ database (SFTP, S3, later the notification channels) cannot be read.</p>
 decryption, fingerprint of every file, check of the database.</li>
 <li>Result in <em>Backups</em>, &quot;Status&quot; block. Damaged archive: critical alert &quot;Mirador backup unreadable&quot;.</li>
 <li>The next archive is read back at once: if it is good, the alert closes.</li>
-<li>Remote copies (SFTP, S3) are not read back. To check one, download it then run <code>verifier-sauvegarde</code>.</li>
+</ul>
+<p><a id="relecture-des-copies-distantes"></a></p>
+<h2 id="read-back-of-remote-copies">Read-back of remote copies</h2>
+<ul>
+<li>Once a month and per destination (SFTP, S3), right after a backup, mirador downloads the last copy and checks it like the
+local archive. Nothing is kept on the server, except the database during the check.</li>
+<li>Traffic: one download of the archive per month and per destination (some S3 providers charge for it).</li>
+<li>Damaged or missing copy, or wrong size: critical alert &quot;Mirador remote copy unreadable&quot;. The next copy is read back at
+once: if it is good, the alert closes.</li>
+<li><strong>S3 key that can only write</strong> (the safest setting): the copy cannot be read back, and no alert is sent. The page says so.
+To check one, download it with another key, then run <code>verifier-sauvegarde</code>.</li>
+<li>Network down: new attempt the next day, three times, then the following month. Duration: one hour at most per destination.</li>
 </ul>
 <h2 id="settings">Settings</h2>
 <p>By default: a backup of the configuration every night at 02:43 (UTC), 14
@@ -293,6 +305,7 @@ non-empty folder are refused.</p>
     <p class="doc-titre-page">On this page</p>
     <a href="#what-is-backed-up">What is backed up</a>
     <a href="#weekly-read-back-check">Weekly read-back check</a>
+    <a href="#read-back-of-remote-copies">Read-back of remote copies</a>
     <a href="#settings">Settings</a>
     <a href="#back-up-now">Back up now</a>
     <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>

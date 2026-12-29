@@ -67,7 +67,10 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.51">0.51 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.54">0.54 releases</a>
+    <a href="#v0.53">0.53 releases</a>
+    <a href="#v0.52">0.52 releases</a>
+    <a href="#v0.51">0.51 releases</a>
     <a href="#v0.50">0.50 releases</a>
     <a href="#v0.49">0.49 releases</a>
     <a href="#v0.48">0.48 releases</a>
@@ -117,6 +120,44 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.54">0.54 releases</h2>
+<section class="version"><h3 id="v0.54.0">0.54.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.54.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Mirador tells you when a VPS is slow because of its hosting provider. The Blocked traffic and Web traffic maps are finally easy to read in Europe. And the agent holds up on machines with hundreds of thousands of files.</p>
+<p class="maj">Update the server, then the Linux agents, above all on a mail or file server. No install command to run again. If you block addresses with mirador&#x27;s script, run it once more on each server (optional).</p>
+<ul class="changements">
+<li class="avec-points"><span>Clearer maps, a more patient blocklist</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/290">#290</a><ul><li>Blocked traffic and Web traffic: one numbered circle per country, no longer overlapping, and Europe enlarged</li><li>Click a circle to filter the page on that country</li><li>Blocklist script: five attempts before it reports a failure. A server update no longer raises an alert</li></ul></li>
+<li class="avec-points"><span>CPU taken by the provider, a sturdier agent</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/291">#291</a><ul><li>New alert, “Processor taken by the hosting provider”: more than 10% for 5 minutes. It says what to send to the provider <a class="lien-aide" href="help.html#processor-taken-by-the-hosting-provider-alert" aria-label="Help : New alert, “Processor taken by the hosting provider”">Help&nbsp;›</a></li><li>“High CPU” and load alerts give the share taken by the provider and the machine&#x27;s own, in the message too</li><li>Machines with a huge number of files, such as a mail server: the agent is no longer stopped by its own memory limit</li><li>If the search for what fills a disk stops midway, it is tried again the next night, not every quarter of an hour <a class="lien-aide" href="help.html#place-disque" aria-label="Help : If the search for what fills a disk stops midway, it is trie">Help&nbsp;›</a></li><li>The chart of some alerts was in seconds: it is now in %</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/alert-steal.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/alert-steal-nuit.webp"><img src="../assets/img/en/alert-steal.webp" alt="The alert gives the share taken by the provider and the machine&#x27;s own" loading="lazy" width="1000" height="667"></picture></a><figcaption>The alert gives the share taken by the provider and the machine&#x27;s own</figcaption></figure>
+<figure><a href="../assets/img/en/blocked-map.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/blocked-map-nuit.webp"><img src="../assets/img/en/blocked-map.webp" alt="Blocked traffic: one circle per country, Europe enlarged" loading="lazy" width="1000" height="667"></picture></a><figcaption>Blocked traffic: one circle per country, Europe enlarged</figcaption></figure>
+</div></div></section>
+<h2 id="v0.53">0.53 releases</h2>
+<section class="version"><h3 id="v0.53.0">0.53.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.53.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">A simpler interface and shorter texts. The Domains page tells you what to fix, domain by domain. And a rare server crash is fixed.</p>
+<p class="maj">Update the server only. Recommended for everyone: the crash could happen up to 0.52.0.</p>
+<ul class="changements">
+<li class="avec-points"><span>Tidier domains, shorter texts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/288">#288</a><ul><li>Domains: what to fix, domain by domain, most serious first</li><li>Domains expiring in the next 12 months, and the yearly cost from your notes</li><li>The page updates on its own after each check</li><li>Shorter texts everywhere; details are under “Learn more”</li><li>The same words from one page to the next: token, silence, delete, remove</li></ul></li>
+<li class="avec-points"><span>Simpler interface, crash fixed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/289">#289</a><ul><li>Fixed: a rare server stop, possible while measurements of a deleted machine remained. It restarted on its own within a second</li><li>Cybersecurity: handle several items at once, with checkboxes</li><li>Only one visible action per row, the rest under “⋯”: probes, alerts, charts</li><li>Machine and domain pages: notes are shown as text, “Edit” opens the form</li><li>Mail: the first message opens on its own on a large screen</li><li>On a phone, buttons are easier to tap</li></ul></li>
+<li>Dependency updates</li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/domains-todo.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/domains-todo-nuit.webp"><img src="../assets/img/en/domains-todo.webp" alt="Domains: what to fix, most serious first" loading="lazy" width="1000" height="667"></picture></a><figcaption>Domains: what to fix, most serious first</figcaption></figure>
+</div></div></section>
+<h2 id="v0.52">0.52 releases</h2>
+<section class="version"><h3 id="v0.52.0">0.52.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.52.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Pages update on their own, the moment something changes. An outage is announced sooner. And the remote copies of mirador&#x27;s own backups are read back every month.</p>
+<p class="maj">Update the server, then the Linux agents to see containers live. No install command to run again.</p>
+<ul class="changements">
+<li class="avec-points"><span>Link to a block: its title is no longer hidden</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/284">#284</a><ul><li>A link to part of a page now stops at the right place, on a computer and on a phone</li></ul></li>
+<li class="avec-points"><span>Pages that update themselves, outages announced sooner</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/285">#285</a><ul><li>Overview, alerts, machines, probes, backups, tunnels…: changes show up within seconds, with no reload. Nothing moves while you type <a class="lien-aide" href="help.html#pages-a-jour" aria-label="Help : Overview, alerts, machines, probes, backups, tunnels…">Help&nbsp;›</a></li><li>Containers: CPU and memory every second, while the page is open <a class="lien-aide" href="help.html#pages-a-jour" aria-label="Help : Containers">Help&nbsp;›</a></li><li>Probes: after a failure, a second attempt 20 seconds later instead of a minute <a class="lien-aide" href="help.html#sondes" aria-label="Help : Probes">Help&nbsp;›</a></li><li>Remote copies (SFTP, S3): the latest one is read back in full every month. If it is damaged, a critical alert is sent</li><li>CrowdSec: read every 15 seconds while the page is open <a class="lien-aide" href="help.html#crowdsec" aria-label="Help : CrowdSec">Help&nbsp;›</a></li><li>An incident lasting several days shows the dates, and keeps its beginning and its end</li><li>Less memory used by the server, and one seventh fewer measurements sent by the agents</li><li>The interface is now tested in Firefox and with Safari&#x27;s engine at every change</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/containers-live.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/containers-live-nuit.webp"><img src="../assets/img/en/containers-live.webp" alt="Containers: CPU and memory every second" loading="lazy" width="1000" height="667"></picture></a><figcaption>Containers: CPU and memory every second</figcaption></figure>
+</div></div></section>
 <h2 id="v0.51">0.51 releases</h2>
 <section class="version"><h3 id="v0.51.0">0.51.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.51.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -965,6 +1006,9 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.54">0.54 releases</a>
+    <a href="#v0.53">0.53 releases</a>
+    <a href="#v0.52">0.52 releases</a>
     <a href="#v0.51">0.51 releases</a>
     <a href="#v0.50">0.50 releases</a>
     <a href="#v0.49">0.49 releases</a>
