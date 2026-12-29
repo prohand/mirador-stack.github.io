@@ -149,7 +149,7 @@
     </div>
     <div class="fonctions">
       <article class="fonction large">
-        <div class="fonction-texte"><h3>Everything about a machine on one page</h3><p>CPU, memory, disks, network, services, containers, pending updates and logs, live and over months, with the alerts that concern it.</p></div>
+        <div class="fonction-texte"><h3>Everything about a machine on one page</h3><p>CPU, memory, disks, network, services, containers, pending updates and logs, live and over months, with the alerts that concern it. When a disk fills up, you see which folder has grown since yesterday.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/en/machine-nuit.webp"><img src="assets/img/en/machine.webp" alt="Machine page with live CPU, memory, network and disk charts" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction ">
@@ -282,7 +282,7 @@
       <h2>Secure by default, not by option</h2>
       <p>The safe choice is the default one. Nothing to harden after the install.</p>
     </div>
-    <div class="grille-securite"><div><h3>Mandatory 2FA</h3><p>TOTP or passkeys for every account, Argon2id passwords, login lock-out, single sign-on (OpenID Connect), read-only accounts limited to a site or a group.</p></div><div><h3>Agents that only talk</h3><p>No listening port, no remote shell, no script in the configuration. Per-machine tokens, hashed, revocable, renewed on their own every 90 days.</p></div><div><h3>Signed updates</h3><p>Ed25519 signatures for agents and server. Use the project's key, or build and sign with your own.</p></div><div><h3>Encrypted at rest</h3><p>Secrets and backups are encrypted. Backups run on their own; restore is documented step by step.</p></div><div><h3>Strict web interface</h3><p>Strict CSP with no inline script, CSRF protection, an audit log of every change, no external resource.</p></div><div><h3>Checked in CI</h3><p>Race detector, fuzzing, gosec, govulncheck and a licence check, on Linux and on a real Windows.</p></div></div>
+    <div class="grille-securite"><div><h3>Mandatory 2FA</h3><p>TOTP or passkeys for every account, Argon2id passwords, login lock-out, single sign-on (OpenID Connect), read-only accounts limited to a site or a group.</p></div><div><h3>Agents that only talk</h3><p>No listening port, no remote shell, no script in the configuration. Per-machine tokens, hashed, revocable, renewed on their own every 90 days.</p></div><div><h3>Signed updates</h3><p>Ed25519 signatures for agents and server. Use the project's key, or build and sign with your own.</p></div><div><h3>Encrypted at rest</h3><p>Secrets and backups are encrypted. Backups run on their own, and the last one is read back every week; restore is documented step by step.</p></div><div><h3>Strict web interface</h3><p>Strict CSP with no inline script, CSRF protection, an audit log of every change, no external resource.</p></div><div><h3>Checked in CI</h3><p>Race detector, fuzzing, gosec, govulncheck and a licence check, on Linux and on a real Windows.</p></div></div>
   </div>
 </section>
 

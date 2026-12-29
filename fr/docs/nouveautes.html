@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.50">Versions 0.50</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.51">Versions 0.51</a>
+    <a href="#v0.50">Versions 0.50</a>
     <a href="#v0.49">Versions 0.49</a>
     <a href="#v0.48">Versions 0.48</a>
     <a href="#v0.47">Versions 0.47</a>
@@ -116,6 +117,18 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.51">Versions 0.51</h2>
+<section class="version"><h3 id="v0.51.0">0.51.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.51.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Mirador montre ce qui remplit un disque et ce qui a grossi depuis hier. Il relit aussi ses sauvegardes chaque semaine, pour être sûr qu&#x27;elles serviront.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents Linux pour voir ce qui remplit les disques. Aucune commande d&#x27;installation à relancer.</p>
+<ul class="changements">
+<li class="avec-points"><span>Ce qui remplit un disque, sauvegardes relues</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/283">#283</a><ul><li>Page d&#x27;une machine : les plus gros dossiers et fichiers, et l&#x27;écart avec la veille et la semaine d&#x27;avant <a class="lien-aide" href="aide.html#place-disque" aria-label="Aide : Page d&#x27;une machine">Aide&nbsp;›</a></li><li>Une alerte de disque plein mène tout droit à ce qui le remplit</li><li>La place prise par un fichier effacé mais encore ouvert est signalée, avec la commande pour trouver le programme</li><li>Seuls des noms de dossiers et des tailles quittent la machine ; dans /home, aucun nom de fichier. La lecture se coupe machine par machine</li><li>La dernière sauvegarde de mirador est relue en entier chaque semaine. Si elle est abîmée, une alerte critique part</li><li>Alertes d&#x27;attaque sur SSH : un bouton ouvre les connexions ratées dans les logs, à la bonne heure</li><li>L&#x27;aide dit ce qui n&#x27;est pas dans une sauvegarde : flux bloqués, CrowdSec, trace des mails et rapports DMARC</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/disk-usage.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/disk-usage-nuit.webp"><img src="../../assets/img/fr/disk-usage.webp" alt="Les plus gros dossiers d&#x27;une machine, et ce qui a grossi" loading="lazy" width="1000" height="667"></picture></a><figcaption>Les plus gros dossiers d&#x27;une machine, et ce qui a grossi</figcaption></figure>
+<figure><a href="../../assets/img/fr/backup-check.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/backup-check-nuit.webp"><img src="../../assets/img/fr/backup-check.webp" alt="La dernière sauvegarde de mirador, relue chaque semaine" loading="lazy" width="1000" height="667"></picture></a><figcaption>La dernière sauvegarde de mirador, relue chaque semaine</figcaption></figure>
+</div></div></section>
 <h2 id="v0.50">Versions 0.50</h2>
 <section class="version"><h3 id="v0.50.0">0.50.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.50.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -952,6 +965,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.51">Versions 0.51</a>
     <a href="#v0.50">Versions 0.50</a>
     <a href="#v0.49">Versions 0.49</a>
     <a href="#v0.48">Versions 0.48</a>

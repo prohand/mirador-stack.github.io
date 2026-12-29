@@ -68,6 +68,7 @@
     <a href="nouveautes.html">Nouveautés</a></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#ce-qui-est-sauvegardé">Ce qui est sauvegardé</a>
+    <a href="#relecture-chaque-semaine">Relecture chaque semaine</a>
     <a href="#réglages">Réglages</a>
     <a href="#sauvegarder-maintenant">Sauvegarder maintenant</a>
     <a href="#vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</a>
@@ -104,6 +105,39 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Pas dans l'archive</strong>, volontairement (place, et données de passage) :</p>
+<table>
+<thead>
+<tr>
+<th>Contenu</th>
+<th>Fichier</th>
+<th>Après une restauration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flux bloqués par les pare-feu, connexions SSH ratées</td>
+<td><code>flux.db</code>, <code>flux-sortants.db</code></td>
+<td>l'historique repart de zéro</td>
+</tr>
+<tr>
+<td>Alertes et bannissements CrowdSec</td>
+<td><code>crowdsec.db</code></td>
+<td>mirador relit ce que CrowdSec a encore</td>
+</tr>
+<tr>
+<td>Trace des mails, rapports DMARC</td>
+<td><code>mail-*.db</code></td>
+<td>l'historique repart de zéro</td>
+</tr>
+<tr>
+<td>Programmes d'agent venus de GitHub</td>
+<td><code>versions/</code></td>
+<td>« Reprendre sur GitHub » (voir plus bas)</td>
+</tr>
+</tbody>
+</table>
+<p>Les réglages de ces fonctions (listes, clés, serveurs) sont dans la base : eux sont sauvegardés.</p>
 <p>L'archive est <strong>chiffrée</strong> avec la clé des secrets du serveur
 (<code>/run/secrets/mirador_cle</code>). La clé n'est jamais dans l'archive.</p>
 <blockquote>
@@ -112,6 +146,14 @@ de passe, clé USB). Sans elle, aucune archive ne peut être restaurée, et les
 secrets de la base (SFTP, S3, plus tard les canaux de notification) sont
 illisibles.</p>
 </blockquote>
+<h2 id="relecture-chaque-semaine">Relecture chaque semaine</h2>
+<ul>
+<li>Une fois par semaine, juste après une sauvegarde, mirador relit la dernière archive <strong>locale</strong> en entier :
+déchiffrement, empreinte de chaque fichier, contrôle de la base.</li>
+<li>Résultat dans <em>Sauvegardes</em>, bloc « État ». Archive abîmée : alerte critique « Sauvegarde de mirador illisible ».</li>
+<li>L'archive suivante est relue aussitôt : si elle est bonne, l'alerte se ferme.</li>
+<li>Les copies distantes (SFTP, S3) ne sont pas relues. Pour en contrôler une, la télécharger puis <code>verifier-sauvegarde</code>.</li>
+</ul>
 <h2 id="réglages">Réglages</h2>
 <p>Par défaut : une sauvegarde de la configuration chaque nuit à 02:43 (UTC), 14
 archives gardées dans le volume (<code>/var/lib/mirador/archives</code>). Une heure
@@ -250,6 +292,7 @@ autre clé et un dossier non vide sont refusés.</p>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
     <a href="#ce-qui-est-sauvegardé">Ce qui est sauvegardé</a>
+    <a href="#relecture-chaque-semaine">Relecture chaque semaine</a>
     <a href="#réglages">Réglages</a>
     <a href="#sauvegarder-maintenant">Sauvegarder maintenant</a>
     <a href="#vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</a>
