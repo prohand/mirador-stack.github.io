@@ -69,6 +69,7 @@
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#ce-qui-est-sauvegardé">Ce qui est sauvegardé</a>
     <a href="#relecture-chaque-semaine">Relecture chaque semaine</a>
+    <a href="#relecture-des-copies-distantes">Relecture des copies distantes</a>
     <a href="#réglages">Réglages</a>
     <a href="#sauvegarder-maintenant">Sauvegarder maintenant</a>
     <a href="#vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</a>
@@ -152,7 +153,18 @@ illisibles.</p>
 déchiffrement, empreinte de chaque fichier, contrôle de la base.</li>
 <li>Résultat dans <em>Sauvegardes</em>, bloc « État ». Archive abîmée : alerte critique « Sauvegarde de mirador illisible ».</li>
 <li>L'archive suivante est relue aussitôt : si elle est bonne, l'alerte se ferme.</li>
-<li>Les copies distantes (SFTP, S3) ne sont pas relues. Pour en contrôler une, la télécharger puis <code>verifier-sauvegarde</code>.</li>
+</ul>
+<p><a id="relecture-des-copies-distantes"></a></p>
+<h2 id="relecture-des-copies-distantes">Relecture des copies distantes</h2>
+<ul>
+<li>Une fois par mois et par destination (SFTP, S3), juste après une sauvegarde, mirador télécharge la dernière copie et la
+contrôle comme l'archive locale. Rien n'est gardé sur le serveur, sauf la base le temps du contrôle.</li>
+<li>Trafic : un téléchargement de l'archive par mois et par destination (certains hébergeurs S3 le facturent).</li>
+<li>Copie abîmée, absente ou d'une autre taille : alerte critique « Copie distante de mirador illisible ». La copie suivante
+est relue aussitôt : si elle est bonne, l'alerte se ferme.</li>
+<li><strong>Clé S3 qui ne peut qu'écrire</strong> (le réglage le plus sûr) : la copie ne peut pas être relue, sans alerte. La page le dit.
+Pour en contrôler une, la télécharger avec une autre clé, puis <code>verifier-sauvegarde</code>.</li>
+<li>Réseau coupé : nouvel essai le lendemain, trois fois, puis le mois suivant. Durée : une heure au plus par destination.</li>
 </ul>
 <h2 id="réglages">Réglages</h2>
 <p>Par défaut : une sauvegarde de la configuration chaque nuit à 02:43 (UTC), 14
@@ -293,6 +305,7 @@ autre clé et un dossier non vide sont refusés.</p>
     <p class="doc-titre-page">Sur cette page</p>
     <a href="#ce-qui-est-sauvegardé">Ce qui est sauvegardé</a>
     <a href="#relecture-chaque-semaine">Relecture chaque semaine</a>
+    <a href="#relecture-des-copies-distantes">Relecture des copies distantes</a>
     <a href="#réglages">Réglages</a>
     <a href="#sauvegarder-maintenant">Sauvegarder maintenant</a>
     <a href="#vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</a>

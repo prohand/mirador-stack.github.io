@@ -82,12 +82,14 @@
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
+    <a href="#pages-that-update-by-themselves">Pages that update by themselves</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#cybersecurity-check-up-signs-of-a-break-in-watched-files">Cybersecurity: check-up, signs of a break-in, watched files</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
+    <a href="#processor-taken-by-the-hosting-provider-alert">&quot;Processor taken by the hosting provider&quot; alert</a>
     <a href="#monthly-report">Monthly report</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
@@ -197,6 +199,7 @@ at least 1 GB and 5% of its size.</li>
 technical (log, archive, database, VM disk…). No content is read.</li>
 <li><strong>Not read</strong>: network shares, in-memory disks. Linux only.</li>
 <li><strong>&quot;Used but not found&quot;</strong>: often a deleted log that a program keeps open. <code>sudo lsof +L1</code> gives its name.</li>
+<li><strong>Read stopped midway</strong>: no new attempt before the next night.</li>
 <li><strong>Turn off</strong>: <code>MIRADOR_PLACE_DISQUE=non</code> in <code>/etc/mirador-agent/agent.conf</code>.</li>
 </ul>
 <p><a id="installation-agent"></a></p>
@@ -415,6 +418,19 @@ in mirador.</li>
 <li><strong>Alerts</strong>: unusual sending, stolen password, emails waiting, mailbox full, DNS changed, emails failing DMARC,
 new forwarding to the outside, reverse name missing, certificate about to expire, server silent.</li>
 </ul>
+<p><a id="pages-a-jour"></a></p>
+<h2 id="pages-that-update-by-themselves">Pages that update by themselves</h2>
+<ul>
+<li><strong>Overview, Alerts, Machines, Probes, Containers, Events, Tunnels, Tasks, Backups, wall display</strong>: what changes shows up
+within a few seconds. Nothing to reload.</li>
+<li><strong>An alert's or an incident's own page</strong>: keep it open during the outage. Status, chart and acknowledgement follow.</li>
+<li><strong>A machine's, probe's, container's or application's own page</strong>: status, alerts and values follow too. So do Applications, Certificates,
+Deadlines, Disks, Power usage, Outages and Domains.</li>
+<li>While you type, select text or tick a box, nothing moves: the update waits.</li>
+<li><strong>Containers</strong>: CPU and memory every second. &quot;Live&quot; button: pause. No button? The machine's agent is older than 0.52.0.</li>
+<li><strong>Nothing moves by itself?</strong> Your proxy probably holds responses back (a setting often called &quot;buffering&quot;): turn it off for mirador. The page
+still reloads regularly.</li>
+</ul>
 <p><a id="tunnels"></a></p>
 <h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
 <ul>
@@ -449,6 +465,7 @@ network, enter <code>http://crowdsec:8080</code> and tick &quot;Private network&
 same box, or with https. Do not open this API to the Internet.</li>
 <li><strong>Several CrowdSec servers</strong>: Settings of the page › &quot;Follow another CrowdSec&quot;, ten at most. &quot;All&quot; or a single one, at the top of the page.
 One that is down does not affect the others.</li>
+<li><strong>Up to date</strong>: read every 15 s while the page is open, every minute otherwise.</li>
 <li><strong>Ban</strong>: an address, a /24 or a /64, with the 2FA code, in every CrowdSec or a single one. Duration from the list, or &quot;other…&quot;: <code>12h</code>, <code>3d</code>,
 <code>2 weeks</code>, from one minute to one year. &quot;Require a captcha&quot; instead of a ban: only if your bouncer can show one. Also from the page of an IP address.
 Refused for your machines, your address, the &quot;never blocked&quot; addresses and the CrowdSec allowlists.</li>
@@ -494,10 +511,11 @@ sent. Connection and history are kept. CrowdSec itself keeps running. To bring i
 </code></pre>
 <h2 id="domains">Domains</h2>
 <ul>
-<li><strong>Page</strong>: menu › Network › Domains. &quot;To do&quot; at the top, most serious first, with the record to write in the DNS when mirador
-knows it (check it before copying). Then one line per name: expiry, registrar, certificate, DNS servers, email.</li>
+<li><strong>Page</strong>: menu › Network › Domains. Figures at the top, then &quot;To do&quot;, grouped by domain, most serious first. &quot;What to do&quot;
+gives the record to write in the DNS when mirador knows it (check it before copying). Then the domains ending in the next
+12 months (&quot;↻&quot;: renews by itself), and one line per name: expiry, registrar, certificate, DNS servers, email.</li>
 <li><strong>Domain page</strong>: click on a name. Registry, websites and subdomains (which address and which machine), forged email,
-encryption, allowed authorities, certificates, changes, and your notes (price, renewal, who looks after it).</li>
+encryption, allowed authorities, certificates, changes, and your notes (price, renewal, who looks after it; &quot;Edit&quot; to change them).</li>
 <li><strong>&quot;Read again now&quot;</strong>: reads right away instead of waiting for the next day. Registries and certificates: at least ten minutes
 between two readings.</li>
 <li><strong>Domain possibly transferred</strong> (critical alert): the registrar changed, the lock was removed, a transfer is in progress or
@@ -506,7 +524,7 @@ back. The lock cannot be read for country extensions (<code>.fr</code>…).</li>
 <li><strong>Address of a website changed</strong> (warning): a website points to an address that belongs to none of your machines. New hosting
 provider or CDN: &quot;This is intended&quot; in Cybersecurity. Your other addresses are written in Cybersecurity › Seen from the Internet.</li>
 <li><strong>Subdomain pointing to a name that is gone</strong>: remove the alias (CNAME) from the DNS, someone else could take over that name.</li>
-<li><strong>&quot;This is intended&quot;</strong>: on a &quot;To do&quot; item, it is no longer shown, here and in Cybersecurity. To bring it back:
+<li><strong>&quot;This is intended&quot;</strong>: under &quot;⋯&quot;, on a &quot;To do&quot; item; it is no longer shown, here and in Cybersecurity. To bring it back:
 Cybersecurity, &quot;accepted items&quot;.</li>
 <li><strong>Unknown expiry date</strong>: some extensions (<code>.eu</code>, <code>.de</code>, <code>.io</code>, <code>.be</code>…) do not give it. Write it in the domain's notes, field
 &quot;Expires on&quot;: same alerts, 30 days then 7 days before. Change it after each renewal.</li>
@@ -578,7 +596,8 @@ it and counts. The item goes away two days after the last line.</li>
 <li><strong>Windows</strong>: antivirus off or out of date, disk not encrypted.</li>
 <li><strong>Docker images</strong>: Settings › Features › &quot;Newer Docker images&quot; (off). Once a day mirador asks the registry whether the
 tag has newer content. Not compared: images from a private registry, built by you, or pinned with <code>@sha256</code>.</li>
-<li><strong>&quot;This is intended&quot;</strong>: hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.
+<li><strong>&quot;This is intended&quot;</strong> (&quot;⋯&quot; button of the line): hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.
+Several at once: tick them, then choose at the bottom of the screen.
 &quot;This is intended everywhere&quot;: the same item on all machines.</li>
 <li><strong>&quot;Remind in 30 days&quot;</strong>: hides the item, then it comes back by itself. &quot;Put back&quot; to see it earlier.</li>
 <li><strong>Seen from the Internet</strong>: enter your public addresses; the server tries their ports once a day
@@ -674,6 +693,14 @@ log alerts. The machine, the address (or your search) and the time are already c
 <li><strong>Container</strong>: &quot;Container logs at that time&quot;, from 15 min before the alert to 1 h after.</li>
 <li><strong>&quot;Original lines not in the Logs page&quot;</strong>: the log is read and counted on the machine without being sent (web server file),
 or the lines are already deleted (Settings › Retention).</li>
+</ul>
+<h2 id="processor-taken-by-the-hosting-provider-alert">&quot;Processor taken by the hosting provider&quot; alert</h2>
+<ul>
+<li><strong>What it is</strong>: the hypervisor does not leave the processor to your machine (&quot;steal&quot;). Your programs are not the cause.</li>
+<li><strong>When</strong>: more than 10 % for 5 min; ends below 5 %. Adjustable in Configuration › Rules.</li>
+<li><strong>&quot;High CPU&quot; and load</strong>: the message and the alert page give the share taken by the hosting provider, from 5 %.</li>
+<li><strong>What to do</strong>: send the figure and the time to the hosting provider (<code>sar -u</code>, <code>%steal</code> column), ask for another physical machine.</li>
+<li><strong>VM at home</strong>: too many virtual processors on the hypervisor.</li>
 </ul>
 <p><a id="rapport-du-mois"></a></p>
 <h2 id="monthly-report">Monthly report</h2>
@@ -1232,7 +1259,8 @@ address).</li>
 Local and private addresses refused.</li>
 </ul>
 </li>
-<li><strong>Alerts provided</strong>: <em>SondeEnEchec</em> (two failed tests in a row),
+<li><strong>Alerts provided</strong>: <em>SondeEnEchec</em> (two failed tests in a row; the
+second one comes 20 s after the first, whatever the interval),
 <em>SondeLente</em> (slower than the threshold for 5 min). The reason for a
 failure is on the Probes page.</li>
 <li><strong>Ping from a collector</strong>: the collector, without privileges, pings
@@ -1445,7 +1473,7 @@ characters at most.</li>
 </ul>
 </li>
 <li><strong>Certificate</strong> (Redfish): the card's is often self-signed. Without a
-fingerprint it is not checked; once the card is read, the “Pin this
+fingerprint it is not checked; once the card is read, the “Trust this
 certificate” button fixes it: any other will be refused.</li>
 <li><strong>Password</strong>: encrypted on the server, never shown again. Changing the
 address, protocol or user requires entering it again.</li>
@@ -1491,7 +1519,7 @@ children ».</p>
 <li>
 <p><strong>Certificate</strong>: an ESXi certificate is often self-signed. Without a
 fingerprint it is not verified; once the host has been read, the
-« Pin this certificate » button fixes it: any other is refused.</p>
+“Trust this certificate” button fixes it: any other is refused.</p>
 </li>
 <li>
 <p><strong>Password</strong>: encrypted on the server, never shown again. Changing the
@@ -1540,7 +1568,7 @@ role on the clients to follow.</li>
 <li><strong>Results</strong>: Veeam “Warning” counts as success (message kept); Commvault
 “Completed w/ one or more errors” counts as failed (code 2).</li>
 <li><strong>Certificate</strong>: without a fingerprint, the first one seen is kept;
-“Pin this certificate” fixes it. <strong>Password</strong>: encrypted, never shown.</li>
+“Trust this certificate” fixes it. <strong>Password</strong>: encrypted, never shown.</li>
 <li><strong>Interval</strong>: 5 min by default (2 to 60 min). 10 servers at most.</li>
 <li><strong>Alerts</strong>: <em>SauvegardeAPIIllisible</em>, <em>DepotSauvegardePlein</em> (less than
 10 % free), <em>DepotSauvegardeHorsLigne</em>, plus the followed-task rules.</li>
@@ -1670,7 +1698,7 @@ unknown or had almost no visit.</li>
 <li><strong>&quot;Needs attention&quot;</strong>: site that no longer receives anything (its log still being read), more than 5% of 5xx errors, three times
 more or fewer requests, slow responses. These are not alerts: no message is sent.</li>
 <li><strong>Charts</strong>: hover (or tap) to read the values; drag to zoom, double-click to go back; click a code (2xx, 5xx…) to hide it and see the
-others larger. Zooming in 24 h or 7 days shows more points. The page link keeps the zoom. Full screen, PNG and CSV at the top right.</li>
+others larger. Zooming in 24 h or 7 days shows more points. The page link keeps the zoom. Full screen at the top right; the week before, PNG and CSV under &quot;⋯&quot;.</li>
 <li><strong>15 min and 1 h</strong>: figures, charts and sites reloaded every minute.</li>
 <li><strong>Response time</strong>: “&gt; 30 s” = longer than the largest range measured (“&gt; 2.5 s” until the agent is updated). Grey area
 (or dotted line, if short): no request at that time, or requests without duration (it says which): their log does not give it. A
@@ -1722,9 +1750,12 @@ ticking &quot;Block even a user's network&quot;.
 30 days, always, or auto (7 days, then 30 and 90 if the address comes back).
 The <strong>hosting provider</strong> is written next to each address. Figures at the top
 of the page; bar under each number: share of the most blocked one in the list.
+<strong>Map</strong>: a circle with a number for the most active countries, Europe enlarged in a corner; clicking a circle filters the page.
 <strong>Packets blocked by the list</strong>: those your VPSs dropped because the address is in the list. OPNsense reads the list but does not give
 this figure. <strong>Firewall blocks</strong> (addresses and ranges to confirm): all the blocks of your firewalls. Same name in
-Cybersecurity (tile, Attacks, Monthly report). Packets dropped by the list on your VPSs are not counted there. <strong>Who reads the
+Cybersecurity (tile, Attacks, Monthly report). Packets dropped by the list on your VPSs are not counted there.
+<strong>VPS script</strong>: reads the list again every 15 min. When mirador does not answer: five tries in about two minutes, then the
+<code>mirador-blocage</code> service reports a failure. The previous list stays in place. <strong>Who reads the
 list</strong>: last read and packets blocked by each VPS; an alert is sent when a
 usual reader stops reading. <strong>Is this
 address blocked?</strong>: type it, the page says whether it is, by which range and
@@ -1894,12 +1925,14 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine-inventory">Machine: inventory</a>
     <a href="#updates-fixed-vulnerabilities-cve">Updates: fixed vulnerabilities (CVE)</a>
     <a href="#mail-mailcow-stalwart">Mail (mailcow, Stalwart)</a>
+    <a href="#pages-that-update-by-themselves">Pages that update by themselves</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
     <a href="#cybersecurity-check-up-signs-of-a-break-in-watched-files">Cybersecurity: check-up, signs of a break-in, watched files</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
+    <a href="#processor-taken-by-the-hosting-provider-alert">&quot;Processor taken by the hosting provider&quot; alert</a>
     <a href="#monthly-report">Monthly report</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>

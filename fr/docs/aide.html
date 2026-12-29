@@ -82,12 +82,14 @@
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
     <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
+    <a href="#pages-à-jour-toutes-seules">Pages à jour toutes seules</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>
+    <a href="#alerte--processeur-pris-par-lhébergeur-">Alerte « Processeur pris par l'hébergeur »</a>
     <a href="#rapport-du-mois">Rapport du mois</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
@@ -179,10 +181,10 @@ fois par jour, sans plafond de taille (quelques Mio par an).</li>
 <li>Une seule durée par type de données : une durée par groupe, par machine
 ou par type de log n'est pas possible avec les moteurs de stockage
 actuels (une rétention par base, SPEC § 18.6).</li>
-<li><strong>Bases</strong> : la place des lignes effacées est rendue au disque la nuit, à 4 h (fuseau des sauvegardes), quand un quart de la base est
+<li><strong>Bases</strong> : la place des lignes supprimées est rendue au disque la nuit, à 4 h (fuseau des sauvegardes), quand un quart de la base est
 vide. Une fois par semaine au plus ; les pages peuvent attendre quelques secondes.</li>
 <li><strong>Messagerie</strong> (administrateurs) : la trace des messages se garde de 1 à 30 jours, serveur par serveur. C'est le
-même réglage que sur la page Messagerie. Le baisser efface les plus anciens dans l'heure, sans annulation (confirmation et
+même réglage que sur la page Messagerie. Le baisser supprime les plus anciens dans l'heure, sans annulation (confirmation et
 code 2FA demandés). « Valeurs par défaut » n'y touche pas.</li>
 </ul>
 <p><a id="place-disque"></a></p>
@@ -196,7 +198,8 @@ d'un coup au moins 1 Go et 5 % de sa taille.</li>
 <li><strong>Vie privée</strong> : dans <code>/home</code>, un seul niveau sous le dossier de chaque personne, et aucun nom de fichier. Ailleurs, un fichier
 n'est nommé que s'il est technique (log, archive, base, disque de VM…). Aucun contenu n'est lu.</li>
 <li><strong>Pas lus</strong> : partages réseau, disques en mémoire. Linux seulement.</li>
-<li><strong>« Pris sans qu'on les retrouve »</strong> : souvent un log effacé qu'un programme garde ouvert. <code>sudo lsof +L1</code> donne son nom.</li>
+<li><strong>« Pris sans qu'on les retrouve »</strong> : souvent un log supprimé qu'un programme garde ouvert. <code>sudo lsof +L1</code> donne son nom.</li>
+<li><strong>Lecture arrêtée en route</strong> : pas de nouvel essai avant la nuit suivante.</li>
 <li><strong>Couper</strong> : <code>MIRADOR_PLACE_DISQUE=non</code> dans <code>/etc/mirador-agent/agent.conf</code>.</li>
 </ul>
 <p><a id="installation-agent"></a></p>
@@ -230,7 +233,7 @@ machine », « Logs du journal », « Logs Docker »).</li>
 <ul>
 <li>Une ligne par machine, la plus ancienne demande d'abord. Nom, site, type
 et groupe se corrigent sur la ligne avant <strong>Approuver</strong>.</li>
-<li>Approuver donne un token à la machine : toujours <strong>une par une</strong>.</li>
+<li>Approuver donne un jeton à la machine : toujours <strong>une par une</strong>.</li>
 <li>Au-delà de 5 demandes : lien « Voir les N autres ».</li>
 <li>Deux pastilles orange, de simples <strong>indices</strong> (rien n'est bloqué) :
 <ul>
@@ -326,7 +329,7 @@ de la machine. Lien vers la fiche Debian ou Ubuntu de chaque CVE.</li>
 <li><strong>Désactivé par défaut</strong> : Réglages › Fonctions › « Failles corrigées
 par les mises à jour (CVE) ». Activé, le serveur envoie à <code>api.osv.dev</code> le nom
 et la version des paquets à mettre à jour, et la distribution ; jamais
-le nom ni l'adresse d'une machine. Décocher efface tout ce qui a été lu.</li>
+le nom ni l'adresse d'une machine. Décocher supprime tout ce qui a été lu.</li>
 <li>Une mise à jour est vérifiée une fois par jour ; la première liste
 arrive dans l'heure. Le noyau Linux corrige souvent des centaines de
 failles : sa gravité se complète sur plusieurs heures.</li>
@@ -411,13 +414,26 @@ Il faut des rapports DMARC.</li>
 copier. Facultatif. Le certificat du serveur doit aussi contenir ces noms.</li>
 <li><strong>Quarantaine</strong> : recherche, domaine et tri par score. « Tout cocher » ne prend que les lignes affichées.</li>
 <li><strong>Réglages de cette boîte</strong> : fréquence (15 min à 24 h), messages par lecture, lecture au démarrage, et quoi faire
-après : rien, marquer comme lus, ou effacer. Effacer est définitif (code 2FA) et ne touche que les messages dont
+après : rien, marquer comme lus, ou supprimer. Supprimer est définitif (code 2FA) et ne touche que les messages dont
 tous les rapports sont dans mirador.</li>
 <li><strong>« Interne »</strong> : d'une de vos boîtes à une autre.</li>
 <li><strong>Exporter (CSV)</strong> : les messages avec les filtres choisis, 10 000 au plus.</li>
 <li><strong>Alerte « Attaque sur la messagerie »</strong> : 50 mots de passe refusés ou plus en une heure, et trois fois l'habitude. Une par jour au plus.</li>
 <li><strong>Alertes</strong> : envois inhabituels, mot de passe volé, mails en attente, boîte pleine, DNS changé, mails recalés
 par DMARC, nouveau transfert vers l'extérieur, nom inverse absent, certificat bientôt expiré, serveur muet.</li>
+</ul>
+<p><a id="pages-a-jour"></a></p>
+<h2 id="pages-à-jour-toutes-seules">Pages à jour toutes seules</h2>
+<ul>
+<li><strong>Vue d'ensemble, Alertes, Machines, Sondes, Conteneurs, Événements, Tunnels, Tâches, Sauvegardes, écran mural</strong> : ce qui change
+apparaît en quelques secondes. Rien à recharger.</li>
+<li><strong>Fiche d'une alerte ou d'un incident</strong> : la garder ouverte pendant la panne. État, courbe et prise en charge suivent.</li>
+<li><strong>Fiches d'une machine, d'une sonde, d'un conteneur, d'une application</strong> : état, alertes et valeurs suivent aussi. De même pour Applications,
+Certificats, Échéances, Disques, Consommation, Coupures et Domaines.</li>
+<li>Pendant une saisie, une sélection de texte ou une case cochée, rien ne bouge : la mise à jour attend.</li>
+<li><strong>Conteneurs</strong> : processeur et mémoire chaque seconde. Bouton « En direct » : pause. Pas de bouton ? L'agent de la machine est plus ancien que 0.52.0.</li>
+<li><strong>Rien ne bouge tout seul ?</strong> Votre proxy retient sans doute les réponses (réglage souvent nommé « buffering ») : le couper pour mirador. La page
+se recharge quand même régulièrement.</li>
 </ul>
 <p><a id="tunnels"></a></p>
 <h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
@@ -453,6 +469,7 @@ réseau Docker, écrire <code>http://crowdsec:8080</code> et cocher « Réseau p
 même case, ou en https. Ne pas ouvrir cette API sur Internet.</li>
 <li><strong>Plusieurs CrowdSec</strong> : Réglages de la page › « Suivre un autre CrowdSec », dix au plus. « Tous » ou un seul, en haut de la page.
 Un CrowdSec en panne ne gêne pas les autres.</li>
+<li><strong>À jour</strong> : lu toutes les 15 s tant que la page est ouverte, chaque minute sinon.</li>
 <li><strong>Bannir</strong> : une adresse, un /24 ou un /64, avec le code 2FA, dans tous les CrowdSec ou un seul. Durée de la liste, ou « autre… » : <code>12h</code>, <code>3j</code>,
 <code>2 semaines</code>, d'une minute à un an. « Demander un captcha » au lieu de bannir : seulement si votre bouncer sait en montrer un. Aussi depuis la page d'une adresse IP.
 Refusé pour vos machines, votre adresse, les adresses « jamais bloquées » et les listes blanches de CrowdSec.</li>
@@ -461,7 +478,7 @@ Refusé pour vos machines, votre adresse, les adresses « jamais bloquées » et
 <li><strong>Chercher</strong> (alertes et bannissements) : <code>ssh lyon</code> (les deux mots), <code>pays:FR</code>, <code>scenario=crowdsecurity/ssh-bf</code> (exactement), <code>-machine:mail</code>
 ou <code>SAUF mail</code>, <code>pays:(FR OU DE)</code>, <code>ip:203.0.113.0/24</code>, <code>date&gt;=2026-12-24</code>, <code>evenements&gt;50</code>. La liste des champs est sous « Comment chercher ».</li>
 <li><strong>Recherches enregistrées</strong> : bouton « ★ Recherches ». Chacun les siennes, 30 au plus. Même nom : la nouvelle remplace l'ancienne.</li>
-<li><strong>Effacer des alertes</strong> : cases à cocher dans « Une par une », ou bouton sur la page de l'alerte. Effacées aussi dans CrowdSec, sans retour. Refusé
+<li><strong>Supprimer des alertes</strong> : cases à cocher dans « Une par une », ou bouton sur la page de l'alerte. Supprimées aussi dans CrowdSec, sans retour. Refusé
 tant que l'adresse est bannie. CrowdSec ne l'accepte que depuis ses adresses de confiance, dans son <code>config.yaml</code> (puis le redémarrer) :</li>
 </ul>
 <pre><code class="language-yaml">api:
@@ -499,11 +516,12 @@ Son nom est dans <code>cscli machines list</code> :</li>
 </code></pre>
 <h2 id="domaines">Domaines</h2>
 <ul>
-<li><strong>Page</strong> : menu › Réseau › Domaines. « À faire » en haut, du plus grave au moins grave, avec la ligne à écrire dans le DNS
-quand mirador la connaît (à vérifier avant de la copier). Puis une ligne par nom : expiration, bureau d'enregistrement,
+<li><strong>Page</strong> : menu › Réseau › Domaines. En haut, les chiffres, puis « À faire », rangé par domaine, du plus grave au moins grave.
+« Que faire » donne la ligne à écrire dans le DNS quand mirador la connaît (à vérifier avant de la copier). Ensuite les fins de
+domaine des 12 prochains mois (« ↻ » : renouvelé tout seul), et une ligne par nom : expiration, bureau d'enregistrement,
 certificat, serveurs DNS, mails.</li>
 <li><strong>Fiche</strong> : cliquer sur un nom. Registre, sites et sous-domaines (vers quelle adresse et quelle machine), faux mails,
-chiffrement, autorités permises, certificats, changements, et vos notes (prix, renouvellement, qui s'en occupe).</li>
+chiffrement, autorités permises, certificats, changements, et vos notes (prix, renouvellement, qui s'en occupe ; « Modifier » pour les changer).</li>
 <li><strong>« Relire maintenant »</strong> : relit tout de suite au lieu d'attendre le lendemain. Registres et certificats : dix minutes au
 moins entre deux lectures.</li>
 <li><strong>Domaine peut-être transféré</strong> (alerte critique) : le bureau d'enregistrement a changé, le verrou a été retiré, un transfert
@@ -512,7 +530,7 @@ transfert, changer le mot de passe, remettre le verrou. Le verrou n'est pas lisi
 <li><strong>Adresse d'un site changée</strong> (avertissement) : un site mène à une adresse qui n'est à aucune de vos machines. Nouvel
 hébergeur ou CDN : « C'est voulu » dans Cybersécurité. Vos autres adresses s'écrivent dans Cybersécurité › Vu d'Internet.</li>
 <li><strong>Sous-domaine qui mène à un nom disparu</strong> : retirer l'alias (CNAME) du DNS, quelqu'un d'autre pourrait reprendre ce nom.</li>
-<li><strong>« C'est voulu »</strong> : sur un point de « À faire », il n'est plus montré, ici et dans Cybersécurité. Le remettre :
+<li><strong>« C'est voulu »</strong> : dans « ⋯ », sur un point de « À faire » ; il n'est plus montré, ici et dans Cybersécurité. Le remettre :
 Cybersécurité, « points acceptés ».</li>
 <li><strong>Date d'expiration inconnue</strong> : certaines extensions (<code>.eu</code>, <code>.de</code>, <code>.io</code>, <code>.be</code>…) ne la donnent pas. L'écrire dans les
 notes du domaine, champ « Expire le » : mêmes alertes, 30 jours puis 7 jours avant. À changer après chaque renouvellement.</li>
@@ -586,7 +604,8 @@ l'agent le masque et compte. Le point part deux jours après la dernière ligne.
 <li><strong>Images Docker</strong> : Réglages › Fonctions › « Images Docker plus récentes » (décoché). mirador demande au registre, une
 fois par jour, si l'étiquette a un contenu plus récent. Pas comparé : image d'un registre privé, construite chez vous,
 ou fixée par <code>@sha256</code>.</li>
-<li><strong>« C'est voulu »</strong> : cache un point ; il reste dans « points acceptés » en bas de la carte.
+<li><strong>« C'est voulu »</strong> (bouton « ⋯ » de la ligne) : cache un point ; il reste dans « points acceptés » en bas de la carte.
+Plusieurs d'un coup : les cocher, puis choisir en bas de l'écran.
 « C'est voulu partout » : le même point sur toutes les machines.</li>
 <li><strong>« Redire dans 30 jours »</strong> : cache le point, puis il revient tout seul. « Remettre » pour le revoir avant.</li>
 <li><strong>Vu d'Internet</strong> : écrire vos adresses publiques ; le serveur essaie leurs ports une fois par
@@ -637,7 +656,7 @@ des listes publiques une fois par jour ; il n'envoie aucune adresse. À autorise
 <li><strong>Connexion vers une adresse malveillante</strong> : il faut en plus un pare-feu qui journalise les
 sorties (page Flux bloqués).</li>
 <li><strong>Windows</strong> : connexions ratées, comptes verrouillés ou créés, bureau à distance, journal
-effacé. Relancer la commande d'installation de l'agent une fois : elle ajoute le droit de lire
+supprimé. Relancer la commande d'installation de l'agent une fois : elle ajoute le droit de lire
 le journal de sécurité.</li>
 </ul>
 <p><a id="traces-et-bilan"></a></p>
@@ -654,7 +673,7 @@ le journal de sécurité.</li>
 <p><strong>Traces de piratage</strong> (À traiter, avec une alerte)</p>
 <ul>
 <li>Programme lancé depuis <code>/tmp</code>, <code>/var/tmp</code> ou <code>/dev/shm</code>, ou qui n'existe qu'en mémoire.</li>
-<li>Programme en marche dont le fichier a été effacé. Souvent une simple mise à jour : redémarrer le service.</li>
+<li>Programme en marche dont le fichier a été supprimé. Souvent une simple mise à jour : redémarrer le service.</li>
 <li>Autre compte avec les droits de root, bibliothèque forcée dans tous les programmes (<code>/etc/ld.so.preload</code>).</li>
 <li>Nouveau fichier qui donne les droits de root (SUID). <code>/home</code>, <code>/opt</code>, <code>/srv</code>… : relus toutes les 6 heures seulement.
 Plus de 300 000 fichiers ou disque trop lent : pas cherché, et c'est écrit dans « À traiter ».</li>
@@ -684,7 +703,15 @@ puis repartir d'une sauvegarde saine et changer les mots de passe et les clés.<
 messagerie volé, et vos alertes sur les logs. La machine, l'adresse (ou votre recherche) et l'heure sont déjà choisies.</li>
 <li><strong>Conteneur</strong> : « Logs du conteneur à ce moment », de 15 min avant l'alerte à 1 h après.</li>
 <li><strong>« Lignes d'origine absentes »</strong> : le journal est lu et compté sur la machine sans être envoyé (fichier d'un serveur web),
-ou les lignes sont déjà effacées (Réglages › Conservation).</li>
+ou les lignes sont déjà supprimées (Réglages › Conservation).</li>
+</ul>
+<h2 id="alerte--processeur-pris-par-lhébergeur-">Alerte « Processeur pris par l'hébergeur »</h2>
+<ul>
+<li><strong>Ce que c'est</strong> : l'hyperviseur ne laisse pas le processeur à votre machine (« steal »). Vos programmes n'y sont pour rien.</li>
+<li><strong>Quand</strong> : plus de 10 % pendant 5 min ; fin sous 5 %. Réglable dans Configuration › Règles.</li>
+<li><strong>« CPU élevé » et charge</strong> : le message et la page de l'alerte disent la part prise par l'hébergeur, dès 5 %.</li>
+<li><strong>Que faire</strong> : envoyer le chiffre et l'heure à l'hébergeur (<code>sar -u</code>, colonne <code>%steal</code>), demander une autre machine physique.</li>
+<li><strong>VM chez vous</strong> : trop de processeurs virtuels sur l'hyperviseur.</li>
 </ul>
 <p><a id="rapport-du-mois"></a></p>
 <h2 id="rapport-du-mois">Rapport du mois</h2>
@@ -757,7 +784,7 @@ oubliée depuis plus de 30 min, base PostgreSQL qui prend plus de la moitié de 
 <li><strong>MongoDB</strong> : connexions, opérations, cache, taille, membres du groupe de copies et leur retard. Alertes : membre perdu,
 copie en retard de plus de 5 min.</li>
 <li><strong>Redis et Valkey</strong> : mémoire et sa limite, clés chassées faute de place, dernière écriture sur le disque, copie. Alertes :
-mémoire à 90 % quand Redis n'a pas le droit d'effacer des clés, écriture ratée, copie coupée. Pas encore suivis : rangés
+mémoire à 90 % quand Redis n'a pas le droit de supprimer des clés, écriture ratée, copie coupée. Pas encore suivis : rangés
 à part, repliés. C'est souvent un simple cache.</li>
 <li><strong>Export de la base</strong> : une sauvegarde faite pour la base elle-même (<code>pg_dump</code>, <code>mysqldump</code>, <code>mongodump</code>…), reconnue parmi
 celles que mirador suit déjà. « Aucun connu » n'est pas une alerte : la copie de la machine reste une sauvegarde. Sous
@@ -777,7 +804,7 @@ par exemple <code>MIRADOR_BASES_CHEMINS=/srv/app/ventes.duckdb</code> (plusieurs
 <li><strong>Aucune, ou il manque celle d'un conteneur ?</strong> Voir « Pas cherchées, ou pas partout » sous le tableau : les machines sans
 assistant root, ou dont l'assistant est trop ancien ou n'a pas tous ses droits, et la commande à relancer.</li>
 <li><strong>Alertes</strong> : base qui prend plus de la moitié de sa taille (et 2 Go) en un jour ; journal de plus de 1 Go jamais vidé
-depuis 6 h. Dans ce cas, redémarrer l'application ; ne jamais effacer le fichier <code>-wal</code> ou <code>.wal</code>, il contient des données.</li>
+depuis 6 h. Dans ce cas, redémarrer l'application ; ne jamais supprimer le fichier <code>-wal</code> ou <code>.wal</code>, il contient des données.</li>
 <li><strong>Ne pas les chercher</strong> : <code>MIRADOR_BASES_FICHIERS=non</code> dans le même fichier.</li>
 <li><strong>Conteneurs LXC, Incus</strong> : installer un agent dedans, celui de l'hôte ne regarde pas à l'intérieur.</li>
 <li><strong>Pas trouvées</strong> : bases chiffrées, navigateurs (exprès), 30 bases par machine au plus (les plus grosses).</li>
@@ -804,9 +831,9 @@ serveur branché derrière. À changer par appareil.</li>
 <li><strong>À faire une fois</strong> : relancer le script d'installation de l'agent sur la machine (la page donne la commande). Il met l'agent à
 jour et ouvre trois lectures de plus au relais Docker, qui reste en lecture seule. Réglages et clé gardés.</li>
 <li><strong>Relevé</strong> : une fois par heure. Après un ménage, attendre le relevé suivant.</li>
-<li><strong>mirador n'efface rien</strong> : il donne les commandes à copier, avec chaque nom écrit.</li>
+<li><strong>mirador ne supprime rien</strong> : il donne les commandes à copier, avec chaque nom écrit.</li>
 <li><strong>Images</strong> : sans risque si elles viennent d'un registre, Docker les télécharge à nouveau. Une image faite sur place serait à refaire.</li>
-<li><strong>Volumes</strong> : ils contiennent des données. L'effacement est définitif : regarder dedans et sauvegarder avant.</li>
+<li><strong>Volumes</strong> : ils contiennent des données. La suppression est définitive : regarder dedans et sauvegarder avant.</li>
 <li><strong>Taille des volumes</strong> : pas relevée, Docker devrait lire tous leurs fichiers. Une commande à copier la donne.</li>
 <li><strong>Relais à vous</strong> (<code>--docker-proxy</code>) : permettre en plus <code>GET /images/json</code>, <code>/volumes</code> et <code>/system/df</code>
 (relais tecnativa : <code>IMAGES=1</code>, <code>VOLUMES=1</code>, <code>SYSTEM=1</code>).</li>
@@ -1024,7 +1051,7 @@ de l'application. Sans notification (mode ombre, case « Recevoir aussi les aler
 ne bouge qu'à l'ouverture.</li>
 <li><strong>Un appareil ne reçoit plus rien</strong> : « Envoyer une notification
 d'essai » ; sinon le retirer et le réabonner. Un abonnement refusé par le
-service (application désinstallée) est effacé tout seul.</li>
+service (application désinstallée) est supprimé tout seul.</li>
 <li><strong>Serveur restauré sans sa base, ou clé des secrets changée</strong> : la clé
 des notifications change, tous les appareils doivent être réabonnés.</li>
 </ul>
@@ -1039,7 +1066,7 @@ groupe sauvegarde).</li>
 si un destinataire est mal réglé ou injoignable.</li>
 <li><strong>Même canal, autre destination</strong> : même bot Telegram (autre
 conversation : <code>-100…</code> ou <code>@canal</code>, le bot doit y être ajouté), même
-serveur d'e-mail (autres adresses), même serveur ntfy (autre sujet).</li>
+serveur de mail (autres adresses), même serveur ntfy (autre sujet).</li>
 <li><strong>Le message</strong> ne contient que les alertes des machines du site ou du
 groupe. Un message de mirador lui-même (canal en panne…) n'y part pas.</li>
 <li><strong>« Tester »</strong> envoie un message d'essai au destinataire.</li>
@@ -1057,7 +1084,7 @@ passe avant celui de « tous »).</li>
 <li><strong>Syntaxe</strong> : celle des modèles de Go. <code>{{.Nb}}</code> affiche une valeur ;
 <code>{{range .Alertes}}…{{end}}</code> répète pour chaque alerte ;
 <code>{{if .Machine}}…{{end}}</code> n'affiche que si la valeur existe.</li>
-<li><strong>Titre</strong> : à part pour ntfy, l'e-mail (sujet), le téléphone, Gotify et
+<li><strong>Titre</strong> : à part pour ntfy, le mail (sujet), le téléphone, Gotify et
 le JSON du webhook ; en première ligne (en gras sur Telegram) ailleurs.</li>
 <li><strong>Texte simple</strong> : pas de balise HTML ; les émojis se tapent tels quels.</li>
 <li><strong>Aperçu</strong> : montre le message d'exemple sans rien enregistrer.
@@ -1258,8 +1285,8 @@ essayée si la première ne répond pas ;</li>
 Adresses locales et privées refusées.</li>
 </ul>
 </li>
-<li><strong>Alertes fournies</strong> : <em>SondeEnEchec</em> (deux essais ratés de suite, quel
-que soit le rythme de la sonde), <em>SondeLente</em> (plus lente que le seuil
+<li><strong>Alertes fournies</strong> : <em>SondeEnEchec</em> (deux essais ratés de suite ; le second
+est fait 20 s après le premier, quel que soit le rythme de la sonde), <em>SondeLente</em> (plus lente que le seuil
 pendant 5 min). La raison d'un échec est sur la page Sondes. Une sonde
 peut être réglée jusqu'à 1 h entre deux essais : son dernier essai reste
 affiché et suivi par les alertes jusqu'au suivant (SPEC § 244).</li>
@@ -1444,7 +1471,7 @@ ct/105, host/…, espaces de noms compris) avec la date de sa dernière
 sauvegarde complète et son nombre d'instantanés (SPEC § 198).</li>
 <li><strong>Comment</strong> : l'agent installé sur le PBS ; son assistant root lit
 <code>/etc/proxmox-backup/datastore.cfg</code> et les dossiers des datastores
-toutes les 15 min. Pas d'API, pas de token, rien à régler.</li>
+toutes les 15 min. Pas d'API, pas de jeton, rien à régler.</li>
 <li><strong>Nom</strong> : commentaire du groupe dans PBS, sinon le nom de la VM si un
 nœud Proxmox VE du parc la connaît.</li>
 <li><strong>Alerte</strong> <em>SauvegardePBSAncienne</em> : pas de sauvegarde complète depuis
@@ -1730,7 +1757,7 @@ standard.</p>
 </tr>
 <tr>
 <td><strong>Réglages › Trafic web</strong></td>
-<td>chemins et adresses des clients, ce qui est gardé, effacement des données</td>
+<td>chemins et adresses des clients, ce qui est gardé, suppression des données</td>
 </tr>
 <tr>
 <td><strong>Machine › onglet Trafic web</strong></td>
@@ -1746,7 +1773,7 @@ ou presque sans visite.</li>
 fois moins de requêtes, réponses lentes. Ce ne sont pas des alertes : aucun message n'est envoyé.</li>
 <li><strong>Courbes</strong> : passer la souris (ou toucher) pour lire les valeurs ; glisser pour zoomer, double-clic pour revenir ; cliquer un code
 (2xx, 5xx…) pour le masquer et voir les autres en grand. Un zoom sur 24 h ou 7 jours montre plus de points. Le lien de la page garde
-le zoom. Plein écran, PNG et CSV en haut à droite.</li>
+le zoom. Plein écran en haut à droite ; semaine d'avant, PNG et CSV dans « ⋯ ».</li>
 <li><strong>15 min et 1 h</strong> : chiffres, courbes et sites rechargés chaque minute.</li>
 <li><strong>Temps de réponse</strong> : « &gt; 30 s » = plus long que la plus grande tranche mesurée (« &gt; 2,5 s » tant que l'agent n'est pas à jour).
 Zone grise (ou pointillé, si c'est court) : aucune requête à ce moment, ou des requêtes sans durée (c'est écrit dessus) : leur journal ne
@@ -1799,8 +1826,11 @@ bloquer à la main demande de cocher « Bloquer même le réseau d'un utilisateu
 <strong>Durée</strong> : 1, 7, 30 jours, toujours, ou auto (7 jours, puis 30 et 90 si
 l'adresse revient). L'<strong>hébergeur</strong> est écrit à côté de chaque adresse.
 Chiffres en haut de la page, barre sous chaque nombre : part du plus bloqué de la liste.
+<strong>Carte</strong> : un rond chiffré pour les pays les plus actifs, l'Europe agrandie dans un coin ; un clic sur un rond filtre la page.
 <strong>Paquets bloqués grâce à la liste</strong> : ceux que vos VPS ont jetés parce que l'adresse est dans la liste. OPNsense lit la liste mais ne
 donne pas ce chiffre. <strong>Blocages des pare-feu</strong> (adresses et plages à confirmer) : tous les blocages de vos pare-feu.
+<strong>Script des VPS</strong> : relit la liste toutes les 15 min. mirador ne répond pas : cinq essais en deux minutes environ, puis le service
+<code>mirador-blocage</code> se dit en échec. L'ancienne liste reste en place.
 Même nom dans Cybersécurité (tuile, Attaques, Rapport du mois). Les paquets jetés par la liste sur vos VPS n'y sont pas comptés.
 <strong>Qui lit la liste</strong> : dernière lecture et paquets bloqués par chaque VPS ;
 une alerte part quand un lecteur habituel ne lit plus.
@@ -1818,7 +1848,7 @@ codes, lenteur) ; régler le seuil, tester, puis enregistrer.</li>
 <li><strong>Erreurs 5xx (24 h)</strong> : si la case « Garder les erreurs 5xx 24 h »
 est cochée (Réglages › Trafic web, coupée par défaut), les réponses
 5xx sont gardées une par une pendant 24 h (5 000 par machine au plus)
-et se filtrent de même. Décocher les efface tout de suite.</li>
+et se filtrent de même. Décocher les supprime tout de suite.</li>
 <li>Depuis une alerte web (erreurs, lenteur, balayage), un bouton ouvre
 cette page déjà filtrée.</li>
 </ul>
@@ -1859,7 +1889,7 @@ cd /opt/mailcow-dockerized &amp;&amp; docker compose restart nginx-mailcow
 docker compose exec nginx-mailcow nginx -t
 </code></pre>
 <ul>
-<li>Revenir en arrière : <code>git checkout data/conf/nginx/templates</code> (efface aussi vos autres changements dans ce dossier), puis redémarrer
+<li>Revenir en arrière : <code>git checkout data/conf/nginx/templates</code> (supprime aussi vos autres changements dans ce dossier), puis redémarrer
 <code>nginx-mailcow</code>. Après une mise à jour de mailcow, elle a enregistré vos changements : écrire alors
 <code>git checkout origin/master -- data/conf/nginx/templates</code>. Supprimer aussi <code>post_update_hook.sh</code>, s'il ne sert qu'à cela.</li>
 <li>Déjà fait avant le 28/12 : relancer ces commandes. Les serveurs internes de mailcow (ports 8081, 9081, 9082) restaient sans durée.</li>
@@ -1974,12 +2004,14 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#machine--inventaire">Machine : inventaire</a>
     <a href="#mises-à-jour--failles-corrigées-cve">Mises à jour : failles corrigées (CVE)</a>
     <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
+    <a href="#pages-à-jour-toutes-seules">Pages à jour toutes seules</a>
     <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
     <a href="#cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>
+    <a href="#alerte--processeur-pris-par-lhébergeur-">Alerte « Processeur pris par l'hébergeur »</a>
     <a href="#rapport-du-mois">Rapport du mois</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
