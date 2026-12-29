@@ -88,7 +88,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Configuration : base SQLite (machines, tokens hachés, réglages, audit…), binaires de l'agent publiés, fichier de démarrage (pour mémoire)</td>
+<td>Configuration : base SQLite (machines, tokens hachés, réglages, audit…), binaires de l'agent publiés à la main (pas ceux de GitHub), fichier de démarrage (pour mémoire)</td>
 <td>toujours</td>
 <td>quelques Mo</td>
 </tr>
@@ -229,6 +229,9 @@ l'ancien est gardé tant que vous ne le supprimez pas), puis étapes 3 et 4.</p>
 <p>Après la restauration :</p>
 <ul>
 <li>les agents continuent avec leur token (rien à refaire sur les machines) ;</li>
+<li><em>Mises à jour des agents</em> : une version « programme absent » vient de GitHub et
+n'était pas dans l'archive. « Reprendre sur GitHub » la remet (signature vérifiée).
+Les agents déjà installés n'en ont pas besoin pour marcher ;</li>
 <li>le fichier de démarrage d'origine est dans
 <code>/var/lib/mirador/restauration/server.conf</code>, pour comparaison ;</li>
 <li>une archive d'une version plus récente du serveur est refusée : mettre le

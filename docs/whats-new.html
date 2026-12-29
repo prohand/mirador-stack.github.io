@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.49">0.49 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.50">0.50 releases</a>
+    <a href="#v0.49">0.49 releases</a>
     <a href="#v0.48">0.48 releases</a>
     <a href="#v0.47">0.47 releases</a>
     <a href="#v0.46">0.46 releases</a>
@@ -115,6 +116,19 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.50">0.50 releases</h2>
+<section class="version"><h3 id="v0.50.0">0.50.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.50.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">The attack map reads at a glance and lets you block a network. Two alerts warn you of an attack on SSH. Mirador also takes less disk space.</p>
+<p class="maj">Update the server only. Nothing changes in the agents.</p>
+<ul class="changements">
+<li class="avec-points"><span>A clearer attack map</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/281">#281</a><ul><li>One circle per country, larger when there are more addresses, and a zoom on Europe</li><li>Two maps: what reached a service, and what your firewalls stopped</li><li>What changes: the comparison with the day before, and new countries</li></ul></li>
+<li class="avec-points"><span>Block a network, SSH alerts, less disk space</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/282">#282</a><ul><li>Block a network from the map: its addresses already seen are listed, tick the ones you want</li><li>From the day after a block: did the network come back, and what still gets through?</li><li>“Attack on SSH” alert: many failed logins in one hour, far more than usual</li><li>“Slow attack on SSH” alert: many different addresses in one day, even if each one tries only a few times</li><li>The most targeted ports, on the side of addresses stopped by your firewalls</li><li>Monthly report: the countries and networks that attacked the most, compared with the month before <a class="lien-aide" href="help.html#rapport-du-mois" aria-label="Help : Monthly report">Help&nbsp;›</a></li><li>Lighter backups: 18 to 34 MB less per archive. After a restore, one button fetches the agent programs from GitHub again</li><li>Databases give empty space back to the disk, and logs take 6 to 12% less space</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/attack-map-country.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/attack-map-country-nuit.webp"><img src="../assets/img/en/attack-map-country.webp" alt="Click a country: its networks and what they target" loading="lazy" width="1000" height="667"></picture></a><figcaption>Click a country: its networks and what they target</figcaption></figure>
+<figure><a href="../assets/img/en/attacks-live.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/attacks-live-nuit.webp"><img src="../assets/img/en/attacks-live.webp" alt="The big screen shows the same map, live" loading="lazy" width="1000" height="667"></picture></a><figcaption>The big screen shows the same map, live</figcaption></figure>
+</div></div></section>
 <h2 id="v0.49">0.49 releases</h2>
 <section class="version"><h3 id="v0.49.0">0.49.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.49.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -938,6 +952,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.50">0.50 releases</a>
     <a href="#v0.49">0.49 releases</a>
     <a href="#v0.48">0.48 releases</a>
     <a href="#v0.47">0.47 releases</a>
