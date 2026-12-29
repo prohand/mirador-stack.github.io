@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.54">0.54 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.55">0.55 releases</a>
+    <a href="#v0.54">0.54 releases</a>
     <a href="#v0.53">0.53 releases</a>
     <a href="#v0.52">0.52 releases</a>
     <a href="#v0.51">0.51 releases</a>
@@ -120,6 +121,17 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.55">0.55 releases</h2>
+<section class="version"><h3 id="v0.55.0">0.55.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.55.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Click a number to see what it counts: which firewall, which port and which rule blocked an address. And searching a full day of logs for an address no longer keeps you waiting.</p>
+<p class="maj">Update the server, then the agents that read web logs. No install command to run again. Log search reaches full speed a day later.</p>
+<ul class="changements">
+<li class="avec-points"><span>A number opens its details, faster log search</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/292">#292</a><ul><li>Attacks, Blocked flows, Mail, CrowdSec, Web traffic: the numbers in the tables can be opened <a class="lien-aide" href="help.html#cybersecurity" aria-label="Help : Attacks, Blocked flows, Mail, CrowdSec, Web traffic">Help&nbsp;›</a></li><li>Page of an address: the firewalls, ports and rules that blocked it, the mailboxes it tried, from 24 h to 7 days. Ports are recorded from the update onwards</li><li>Logs: searching 24 h for an address is up to 40 times faster. The whole address is matched: 203.0.113.7 no longer shows 203.0.113.71</li><li>Web traffic: “Hide” on the “Needs attention” lines, and “Put back” to undo. Alerts do not change <a class="lien-aide" href="help.html#needs-attention-and-comparison-with-the-day-before" aria-label="Help : Web traffic">Help&nbsp;›</a></li><li>Web traffic: mirador pages kept open are no longer counted as slow</li><li>Live attacks: the button is now there on phones too</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/address-details.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/address-details-nuit.webp"><img src="../assets/img/en/address-details.webp" alt="Page of an address: the firewall, port and rule that blocked it" loading="lazy" width="1000" height="667"></picture></a><figcaption>Page of an address: the firewall, port and rule that blocked it</figcaption></figure>
+</div></div></section>
 <h2 id="v0.54">0.54 releases</h2>
 <section class="version"><h3 id="v0.54.0">0.54.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.54.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1006,6 +1018,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.55">0.55 releases</a>
     <a href="#v0.54">0.54 releases</a>
     <a href="#v0.53">0.53 releases</a>
     <a href="#v0.52">0.52 releases</a>

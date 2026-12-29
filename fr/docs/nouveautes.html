@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.54">Versions 0.54</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.55">Versions 0.55</a>
+    <a href="#v0.54">Versions 0.54</a>
     <a href="#v0.53">Versions 0.53</a>
     <a href="#v0.52">Versions 0.52</a>
     <a href="#v0.51">Versions 0.51</a>
@@ -120,6 +121,17 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.55">Versions 0.55</h2>
+<section class="version"><h3 id="v0.55.0">0.55.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.55.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Un clic sur un chiffre montre ce qu&#x27;il compte : quel pare-feu, quel port et quelle règle ont bloqué une adresse. Et chercher une adresse dans les logs d&#x27;une journée ne fait plus attendre.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents qui lisent des journaux web. Aucune commande d&#x27;installation à relancer. La recherche dans les logs est à pleine vitesse un jour après.</p>
+<ul class="changements">
+<li class="avec-points"><span>Un chiffre ouvre son détail, logs plus rapides</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/292">#292</a><ul><li>Attaques, Flux bloqués, Messagerie, CrowdSec, Trafic web : les chiffres des tableaux s&#x27;ouvrent <a class="lien-aide" href="aide.html#cybersécurité" aria-label="Aide : Attaques, Flux bloqués, Messagerie, CrowdSec, Trafic web">Aide&nbsp;›</a></li><li>Fiche d&#x27;une adresse : pare-feu, ports et règles qui l&#x27;ont bloquée, boîtes mail essayées, de 24 h à 7 jours. Les ports sont notés à partir de la mise à jour</li><li>Logs : chercher une adresse sur 24 h est jusqu&#x27;à 40 fois plus rapide. L&#x27;adresse est cherchée entière : 203.0.113.7 ne montre plus 203.0.113.71</li><li>Trafic web : « Masquer » sur les lignes de « À regarder », et « Remettre » pour revenir. Les alertes ne changent pas <a class="lien-aide" href="aide.html#à-regarder-et-comparaison-avec-la-veille" aria-label="Aide : Trafic web">Aide&nbsp;›</a></li><li>Trafic web : les pages de mirador gardées ouvertes ne sont plus comptées comme lentes</li><li>Attaques en direct : le bouton est aussi là au téléphone</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/address-details.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/address-details-nuit.webp"><img src="../../assets/img/fr/address-details.webp" alt="Fiche d&#x27;une adresse : pare-feu, port et règle qui l&#x27;ont bloquée" loading="lazy" width="1000" height="667"></picture></a><figcaption>Fiche d&#x27;une adresse : pare-feu, port et règle qui l&#x27;ont bloquée</figcaption></figure>
+</div></div></section>
 <h2 id="v0.54">Versions 0.54</h2>
 <section class="version"><h3 id="v0.54.0">0.54.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.54.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1006,6 +1018,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.55">Versions 0.55</a>
     <a href="#v0.54">Versions 0.54</a>
     <a href="#v0.53">Versions 0.53</a>
     <a href="#v0.52">Versions 0.52</a>
