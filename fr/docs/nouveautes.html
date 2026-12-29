@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.49">Versions 0.49</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.50">Versions 0.50</a>
+    <a href="#v0.49">Versions 0.49</a>
     <a href="#v0.48">Versions 0.48</a>
     <a href="#v0.47">Versions 0.47</a>
     <a href="#v0.46">Versions 0.46</a>
@@ -115,6 +116,19 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.50">Versions 0.50</h2>
+<section class="version"><h3 id="v0.50.0">0.50.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.50.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">La carte des attaques se lit d&#x27;un coup d&#x27;œil et permet de bloquer un réseau. Deux alertes préviennent d&#x27;une attaque sur SSH. Mirador prend aussi moins de place sur le disque.</p>
+<p class="maj">Mettre à jour le serveur seulement. Rien ne change dans les agents.</p>
+<ul class="changements">
+<li class="avec-points"><span>Carte des attaques plus lisible</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/281">#281</a><ul><li>Un rond par pays, plus grand quand il y a plus d&#x27;adresses, et un zoom sur l&#x27;Europe</li><li>Deux cartes : ce qui est arrivé jusqu&#x27;à un service, et ce que vos pare-feu ont arrêté</li><li>Ce qui change : la comparaison avec la veille, et les pays nouveaux</li></ul></li>
+<li class="avec-points"><span>Bloquer un réseau, alertes SSH, moins de place</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/282">#282</a><ul><li>Bloquer un réseau depuis la carte : ses adresses déjà vues sont proposées, à cocher ou non</li><li>Dès le lendemain d&#x27;un blocage : le réseau est-il revenu, et qu&#x27;est-ce qui passe encore ?</li><li>Alerte « Attaque sur SSH » : beaucoup de connexions ratées en une heure, bien plus que d&#x27;habitude</li><li>Alerte « Attaque lente sur SSH » : beaucoup d&#x27;adresses différentes en un jour, même si chacune n&#x27;essaie que quelques fois</li><li>Les ports les plus visés, du côté des adresses arrêtées par vos pare-feu</li><li>Rapport du mois : les pays et les réseaux qui ont le plus attaqué, comparés au mois d&#x27;avant <a class="lien-aide" href="aide.html#rapport-du-mois" aria-label="Aide : Rapport du mois">Aide&nbsp;›</a></li><li>Sauvegardes plus légères : 18 à 34 Mo de moins par archive. Après une restauration, un bouton reprend les programmes des agents sur GitHub</li><li>Les bases rendent la place vide au disque, et les logs prennent 6 à 12 % de place en moins</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/attack-map-country.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/attack-map-country-nuit.webp"><img src="../../assets/img/fr/attack-map-country.webp" alt="Un clic sur un pays : ses réseaux et ce qu&#x27;ils visent" loading="lazy" width="1000" height="667"></picture></a><figcaption>Un clic sur un pays : ses réseaux et ce qu&#x27;ils visent</figcaption></figure>
+<figure><a href="../../assets/img/fr/attacks-live.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/attacks-live-nuit.webp"><img src="../../assets/img/fr/attacks-live.webp" alt="Le grand écran montre la même carte, en direct" loading="lazy" width="1000" height="667"></picture></a><figcaption>Le grand écran montre la même carte, en direct</figcaption></figure>
+</div></div></section>
 <h2 id="v0.49">Versions 0.49</h2>
 <section class="version"><h3 id="v0.49.0">0.49.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.49.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -938,6 +952,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.50">Versions 0.50</a>
     <a href="#v0.49">Versions 0.49</a>
     <a href="#v0.48">Versions 0.48</a>
     <a href="#v0.47">Versions 0.47</a>

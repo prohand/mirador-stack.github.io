@@ -178,6 +178,8 @@ fois par jour, sans plafond de taille (quelques Mio par an).</li>
 <li>Une seule durée par type de données : une durée par groupe, par machine
 ou par type de log n'est pas possible avec les moteurs de stockage
 actuels (une rétention par base, SPEC § 18.6).</li>
+<li><strong>Bases</strong> : la place des lignes effacées est rendue au disque la nuit, à 4 h (fuseau des sauvegardes), quand un quart de la base est
+vide. Une fois par semaine au plus ; les pages peuvent attendre quelques secondes.</li>
 <li><strong>Messagerie</strong> (administrateurs) : la trace des messages se garde de 1 à 30 jours, serveur par serveur. C'est le
 même réglage que sur la page Messagerie. Le baisser efface les plus anciens dans l'heure, sans annulation (confirmation et
 code 2FA demandés). « Valeurs par défaut » n'y touche pas.</li>
@@ -523,9 +525,22 @@ grave d'abord, avec quoi faire ; filtre par sujet, ou rangé par machine.</li>
 <li><strong>Réglés depuis 30 jours</strong> : ce qui a disparu depuis une heure et demie. Une machine muette ne règle rien.</li>
 <li><strong>Attaques</strong> : les adresses les plus insistantes depuis hier : SSH, messagerie, connexions à mirador, attaques web, paquets
 bloqués. Moins de 5 mots de passe faux (messagerie et mirador) : une faute de frappe, pas montrée.</li>
-<li><strong>Carte des attaques</strong> (en haut d'Attaques) : le nombre d'adresses par pays, depuis hier. Orange : des adresses ont passé le
-pare-feu. Bleu : toutes arrêtées. Un clic sur un pays ou un genre filtre la carte et le tableau.</li>
-<li><strong>Attaques en direct</strong> (bouton « En direct, grand écran ») : à laisser sur un écran mural. Trait bleu : arrêtée au pare-feu ; trait
+<li><strong>Carte des attaques</strong> (en haut d'Attaques) : un rond par pays, plus grand s'il y a plus d'adresses ; l'Europe a son zoom. Deux cartes
+au choix : les adresses qui ont passé le pare-feu, ou celles qu'il a arrêtées. Depuis hier, ou sur 7 jours.</li>
+<li><strong>Un clic sur un pays</strong> : les réseaux d'où ça vient, les machines visées, et le tableau du bas ne montre plus que ce pays.</li>
+<li><strong>Bloquer un réseau</strong> : clic sur un pays, puis « Bloquer » à côté du réseau. Ses adresses déjà vues sont montrées, à cocher ou non ; rien
+ne part sans votre clic. Le reste du réseau n'est pas bloqué. Il faut la liste de blocage active.</li>
+<li><strong>Ports les plus visés</strong> (côté arrêtées) : en paquets, pas en adresses. Un clic ouvre Flux bloqués sur ce port.</li>
+<li><strong>Alerte « Attaque sur SSH »</strong> (Linux, FreeBSD) : 100 connexions ratées ou plus en une heure sur une machine, et trois fois la plus grosse heure de la semaine
+d'avant. Elle reste 24 h, puis se ferme. Rien les deux premiers jours après la mise à jour.</li>
+<li><strong>Alerte « Attaque lente sur SSH »</strong> : 100 adresses différentes ou plus en un jour sur une machine, avec peu d'essais chacune, et trois fois
+le plus gros jour de la semaine d'avant. Elle se ferme à la fin du lendemain. Bloquer ne suffit pas : passez SSH en clé seulement.</li>
+<li><strong>Réseaux bloqués : la suite</strong> (sous la carte) : après un blocage depuis la carte, dit dès le lendemain si ce réseau est revenu. « Plus rien » : le
+blocage a servi. « Pas bloquées » : d'autres adresses du même réseau, à bloquer aussi. « Bloquées, passent encore » : la machine citée ne lit
+sans doute pas la liste de blocage. Suivi 30 jours ; « Ne plus suivre » ne débloque rien.</li>
+<li><strong>▲ 5</strong> : 5 adresses de plus hier qu'avant-hier. <strong>Nouveau</strong> : rien de ce pays les cinq jours d'avant. Absent les premiers jours (il
+faut de quoi comparer) et sur 7 jours. Jours comptés à l'heure universelle : un jour va de 1 h à 1 h en France l'hiver, de 2 h à 2 h l'été.</li>
+<li><strong>Attaques en direct</strong> (bouton « En direct, grand écran ») : à laisser sur un écran mural. Ronds : adresses passées depuis hier. Trait bleu : arrêtée au pare-feu ; trait
 orange : arrivée jusqu'à un service. Messagerie, CrowdSec et sites web : jusqu'à une minute de retard. « Masquer les adresses » si des
 visiteurs voient l'écran. Échap pour quitter. Il faut un compte administrateur ; à la fin de la session, l'écran demande de recharger la page.</li>
 <li><strong>Clés SSH</strong> (onglet Accès) : quelle clé ouvre quelles machines. Lui donner un nom pour la reconnaître. Il faut
@@ -546,7 +561,9 @@ dernière copie. Les alias qui livrent chez un autre hébergeur sont dits aussi 
 <li><strong>Rapport du mois</strong> : points réglés, apparus, ouverts depuis plus de 30 jours, chiffres du mois. Bouton « Imprimer »
 (ou PDF). Un mois fini ne change plus ; gardé deux ans. En petit : le mois
 d'avant (mois en cours : les mêmes jours). Un message part le 1er, avec les chiffres et le lien : Réglages ›
-Notifications, sous « Résumé de la semaine » (coché). « Envoyer maintenant » pour le voir tout de suite.</li>
+Notifications, sous « Résumé de la semaine » (coché). « Envoyer maintenant » pour le voir tout de suite.
+« D'où viennent les attaques » : les cinq premiers pays et réseaux. Une adresse compte une fois par jour. Comparé au mois d'avant
+quand les deux mois ont été comptés depuis le 1er.</li>
 <li><strong>Mots de passe dans les logs</strong> : quel programme en écrit, et de quel genre. mirador ne connaît jamais le secret :
 l'agent le masque et compte. Le point part deux jours après la dernière ligne.</li>
 <li><strong>Sauvegardes</strong> : machines sans sauvegarde, en retard, ou avec une seule copie. Mêmes données que la page Sauvegardes.</li>

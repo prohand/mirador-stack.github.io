@@ -88,7 +88,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Configuration: SQLite database (machines, hashed tokens, settings, audit…), published agent binaries, startup file (for reference)</td>
+<td>Configuration: SQLite database (machines, hashed tokens, settings, audit…), agent binaries published by hand (not those from GitHub), startup file (for reference)</td>
 <td>always</td>
 <td>a few MB</td>
 </tr>
@@ -229,6 +229,9 @@ old one is kept until you delete it), then steps 3 and 4.</p>
 <p>After restoring:</p>
 <ul>
 <li>the agents carry on with their token (nothing to redo on the machines);</li>
+<li><em>Agent updates</em>: a version marked &quot;program missing&quot; comes from GitHub and was
+not in the archive. &quot;Fetch from GitHub again&quot; puts it back (signature checked).
+Agents already installed do not need it to work;</li>
 <li>the original startup file is in
 <code>/var/lib/mirador/restauration/server.conf</code>, for comparison;</li>
 <li>an archive from a newer server version is refused: update the server
