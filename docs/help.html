@@ -552,6 +552,9 @@ first, with what to do; filter by topic, or arranged by machine.</li>
 <li><strong>Settled in the last 30 days</strong>: what has been gone for an hour and a half. A silent machine settles nothing.</li>
 <li><strong>Attacks</strong>: the most persistent addresses since yesterday: SSH, mail, logins to mirador, web attacks, blocked packets.
 Fewer than 5 wrong passwords (mail and mirador): a typo, not shown.</li>
+<li><strong>A number in the table can be opened</strong>: the page of the address, over the same period. For blocked packets: which firewall, which port,
+which rule. Ports are kept for 7 days, for the 100 most blocked addresses of each hour; the rest is counted in &quot;not recorded one by one&quot;.
+Same in Blocked flows, Mail, CrowdSec and the Web traffic rankings.</li>
 <li><strong>Attack map</strong> (top of Attacks): one circle per country, bigger when there are more addresses; Europe has its own zoom. Two maps to
 choose from: the addresses that got through the firewall, or those it stopped. Since yesterday, or over 7 days.</li>
 <li><strong>Click a country</strong>: the networks they come from, the machines targeted, and the table below shows only that country.</li>
@@ -567,7 +570,7 @@ the block worked. &quot;Not blocked&quot;: other addresses of the same network, 
 probably does not read the block list. Followed for 30 days; &quot;Stop following&quot; unblocks nothing.</li>
 <li><strong>▲ 5</strong>: 5 more addresses yesterday than the day before. <strong>New</strong>: nothing from that country in the five days before. Not shown the first
 days (there must be something to compare) nor over 7 days. Days are counted in UTC.</li>
-<li><strong>Live attacks</strong> (&quot;Live, big screen&quot; button): to leave on a wall screen. Circles: addresses that got through since yesterday. Blue line: stopped at the firewall; orange line: reached a
+<li><strong>Live attacks</strong> (&quot;Live&quot; button): on a phone, or to leave on a wall screen. Circles: addresses that got through since yesterday. Blue line: stopped at the firewall; orange line: reached a
 service. Mail, CrowdSec and websites: up to one minute late. &quot;Hide addresses&quot; if visitors can see the screen. Esc to leave. An
 administrator account is needed; when the session ends, the screen asks to reload the page.</li>
 <li><strong>SSH keys</strong> (Access tab): which key opens which machines. Give it a name to recognise it. The agent and its root
@@ -1697,6 +1700,8 @@ Containers: nothing to do if the access log goes to standard output.</p>
 unknown or had almost no visit.</li>
 <li><strong>&quot;Needs attention&quot;</strong>: site that no longer receives anything (its log still being read), more than 5% of 5xx errors, three times
 more or fewer requests, slow responses. These are not alerts: no message is sent.</li>
+<li><strong>&quot;Hide&quot;</strong> (administrators): hides this line, for this site and this reason. Silent site or unusual traffic: 14 days; errors or slowness:
+until &quot;Put back&quot;, in &quot;Hidden&quot;. Useful for a site that keeps its connections open and looks slow. Alerts do not change.</li>
 <li><strong>Charts</strong>: hover (or tap) to read the values; drag to zoom, double-click to go back; click a code (2xx, 5xx…) to hide it and see the
 others larger. Zooming in 24 h or 7 days shows more points. The page link keeps the zoom. Full screen at the top right; the week before, PNG and CSV under &quot;⋯&quot;.</li>
 <li><strong>15 min and 1 h</strong>: figures, charts and sites reloaded every minute.</li>
@@ -1704,7 +1709,8 @@ others larger. Zooming in 24 h or 7 days shows more points. The page link keeps 
 (or dotted line, if short): no request at that time, or requests without duration (it says which): their log does not give it. A
 sentence under the chart names the machines. Gap: nothing was collected. Coloured area: between the median and the p95; the
 value written is the highest. Next to the time: requests per minute (a p95 over three requests is not worth much). The duration of
-WebSockets is not counted, nor that of mirador agents waiting for their configuration (40 s, on purpose).</li>
+WebSockets is not counted, nor that of mirador agents waiting for their configuration (40 s, on purpose), nor that
+of mirador pages that update by themselves.</li>
 </ul>
 <h3 id="seeing-every-request-live">Seeing every request live</h3>
 <p><strong>HTTP requests</strong> tab: requests come in one by one, newest at the top
