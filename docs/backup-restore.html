@@ -68,6 +68,7 @@
     <a href="whats-new.html">What's new</a></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#what-is-backed-up">What is backed up</a>
+    <a href="#weekly-read-back-check">Weekly read-back check</a>
     <a href="#settings">Settings</a>
     <a href="#back-up-now">Back up now</a>
     <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
@@ -104,6 +105,39 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Not in the archive</strong>, on purpose (space, and short-lived data):</p>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>File</th>
+<th>After a restore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traffic blocked by firewalls, failed SSH logins</td>
+<td><code>flux.db</code>, <code>flux-sortants.db</code></td>
+<td>history starts from zero</td>
+</tr>
+<tr>
+<td>CrowdSec alerts and bans</td>
+<td><code>crowdsec.db</code></td>
+<td>mirador reads again what CrowdSec still has</td>
+</tr>
+<tr>
+<td>Mail trace, DMARC reports</td>
+<td><code>mail-*.db</code></td>
+<td>history starts from zero</td>
+</tr>
+<tr>
+<td>Agent binaries from GitHub</td>
+<td><code>versions/</code></td>
+<td>&quot;Fetch from GitHub again&quot; (see below)</td>
+</tr>
+</tbody>
+</table>
+<p>The settings of these features (lists, keys, servers) are in the database: they are backed up.</p>
 <p>The archive is <strong>encrypted</strong> with the server's secrets key
 (<code>/run/secrets/mirador_cle</code>). The key is never in the archive.</p>
 <blockquote>
@@ -111,6 +145,14 @@
 stick). Without it, no archive can be restored, and the secrets in the
 database (SFTP, S3, later the notification channels) cannot be read.</p>
 </blockquote>
+<h2 id="weekly-read-back-check">Weekly read-back check</h2>
+<ul>
+<li>Once a week, right after a backup, mirador reads the last <strong>local</strong> archive back in full:
+decryption, fingerprint of every file, check of the database.</li>
+<li>Result in <em>Backups</em>, &quot;Status&quot; block. Damaged archive: critical alert &quot;Mirador backup unreadable&quot;.</li>
+<li>The next archive is read back at once: if it is good, the alert closes.</li>
+<li>Remote copies (SFTP, S3) are not read back. To check one, download it then run <code>verifier-sauvegarde</code>.</li>
+</ul>
 <h2 id="settings">Settings</h2>
 <p>By default: a backup of the configuration every night at 02:43 (UTC), 14
 archives kept in the volume (<code>/var/lib/mirador/archives</code>). A time chosen in
@@ -250,6 +292,7 @@ non-empty folder are refused.</p>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
     <a href="#what-is-backed-up">What is backed up</a>
+    <a href="#weekly-read-back-check">Weekly read-back check</a>
     <a href="#settings">Settings</a>
     <a href="#back-up-now">Back up now</a>
     <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>

@@ -67,7 +67,8 @@
     <a href="translation.html">Translation (French / English)</a>
     <a href="whats-new.html" aria-current="page">What's new</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.50">0.50 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.51">0.51 releases</a>
+    <a href="#v0.50">0.50 releases</a>
     <a href="#v0.49">0.49 releases</a>
     <a href="#v0.48">0.48 releases</a>
     <a href="#v0.47">0.47 releases</a>
@@ -116,6 +117,18 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.51">0.51 releases</h2>
+<section class="version"><h3 id="v0.51.0">0.51.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.51.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Mirador shows what fills a disk and what has grown since yesterday. It also reads its own backups back every week, to make sure they will work.</p>
+<p class="maj">Update the server, then the Linux agents to see what fills the disks. No install command to run again.</p>
+<ul class="changements">
+<li class="avec-points"><span>What fills a disk, backups read back</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/283">#283</a><ul><li>Machine page: the largest folders and files, and the change since yesterday and over a week <a class="lien-aide" href="help.html#place-disque" aria-label="Help : Machine page">Help&nbsp;›</a></li><li>A full disk alert leads straight to what fills it</li><li>Space taken by a file that was deleted but is still open is reported, with the command to find the program</li><li>Only folder names and sizes leave the machine; in /home, no file names. Reading can be turned off machine by machine</li><li>Mirador&#x27;s last backup is read back in full every week. If it is damaged, a critical alert is sent</li><li>SSH attack alerts: one button opens the failed logins in the logs, at the right time</li><li>The help says what is not in a backup: blocked traffic, CrowdSec, mail trace and DMARC reports</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/disk-usage.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/disk-usage-nuit.webp"><img src="../assets/img/en/disk-usage.webp" alt="A machine&#x27;s largest folders, and what has grown" loading="lazy" width="1000" height="667"></picture></a><figcaption>A machine&#x27;s largest folders, and what has grown</figcaption></figure>
+<figure><a href="../assets/img/en/backup-check.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/backup-check-nuit.webp"><img src="../assets/img/en/backup-check.webp" alt="Mirador&#x27;s last backup, read back every week" loading="lazy" width="1000" height="667"></picture></a><figcaption>Mirador&#x27;s last backup, read back every week</figcaption></figure>
+</div></div></section>
 <h2 id="v0.50">0.50 releases</h2>
 <section class="version"><h3 id="v0.50.0">0.50.0 <small>December 29, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.50.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -952,6 +965,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.51">0.51 releases</a>
     <a href="#v0.50">0.50 releases</a>
     <a href="#v0.49">0.49 releases</a>
     <a href="#v0.48">0.48 releases</a>

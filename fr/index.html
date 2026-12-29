@@ -149,7 +149,7 @@
     </div>
     <div class="fonctions">
       <article class="fonction large">
-        <div class="fonction-texte"><h3>Tout sur une machine, sur une seule page</h3><p>CPU, mémoire, disques, réseau, services, conteneurs, mises à jour en attente et logs, en direct et sur des mois, avec les alertes qui la concernent.</p></div>
+        <div class="fonction-texte"><h3>Tout sur une machine, sur une seule page</h3><p>CPU, mémoire, disques, réseau, services, conteneurs, mises à jour en attente et logs, en direct et sur des mois, avec les alertes qui la concernent. Quand un disque se remplit, vous voyez quel dossier a grossi depuis hier.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/machine-nuit.webp"><img src="../assets/img/fr/machine.webp" alt="Page d'une machine avec les graphiques CPU, mémoire, réseau et disque en direct" loading="lazy" width="1360" height="850"></picture></div>
       </article>
       <article class="fonction ">
@@ -282,7 +282,7 @@
       <h2>Sûr par défaut, pas en option</h2>
       <p>Le choix sûr est le choix par défaut. Rien à durcir après l'installation.</p>
     </div>
-    <div class="grille-securite"><div><h3>2FA obligatoire</h3><p>TOTP ou clés d'accès (passkeys) pour chaque compte, mots de passe Argon2id, blocage après échecs, connexion unique (OpenID Connect), comptes en lecture limités à un site ou un groupe.</p></div><div><h3>Des agents qui ne font que parler</h3><p>Aucun port en écoute, aucun shell à distance, aucun script dans la configuration. Jetons par machine, hachés, révocables, renouvelés tout seuls tous les 90 jours.</p></div><div><h3>Mises à jour signées</h3><p>Signatures Ed25519 pour les agents et le serveur. La clé du projet, ou votre propre version signée avec la vôtre.</p></div><div><h3>Chiffré au repos</h3><p>Secrets et sauvegardes chiffrés. Les sauvegardes se font seules ; la restauration est documentée pas à pas.</p></div><div><h3>Interface stricte</h3><p>CSP stricte sans script en ligne, protection CSRF, journal d'audit de chaque changement, aucune ressource externe.</p></div><div><h3>Vérifié en CI</h3><p>Détection des accès concurrents, fuzzing, gosec, govulncheck et contrôle des licences, sous Linux et sur un vrai Windows.</p></div></div>
+    <div class="grille-securite"><div><h3>2FA obligatoire</h3><p>TOTP ou clés d'accès (passkeys) pour chaque compte, mots de passe Argon2id, blocage après échecs, connexion unique (OpenID Connect), comptes en lecture limités à un site ou un groupe.</p></div><div><h3>Des agents qui ne font que parler</h3><p>Aucun port en écoute, aucun shell à distance, aucun script dans la configuration. Jetons par machine, hachés, révocables, renouvelés tout seuls tous les 90 jours.</p></div><div><h3>Mises à jour signées</h3><p>Signatures Ed25519 pour les agents et le serveur. La clé du projet, ou votre propre version signée avec la vôtre.</p></div><div><h3>Chiffré au repos</h3><p>Secrets et sauvegardes chiffrés. Les sauvegardes se font seules, la dernière est relue chaque semaine ; la restauration est documentée pas à pas.</p></div><div><h3>Interface stricte</h3><p>CSP stricte sans script en ligne, protection CSRF, journal d'audit de chaque changement, aucune ressource externe.</p></div><div><h3>Vérifié en CI</h3><p>Détection des accès concurrents, fuzzing, gosec, govulncheck et contrôle des licences, sous Linux et sur un vrai Windows.</p></div></div>
   </div>
 </section>
 

@@ -71,6 +71,7 @@
     <a href="#security-allowed-addresses">Security: allowed addresses</a>
     <a href="#left-menu">Left menu</a>
     <a href="#data-retention">Data retention</a>
+    <a href="#what-fills-the-disks">What fills the disks</a>
     <a href="#mirador-server-disk-full">mirador server disk full</a>
     <a href="#install-an-agent">Install an agent</a>
     <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
@@ -183,6 +184,20 @@ database is empty. Once a week at most; pages may wait a few seconds.</li>
 <li><strong>Mail</strong> (administrators): the trace of messages is kept 1 to 30 days, server by server. It is the same setting as on
 the Mail page. Lowering it deletes the oldest ones within the hour, with no way to cancel
 (confirmation and 2FA code required). &quot;Default values&quot; leaves it as is.</li>
+</ul>
+<p><a id="place-disque"></a></p>
+<h2 id="what-fills-the-disks">What fills the disks</h2>
+<ul>
+<li><strong>Where</strong>: page of a machine, System tab. The &quot;What fills the disk&quot; button leads there from a full disk alert.</li>
+<li><strong>When</strong>: one read per night, between 2 and 5 am (machine time). Read sooner, every 2 h at most, if the disk suddenly takes
+at least 1 GB and 5% of its size.</li>
+<li><strong>First time</strong>: about half an hour after the agent update. &quot;Since yesterday&quot; fills in the next day.</li>
+<li><strong>Shown</strong>: folders and files of at least 100 MB and 1% of the space used, five folder levels at most.</li>
+<li><strong>Privacy</strong>: in <code>/home</code>, a single level under each person's folder, and no file name. Elsewhere, a file is named only if it is
+technical (log, archive, database, VM disk…). No content is read.</li>
+<li><strong>Not read</strong>: network shares, in-memory disks. Linux only.</li>
+<li><strong>&quot;Used but not found&quot;</strong>: often a deleted log that a program keeps open. <code>sudo lsof +L1</code> gives its name.</li>
+<li><strong>Turn off</strong>: <code>MIRADOR_PLACE_DISQUE=non</code> in <code>/etc/mirador-agent/agent.conf</code>.</li>
 </ul>
 <p><a id="installation-agent"></a></p>
 <h2 id="mirador-server-disk-full">mirador server disk full</h2>
@@ -1868,6 +1883,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#security-allowed-addresses">Security: allowed addresses</a>
     <a href="#left-menu">Left menu</a>
     <a href="#data-retention">Data retention</a>
+    <a href="#what-fills-the-disks">What fills the disks</a>
     <a href="#mirador-server-disk-full">mirador server disk full</a>
     <a href="#install-an-agent">Install an agent</a>
     <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
