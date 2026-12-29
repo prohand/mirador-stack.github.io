@@ -85,6 +85,7 @@
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
+    <a href="#cybersecurity-check-up-signs-of-a-break-in-watched-files">Cybersecurity: check-up, signs of a break-in, watched files</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
     <a href="#monthly-report">Monthly report</a>
     <a href="#log-alerts">Log alerts</a>
@@ -516,6 +517,11 @@ first, with what to do; filter by topic, or arranged by machine.</li>
 <li><strong>Settled in the last 30 days</strong>: what has been gone for an hour and a half. A silent machine settles nothing.</li>
 <li><strong>Attacks</strong>: the most persistent addresses since yesterday: SSH, mail, logins to mirador, web attacks, blocked packets.
 Fewer than 5 wrong passwords (mail and mirador): a typo, not shown.</li>
+<li><strong>Attack map</strong> (top of Attacks): number of addresses per country, since yesterday. Orange: some got through the firewall. Blue: all
+stopped. Click a country or a kind to filter the map and the table.</li>
+<li><strong>Live attacks</strong> (&quot;Live, big screen&quot; button): to leave on a wall screen. Blue line: stopped at the firewall; orange line: reached a
+service. Mail, CrowdSec and websites: up to one minute late. &quot;Hide addresses&quot; if visitors can see the screen. Esc to leave. An
+administrator account is needed; when the session ends, the screen asks to reload the page.</li>
 <li><strong>SSH keys</strong> (Access tab): which key opens which machines. Give it a name to recognise it. The agent and its root
 helper must be up to date. Files set by <code>AuthorizedKeysFile</code> are read too. A machine where other keys may open
 (program, SSH certificates, <code>Match</code>) is listed under the table.</li>
@@ -559,12 +565,13 @@ not answer&quot;: the server's DNS is public or shared, a local one is needed.</
 <li><strong>HSTS</strong>: add <code>Strict-Transport-Security: max-age=31536000</code> once the whole site uses HTTPS.</li>
 <li><strong>Accounts and privileges</strong>: read from the logs of the machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
 <code>sudo</code>). The journal must be sent to mirador.</li>
-<li><strong>Sensitive files</strong>: authorized SSH keys, <code>sudoers</code>, SSH server settings. Only a fingerprint is
-sent, never the content. Read every 15 min.</li>
+<li><strong>Sensitive files</strong>: accounts, authorized SSH keys, <code>sudoers</code>, SSH, PAM, and <a href="#traces-et-bilan">your own folders</a>. Only a
+fingerprint is sent, never the content. Read every 15 min.</li>
 <li><strong>SSH keys not watched</strong>: run the agent's install command again on the machine (the root
 service was not allowed to read home directories).</li>
 <li><strong>Do not watch these files</strong>: <code>MIRADOR_SECURITE=non</code> in <code>/etc/mirador-agent/agent.conf</code>.</li>
 <li><strong>Badge in the menu</strong>: number of serious items (in red on the page).</li>
+<li><strong><a href="#traces-et-bilan">Check-up, signs of a break-in, watched files</a></strong>.</li>
 <li><strong>Table by machine</strong>: most exposed first; &quot;–&quot;: nothing, or not measured.</li>
 <li><strong>Containers with too many rights</strong>: privileged mode, Docker socket, writable host directory.
 Needs an up-to-date agent. A container that needs them: &quot;This is intended&quot;.</li>
@@ -589,6 +596,44 @@ lists once a day; it sends no address. Allow outgoing access to: <code>www.spamh
 (Blocked flows page).</li>
 <li><strong>Windows</strong>: failed logins, locked or created accounts, remote desktop, log cleared. Run the
 agent's install command again once: it adds the right to read the security log.</li>
+</ul>
+<p><a id="traces-et-bilan"></a></p>
+<h2 id="cybersecurity-check-up-signs-of-a-break-in-watched-files">Cybersecurity: check-up, signs of a break-in, watched files</h2>
+<p>For Linux machines with an up-to-date agent and its root helper. Read every 15 minutes. mirador changes nothing on the machine.</p>
+<p><strong>Security check-up</strong> (Cybersecurity › Machines, then the score)</p>
+<ul>
+<li>One score out of 100 per machine: SSH, accounts, updates, firewall, file permissions, Docker, shares, kernel. Up to 38 checks.</li>
+<li>A check that makes no sense (no Samba, LXC container…) does not count.</li>
+<li>A <strong>serious</strong> item: the score stays at 59 at most until it is fixed.</li>
+<li>&quot;This is intended&quot;: no longer counts. &quot;Intended everywhere&quot;: for every machine. To bring one back: &quot;To handle&quot;, &quot;accepted items&quot;.</li>
+<li>The score helps you sort. 100 does not mean the machine cannot be broken into.</li>
+</ul>
+<p><strong>Signs of a break-in</strong> (To handle, with an alert)</p>
+<ul>
+<li>Program started from <code>/tmp</code>, <code>/var/tmp</code> or <code>/dev/shm</code>, or that only exists in memory.</li>
+<li>Running program whose file was deleted. Often just an update: restart the service.</li>
+<li>Another account with root rights, library forced into every program (<code>/etc/ld.so.preload</code>).</li>
+<li>New file that gives root rights (SUID). <code>/home</code>, <code>/opt</code>, <code>/srv</code>…: read again every 6 hours only.
+More than 300,000 files or a slow disk: not searched, and “To handle” says so.</li>
+<li>A program that lives a few seconds between two readings is not seen.</li>
+<li>An intruder who is already root can lie to the agent: this helps, it is not a guarantee.</li>
+</ul>
+<p><strong>What to do if it was not you</strong>: do not power off right away. Cut the network of the machine, note what is running (<code>ps auxf</code>, <code>ss -tnp</code>),
+then start again from a clean backup and change passwords and keys.</p>
+<p><strong>Watched files</strong> (page of the machine › Settings › Monitoring)</p>
+<ul>
+<li>Without doing anything: accounts (<code>/etc/passwd</code>, <code>group</code>, <code>shadow</code>), sudo, SSH, PAM, cron, services, session startup files.</li>
+<li>Your choice on top: 20 files or folders, under <code>/etc</code>, <code>/opt</code>, <code>/srv</code>, <code>/usr/local</code>, <code>/var/lib</code> or <code>/var/www</code>.</li>
+<li>200 files per folder, 400 per machine. Bigger: left out, and the page of the machine says so. A network share is not read.</li>
+<li>File added, changed or deleted: one alert. More than 10 at once in a folder: a single alert, with the count.</li>
+<li>A link is not followed, but you are told if one is added or now points elsewhere.</li>
+<li>Only a fingerprint leaves the machine, never the content. File names are sent.</li>
+<li>To refuse the choices made in the interface on a machine: <code>MIRADOR_FICHIERS_DISTANTS=non</code> in <code>/etc/mirador-agent/agent.conf</code>.</li>
+</ul>
+<p><strong>&quot;Looks like&quot;</strong> (alerts, notifications, timeline)</p>
+<ul>
+<li>Which stage of an attack the event matches (way in, settling in, password theft…), with the number of the public MITRE ATT&amp;CK® classification.</li>
+<li>It looks like it, it is not proof: an SSH key you added yourself looks like it too.</li>
 </ul>
 <h2 id="alert-see-the-original-logs">Alert: see the original logs</h2>
 <ul>
@@ -1644,7 +1689,10 @@ ticking &quot;Block even a user's network&quot;.
 <strong>Duration</strong>: 1, 7,
 30 days, always, or auto (7 days, then 30 and 90 if the address comes back).
 The <strong>hosting provider</strong> is written next to each address. Figures at the top
-of the page; bar under each number: share of the most blocked one in the list. <strong>Who reads the
+of the page; bar under each number: share of the most blocked one in the list.
+<strong>Packets blocked by the list</strong>: those your VPSs dropped because the address is in the list. OPNsense reads the list but does not give
+this figure. <strong>Firewall blocks</strong> (addresses and ranges to confirm): all the blocks of your firewalls. Same name in
+Cybersecurity (tile, Attacks, Monthly report). Packets dropped by the list on your VPSs are not counted there. <strong>Who reads the
 list</strong>: last read and packets blocked by each VPS; an alert is sent when a
 usual reader stops reading. <strong>Is this
 address blocked?</strong>: type it, the page says whether it is, by which range and
@@ -1817,6 +1865,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domains">Domains</a>
     <a href="#cybersecurity">Cybersecurity</a>
+    <a href="#cybersecurity-check-up-signs-of-a-break-in-watched-files">Cybersecurity: check-up, signs of a break-in, watched files</a>
     <a href="#alert-see-the-original-logs">Alert: see the original logs</a>
     <a href="#monthly-report">Monthly report</a>
     <a href="#log-alerts">Log alerts</a>

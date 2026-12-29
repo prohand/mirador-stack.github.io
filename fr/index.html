@@ -181,7 +181,7 @@
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/web-requests-nuit.webp"><img src="../assets/img/fr/web-requests.webp" alt="Liste des requêtes HTTP en direct avec filtres" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction ">
-        <div class="fonction-texte"><h3>Quoi corriger d'abord, côté sécurité</h3><p>Failles déjà exploitées, SSH ouvert à root, ports visibles d'Internet, connexions suspectes, comptes oubliés, boîtes mail encore ouvertes après un départ : le plus grave d'abord, avec quoi faire. Lecture seule : rien n'est changé sur vos machines.</p></div>
+        <div class="fonction-texte"><h3>Quoi corriger d'abord, côté sécurité</h3><p>Failles déjà exploitées, SSH ouvert à root, ports visibles d'Internet, connexions suspectes, comptes oubliés, boîtes mail encore ouvertes après un départ : le plus grave d'abord, avec quoi faire. Chaque machine Linux a sa note sur 100. Lecture seule : rien n'est changé sur vos machines.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/cybersecurity-nuit.webp"><img src="../assets/img/fr/cybersecurity.webp" alt="Page Cybersécurité : points à traiter, le plus grave d'abord" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction ">
@@ -189,18 +189,22 @@
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/mail-nuit.webp"><img src="../assets/img/fr/mail.webp" alt="Page Messagerie : messages, file d'attente et filtres" loading="lazy" width="1000" height="667"></picture></div>
       </article>
       <article class="fonction large">
+        <div class="fonction-texte"><h3>Les attaques, en direct sur une carte</h3><p>D'où viennent les attaques, ce que vos pare-feu ont arrêté et ce qui est arrivé jusqu'à un service : SSH, mails, sites web. Une vue grand écran les montre au fil de l'eau, à laisser au mur.</p><p>Vous êtes prévenu si un pirate laisse une trace sur une machine Linux : programme lancé depuis un dossier temporaire, compte caché avec les droits de root, fichier sensible qui change. Toutes les 15 minutes, et le contenu des fichiers ne quitte jamais la machine.</p></div>
+        <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/attack-map-nuit.webp"><img src="../assets/img/fr/attack-map.webp" alt="Onglet Attaques : carte du monde des attaques par pays, et nombre d'adresses qui ont passé le pare-feu" loading="lazy" width="1360" height="850"></picture></div>
+      </article>
+      <article class="fonction large inverse">
         <div class="fonction-texte"><h3>CrowdSec, sans une interface de plus</h3><p>Qui attaque, depuis quel pays, et qui est banni en ce moment : les alertes et les bannissements de dix CrowdSec au plus, sur une seule page. Une adresse se bannit ou se débannit de là, avec votre code 2FA.</p><p>Vous êtes prévenu si CrowdSec ne répond plus ou ne voit plus rien. Les mesures montrent les logs qu'il lit sans les comprendre. Module à activer.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/crowdsec-nuit.webp"><img src="../assets/img/fr/crowdsec.webp" alt="Page CrowdSec : adresses bannies, carte des attaques par pays et alertes sur 7 jours" loading="lazy" width="1360" height="850"></picture></div>
       </article>
-      <article class="fonction large inverse">
+      <article class="fonction large">
         <div class="fonction-texte"><h3>Vos noms de domaine, surveillés</h3><p>Expiration, bureau d'enregistrement, verrou de transfert, serveurs DNS, SPF, DKIM, DMARC et adresse des sites, lus une fois par jour. Une fiche par domaine réunit tout, avec vos notes.</p><p>Vous êtes prévenu si un domaine est peut-être transféré, si ses serveurs DNS changent, ou si un site mène à une adresse inconnue. Quand mirador connaît la correction, la ligne DNS est prête à copier.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/domains-nuit.webp"><img src="../assets/img/fr/domains.webp" alt="Page Domaines : quoi faire d'abord, avec la ligne DNS à copier, puis la liste des domaines" loading="lazy" width="1360" height="850"></picture></div>
       </article>
-      <article class="fonction large">
+      <article class="fonction large inverse">
         <div class="fonction-texte"><h3>Toutes les sauvegardes, quel que soit l'outil</h3><p>Proxmox VE et Backup Server, timers systemd, conteneurs, Windows Server Backup et Veeam Agent sont lus par l'agent ; les serveurs Veeam et Commvault, par le collecteur. Tout autre outil passe par une adresse de signal compatible Healthchecks.io.</p><p>Vous êtes prévenu d'un échec, d'un retard, d'une durée ou d'une taille inhabituelle, et des machines sans aucune sauvegarde. Une chronologie montre les exécutions passées et celles des prochains jours.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/backups-nuit.webp"><img src="../assets/img/fr/backups.webp" alt="Page Sauvegardes : sauvegardes suivies, dernière et prochaine exécution, état" loading="lazy" width="1360" height="850"></picture></div>
       </article>
-      <article class="fonction large inverse">
+      <article class="fonction large">
         <div class="fonction-texte"><h3>Des tableaux modifiables dans le navigateur</h3><p>Tableaux fournis pour les serveurs, les conteneurs et le parc, les vôtres avec une aide PromQL pendant la saisie, mode écran mural.</p></div>
         <div class="capture"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/fr/dashboard-nuit.webp"><img src="../assets/img/fr/dashboard.webp" alt="Tableau de bord des serveurs Linux" loading="lazy" width="1360" height="850"></picture></div>
       </article>

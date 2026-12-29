@@ -85,6 +85,7 @@
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
+    <a href="#cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>
     <a href="#rapport-du-mois">Rapport du mois</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
@@ -522,6 +523,11 @@ grave d'abord, avec quoi faire ; filtre par sujet, ou rangé par machine.</li>
 <li><strong>Réglés depuis 30 jours</strong> : ce qui a disparu depuis une heure et demie. Une machine muette ne règle rien.</li>
 <li><strong>Attaques</strong> : les adresses les plus insistantes depuis hier : SSH, messagerie, connexions à mirador, attaques web, paquets
 bloqués. Moins de 5 mots de passe faux (messagerie et mirador) : une faute de frappe, pas montrée.</li>
+<li><strong>Carte des attaques</strong> (en haut d'Attaques) : le nombre d'adresses par pays, depuis hier. Orange : des adresses ont passé le
+pare-feu. Bleu : toutes arrêtées. Un clic sur un pays ou un genre filtre la carte et le tableau.</li>
+<li><strong>Attaques en direct</strong> (bouton « En direct, grand écran ») : à laisser sur un écran mural. Trait bleu : arrêtée au pare-feu ; trait
+orange : arrivée jusqu'à un service. Messagerie, CrowdSec et sites web : jusqu'à une minute de retard. « Masquer les adresses » si des
+visiteurs voient l'écran. Échap pour quitter. Il faut un compte administrateur ; à la fin de la session, l'écran demande de recharger la page.</li>
 <li><strong>Clés SSH</strong> (onglet Accès) : quelle clé ouvre quelles machines. Lui donner un nom pour la reconnaître. Il faut
 l'agent et son assistant root à jour. Les fichiers choisis par <code>AuthorizedKeysFile</code> sont lus aussi. Une machine où
 d'autres clés peuvent ouvrir (programme, certificats SSH, <code>Match</code>) est dite sous le tableau.</li>
@@ -568,12 +574,13 @@ mail. Une liste « qui ne répond pas » : le DNS du serveur est public ou parta
 <li><strong>HSTS</strong> : ajouter <code>Strict-Transport-Security: max-age=31536000</code> une fois tout le site en HTTPS.</li>
 <li><strong>Comptes et droits</strong> : lus dans les logs de la machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
 <code>sudo</code>). Il faut que le journal soit envoyé à mirador.</li>
-<li><strong>Fichiers sensibles</strong> : clés SSH autorisées, <code>sudoers</code>, réglages du serveur SSH. Seule une
-empreinte est envoyée, jamais le contenu. Relevé toutes les 15 min.</li>
+<li><strong>Fichiers sensibles</strong> : comptes, clés SSH autorisées, <code>sudoers</code>, SSH, PAM, et <a href="#traces-et-bilan">vos dossiers au choix</a>. Seule
+une empreinte est envoyée, jamais le contenu. Relevé toutes les 15 min.</li>
 <li><strong>Clés SSH pas suivies</strong> : relancer la commande d'installation de l'agent sur la machine
 (le service root n'avait pas le droit de lire les dossiers personnels).</li>
 <li><strong>Ne pas suivre ces fichiers</strong> : <code>MIRADOR_SECURITE=non</code> dans <code>/etc/mirador-agent/agent.conf</code>.</li>
 <li><strong>Pastille du menu</strong> : nombre de points graves (en rouge sur la page).</li>
+<li><strong><a href="#traces-et-bilan">Bilan, traces de piratage, fichiers surveillés</a></strong>.</li>
 <li><strong>Tableau par machine</strong> : la plus exposée d'abord ; « – » : rien, ou pas mesuré.</li>
 <li><strong>Conteneurs avec trop de droits</strong> : mode privilégié, socket Docker, dossier de la machine en
 écriture. Il faut un agent à jour. Un conteneur qui en a besoin : « C'est voulu ».</li>
@@ -600,6 +607,44 @@ sorties (page Flux bloqués).</li>
 <li><strong>Windows</strong> : connexions ratées, comptes verrouillés ou créés, bureau à distance, journal
 effacé. Relancer la commande d'installation de l'agent une fois : elle ajoute le droit de lire
 le journal de sécurité.</li>
+</ul>
+<p><a id="traces-et-bilan"></a></p>
+<h2 id="cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</h2>
+<p>Pour les machines Linux avec l'agent à jour et son assistant root. Relevé toutes les 15 minutes. mirador ne change rien sur la machine.</p>
+<p><strong>Bilan de sécurité</strong> (Cybersécurité › Machines, puis la note)</p>
+<ul>
+<li>Une note sur 100 par machine : SSH, comptes, mises à jour, pare-feu, droits des fichiers, Docker, partages, noyau. 38 contrôles au plus.</li>
+<li>Un contrôle qui n'a pas de sens (pas de Samba, conteneur LXC…) ne compte pas.</li>
+<li>Un point <strong>grave</strong> : la note reste à 59 au plus tant qu'il est là.</li>
+<li>« C'est voulu » : ne compte plus. « Voulu partout » : pour toutes les machines. À remettre dans « À traiter », « points acceptés ».</li>
+<li>La note aide à trier. 100 ne veut pas dire que la machine est imprenable.</li>
+</ul>
+<p><strong>Traces de piratage</strong> (À traiter, avec une alerte)</p>
+<ul>
+<li>Programme lancé depuis <code>/tmp</code>, <code>/var/tmp</code> ou <code>/dev/shm</code>, ou qui n'existe qu'en mémoire.</li>
+<li>Programme en marche dont le fichier a été effacé. Souvent une simple mise à jour : redémarrer le service.</li>
+<li>Autre compte avec les droits de root, bibliothèque forcée dans tous les programmes (<code>/etc/ld.so.preload</code>).</li>
+<li>Nouveau fichier qui donne les droits de root (SUID). <code>/home</code>, <code>/opt</code>, <code>/srv</code>… : relus toutes les 6 heures seulement.
+Plus de 300 000 fichiers ou disque trop lent : pas cherché, et c'est écrit dans « À traiter ».</li>
+<li>Un programme qui ne vit que quelques secondes entre deux relevés n'est pas vu.</li>
+<li>Un pirate déjà root peut mentir à l'agent : c'est une aide, pas une garantie.</li>
+</ul>
+<p><strong>Que faire si ce n'est pas vous</strong> : ne pas éteindre tout de suite. Couper le réseau de la machine, noter ce qui tourne (<code>ps auxf</code>, <code>ss -tnp</code>),
+puis repartir d'une sauvegarde saine et changer les mots de passe et les clés.</p>
+<p><strong>Fichiers surveillés</strong> (fiche de la machine › Réglages › Surveillance)</p>
+<ul>
+<li>Sans rien faire : comptes (<code>/etc/passwd</code>, <code>group</code>, <code>shadow</code>), sudo, SSH, PAM, cron, services, démarrage des sessions.</li>
+<li>En plus, au choix : 20 fichiers ou dossiers, sous <code>/etc</code>, <code>/opt</code>, <code>/srv</code>, <code>/usr/local</code>, <code>/var/lib</code> ou <code>/var/www</code>.</li>
+<li>200 fichiers par dossier, 400 par machine. Plus gros : laissé de côté, et c'est écrit sur la fiche. Un partage réseau n'est pas lu.</li>
+<li>Fichier ajouté, modifié ou supprimé : une alerte. Plus de 10 d'un coup dans un dossier : une seule alerte, avec le nombre.</li>
+<li>Un lien n'est pas suivi, mais s'il est ajouté ou mène ailleurs, c'est dit.</li>
+<li>Seule une empreinte quitte la machine, jamais le contenu. Le nom des fichiers, lui, est envoyé.</li>
+<li>Refuser les choix de l'interface sur une machine : <code>MIRADOR_FICHIERS_DISTANTS=non</code> dans <code>/etc/mirador-agent/agent.conf</code>.</li>
+</ul>
+<p><strong>« Ressemble à »</strong> (alertes, notifications, chronologie)</p>
+<ul>
+<li>À quelle étape d'une attaque l'événement correspond (entrée, installation durable, vol de mots de passe…), avec le numéro du classement public MITRE ATT&amp;CK®.</li>
+<li>C'est une ressemblance, pas une preuve : une clé SSH ajoutée par vous y ressemble aussi.</li>
 </ul>
 <h2 id="alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</h2>
 <ul>
@@ -1722,6 +1767,9 @@ bloquer à la main demande de cocher « Bloquer même le réseau d'un utilisateu
 <strong>Durée</strong> : 1, 7, 30 jours, toujours, ou auto (7 jours, puis 30 et 90 si
 l'adresse revient). L'<strong>hébergeur</strong> est écrit à côté de chaque adresse.
 Chiffres en haut de la page, barre sous chaque nombre : part du plus bloqué de la liste.
+<strong>Paquets bloqués grâce à la liste</strong> : ceux que vos VPS ont jetés parce que l'adresse est dans la liste. OPNsense lit la liste mais ne
+donne pas ce chiffre. <strong>Blocages des pare-feu</strong> (adresses et plages à confirmer) : tous les blocages de vos pare-feu.
+Même nom dans Cybersécurité (tuile, Attaques, Rapport du mois). Les paquets jetés par la liste sur vos VPS n'y sont pas comptés.
 <strong>Qui lit la liste</strong> : dernière lecture et paquets bloqués par chaque VPS ;
 une alerte part quand un lecteur habituel ne lit plus.
 <strong>Cette adresse est-elle bloquée ?</strong> : taper l'adresse, la page dit si elle
@@ -1897,6 +1945,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#crowdsec">CrowdSec</a>
     <a href="#domaines">Domaines</a>
     <a href="#cybersécurité">Cybersécurité</a>
+    <a href="#cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</a>
     <a href="#alerte--voir-les-logs-dorigine">Alerte : voir les logs d'origine</a>
     <a href="#rapport-du-mois">Rapport du mois</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>

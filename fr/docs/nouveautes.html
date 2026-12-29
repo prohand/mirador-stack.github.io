@@ -67,7 +67,8 @@
     <a href="traduction.html">Traduction (français / anglais)</a>
     <a href="nouveautes.html" aria-current="page">Nouveautés</a></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.48">Versions 0.48</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.49">Versions 0.49</a>
+    <a href="#v0.48">Versions 0.48</a>
     <a href="#v0.47">Versions 0.47</a>
     <a href="#v0.46">Versions 0.46</a>
     <a href="#v0.45">Versions 0.45</a>
@@ -114,6 +115,21 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.49">Versions 0.49</h2>
+<section class="version"><h3 id="v0.49.0">0.49.0 <small>29 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.49.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">La cybersécurité avance d&#x27;un grand pas : une carte des attaques en direct, une note de sécurité pour chaque machine, et une alerte si un pirate laisse une trace ou touche à un fichier important.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents. Aucune commande d&#x27;installation à relancer, sauf si une machine affiche « Programmes en marche pas vérifiés ».</p>
+<ul class="changements">
+<li class="avec-points"><span>Liste de blocage plus claire</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/279">#279</a><ul><li>Les paquets bloqués grâce à la liste et les blocages de vos pare-feu ne se confondent plus : chaque chiffre dit d&#x27;où il vient</li><li>Des textes oubliés en français sont traduits dans l&#x27;interface anglaise</li></ul></li>
+<li class="avec-points"><span>Cybersécurité : carte des attaques, bilan, traces de piratage</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/280">#280</a><ul><li>Carte des attaques : d&#x27;où elles viennent, et combien ont passé le pare-feu. Un clic sur un pays filtre la liste <a class="lien-aide" href="aide.html#cybersécurité" aria-label="Aide : Carte des attaques">Aide&nbsp;›</a></li><li>Attaques en direct, sur un grand écran. Les adresses peuvent être masquées <a class="lien-aide" href="aide.html#cybersécurité" aria-label="Aide : Attaques en direct, sur un grand écran. Les adresses peuvent">Aide&nbsp;›</a></li><li>Bilan de sécurité : une note sur 100 par machine Linux, 38 contrôles au plus, et comment corriger chaque point <a class="lien-aide" href="aide.html#traces-et-bilan" aria-label="Aide : Bilan de sécurité">Aide&nbsp;›</a></li><li>Traces de piratage : programme lancé depuis un dossier temporaire, compte caché avec les droits de root, nouveau fichier qui donne ces droits <a class="lien-aide" href="aide.html#traces-et-bilan" aria-label="Aide : Traces de piratage">Aide&nbsp;›</a></li><li>Fichiers surveillés : une alerte si un fichier sensible change. En plus, vos fichiers et dossiers au choix, 20 par machine. Leur contenu n&#x27;est jamais envoyé <a class="lien-aide" href="aide.html#traces-et-bilan" aria-label="Aide : Fichiers surveillés">Aide&nbsp;›</a></li><li>« Ressemble à » : le type d&#x27;attaque, avec son numéro MITRE ATT&amp;CK®. C&#x27;est une ressemblance, pas une preuve <a class="lien-aide" href="aide.html#traces-et-bilan" aria-label="Aide : « Ressemble à »">Aide&nbsp;›</a></li><li>Bilan, traces et fichiers surveillés : sous Linux, avec l&#x27;assistant root de l&#x27;agent, relevés toutes les 15 minutes</li><li>Treize défauts corrigés avant la sortie</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/attacks-live.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/attacks-live-nuit.webp"><img src="../../assets/img/fr/attacks-live.webp" alt="Attaques en direct, pour un écran mural" loading="lazy" width="1000" height="667"></picture></a><figcaption>Attaques en direct, pour un écran mural</figcaption></figure>
+<figure><a href="../../assets/img/fr/security-score.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/security-score-nuit.webp"><img src="../../assets/img/fr/security-score.webp" alt="Le bilan d&#x27;une machine : quoi corriger, et comment" loading="lazy" width="1000" height="667"></picture></a><figcaption>Le bilan d&#x27;une machine : quoi corriger, et comment</figcaption></figure>
+<figure><a href="../../assets/img/fr/security-machines.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/security-machines-nuit.webp"><img src="../../assets/img/fr/security-machines.webp" alt="Ce qui ferait le plus monter les notes" loading="lazy" width="1000" height="667"></picture></a><figcaption>Ce qui ferait le plus monter les notes</figcaption></figure>
+<figure><a href="../../assets/img/fr/security-timeline.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/security-timeline-nuit.webp"><img src="../../assets/img/fr/security-timeline.webp" alt="Chronologie : à quel type d&#x27;attaque ça ressemble" loading="lazy" width="1000" height="667"></picture></a><figcaption>Chronologie : à quel type d&#x27;attaque ça ressemble</figcaption></figure>
+</div></div></section>
 <h2 id="v0.48">Versions 0.48</h2>
 <section class="version"><h3 id="v0.48.0">0.48.0 <small>28 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.48.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -922,6 +938,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.49">Versions 0.49</a>
     <a href="#v0.48">Versions 0.48</a>
     <a href="#v0.47">Versions 0.47</a>
     <a href="#v0.46">Versions 0.46</a>
