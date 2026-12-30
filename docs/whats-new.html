@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.55">0.55 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.56">0.56 releases</a>
+    <a href="#v0.55">0.55 releases</a>
     <a href="#v0.54">0.54 releases</a>
     <a href="#v0.53">0.53 releases</a>
     <a href="#v0.52">0.52 releases</a>
@@ -109,6 +110,19 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.56">0.56 releases</h2>
+<section class="version"><h3 id="v0.56.0">0.56.0 <small>December 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.56.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">An error in one part of Mirador no longer stops the rest, on the server or on the agents. And if it does stop, it tells you when and why. Home Assistant and Gladys can also read its status.</p>
+<p class="maj">Update the server, then the agents and the collector. No install command to run again.</p>
+<ul class="changements">
+<li class="avec-points"><span>Stability, home automation and accessibility</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/297">#297</a><ul><li>Server: a task that fails restarts by itself, everything else keeps running, and you are told <a class="lien-aide" href="help-interface.html#arrets" aria-label="Help : Server">Help&nbsp;›</a></li><li>After an unexpected stop, Mirador sends the time, how long there was no monitoring and the cause <a class="lien-aide" href="help-interface.html#arrets" aria-label="Help : After an unexpected stop, Mirador sends the time, how long t">Help&nbsp;›</a></li><li>Home automation: Home Assistant, Gladys or a script can read Mirador&#x27;s status with a token. Read-only, and off to begin with <a class="lien-aide" href="help-interface.html#domotique" aria-label="Help : Home automation">Help&nbsp;›</a></li><li>One oversized line in a list of malicious addresses no longer makes Mirador lose the rest of the list</li><li>Keyboard and screen readers: named columns, better contrast, larger small buttons</li></ul></li>
+<li class="avec-points"><span>A sturdier agent and collector</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/298">#298</a><ul><li>A misread answer from a device (UniFi, SNMP, NetFlow…) now only stops its own reading, which resumes by itself <a class="lien-aide" href="help-interface.html#arrets" aria-label="Help : A misread answer from a device (UniFi, SNMP, NetFlow…) now o">Help&nbsp;›</a></li><li>An agent or collector that crashes three times in 5 minutes waits 5 minutes, then resumes. Before, it could stay stopped</li><li>Machine page, Activity tab: the agent&#x27;s errors, with the time, how long it lasted and the cause. An alert goes out after three unexpected stops in one hour</li><li>Deleted container: its page tells you when it was last seen, instead of “Page not found”</li><li>A few links (bandwidth, vulnerabilities, SNMP) opened the right page in the wrong place: fixed</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/agent-errors.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/agent-errors-nuit.webp"><img src="../assets/img/en/agent-errors.webp" alt="Collector page: its errors, with the time, how long it lasted and the cause" loading="lazy" width="1000" height="667"></picture></a><figcaption>Collector page: its errors, with the time, how long it lasted and the cause</figcaption></figure>
+<figure><a href="../assets/img/en/home-automation.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/home-automation-nuit.webp"><img src="../assets/img/en/home-automation.webp" alt="Settings › Home automation: a read-only access, with examples to paste" loading="lazy" width="1000" height="667"></picture></a><figcaption>Settings › Home automation: a read-only access, with examples to paste</figcaption></figure>
+</div></div></section>
 <h2 id="v0.55">0.55 releases</h2>
 <section class="version"><h3 id="v0.55.2">0.55.2 <small>December 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.55.2">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1024,6 +1038,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.56">0.56 releases</a>
     <a href="#v0.55">0.55 releases</a>
     <a href="#v0.54">0.54 releases</a>
     <a href="#v0.53">0.53 releases</a>

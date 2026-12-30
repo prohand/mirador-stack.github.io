@@ -63,7 +63,9 @@
     <a href="#disque-du-serveur-mirador-plein">Disque du serveur Mirador plein</a>
     <a href="#clé-publique-de-signature">Clé publique de signature</a>
     <a href="#requêtes-dun-panneau">Requêtes d'un panneau</a>
-    <a href="#page-de-statut-publique">Page de statut publique</a></nav></details>
+    <a href="#page-de-statut-publique">Page de statut publique</a>
+    <a href="#domotique--lire-létat-de-mirador">Domotique : lire l'état de Mirador</a>
+    <a href="#si-mirador-sarrête-ou-rencontre-une-erreur">Si Mirador s'arrête ou rencontre une erreur</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="linterface-et-les-réglages">L'interface et les réglages</h1>
 <p>Ce chapitre explique comment l'interface se comporte au quotidien, et ce que font les réglages de Mirador lui-même :
@@ -168,6 +170,73 @@ adresses autorisées. Si elle a trop circulé, « Nouvelle adresse » en crée
 couper la page, décochez « Activée ».</p>
 <p><strong>Calcul de la disponibilité.</strong> Il se fait à partir de l'historique des alertes « Application en panne ». Une période
 perturbée compte comme disponible, mais le jour apparaît en orange.</p>
+<p><a id="domotique"></a></p>
+<h2 id="domotique--lire-létat-de-mirador">Domotique : lire l'état de Mirador</h2>
+<p>Home Assistant, Gladys ou un script peuvent demander à Mirador combien d'alertes sont en cours, combien de machines
+sont hors ligne, et si une sonde ou une sauvegarde est en échec. C'est de la lecture seule : rien ne peut être changé
+par cet accès. Il est coupé au départ.</p>
+<ol>
+<li>Ouvrez Réglages › Domotique, puis « Créer un jeton et activer ». Le code 2FA est demandé.</li>
+<li>Copiez le jeton tout de suite : il n'est montré qu'une fois. Mirador n'en garde qu'une empreinte.</li>
+<li>La page donne les exemples à coller, déjà remplis avec votre adresse.</li>
+</ol>
+<p>La réponse contient des nombres. Pour avoir aussi les noms des machines et des alertes, cochez « Donner aussi les noms
+des machines et des alertes » : ne le faites que si vous faites confiance à l'appareil qui lit.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Ce que c'est</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><code>ok</code>, <code>warning</code> (un avertissement en cours) ou <code>critical</code> (une alerte critique en cours)</td>
+</tr>
+<tr>
+<td><code>alerts.total</code></td>
+<td>Alertes à traiter. Les prises en charge sont à part, dans <code>alerts.acknowledged</code></td>
+</tr>
+<tr>
+<td><code>machines.online</code>, <code>machines.offline</code></td>
+<td>Machines qui répondent, machines muettes</td>
+</tr>
+<tr>
+<td><code>probes.failing</code>, <code>containers.failing</code></td>
+<td>Sondes en échec, conteneurs en problème</td>
+</tr>
+<tr>
+<td><code>tasks.failing</code>, <code>backups.failing</code></td>
+<td>Tâches et sauvegardes en problème</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Qui peut lire.</strong> Il faut le jeton <strong>et</strong> une adresse autorisée dans Réglages › Sécurité, si vous y avez mis une liste.
+Ajoutez-y l'adresse de votre box domotique si besoin.</p>
+<p><strong>À quel rythme.</strong> Une lecture par minute suffit. Mirador garde sa réponse 10 secondes et refuse au-delà de 60 lectures
+par minute depuis la même adresse.</p>
+<p><strong>Ce que répondent les refus.</strong> 404 : l'accès est coupé. 401 : mauvais jeton. 403 : adresse pas autorisée. 429 : trop
+de lectures. 503 : Mirador n'a pas pu faire le compte ; il le dit plutôt que d'annoncer que tout va bien.</p>
+<p><strong>Avec Gladys.</strong> Dans une scène, ajoutez l'action « Faire une requête HTTP » en GET, avec l'en-tête <code>Authorization</code>. Lancez
+un essai : les champs de la réponse sont ensuite proposés dans les actions suivantes.</p>
+<p><a id="arrets"></a></p>
+<h2 id="si-mirador-sarrête-ou-rencontre-une-erreur">Si Mirador s'arrête ou rencontre une erreur</h2>
+<p><strong>Une partie de Mirador tombe en erreur.</strong> Elle repart toute seule, le reste continue. La page Santé de Mirador le
+montre pendant un jour, et un message part sur vos canaux (un par heure au plus pour la même partie).</p>
+<p><strong>Mirador s'arrête tout seul.</strong> À son retour, il vous prévient : l'heure, la durée sans surveillance et la cause.
+La page Santé de Mirador garde les derniers arrêts, dans « Arrêts de Mirador » :</p>
+<ul>
+<li><strong>Mise à jour</strong>, <strong>arrêt demandé</strong> : rien à faire.</li>
+<li><strong>Erreur du programme</strong> : le nom de la fonction est écrit à côté. Le détail complet est dans le fichier
+<code>plantage-dernier.txt</code> du dossier des données ; joignez-le à votre signalement.</li>
+<li><strong>La machine a redémarré brutalement</strong> : coupure de courant, ou redémarrage forcé.</li>
+<li><strong>Arrêté net</strong> : souvent un manque de mémoire, ou un <code>docker kill</code>.</li>
+</ul>
+<p>L'heure d'un arrêt imprévu est juste à une minute près.</p>
+<p><strong>Un agent ou le collecteur rencontre une erreur.</strong> Seul le relevé en cause s'arrête, puis il reprend. Si le programme
+entier s'arrête trois fois en 5 minutes, il attend 5 minutes avant de reprendre. Tout est écrit sur la fiche de la
+machine, onglet Activité, dans « Erreurs de l'agent ». Une alerte part après trois arrêts imprévus en une heure.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
   </main>
@@ -183,6 +252,8 @@ perturbée compte comme disponible, mais le jour apparaît en orange.</p>
     <a href="#clé-publique-de-signature">Clé publique de signature</a>
     <a href="#requêtes-dun-panneau">Requêtes d'un panneau</a>
     <a href="#page-de-statut-publique">Page de statut publique</a>
+    <a href="#domotique--lire-létat-de-mirador">Domotique : lire l'état de Mirador</a>
+    <a href="#si-mirador-sarrête-ou-rencontre-une-erreur">Si Mirador s'arrête ou rencontre une erreur</a>
   </nav>
 </div>
 <footer>
