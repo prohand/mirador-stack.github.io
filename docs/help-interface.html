@@ -63,7 +63,9 @@
     <a href="#mirador-server-disk-full">Mirador server disk full</a>
     <a href="#public-signing-key">Public signing key</a>
     <a href="#panel-queries">Panel queries</a>
-    <a href="#public-status-page">Public status page</a></nav></details>
+    <a href="#public-status-page">Public status page</a>
+    <a href="#home-automation-read-miradors-status">Home automation: read Mirador's status</a>
+    <a href="#if-mirador-stops-or-hits-an-error">If Mirador stops or hits an error</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="interface-and-settings">Interface and settings</h1>
 <p>This chapter explains how the interface behaves day to day, and what Mirador's own settings do: security, data
@@ -162,6 +164,73 @@ the allowed list. If it has been passed around too much, “New address” creat
 working. To turn the page off, untick “Enabled”.</p>
 <p><strong>How uptime is worked out.</strong> It comes from the history of “Application down” alerts. A degraded period counts as up,
 but the day shows in orange.</p>
+<p><a id="domotique"></a></p>
+<h2 id="home-automation-read-miradors-status">Home automation: read Mirador's status</h2>
+<p>Home Assistant, Gladys or a script can ask Mirador how many alerts are active, how many machines are offline, and
+whether a probe or a backup is failing. It is read-only: nothing can be changed through this access. It is off to begin
+with.</p>
+<ol>
+<li>Open Settings › Home automation, then “Create a token and enable”. The 2FA code is required.</li>
+<li>Copy the token right away: it is only shown once. Mirador keeps nothing but a fingerprint of it.</li>
+<li>The page gives you examples to paste, already filled in with your address.</li>
+</ol>
+<p>The answer contains numbers. To get machine and alert names as well, tick “Also give machine and alert names”: only do
+so if you trust the device that reads them.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><code>ok</code>, <code>warning</code> (a warning is active) or <code>critical</code> (a critical alert is active)</td>
+</tr>
+<tr>
+<td><code>alerts.total</code></td>
+<td>Alerts to deal with. Acknowledged ones are kept apart, in <code>alerts.acknowledged</code></td>
+</tr>
+<tr>
+<td><code>machines.online</code>, <code>machines.offline</code></td>
+<td>Machines that answer, silent machines</td>
+</tr>
+<tr>
+<td><code>probes.failing</code>, <code>containers.failing</code></td>
+<td>Failing probes, containers with a problem</td>
+</tr>
+<tr>
+<td><code>tasks.failing</code>, <code>backups.failing</code></td>
+<td>Tasks and backups with a problem</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Who can read.</strong> It takes the token <strong>and</strong> an address allowed in Settings › Security, if you set up a list there. Add
+the address of your home automation box if needed.</p>
+<p><strong>How often.</strong> One read a minute is enough. Mirador keeps its answer for 10 seconds and refuses more than 60 reads a
+minute from the same address.</p>
+<p><strong>What refusals mean.</strong> 404: access is off. 401: wrong token. 403: address not allowed. 429: too many reads. 503:
+Mirador could not work out the numbers; it says so rather than claiming everything is fine.</p>
+<p><strong>With Gladys.</strong> In a scene, add the “Make an HTTP request” action as a GET, with the <code>Authorization</code> header. Run a test:
+the fields of the answer are then offered in the following actions.</p>
+<p><a id="arrets"></a></p>
+<h2 id="if-mirador-stops-or-hits-an-error">If Mirador stops or hits an error</h2>
+<p><strong>A part of Mirador hits an error.</strong> It restarts on its own and everything else keeps running. The Mirador health page
+shows it for a day, and a message goes out on your channels (one per hour at most for the same part).</p>
+<p><strong>Mirador stops on its own.</strong> When it comes back, it tells you: the time, how long there was no monitoring, and the
+cause. The Mirador health page keeps the latest stops, under “Mirador stops”:</p>
+<ul>
+<li><strong>Update</strong>, <strong>requested stop</strong>: nothing to do.</li>
+<li><strong>Program error</strong>: the name of the function is written next to it. The full details are in the <code>plantage-dernier.txt</code>
+file of the data folder; attach it to your report.</li>
+<li><strong>The machine restarted abruptly</strong>: a power cut, or a forced restart.</li>
+<li><strong>Killed</strong>: often a lack of memory, or a <code>docker kill</code>.</li>
+</ul>
+<p>The time of an unexpected stop is accurate to within a minute.</p>
+<p><strong>An agent or the collector hits an error.</strong> Only the reading at fault stops, then it resumes. If the whole program
+stops three times in 5 minutes, it waits 5 minutes before resuming. Everything is written on the machine page, Activity
+tab, under “Agent errors”. An alert goes out after three unexpected stops in one hour.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
   </main>
@@ -177,6 +246,8 @@ but the day shows in orange.</p>
     <a href="#public-signing-key">Public signing key</a>
     <a href="#panel-queries">Panel queries</a>
     <a href="#public-status-page">Public status page</a>
+    <a href="#home-automation-read-miradors-status">Home automation: read Mirador's status</a>
+    <a href="#if-mirador-stops-or-hits-an-error">If Mirador stops or hits an error</a>
   </nav>
 </div>
 <footer>
