@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#retrouver-les-logs-dune-alerte">Retrouver les logs d'une alerte</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#page-règles">Page Règles</a>
+    <a href="#retrouver-les-logs-dune-alerte">Retrouver les logs d'une alerte</a>
     <a href="#alerte--processeur-pris-par-lhébergeur-">Alerte « Processeur pris par l'hébergeur »</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
     <a href="#suivi-des-incidents">Suivi des incidents</a>
@@ -69,6 +70,51 @@
 <h1 id="les-alertes-et-les-notifications">Les alertes et les notifications</h1>
 <p>Ce chapitre a deux parties. La première aide à comprendre une alerte et à la suivre ; la seconde règle qui reçoit les
 messages, par quel canal et avec quel texte.</p>
+<p><a id="page-regles"></a></p>
+<h2 id="page-règles">Page Règles</h2>
+<p>Configuration › Règles range vos règles d'alerte en plusieurs parties.</p>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Ce qu'elle contient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>À regarder</td>
+<td>Les groupes avec une alerte en cours, une erreur, ou une règle qui ne reçoit plus ses mesures</td>
+</tr>
+<tr>
+<td>Mes règles</td>
+<td>Celles que vous avez créées ou importées</td>
+</tr>
+<tr>
+<td>Fournies par Mirador</td>
+<td>Celles que Mirador pose tout seul</td>
+</tr>
+<tr>
+<td>Posées par les modèles</td>
+<td>Celles des modèles de surveillance (Linux, Docker, NAS…)</td>
+</tr>
+<tr>
+<td>Rien à surveiller chez vous pour l'instant</td>
+<td>Les groupes sans aucune mesure, par exemple les onduleurs si vous n'en avez pas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Colonne « 7 jours ».</strong> Elle compte les alertes des 7 derniers jours, celles encore en cours comprises. Cliquez sur le
+chiffre pour les voir. Une règle qui sonne souvent a sans doute un seuil trop bas.</p>
+<p><strong>« Mesure introuvable ».</strong> Une de vos règles attend une mesure que Mirador ne reçoit pas : elle ne sonnera jamais. Le nom
+est peut-être mal écrit, ou la règle vient d'une ancienne supervision. Corrigez-la ou supprimez-la.</p>
+<p><strong>Page d'une règle.</strong> Le haut de la page dit si elle sonne en ce moment, d'où elle vient et ses dernières alertes. C'est
+aussi là qu'on la désactive. Une règle posée par un modèle se règle dans ce modèle.</p>
+<p><strong>« Remplacée par le modèle ZFS (2 machines) ».</strong> Le modèle a sa propre règle pour le même problème. Sur ces machines, seule
+celle du modèle sonne ; ailleurs, la règle fournie sert encore. Vous n'êtes donc pas alerté deux fois.</p>
+<p><strong>Nouvelle règle.</strong> Choisissez d'abord ce que vous voulez surveiller (CPU, mémoire, disque, service…), puis remplissez le
+formulaire. « Personnalisée » ouvre le formulaire complet, avec l'expression PromQL.</p>
+<p><strong>Modifications.</strong> Cet onglet ouvre le journal d'audit sur les règles : qui a créé, modifié ou désactivé quoi, avec
+l'ancienne et la nouvelle valeur. La recherche accepte le nom affiché et le nom technique.</p>
 <p><a id="alerte--voir-les-logs-dorigine"></a></p>
 <h2 id="retrouver-les-logs-dune-alerte">Retrouver les logs d'une alerte</h2>
 <p>Quand une alerte vient des logs, sa page a un lien « Logs qui ont déclenché l'alerte ». Il ouvre la page Logs avec la
@@ -256,6 +302,7 @@ portent l'étiquette <code>modele=&quot;…&quot;</code>.</p>
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#page-règles">Page Règles</a>
     <a href="#retrouver-les-logs-dune-alerte">Retrouver les logs d'une alerte</a>
     <a href="#alerte--processeur-pris-par-lhébergeur-">Alerte « Processeur pris par l'hébergeur »</a>
     <a href="#alertes-sur-les-logs">Alertes sur les logs</a>
