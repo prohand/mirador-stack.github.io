@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation — mirador-stack</title>
-<meta name="description" content="Installer, utiliser et administrer mirador-stack. Ces pages sont aussi dans le dépôt, dossier docs/.">
+<title>Documentation — Mirador</title>
+<meta name="description" content="Installer Mirador, s&#x27;en servir tous les jours et l&#x27;administrer : les guides illustrés et toute la documentation.">
 <link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/">
-<meta property="og:title" content="Documentation — mirador-stack">
-<meta property="og:description" content="Installer, utiliser et administrer mirador-stack. Ces pages sont aussi dans le dépôt, dossier docs/.">
+<meta property="og:title" content="Documentation — Mirador">
+<meta property="og:description" content="Installer Mirador, s&#x27;en servir tous les jours et l&#x27;administrer : les guides illustrés et toute la documentation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/">
 <meta property="og:locale" content="fr_FR">
@@ -15,106 +15,49 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/">
 <link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
-<body class="page-doc">
+<body class="page-doc page-entree">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <div class="conteneur">
-    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/#agents">Agents</a><a href="../../fr/#securite">Sécurité</a><a href="../../fr/#dimensionnement">Dimensionnement</a><a href="../../fr/#demarrer">Démarrer</a><a class="toujours" href="../../fr/docs/" aria-current="page">Documentation</a><a class="toujours" href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="../../docs/" hreflang="en" lang="en">EN</a>
         <a href="./" hreflang="fr" lang="fr" aria-current="true">FR</a>
       </div>
       <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/#agents">Agents</a><a href="../../fr/#securite">Sécurité</a><a href="../../fr/#dimensionnement">Dimensionnement</a><a href="../../fr/#demarrer">Démarrer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a class="toujours" href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
     </div>
   </div>
 </header>
-<div class="conteneur doc">
-  <nav class="doc-menu" aria-label="Pages de la documentation">
-    <a class="doc-menu-titre" href="./">Documentation</a>
-    <a href="demarrage-rapide.html">Démarrage rapide</a>
-    <a href="agents.html">Installer les agents</a>
-    <a href="windows.html">Agent Windows</a>
-    <a href="freebsd.html">Agent FreeBSD</a>
-    <a href="interface-web.html">Interface web de mirador-server</a>
-    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
-    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
-    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
-    <a href="distribution.html">Version officielle ou votre propre version</a>
-    <a href="traduction.html">Traduction (français / anglais)</a>
-    <a href="nouveautes.html">Nouveautés</a>
-  </nav>
-  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><a href="demarrage-rapide.html">Démarrage rapide</a>
-    <a href="agents.html">Installer les agents</a>
-    <a href="windows.html">Agent Windows</a>
-    <a href="freebsd.html">Agent FreeBSD</a>
-    <a href="interface-web.html">Interface web de mirador-server</a>
-    <a href="aide.html">Aide détaillée de l&#x27;interface</a>
-    <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>
-    <a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>
-    <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>
-    <a href="distribution.html">Version officielle ou votre propre version</a>
-    <a href="traduction.html">Traduction (français / anglais)</a>
-    <a href="nouveautes.html">Nouveautés</a></nav></details>
-  <div class="doc-centre">
-  
-  <main id="contenu" class="prose">
-<h1>Documentation</h1>
-<p class="doux">Installer, utiliser et administrer mirador-stack. Ces pages sont aussi dans le dépôt, dossier docs/.</p>
-<div class="doc-cartes">
-<a class="doc-carte" href="demarrage-rapide.html"><strong>Démarrage rapide</strong><span>Installer mirador-server avec Docker et HTTPS intégré, en dix minutes environ.</span></a>
-<a class="doc-carte" href="agents.html"><strong>Installer les agents</strong><span>Installer l&#x27;agent sous Linux, Windows et FreeBSD, une machine ou un parc entier (Ansible, GPO, Intune).</span></a>
-<a class="doc-carte" href="windows.html"><strong>Agent Windows</strong><span>L&#x27;agent Windows : service, compte virtuel, paquet MSI, ce qui est mesuré.</span></a>
-<a class="doc-carte" href="freebsd.html"><strong>Agent FreeBSD</strong><span>L&#x27;agent FreeBSD : installation, service rc.d, ce qui est mesuré.</span></a>
-<a class="doc-carte" href="interface-web.html"><strong>Interface web de mirador-server</strong><span>Tour de l&#x27;interface : vue d&#x27;ensemble, machines, alertes, logs, tableaux de bord, réglages.</span></a>
-<a class="doc-carte" href="aide.html"><strong>Aide détaillée de l&#x27;interface</strong><span>L&#x27;aide détaillée derrière chaque lien « En savoir plus » de l&#x27;interface.</span></a>
-<a class="doc-carte" href="administration-serveur.html"><strong>Administration de mirador-server en ligne de commande</strong><span>Commandes d&#x27;administration du serveur : comptes, jetons, clés, maintenance.</span></a>
-<a class="doc-carte" href="sauvegarde-restauration.html"><strong>Sauvegarde et restauration de mirador-server</strong><span>Sauvegardes automatiques chiffrées et restauration pas à pas.</span></a>
-<a class="doc-carte" href="proxy-inverse.html"><strong>mirador-server derrière un proxy inverse</strong><span>Placer mirador derrière Caddy, Traefik, nginx ou un autre proxy inverse.</span></a>
-<a class="doc-carte" href="distribution.html"><strong>Version officielle ou votre propre version</strong><span>Version officielle signée par le projet, ou votre propre version signée avec votre clé.</span></a>
-<a class="doc-carte" href="traduction.html"><strong>Traduction (français / anglais)</strong><span>Interface en français et en anglais : comment les textes sont traduits.</span></a>
-<a class="doc-carte" href="nouveautes.html"><strong>Nouveautés</strong><span>Ce qui change à chaque version publiée.</span></a>
-</div>
-    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/tree/main/docs">Ces pages dans le dépôt GitHub</a></p>
-  </main>
-  </div>
-  
-</div>
+<main id="contenu">
+<div class="entree-tete"><div class="conteneur"><h1>Que voulez-vous faire ?</h1><div class="recherche grande" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-grande" role="combobox" aria-expanded="false" aria-controls="r-grande" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-grande" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div></div></div>
+<div class="conteneur"><h2>Trois guides en images</h2>
+<div class="vitrines"><a class="vitrine" href="ajouter-une-machine.html"><span class="vitrine-image"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-add-machine-nuit.webp"><img src="../../assets/img/fr/guide-add-machine.webp" alt="" loading="lazy"></picture></span><strong>Ajouter une machine</strong><span>Mirador écrit la commande, vous la collez sur la machine, puis vous donnez votre accord. Les premières mesures arrivent dans la minute.</span></a><a class="vitrine" href="voir-les-attaques.html"><span class="vitrine-image"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-attack-map-nuit.webp"><img src="../../assets/img/fr/guide-attack-map.webp" alt="" loading="lazy"></picture></span><strong>Voir qui vous attaque, et le bloquer</strong><span>La carte montre d&#x27;où viennent les attaques. En deux clics, vous savez ce qui était visé et vous pouvez bloquer le réseau.</span></a><a class="vitrine" href="suivre-les-sauvegardes.html"><span class="vitrine-image"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-backups-nuit.webp"><img src="../../assets/img/fr/guide-backups.webp" alt="" loading="lazy"></picture></span><strong>Suivre ses sauvegardes</strong><span>Une sauvegarde qui rate ne fait pas de bruit. Mirador regarde à votre place, et vous prévient en cas d&#x27;échec, de retard ou de taille bizarre.</span></a></div>
+<div class="doc-groupes"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></div></div>
+</main>
 <footer>
   <div class="conteneur">
     <div class="pied">
       <div>
-        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-        <p>Supervision légère et auto-hébergée pour Linux, Windows et FreeBSD. Logiciel libre.</p>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
       </div>
-      <div>
-        <h2>Produit</h2>
-        <ul>
-          <li><a href="../../fr/#fonctions">Fonctions</a></li>
-          <li><a href="../../fr/#agents">Agents</a></li>
-          <li><a href="../../fr/#securite">Sécurité</a></li>
-          <li><a href="../../fr/#dimensionnement">Dimensionnement</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Documentation</h2>
-        <ul>
-          <li><a href="../../fr/docs/demarrage-rapide.html">Démarrage rapide</a></li>
-          <li><a href="../../fr/docs/agents.html">Installer les agents</a></li>
-          <li><a href="../../fr/docs/interface-web.html">Interface web</a></li>
-          <li><a href="../../fr/docs/sauvegarde-restauration.html">Sauvegarde et restauration</a></li>
-        </ul>
-      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
       <div>
         <h2>Projet</h2>
         <ul>
@@ -126,9 +69,9 @@
         </ul>
       </div>
     </div>
-    <div class="mentions"><span>© mirador-stack · Logiciel libre sous licence GNU GPL v3 ou ultérieure.</span></div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
   </div>
 </footer>
-<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})});document.querySelectorAll('.menu-tel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<script src="../../assets/site.js" defer></script>
 </body>
 </html>

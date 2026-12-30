@@ -37,28 +37,26 @@ GITHUB_SVG = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><
 
 MOTS = {
     "en": {
-        "fonctions": "Features", "agents": "Agents", "securite": "Security", "dimensionnement": "Sizing",
-        "demarrer": "Get started", "docs": "Docs", "accueil": "Home", "menu": "Main", "menu_court": "Menu",
-        "slogan": "Lightweight, self-hosted monitoring for Linux, Windows and FreeBSD. Free software.",
-        "produit": "Product", "documentation": "Documentation", "projet": "Project",
-        "d_demarrage": "Quick start", "d_agents": "Installing agents", "d_interface": "Web interface", "d_sauvegarde": "Backup and restore",
-        "p_source": "Source code", "p_versions": "Releases", "p_nouveautes": "What's new", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Issues",
+        "fonctions": "Features", "installer": "Install", "docs": "Documentation", "menu": "Main", "menu_court": "Menu",
+        "chercher": "Search the documentation", "rien": "Nothing found. Try a shorter word.",
+        "slogan": "Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.",
+        "produit": "Mirador", "documentation": "Documentation", "projet": "Project",
+        "p_source": "Source code", "p_versions": "Releases", "p_nouveautes": "What's new", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Report a problem",
         "mentions": "Free software under the GNU GPL v3 or later.",
-        "ancres": {"fonctions": "features", "agents": "agents", "securite": "security", "dimensionnement": "sizing", "demarrer": "start"},
-        "pages": {"demarrage": "quickstart", "agents": "agents", "interface": "web-interface", "sauvegarde": "backup-restore",
-                  "nouveautes": "whats-new"},
+        "sections": [("features", "Features"), ("agents", "Agents"), ("security", "Security"), ("sizing", "Sizing"), ("appearances", "Looks")],
+        "guides": [("install", "Install the server"), ("add-a-machine", "Add a machine"), ("get-alerts", "Get the alerts"), ("web-interface", "Web interface")],
+        "p_installer": "install", "nouveautes": "whats-new",
     },
     "fr": {
-        "fonctions": "Fonctions", "agents": "Agents", "securite": "Sécurité", "dimensionnement": "Dimensionnement",
-        "demarrer": "Démarrer", "docs": "Documentation", "accueil": "Accueil", "menu": "Menu principal", "menu_court": "Menu",
-        "slogan": "Supervision légère et auto-hébergée pour Linux, Windows et FreeBSD. Logiciel libre.",
-        "produit": "Produit", "documentation": "Documentation", "projet": "Projet",
-        "d_demarrage": "Démarrage rapide", "d_agents": "Installer les agents", "d_interface": "Interface web", "d_sauvegarde": "Sauvegarde et restauration",
+        "fonctions": "Fonctions", "installer": "Installer", "docs": "Documentation", "menu": "Menu principal", "menu_court": "Menu",
+        "chercher": "Chercher dans la documentation", "rien": "Rien trouvé. Essayez un mot plus court.",
+        "slogan": "La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.",
+        "produit": "Mirador", "documentation": "Documentation", "projet": "Projet",
         "p_source": "Code source", "p_versions": "Versions", "p_nouveautes": "Nouveautés", "p_licence": "Licence (GPL-3.0)", "p_tickets": "Signaler un problème",
         "mentions": "Logiciel libre sous licence GNU GPL v3 ou ultérieure.",
-        "ancres": {"fonctions": "fonctions", "agents": "agents", "securite": "securite", "dimensionnement": "dimensionnement", "demarrer": "demarrer"},
-        "pages": {"demarrage": "demarrage-rapide", "agents": "agents", "interface": "interface-web", "sauvegarde": "sauvegarde-restauration",
-                  "nouveautes": "nouveautes"},
+        "sections": [("fonctions", "Fonctions"), ("agents", "Agents"), ("securite", "Sécurité"), ("dimensionnement", "Dimensionnement"), ("apparences", "Apparences")],
+        "guides": [("installer", "Installer le serveur"), ("ajouter-une-machine", "Ajouter une machine"), ("recevoir-les-alertes", "Recevoir les alertes"), ("interface-web", "Interface web")],
+        "p_installer": "installer", "nouveautes": "nouveautes",
     },
 }
 
@@ -72,28 +70,43 @@ def docs(langue, racine):
     return racine + ("docs/" if langue == "en" else "fr/docs/")
 
 
-def entete(langue, racine, lien_en, lien_fr, doc=False, nouveautes=False):
+def marque(langue, racine):
+    return f'<a class="marque" href="{accueil(langue, racine)}"><img src="{racine}assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>'
+
+
+def recherche(langue, racine, grande=False):
+    """Champ de recherche de la documentation (assets/site.js). Caché sans script."""
+    m = MOTS[langue]
+    sorte = "grande" if grande else "entete"
+    return (f'<div class="recherche{" grande" if grande else ""}" data-index="{racine}assets/recherche-{langue}.json" data-base="{docs(langue, racine)}" data-rien="{m["rien"]}" hidden>'
+            f'<input type="search" id="q-{sorte}" role="combobox" aria-expanded="false" aria-controls="r-{sorte}" aria-autocomplete="list" autocomplete="off" '
+            f'aria-label="{m["chercher"]}" placeholder="{m["chercher"]}"><kbd aria-hidden="true">/</kbd>'
+            f'<div class="resultats" id="r-{sorte}" role="listbox" aria-label="{m["chercher"]}" hidden></div></div>')
+
+
+def entete(langue, racine, lien_en, lien_fr, doc=False, nouveautes=False, chercher=False):
     """racine : chemin vers la racine du site (« », « ../ »…).
     lien_en / lien_fr : la même page dans chaque langue."""
     m = MOTS[langue]
-    a = "" if not doc else accueil(langue, racine)
-    liens = "".join(f'<a href="{a}#{m["ancres"][k]}">{m[k]}</a>'
-                    for k in ("fonctions", "agents", "securite", "dimensionnement", "demarrer"))
-    courant = ' aria-current="page"' if doc and not nouveautes else ""
-    lien_nouv = (f'<a class="toujours" href="{docs(langue, racine)}{m["pages"]["nouveautes"]}.html"'
-                 f'{" aria-current=" + chr(34) + "page" + chr(34) if nouveautes else ""}>{m["p_nouveautes"]}</a>')
-    classe = "entete" if doc else "entete sur-image"
-    return f"""<header class="{classe}">
+    d = docs(langue, racine)
+    ici = ' aria-current="page"'
+    a = accueil(langue, racine) if doc else ""
+    liens = (f'<a href="{a}#{m["sections"][0][0]}">{m["fonctions"]}</a>'
+             f'<a href="{d}{m["p_installer"]}.html">{m["installer"]}</a>'
+             f'<a href="{d}"{ici if doc and not nouveautes else ""}>{m["docs"]}</a>'
+             f'<a href="{d}{m["nouveautes"]}.html"{ici if nouveautes else ""}>{m["p_nouveautes"]}</a>')
+    return f"""<header class="entete">
   <div class="conteneur">
-    <a class="marque" href="{accueil(langue, racine)}"><img src="{racine}assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="{m['menu']}">{liens}<a class="toujours" href="{docs(langue, racine)}"{courant}>{m['docs']}</a>{lien_nouv}</nav>
+    {marque(langue, racine)}
+    {recherche(langue, racine) if chercher else ""}
+    <nav aria-label="{m['menu']}">{liens}</nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="{lien_en}" hreflang="en" lang="en"{' aria-current="true"' if langue == 'en' else ''}>EN</a>
         <a href="{lien_fr}" hreflang="fr" lang="fr"{' aria-current="true"' if langue == 'fr' else ''}>FR</a>
       </div>
       <a class="bouton-gh" href="{DEPOT}" aria-label="GitHub">{GITHUB_SVG}<span>GitHub</span></a>
-      <details class="menu-tel"><summary>{m['menu_court']}</summary><nav aria-label="{m['menu']}">{liens}<a href="{docs(langue, racine)}"{courant}>{m['docs']}</a>{lien_nouv}</nav></details>
+      <details class="menu-tel"><summary>{m['menu_court']}</summary><nav aria-label="{m['menu']}">{liens}</nav></details>
     </div>
   </div>
 </header>"""
@@ -102,53 +115,33 @@ def entete(langue, racine, lien_en, lien_fr, doc=False, nouveautes=False):
 # Langue selon le navigateur (quelques lignes de script, sans cookie).
 # - Accueil anglais (racine du site) : on passe sur /fr/ si le visiteur a
 #   choisi FR, ou, sans choix, si son navigateur préfère le français.
-# - Un clic sur EN ou FR mémorise le choix (localStorage), qui l'emporte
+# - Un clic sur EN ou FR (assets/site.js) mémorise le choix (localStorage), qui l'emporte
 #   ensuite sur la langue du navigateur.
 CLE_LANGUE = "mirador-langue"
 SCRIPT_REDIRECTION = ("<script>try{var c=localStorage.getItem('" + CLE_LANGUE + "'),"
                       "l=(navigator.languages&&navigator.languages[0])||navigator.language||'';"
                       "if(c?c==='fr':/^fr\\b/i.test(l))location.replace('fr/'+location.hash)}catch(e){}</script>")
-SCRIPT_CHOIX = ("<script>document.querySelectorAll('a[hreflang]').forEach(function(a){"
-                "a.addEventListener('click',function(){try{localStorage.setItem('" + CLE_LANGUE + "',a.hreflang)}catch(e){}})});"
-                # Menu du téléphone : se referme quand on a choisi une partie de la page.
-                "document.querySelectorAll('.menu-tel a').forEach(function(a){"
-                "a.addEventListener('click',function(){a.closest('details').open=false})})</script>")
 
 
 def pied(langue, racine):
     m = MOTS[langue]
     d = docs(langue, racine)
     a = accueil(langue, racine)
-    p = m["pages"]
+    sections = "".join(f'<li><a href="{a}#{i}">{x}</a></li>' for i, x in m["sections"])
+    guides = "".join(f'<li><a href="{d}{i}.html">{x}</a></li>' for i, x in m["guides"])
     return f"""<footer>
   <div class="conteneur">
     <div class="pied">
       <div>
-        <a class="marque" href="{a}"><img src="{racine}assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
+        {marque(langue, racine)}
         <p>{m['slogan']}</p>
       </div>
-      <div>
-        <h2>{m['produit']}</h2>
-        <ul>
-          <li><a href="{a}#{m['ancres']['fonctions']}">{m['fonctions']}</a></li>
-          <li><a href="{a}#{m['ancres']['agents']}">{m['agents']}</a></li>
-          <li><a href="{a}#{m['ancres']['securite']}">{m['securite']}</a></li>
-          <li><a href="{a}#{m['ancres']['dimensionnement']}">{m['dimensionnement']}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{m['documentation']}</h2>
-        <ul>
-          <li><a href="{d}{p['demarrage']}.html">{m['d_demarrage']}</a></li>
-          <li><a href="{d}{p['agents']}.html">{m['d_agents']}</a></li>
-          <li><a href="{d}{p['interface']}.html">{m['d_interface']}</a></li>
-          <li><a href="{d}{p['sauvegarde']}.html">{m['d_sauvegarde']}</a></li>
-        </ul>
-      </div>
+      <div><h2>{m['produit']}</h2><ul>{sections}</ul></div>
+      <div><h2>{m['documentation']}</h2><ul>{guides}</ul></div>
       <div>
         <h2>{m['projet']}</h2>
         <ul>
-          <li><a href="{d}{p['nouveautes']}.html">{m['p_nouveautes']}</a></li>
+          <li><a href="{d}{m['nouveautes']}.html">{m['p_nouveautes']}</a></li>
           <li><a href="{DEPOT}">{m['p_source']}</a></li>
           <li><a href="{DEPOT}/releases">{m['p_versions']}</a></li>
           <li><a href="{DEPOT}/issues">{m['p_tickets']}</a></li>
@@ -156,7 +149,7 @@ def pied(langue, racine):
         </ul>
       </div>
     </div>
-    <div class="mentions"><span>© mirador-stack · {m['mentions']}</span></div>
+    <p class="mentions">{m['mentions']}</p>
   </div>
 </footer>
-""" + SCRIPT_CHOIX
+<script src="{racine}assets/site.js" defer></script>"""

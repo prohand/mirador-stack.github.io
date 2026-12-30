@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administering mirador-server from the command line — mirador-stack</title>
+<title>Administering mirador-server from the command line — Mirador</title>
 <meta name="description" content="Server administration commands: accounts, tokens, keys, maintenance.">
 <link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/server-administration.html">
-<meta property="og:title" content="Administering mirador-server from the command line — mirador-stack">
+<meta property="og:title" content="Administering mirador-server from the command line — Mirador">
 <meta property="og:description" content="Server administration commands: accounts, tokens, keys, maintenance.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/server-administration.html">
@@ -15,8 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/server-administration.html">
 <link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/administration-serveur.html">
@@ -26,52 +26,38 @@
 <a class="saut" href="#contenu">Skip to content</a>
 <header class="entete">
   <div class="conteneur">
-    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a class="toujours" href="../docs/" aria-current="page">Docs</a><a class="toujours" href="../docs/whats-new.html">What's new</a></nav>
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="server-administration.html" hreflang="en" lang="en" aria-current="true">EN</a>
         <a href="../fr/docs/administration-serveur.html" hreflang="fr" lang="fr">FR</a>
       </div>
       <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a href="../docs/" aria-current="page">Docs</a><a class="toujours" href="../docs/whats-new.html">What's new</a></nav></details>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
     </div>
   </div>
 </header>
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
-    <a class="doc-menu-titre" href="./">Documentation</a>
-    <a href="quickstart.html">Quick start</a>
-    <a href="agents.html">Installing agents</a>
-    <a href="windows.html">Windows agent</a>
-    <a href="freebsd.html">FreeBSD agent</a>
-    <a href="web-interface.html">mirador-server web interface</a>
-    <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html" aria-current="page">Administering mirador-server from the command line</a>
-    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
-    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
-    <a href="distribution.html">Official build or your own build</a>
-    <a href="translation.html">Translation (French / English)</a>
-    <a href="whats-new.html">What's new</a>
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html" aria-current="page">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
-  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><a href="quickstart.html">Quick start</a>
-    <a href="agents.html">Installing agents</a>
-    <a href="windows.html">Windows agent</a>
-    <a href="freebsd.html">FreeBSD agent</a>
-    <a href="web-interface.html">mirador-server web interface</a>
-    <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html" aria-current="page">Administering mirador-server from the command line</a>
-    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
-    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
-    <a href="distribution.html">Official build or your own build</a>
-    <a href="translation.html">Translation (French / English)</a>
-    <a href="whats-new.html">What's new</a></nav></details>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html" aria-current="page">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#fleet-size-specmd--141">Fleet size (SPEC.md § 141)</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#fleet-size-specmd--141">Fleet size</a>
     <a href="#machines">Machines</a>
     <a href="#lan-collector-mirador-collector">LAN collector (mirador-collector)</a>
-    <a href="#opnsense-telegraf-to-mirador">OPNsense (Telegraf) to mirador</a>
-    <a href="#blocked-flows-live-map-specmd--135">Blocked flows: live map (SPEC.md § 135)</a>
+    <a href="#opnsense-telegraf-to-mirador">OPNsense (Telegraf) to Mirador</a>
+    <a href="#blocked-flows-live-map-specmd--135">Blocked flows: live map</a>
     <a href="#monitoring-templates">Monitoring templates</a>
     <a href="#agent-configuration">Agent configuration</a>
     <a href="#signed-agent-updates">Signed agent updates</a>
@@ -90,8 +76,8 @@
 <p>Below, <code>MS</code> stands for <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>.
 Options go <strong>before</strong> the machine name. Each action is written to the
 audit log (never the tokens or enrolment tokens).</p>
-<h2 id="fleet-size-specmd--141">Fleet size (SPEC.md § 141)</h2>
-<p>Nothing to set: mirador counts the approved machines, adds a 20 % margin
+<h2 id="fleet-size-specmd--141">Fleet size</h2>
+<p>Nothing to set: Mirador counts the approved machines, adds a 20 % margin
 and adjusts its limits on its own, without a restart (every 5 minutes). For
 about thirty machines, these are the usual limits.</p>
 <ul>
@@ -154,12 +140,12 @@ machines&quot; before a large batch of new machines (empty = automatic).</li>
 <code>mem_limit</code> in the compose file), so ~345 MiB recommended for a small fleet (300 MiB is enough: alert
 only below 1.25 times the target memory), ~380 MiB
 for 50 machines, ~8 GB
-for 1,500. If <code>GOMEMLIMIT</code> is given to the container, mirador keeps it.</li>
+for 1,500. If <code>GOMEMLIMIT</code> is given to the container, Mirador keeps it.</li>
 <li><strong>Keep at least 64 MiB between <code>mem_limit</code> and <code>GOMEMLIMIT</code></strong>: Go does
 not count the metrics database files loaded in memory (~50 MiB seen),
 Docker does. Without this room the kernel kills the server (seen with
 260 MiB under 300m). With 300m: <code>GOMEMLIMIT</code> at most 230 MiB. Otherwise
-the Health page warns (“Garbage collector” line), and mirador never sets
+the Health page warns (“Garbage collector” line), and Mirador never sets
 its own cap higher.</li>
 <li>Disk (estimate, to be checked by measurement): ~73 MB per machine with
 the default durations. 50 machines ≈ 4 GB; 500 ≈ 37 GB; 1,500 ≈ 110 GB.
@@ -217,7 +203,7 @@ retries. <code>MS machines</code> shows its new address (&quot;DERNIÈRE IP&quot
 only need to fix the list with <code>MS ips</code>.</p>
 <h2 id="lan-collector-mirador-collector">LAN collector (mirador-collector)</h2>
 <p>The collector reads devices that have no agent (Synology, UniFi,
-printer…) from the LAN (SPEC.md § 23.13). Part 3 of step 6: it installs,
+printer…) from the LAN. Part 3 of step 6: it installs,
 enrols, receives its configuration and its updates; the data (syslog,
 SNMP, probes, UniFi) comes with parts 4 to 6.</p>
 <ol>
@@ -309,10 +295,9 @@ every 15 min under the <code>mirador-dhcp</code> account, with the sole right to
 UDP port 68. The collector itself gains no right. The machine's firewall must
 let this port in. To stop it: run again with <code>--sans-dhcp</code>. It is updated by the
 install script. Check: <code>systemctl list-timers mirador-collector-dhcp.timer</code>.</p>
-<h2 id="opnsense-telegraf-to-mirador">OPNsense (Telegraf) to mirador</h2>
+<h2 id="opnsense-telegraf-to-mirador">OPNsense (Telegraf) to Mirador</h2>
 <p>OPNsense has no agent: it sends its metrics with Telegraf (plugin
-<code>os-telegraf</code>), in InfluxDB v2 format. mirador receives them directly
-(SPEC.md § 23.9), under the same names as today (<code>cpu_usage_idle</code>,
+<code>os-telegraf</code>), in InfluxDB v2 format. Mirador receives them directly, under the same names as today (<code>cpu_usage_idle</code>,
 <code>pf_entries</code>…, label <code>host</code>): the &quot;OPNsense&quot; dashboard and the imported
 rules work as they are.</p>
 <ol>
@@ -337,7 +322,7 @@ syslog and the certificate probe.</p>
 <li>URL: <code>https://ADRESSE-INGESTION/api/agent/v1/influx</code> (Telegraf adds
 <code>/api/v2/write</code> itself);</li>
 <li>Token: the one from step 1;</li>
-<li>Organization and Bucket: any value (ignored by mirador).</li>
+<li>Organization and Bucket: any value (ignored by Mirador).</li>
 </ul>
 </li>
 <li>
@@ -350,9 +335,9 @@ filtered on the <code>host</code> label sent by Telegraf (0.6.11 and later).</p>
 by Telegraf is kept. Invalid lines are ignored and counted; compressed
 body (gzip) accepted; 4 MiB at most after decompression.
 During the parallel-run period, only one InfluxDB v2 output is possible
-in the OPNsense interface: switching to mirador stops sending to
+in the OPNsense interface: switching to Mirador stops sending to
 VictoriaMetrics (rule <code>OpnsenseMuet</code> of the old stack).</p>
-<h2 id="blocked-flows-live-map-specmd--135">Blocked flows: live map (SPEC.md § 135)</h2>
+<h2 id="blocked-flows-live-map-specmd--135">Blocked flows: live map</h2>
 <p>Network menu › <em>Blocked flows</em>: inbound flows coming from the Internet
 and blocked by the firewalls, live, on a world map and on &quot;My network&quot;
 (country → firewall → ports), over 1 h to 30 days.</p>
@@ -388,12 +373,12 @@ rule&quot;) has <strong>logging ticked</strong>.</li>
 firewall device. On the collector page, the series
 <code>mirador_collecteur_flux_bloques_total</code> goes up.</li>
 </ol>
-<p>Setting for each machine (SPEC.md § 136): machine page › Settings ›
+<p>Setting for each machine: machine page › Settings ›
 <strong>Firewall</strong>: automatic reading or only some prefixes (or no reading),
 inbound and outbound, lines kept or not in Logs (not by default). The
 block shows what the root helper found (iptables, nftables, ufw,
 firewalld; logging rules and their rate limit) and, if a rule is missing,
-the command to copy. mirador never changes the firewall. Overview:
+the command to copy. Mirador never changes the firewall. Overview:
 &quot;Sources&quot; table at the bottom of the Blocked flows page.</p>
 <p>Countries: GeoIP database (Settings › Features). &quot;Country of your
 firewalls&quot; (same place, FR by default) sets the arrival point of the lines
@@ -402,7 +387,7 @@ the main database (not in backups: these are only counters).</p>
 <h2 id="monitoring-templates">Monitoring templates</h2>
 <p>A template (Linux, Physical machine, Docker, Proxmox VE, Certificates, ZFS,
 Software RAID, Web server, Backup, TCP ports, Processes, Reachability) applies in one go what needs to be monitored, with its alerts
-and thresholds (SPEC.md § 24).</p>
+and thresholds.</p>
 <ul>
 <li>Machine page, &quot;Monitoring templates&quot; block: one box per template
 (&quot;★ detected&quot; = found by the agent), a single &quot;Save&quot;;
@@ -452,7 +437,7 @@ all groups.</li>
 </ul>
 <h2 id="agent-configuration">Agent configuration</h2>
 <p>JSON document with only the settings to change (same names as the
-agent's remote configuration, SPEC § 6.7). Scopes: <code>defaut</code>,
+agent's remote configuration). Scopes: <code>defaut</code>,
 <code>groupe:NOM</code>, <code>machine:NOM</code>; the most specific wins, setting by setting.</p>
 <pre><code class="language-bash">echo '{&quot;intervalle&quot;:&quot;60s&quot;,&quot;logs_debit&quot;:100}' | docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf config defaut -
 MS voir-config srv-test-mirador
@@ -461,8 +446,7 @@ echo '{}' | docker exec -i mirador-server /mirador-server -config /etc/mirador/s
 <p>An unknown or out-of-range setting is refused right away. The agent
 fetches its configuration every 5 min and restarts cleanly to apply it.</p>
 <h2 id="signed-agent-updates">Signed agent updates</h2>
-<p>Versions are <strong>signed by GitHub CI</strong> at each <code>vX.Y.Z</code> tag
-(SPEC § 18.26) and imported from the interface. The server never has the
+<p>Versions are <strong>signed by GitHub CI</strong> at each <code>vX.Y.Z</code> tag and imported from the interface. The server never has the
 private key: it only checks the signature.</p>
 <h3 id="once-only-the-key">Once only: the key</h3>
 <ol>
@@ -546,7 +530,7 @@ version manually), or on the VPS:</p>
 <p>The root helper (certificates, SMART, firewall) updates <strong>itself</strong> from
 the signed and confirmed agent version, when automatic updates are on: it
 checks the signature again itself with the key in
-<code>/etc/mirador-agent/cles-publiques.txt</code> (SPEC § 22.5). To forbid this on
+<code>/etc/mirador-agent/cles-publiques.txt</code>. To forbid this on
 a machine: <code>MIRADOR_MAJ_RACINE=non</code> in <code>/etc/mirador-agent/agent.conf</code>
 (or <code>--sans-maj-racine</code> at install); it then only changes when the install
 script is run again.</p>
@@ -569,7 +553,7 @@ after signing: after that, sign it again). It tests the new version
 (<code>-self-test</code>) before switching. If it cannot reach the server within
 10 minutes, it goes back to the old version and does not retry this one;
 <code>MS machines</code> shows the failure.</p>
-<p>Machine page › &quot;Update&quot; block (SPEC § 44):</p>
+<p>Machine page › &quot;Update&quot; block:</p>
 <ul>
 <li><strong>Retry the update</strong> (after a failure) or <strong>Update now</strong> (assigned
 version not yet installed): the agent checks right away, without
@@ -589,7 +573,7 @@ architectures only. The others are deleted at startup and then every day
 GitHub. Import only takes the fleet's architectures (&quot;all architectures&quot;
 box for the rest). &quot;Delete&quot; button: refused for a version in use.</p>
 <h2 id="updating-the-server-from-the-interface">Updating the server from the interface</h2>
-<p><em>Settings › Server update</em> (SPEC § 102). The server does not change its
+<p><em>Settings › Server update</em>. The server does not change its
 own image: it drops a request that is handled by <code>mirador-maj-serveur</code>, a
 small service on the VPS (root, outside Docker, no open port). This
 service:</p>
@@ -683,7 +667,7 @@ installed before this feature: run <code>installer-maj-serveur.sh</code> again o
 <p>See <code>docs/en/backup-restore.md</code> (settings, SFTP, S3, restore).</p>
 <h2 id="alerts">Alerts</h2>
 <p>Rules are in the database and re-read by the server within 10 s after a
-change. mirador rules (OOM, backups, clock, server disk…) are added at
+change. Mirador rules (OOM, backups, clock, server disk…) are added at
 first startup.</p>
 <ol>
 <li>
@@ -716,11 +700,11 @@ MS regle-supprimer TemperatureElevee
 </code></pre>
 </li>
 </ol>
-<p>A deleted rule that was a mirador rule does not come back at restart. The
+<p>A deleted rule that was a Mirador rule does not come back at restart. The
 language is PromQL (the one of vmalert), with <code>lag()</code> added; details and
 limits: SPEC.md § 17.1.</p>
 <h2 id="silencing-and-notifications">Silencing and notifications</h2>
-<p>By default, mirador is in <strong>shadow mode</strong>: it computes everything and
+<p>By default, Mirador is in <strong>shadow mode</strong>: it computes everything and
 writes in the history what it would have sent, without sending anything.</p>
 <pre><code class="language-bash">MS envois                       # what was sent (or would have been sent in shadow mode)
 MS mode actif                   # send for real (channels: part 3)
@@ -745,7 +729,7 @@ MS dependances
 MS dependance groupe:vms pve1                 # the VMs depend on Proxmox
 MS dependance-supprimer 1
 </code></pre>
-<p>Containers in a restart loop because of the same failure (SPEC § 220): a
+<p>Containers in a restart loop because of the same failure: a
 single alert, on the cause. Compose dependencies (<code>depends_on</code>) are read
 automatically; the others are written in <em>Alerts › Silences and
 dependencies › Container dependencies</em>, one per line:</p>
@@ -798,7 +782,7 @@ bot, the <code>chat</code> the one of the Telegram group):</p>
              &quot;acquitter&quot;: true, &quot;acquitteurs&quot;: []},
 &quot;heartbeat&quot;: {&quot;actif&quot;: true, &quot;url&quot;: &quot;https://…hetrixtools…&quot;, &quot;intervalle&quot;: &quot;1m&quot;}
 </code></pre>
-<p>For the heartbeat, create a <strong>new</strong> HetrixTools monitor for mirador
+<p>For the heartbeat, create a <strong>new</strong> HetrixTools monitor for Mirador
 (the Alertmanager one stays for the old stack).</p>
 </li>
 <li>
@@ -827,11 +811,11 @@ to swap, exchange the two values and send the file again.
 <code>&quot;tous&quot;: [&quot;critical&quot;]</code> sends critical alerts on all active channels.
 An ntfy or SMTP server on the local network needs <code>&quot;reseau_prive&quot;: true</code>.
 Even then, the server machine itself (127.0.0.1, ::1) and link-local
-addresses (169.254.x, including cloud metadata) stay refused (SPEC § 181).</p>
+addresses (169.254.x, including cloud metadata) stay refused.</p>
 <p>The mode stays <strong>shadow</strong> until <code>MS mode actif</code> has been run (refused if
 the main channel is not configured).</p>
 <h2 id="comparison-with-vmalert">Comparison with vmalert</h2>
-<p>Removed on 8 Dec (SPEC § 161): the old monitoring has been stopped since
+<p>Removed on 8 Dec: the old monitoring has been stopped since
 24 Nov. The commands <code>vmalert-reglages</code> and <code>comparer-vmalert</code> no longer
 exist; the table of differences and the setting are erased on update.</p>
 <h2 id="web-interface-fallback">Web interface (fallback)</h2>
@@ -849,11 +833,11 @@ and single sign-on link erased, account re-enabled;</li>
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
-    <a href="#fleet-size-specmd--141">Fleet size (SPEC.md § 141)</a>
+    <a href="#fleet-size-specmd--141">Fleet size</a>
     <a href="#machines">Machines</a>
     <a href="#lan-collector-mirador-collector">LAN collector (mirador-collector)</a>
-    <a href="#opnsense-telegraf-to-mirador">OPNsense (Telegraf) to mirador</a>
-    <a href="#blocked-flows-live-map-specmd--135">Blocked flows: live map (SPEC.md § 135)</a>
+    <a href="#opnsense-telegraf-to-mirador">OPNsense (Telegraf) to Mirador</a>
+    <a href="#blocked-flows-live-map-specmd--135">Blocked flows: live map</a>
     <a href="#monitoring-templates">Monitoring templates</a>
     <a href="#agent-configuration">Agent configuration</a>
     <a href="#signed-agent-updates">Signed agent updates</a>
@@ -870,41 +854,25 @@ and single sign-on link erased, account re-enabled;</li>
   <div class="conteneur">
     <div class="pied">
       <div>
-        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-        <p>Lightweight, self-hosted monitoring for Linux, Windows and FreeBSD. Free software.</p>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
       </div>
-      <div>
-        <h2>Product</h2>
-        <ul>
-          <li><a href="../#features">Features</a></li>
-          <li><a href="../#agents">Agents</a></li>
-          <li><a href="../#security">Security</a></li>
-          <li><a href="../#sizing">Sizing</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Documentation</h2>
-        <ul>
-          <li><a href="../docs/quickstart.html">Quick start</a></li>
-          <li><a href="../docs/agents.html">Installing agents</a></li>
-          <li><a href="../docs/web-interface.html">Web interface</a></li>
-          <li><a href="../docs/backup-restore.html">Backup and restore</a></li>
-        </ul>
-      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
       <div>
         <h2>Project</h2>
         <ul>
           <li><a href="../docs/whats-new.html">What's new</a></li>
           <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
           <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
-          <li><a href="https://github.com/prohand/mirador-stack/issues">Issues</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
           <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
         </ul>
       </div>
     </div>
-    <div class="mentions"><span>© mirador-stack · Free software under the GNU GPL v3 or later.</span></div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
   </div>
 </footer>
-<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})});document.querySelectorAll('.menu-tel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
