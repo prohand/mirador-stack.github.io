@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.56">Versions 0.56</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.57">Versions 0.57</a>
+    <a href="#v0.56">Versions 0.56</a>
     <a href="#v0.55">Versions 0.55</a>
     <a href="#v0.54">Versions 0.54</a>
     <a href="#v0.53">Versions 0.53</a>
@@ -110,6 +111,18 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.57">Versions 0.57</h2>
+<section class="version"><h3 id="v0.57.0">0.57.0 <small>30 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.57.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Les adresses IP publiques et les noms de machines ou de domaines s&#x27;ouvrent d&#x27;un clic, dans presque toutes les pages. Plus besoin de les copier pour trouver leur fiche.</p>
+<p class="maj">Mettre à jour le serveur seulement : les agents ne changent pas.</p>
+<ul class="changements">
+<li class="avec-points"><span>Adresses, machines et domaines : tout s&#x27;ouvre d&#x27;un clic</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/299">#299</a><ul><li>Une adresse IP publique soulignée en pointillé ouvre sa fiche : logs, alertes, événements, flux bloqués, messagerie, audit… Il faut un compte administrateur</li><li>Le nom d&#x27;une machine ou d&#x27;un domaine ouvre aussi sa fiche, avec tous les comptes. Un compte limité n&#x27;a de lien que vers ses machines</li><li>Là où le clic sert déjà à filtrer, une petite icône à côté ouvre la fiche</li><li>Bases de données : une base sous Docker ouvre son conteneur</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/clickable-names.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/clickable-names-nuit.webp"><img src="../../assets/img/fr/clickable-names.webp" alt="Logs : un clic sur une machine ou une adresse soulignée en pointillé ouvre sa fiche" loading="lazy" width="1000" height="667"></picture></a><figcaption>Logs : un clic sur une machine ou une adresse soulignée en pointillé ouvre sa fiche</figcaption></figure>
+<figure><a href="../../assets/img/fr/web-requests.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/web-requests-nuit.webp"><img src="../../assets/img/fr/web-requests.webp" alt="Trafic web : le clic sert à filtrer, la petite icône à côté ouvre la fiche" loading="lazy" width="1000" height="667"></picture></a><figcaption>Trafic web : le clic sert à filtrer, la petite icône à côté ouvre la fiche</figcaption></figure>
+</div></div></section>
 <h2 id="v0.56">Versions 0.56</h2>
 <section class="version"><h3 id="v0.56.0">0.56.0 <small>30 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.56.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1038,6 +1051,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.57">Versions 0.57</a>
     <a href="#v0.56">Versions 0.56</a>
     <a href="#v0.55">Versions 0.55</a>
     <a href="#v0.54">Versions 0.54</a>

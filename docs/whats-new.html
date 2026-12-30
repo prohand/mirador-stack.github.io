@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.56">0.56 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.57">0.57 releases</a>
+    <a href="#v0.56">0.56 releases</a>
     <a href="#v0.55">0.55 releases</a>
     <a href="#v0.54">0.54 releases</a>
     <a href="#v0.53">0.53 releases</a>
@@ -110,6 +111,18 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.57">0.57 releases</h2>
+<section class="version"><h3 id="v0.57.0">0.57.0 <small>December 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.57.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Public IP addresses, and machine and domain names, now open with one click on almost every page. No more copying them to find their page.</p>
+<p class="maj">Update the server only: the agents don&#x27;t change.</p>
+<ul class="changements">
+<li class="avec-points"><span>Addresses, machines and domains: everything opens with a click</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/299">#299</a><ul><li>A public IP address with a dotted underline opens its page: logs, alerts, events, blocked flows, mail, audit… You need an administrator account</li><li>The name of a machine or a domain opens its page too, with any account. A restricted account only gets links to its own machines</li><li>Where a click already filters, a small icon next to it opens the page</li><li>Databases: a database running in Docker opens its container</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/clickable-names.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/clickable-names-nuit.webp"><img src="../assets/img/en/clickable-names.webp" alt="Logs: click a machine or an address with a dotted underline to open its page" loading="lazy" width="1000" height="667"></picture></a><figcaption>Logs: click a machine or an address with a dotted underline to open its page</figcaption></figure>
+<figure><a href="../assets/img/en/web-requests.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/web-requests-nuit.webp"><img src="../assets/img/en/web-requests.webp" alt="Web traffic: a click filters, and the small icon next to it opens the page" loading="lazy" width="1000" height="667"></picture></a><figcaption>Web traffic: a click filters, and the small icon next to it opens the page</figcaption></figure>
+</div></div></section>
 <h2 id="v0.56">0.56 releases</h2>
 <section class="version"><h3 id="v0.56.0">0.56.0 <small>December 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.56.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1038,6 +1051,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.57">0.57 releases</a>
     <a href="#v0.56">0.56 releases</a>
     <a href="#v0.55">0.55 releases</a>
     <a href="#v0.54">0.54 releases</a>
