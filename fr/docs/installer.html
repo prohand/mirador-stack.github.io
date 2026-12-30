@@ -70,7 +70,7 @@
 <span class="cmd"><span class="p">$</span> <kbd>cd mirador-stack/deploy/demarrage-rapide</kbd></span>
 <span class="cmd"><span class="p">$</span> <kbd>cp .env.exemple .env</kbd></span></code></pre></div>
 <p>Ouvrez ensuite deux fichiers avec votre éditeur. Dans <code>.env</code>, indiquez la version à lancer et votre fuseau horaire :</p>
-<div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:0.55.1</span>
+<div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:0.55.2</span>
 <span class="s">TZ=Europe/Paris</span></code></pre></div>
 <p>Dans <code>server.conf</code>, une seule ligne à changer, celle de votre nom DNS :</p>
 <div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_TLS_AUTO=mirador.example.org</span></code></pre></div>
@@ -96,7 +96,7 @@
 <figure class="etroite"><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-first-account-nuit.webp"><img src="../../assets/img/fr/guide-first-account.webp" alt="Formulaire du premier compte" width="600" height="544" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:82.8%;top:43%">1</span><span class="repere" style="left:82.8%;top:56.2%">2</span><span class="repere" style="left:82.8%;top:93.8%">3</span></div></div><figcaption><ol class="legende"><li><span>Collez ici le jeton du journal.</span></li><li><span>Choisissez votre nom. Le mot de passe fait 12 caractères au moins.</span></li><li><span>Une fois le compte créé, vous réglez la 2FA avec votre téléphone.</span></li></ol></figcaption></figure>
 <h2 class="etape" id="répondre-à-lassistant"><span class="no">5</span> Répondre à l'assistant</h2>
 <p>Il pose quelques questions, puis vous laisse tranquille. Tout peut se changer plus tard dans les réglages.</p>
-<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-setup-nuit.webp"><img src="../../assets/img/fr/guide-setup.webp" alt="Assistant de premier démarrage" width="1000" height="488" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:23.8%;top:25.5%">1</span><span class="repere" style="left:19.2%;top:63.4%">2</span></div></div><figcaption><ol class="legende"><li><span>Votre langue, et votre fuseau horaire pour que les heures soient justes.</span></li><li><span>L'adresse que vous ouvrez dans votre navigateur, et celle que les agents utilisent, avec le port 9440.</span></li></ol></figcaption></figure>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-setup-nuit.webp"><img src="../../assets/img/fr/guide-setup.webp" alt="Assistant de premier démarrage" width="1000" height="488" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:24.1%;top:25.5%">1</span><span class="repere" style="left:19.5%;top:63.4%">2</span></div></div><figcaption><ol class="legende"><li><span>Votre langue, et votre fuseau horaire pour que les heures soient justes.</span></li><li><span>L'adresse que vous ouvrez dans votre navigateur, et celle que les agents utilisent, avec le port 9440.</span></li></ol></figcaption></figure>
 <p>Cochez ensuite ce que vous avez vraiment : Docker, onduleurs, trafic web… Le reste disparaît des menus.</p>
 
 <h2 class="et-apres">Et après ?</h2>

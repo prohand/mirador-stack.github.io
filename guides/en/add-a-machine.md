@@ -30,7 +30,7 @@ $ MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https:
 
  mirador-agent {version} installed on web01 (mirador-server mode)
 
- The agent is waiting for approval: in the mirador web interface, Machines page, approve 'web01'.
+ The agent is waiting for approval: in the Mirador web interface, Machines page, approve 'web01'.
 ```
 
 ```terminal Windows
