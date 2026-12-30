@@ -77,6 +77,10 @@
     boite.addEventListener('focusout', e => { if (!boite.contains(e.relatedTarget)) fermer(); });
     liste.addEventListener('mousedown', e => e.preventDefault());
   }
+  // Ancien lien vers l'aide d'un seul tenant (aide.html#sondes) : aller au sujet.
+  const ancien = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const sujet = ancien && ancien.closest('.sujets li, .sujet');
+  if (sujet) location.replace(sujet.querySelector('a').href.split('#')[0] + location.hash);
   // « / » met le curseur dans la recherche.
   addEventListener('keydown', e => {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;

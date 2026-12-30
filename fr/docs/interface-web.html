@@ -42,63 +42,66 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Pages de la documentation">
     <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html" aria-current="page">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html" aria-current="page">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html" aria-current="page">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html" aria-current="page">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#1-premier-administrateur">1. Premier administrateur</a>
-    <a href="#2-nginx-vhost-de-la-console">2. nginx (vhost de la console)</a>
-    <a href="#3-rôles-et-actions-sensibles">3. Rôles et actions sensibles</a>
-    <a href="#4-crowdsec">4. CrowdSec</a>
-    <a href="#5-secours-on-ne-peut-plus-entrer">5. Secours (on ne peut plus entrer)</a>
-    <a href="#6-pages">6. Pages</a>
-    <a href="#7-olvid-depuis-linterface">7. Olvid depuis l'interface</a>
-    <a href="#8-géoip">8. GéoIP</a>
-    <a href="#9-modifier-les-tableaux-admins">9. Modifier les tableaux (admins)</a>
-    <a href="#10-choisir-ce-qui-est-surveillé-sur-chaque-machine">10. Choisir ce qui est surveillé sur chaque machine</a>
-    <a href="#11-codes-de-secours-et-passkeys--mon-compte-">11. Codes de secours et passkeys (« Mon compte »)</a>
-    <a href="#12-raccourcis-et-lien-du-token-à-la-machine">12. Raccourcis et lien du token à la machine</a>
-    <a href="#13-sur-téléphone-et-comme-application">13. Sur téléphone, et comme application</a>
-    <a href="#14-connexion-unique-openid-connect">14. Connexion unique (OpenID Connect)</a></nav></details>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#premier-administrateur">Premier administrateur</a>
+    <a href="#configurer-nginx">Configurer nginx</a>
+    <a href="#rôles-et-actions-sensibles">Rôles et actions sensibles</a>
+    <a href="#bloquer-les-échecs-de-connexion-avec-crowdsec">Bloquer les échecs de connexion avec CrowdSec</a>
+    <a href="#retrouver-laccès">Retrouver l'accès</a>
+    <a href="#les-pages-du-menu">Les pages du menu</a>
+    <a href="#installer-olvid-depuis-linterface">Installer Olvid depuis l'interface</a>
+    <a href="#pays-des-adresses-géoip">Pays des adresses (GéoIP)</a>
+    <a href="#modifier-les-tableaux">Modifier les tableaux</a>
+    <a href="#choisir-ce-qui-est-surveillé-sur-chaque-machine">Choisir ce qui est surveillé sur chaque machine</a>
+    <a href="#codes-de-secours-et-passkeys">Codes de secours et passkeys</a>
+    <a href="#raccourcis-et-jeton-lié-à-la-machine">Raccourcis, et jeton lié à la machine</a>
+    <a href="#sur-téléphone-et-comme-application">Sur téléphone, et comme application</a>
+    <a href="#connexion-unique-openid-connect">Connexion unique (OpenID Connect)</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="interface-web-de-mirador-server">Interface web de mirador-server</h1>
-<p>Référence : SPEC § 18. Rien ici n'est appliqué automatiquement : tu lances
-les commandes toi-même.</p>
-<h2 id="1-premier-administrateur">1. Premier administrateur</h2>
-<ul>
+<p>L'interface web est l'endroit où vous suivez vos machines et réglez Mirador au quotidien. Cette page explique comment
+l'ouvrir la première fois, la protéger, retrouver l'accès si vous l'avez perdu, et ce que contient chaque page du
+menu.</p>
+<p><a id="1-premier-administrateur"></a></p>
+<h2 id="premier-administrateur">Premier administrateur</h2>
+<p>Au départ, aucun compte n'existe. Au démarrage, le serveur écrit dans son journal un jeton à usage unique, qui sert à
+créer le premier administrateur.</p>
+<ol>
 <li>
-<p>Aucun compte n'existe au départ. Au démarrage, le serveur écrit un
-<strong>jeton à usage unique</strong> dans son journal :</p>
+<p>Lisez le jeton dans le journal :</p>
 <pre><code class="language-bash">docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_
 </code></pre>
 </li>
 <li>
-<p>Ouvrir <code>https://CONSOLE/first-admin</code>, coller le jeton, choisir un nom
-et un mot de passe (12 caractères au moins).</p>
+<p>Ouvrez <code>https://CONSOLE/first-admin</code>, collez le jeton, puis choisissez un nom et un mot de passe de 12 caractères
+au moins.</p>
 </li>
 <li>
-<p>Se connecter : la <strong>2FA est obligatoire</strong> ; scanner le QR code avec une
-application (Aegis, FreeOTP…) et saisir un code.</p>
+<p>Connectez-vous. La double authentification (2FA) est obligatoire : scannez le QR code avec une application comme
+Aegis ou FreeOTP, puis saisissez le code affiché.</p>
 </li>
-<li>
-<p>Le jeton ne sert qu'une fois ; il change à chaque redémarrage tant
-qu'aucun compte n'existe.</p>
-</li>
-</ul>
-<h2 id="2-nginx-vhost-de-la-console">2. nginx (vhost de la console)</h2>
-<p>Un vhost <strong>dédié</strong> à l'interface (port 9441). Les agents restent sur le vhost
-d'ingestion (<code>location /api/agent/</code> → 9440) : ne pas mettre <code>/api/agent/</code> ici.</p>
-<p><code>/etc/nginx/conf.d/02-mirador.conf</code> (contexte <code>http</code>) :</p>
+</ol>
+<p>Le jeton ne sert qu'une fois. Tant qu'aucun compte n'existe, il change à chaque redémarrage du serveur.</p>
+<p><a id="2-nginx-vhost-de-la-console"></a></p>
+<h2 id="configurer-nginx">Configurer nginx</h2>
+<p>L'interface écoute sur le port 9441 et a besoin de son propre vhost. Les agents gardent le leur, celui d'ingestion
+(<code>location /api/agent/</code> → 9440) : ne mettez pas <code>/api/agent/</code> dans le vhost de l'interface.</p>
+<p>Commencez par la limite de tentatives de connexion, dans <code>/etc/nginx/conf.d/02-mirador.conf</code> (contexte <code>http</code>) :</p>
 <pre><code class="language-nginx">limit_req_zone $binary_remote_addr zone=mirador_connexion:1m rate=10r/m;
 </code></pre>
-<p><code>/etc/nginx/sites-available/CONSOLE</code> (remplacer CONSOLE par le nom choisi) :</p>
+<p>Créez ensuite <code>/etc/nginx/sites-available/CONSOLE</code>, en remplaçant CONSOLE par le nom choisi :</p>
 <pre><code class="language-nginx">server {
   listen 80;
   listen [::]:80;
@@ -138,93 +141,121 @@ server {
   location / { proxy_pass http://172.30.0.20:9441; }
 }
 </code></pre>
+<p>Deux réglages méritent votre attention :</p>
 <ul>
-<li><code>Host $host</code> est <strong>nécessaire</strong> : sans lui, les formulaires peuvent être
-refusés (« requête refusée (origine) ») sur un vieux navigateur.</li>
-<li><code>MIRADOR_PROXY</code> (fichier de démarrage) = passerelle du réseau <code>obs</code>
-(<code>docker network inspect obs --format '{{(index .IPAM.Config 0).Gateway}}'</code>) ;
-sinon tous les clients semblent venir de nginx (verrouillage commun à tous).</li>
-<li>Avec <code>MIRADOR_PROXY</code> (et sans TLS fait par Mirador), l'interface ne répond
-qu'à nginx et à la machine elle-même (healthcheck) : un autre conteneur du
-réseau <code>obs</code> reçoit « 403 accès direct refusé ». Si toute l'interface
-répond 403, <code>MIRADOR_PROXY</code> est faux : le journal du serveur donne
-l'adresse vue (« connexion directe refusée », ip=…).</li>
+<li><strong>L'en-tête <code>Host $host</code> est nécessaire.</strong> Sans lui, un vieux navigateur peut voir ses formulaires refusés, avec le
+message « requête refusée (origine) ».</li>
+<li><strong><code>MIRADOR_PROXY</code></strong>, dans le fichier de démarrage, doit contenir la passerelle du réseau <code>obs</code>. Cette commande la
+donne : <code>docker network inspect obs --format '{{(index .IPAM.Config 0).Gateway}}'</code>. Sans ce réglage, tous les
+clients semblent venir de nginx, et le verrouillage d'un seul bloque tout le monde.</li>
 </ul>
-<p>Vérification :</p>
-<pre><code class="language-bash">curl -sI https://CONSOLE/connexion | grep -iE '^HTTP|content-security|x-frame|strict-transport'
+<p>Quand <code>MIRADOR_PROXY</code> est réglé et que Mirador ne fait pas le TLS lui-même, l'interface ne répond qu'à nginx et à la
+machine elle-même (pour le healthcheck). Un autre conteneur du réseau <code>obs</code> reçoit « 403 accès direct refusé ». Si
+toute l'interface répond 403, la valeur de <code>MIRADOR_PROXY</code> est fausse : cherchez « connexion directe refusée » dans le
+journal du serveur, le champ <code>ip=</code> donne l'adresse vue.</p>
+<p>Pour vérifier le résultat :</p>
+<pre><code class="language-bash">curl -sI https://CONSOLE/login | grep -iE '^HTTP|content-security|x-frame|strict-transport'
 curl -s https://CONSOLE/sante     # {&quot;etat&quot;:&quot;ok&quot;}
 </code></pre>
-<h2 id="3-rôles-et-actions-sensibles">3. Rôles et actions sensibles</h2>
+<p><a id="3-rôles-et-actions-sensibles"></a></p>
+<h2 id="rôles-et-actions-sensibles">Rôles et actions sensibles</h2>
+<p>Un compte a l'un de ces deux rôles : <strong>admin</strong>, qui peut tout faire, ou <strong>lecture</strong>, qui consulte sans rien changer.
+Même un administrateur doit redonner un code 2FA pour les actions qui touchent à la sécurité.</p>
+<h3 id="limiter-un-compte-à-une-partie-du-parc">Limiter un compte à une partie du parc</h3>
+<p>Un compte « lecture » peut ne voir que certaines machines. Dans Utilisateurs, ouvrez « Modifier », puis sous « Accès »
+choisissez un ou plusieurs sites, ou bien un ou plusieurs groupes (l'un ou l'autre, pas les deux). Sans aucun choix,
+le compte voit tout le parc.</p>
 <ul>
-<li><strong>admin</strong> : tout ; <strong>lecture</strong> : consultation seule.</li>
-<li><strong>Accès limité</strong> (compte « lecture » seulement) : Utilisateurs ›
-« Modifier » › <strong>Accès</strong>, choisir un ou plusieurs <strong>sites</strong>, ou un ou
-plusieurs <strong>groupes</strong> (pas les deux). Aucun choix = tout le parc.
+<li>Le compte n'a que les pages <strong>Machines</strong>, <strong>Alertes</strong> et <strong>Logs</strong>, filtrées sur ces machines, et « Mon compte ».
+L'accueil ouvre la page Machines.</li>
+<li>Les autres pages (vue d'ensemble, tableaux, réglages…) lui sont refusées. Les courbes, alertes, logs et listes ne
+montrent rien d'autre, même s'il change l'adresse de la page à la main.</li>
+<li>Une machine qui change de site sort de son accès tout de suite.</li>
+<li>Si vous passez le compte en « admin », la limite disparaît.</li>
+</ul>
+<h3 id="actions-qui-redemandent-le-code-2fa">Actions qui redemandent le code 2FA</h3>
+<table>
+<thead>
+<tr>
+<th>Sujet</th>
+<th>Actions concernées</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comptes et sécurité</td>
+<td>Comptes, réglages de sécurité, jetons d'installation et de machine</td>
+</tr>
+<tr>
+<td>Machines</td>
+<td>Approuver, supprimer, changer le site ou le groupe, renommer un site</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>Mises à jour, adresse d'ingestion</td>
+</tr>
+<tr>
+<td>Règles d'alerte</td>
+<td>Modifier, désactiver, supprimer, importer, exclure des machines</td>
+</tr>
+<tr>
+<td>Silences et maintenances</td>
+<td>Maintenances, inhibitions, dépendances, silences de plus de 24 h</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>Réglages, modèles des messages, désactiver un webhook entrant</td>
+</tr>
+<tr>
+<td>Tâches planifiées</td>
+<td>Créer une tâche à signaler, « Nouvelle adresse », « Ne plus suivre », allonger le délai d'une tâche, « Ne pas surveiller » une VM</td>
+</tr>
+<tr>
+<td>Données de Mirador</td>
+<td>Réduire la conservation, réglages des sauvegardes, « Sauvegarder maintenant », importer une configuration, exporter avec les secrets chiffrés</td>
+</tr>
+<tr>
+<td>Page de statut publique</td>
+<td>L'activer, l'enregistrer quand elle est active, « Nouvelle adresse » (la désactiver ne demande pas de code)</td>
+</tr>
+<tr>
+<td>Trafic web</td>
+<td>Sources et réglages</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mode-administration">Mode administration</h3>
+<p>Après un code juste, le <strong>mode administration</strong> s'ouvre : vous n'avez plus à ressaisir le code pendant quelques
+minutes (<a href="aide-interface.html#securite-mode-admin">durée et réglage</a>). S'il est fermé, une boîte demande le code au moment
+d'envoyer. Vous pouvez aussi l'ouvrir vous-même dans « Mon compte ».</p>
+<p>Quelques actions demandent toujours un code, même dans ce mode :</p>
 <ul>
-<li>Le compte ne voit que <strong>Machines</strong>, <strong>Alertes</strong> et <strong>Logs</strong>, filtrés
-sur les machines de ces sites (ou groupes), et « Mon compte ».</li>
-<li>Les courbes, alertes, logs et listes ne montrent rien d'autre, même
-en changeant l'adresse de la page à la main.</li>
-<li>Les autres pages (vue d'ensemble, tableaux, réglages…) sont refusées ;
-l'accueil ouvre la page Machines.</li>
-<li>Une machine changée de site sort de l'accès tout de suite.</li>
-<li>Passer le compte en « admin » retire la limite.</li>
+<li>Les comptes : page Utilisateurs, mot de passe, 2FA, passkeys, codes de secours ;</li>
+<li>Les réglages de sécurité, et l'import de la partie « securite » ;</li>
+<li>« Fermer toutes les autres » sessions ;</li>
+<li>L'ajout d'une adresse SSH connue dans Réglages › Sécurité. Le bouton « C'est moi » d'une alerte, lui, suit le mode
+administration.</li>
 </ul>
-</li>
-<li>Le <strong>code 2FA est redemandé</strong> pour : comptes, sécurité, jetons et tokens,
-suppression de machines ou de règles, mises à jour des agents, réduction
-de la conservation, réglages des notifications et des sauvegardes, import
-de configuration.
-Depuis le 16/11, aussi pour : adresse d'ingestion, règles (modifier,
-désactiver, importer), maintenances, inhibitions, dépendances, silences
-de plus de 24 h, export avec les secrets chiffrés.
-Depuis le 28/11, aussi pour : tâches planifiées (créer une tâche à
-signaler, « Nouvelle adresse », « Ne plus suivre », « Ne pas surveiller »
-une VM), page de statut publique (l'activer ou l'enregistrer active,
-« Nouvelle adresse » ; la désactiver n'en demande pas).
-Depuis le 12/12, aussi pour : machines exclues d'une règle.
-Depuis le 24/12, aussi pour : approuver une machine, son site et son
-groupe, renommer un site, « Sauvegarder maintenant », allonger le délai
-d'une tâche, modèles des messages, trafic web (sources et réglages),
-désactiver un webhook entrant.</li>
-<li><strong>Toujours un code ressaisi</strong>, même en mode administration : comptes
-(« Utilisateurs », mot de passe, 2FA, passkeys, codes de secours),
-réglages de sécurité, import de la partie « securite », « Fermer toutes
-les autres » sessions, ajout d'une adresse SSH connue (Réglages ›
-Sécurité ; « C'est moi » sur une alerte suit le mode administration).</li>
-<li><strong>Mode administration</strong> : après un code juste, plus de code pendant
-quelques minutes (sauf la liste « toujours » ci-dessus). Si le mode est
-fermé, une boîte demande le code au moment d'envoyer ; on peut aussi
-l'ouvrir dans « Mon compte ».</li>
-<li><strong>Utilisateurs</strong> (admin) : « Effacer la 2FA » demande aussi un nouveau
-mot de passe (provisoire, à transmettre à la personne), comme
-<code>utilisateur-secours</code>. « Changer le mot de passe » efface aussi les
-passkeys et codes de secours du compte (case cochée d'office).</li>
-<li>Changer l'adresse d'un canal (ntfy, e-mail, Olvid, UniFi, SNMP) demande de
-<strong>ressaisir son secret</strong>.</li>
-<li>Changer la <strong>liste d'adresses</strong> ou <strong>son propre rôle</strong> : à confirmer dans
-les 2 minutes (bandeau rouge en haut), sinon l'ancienne valeur revient.</li>
+<h3 id="autres-protections">Autres protections</h3>
+<ul>
+<li><strong>Supprimer la 2FA d'un compte</strong> : l'action « Supprimer la 2FA » de la page Utilisateurs demande aussi un nouveau
+mot de passe, provisoire, que vous transmettez à la personne. La commande <code>utilisateur-secours</code> fait la même chose.</li>
+<li><strong>Changer le mot de passe d'un compte</strong> : ses passkeys et ses codes de secours sont supprimés en même temps, sauf si
+vous décochez la case.</li>
+<li><strong>Changer l'adresse d'un canal</strong> (ntfy, mail, Olvid, UniFi, SNMP) : il faut ressaisir son secret.</li>
+<li><strong>Changer la liste d'adresses autorisées ou votre propre rôle</strong> : confirmez dans les 2 minutes, dans le bandeau
+rouge en haut de page. Sinon, l'ancienne valeur revient. Vous ne pouvez donc pas vous enfermer dehors par erreur.</li>
 </ul>
-<h2 id="4-crowdsec">4. CrowdSec</h2>
-<p>Chaque échec est écrit dans le journal du serveur, sous une forme fixe :</p>
+<p><a id="4-crowdsec"></a></p>
+<h2 id="bloquer-les-échecs-de-connexion-avec-crowdsec">Bloquer les échecs de connexion avec CrowdSec</h2>
+<p>Mirador écrit chaque échec de connexion à l'interface dans le journal du serveur, toujours sous la même forme.
+CrowdSec peut donc le lire et bannir les adresses qui insistent :</p>
 <pre><code class="language-json">{&quot;level&quot;:&quot;WARN&quot;,&quot;msg&quot;:&quot;console : échec de connexion&quot;,&quot;ip&quot;:&quot;203.0.113.9&quot;,&quot;utilisateur&quot;:&quot;admin&quot;,&quot;raison&quot;:&quot;mot de passe faux&quot;}
 </code></pre>
-<p>Un texte saisi dans le champ « Nom » qui n'a pas la forme d'un nom de compte
-est écrit <code>&quot;utilisateur&quot;:&quot;(invalide)&quot;</code> (un mot de passe tapé au mauvais
-endroit ne va pas dans le journal).</p>
-<p>Messages de sécurité (canal de notification principal, 1 par heure et par
-sujet au plus) :</p>
-<ul>
-<li>code 2FA faux après un mot de passe juste ;</li>
-<li>compte verrouillé ;</li>
-<li>connexion réussie depuis une nouvelle adresse (aussi à la première
-connexion après un redémarrage du serveur).</li>
-</ul>
-<p>Verrou progressif : chaque nouveau verrou de la même adresse ou du même
-compte dure deux fois plus longtemps (15 min, 30 min, 1 h… 24 h au plus).
-Tout lever : <code>utilisateur-secours</code> (§ 5).</p>
-<p>Fichiers prêts (à relire et adapter) : <code>deploy/crowdsec/mirador-logs.yaml</code>
-(parseur) et <code>deploy/crowdsec/mirador-bf.yaml</code> (scénario). Acquisition :</p>
+<p>Si le texte saisi dans le champ « Nom » n'a pas la forme d'un nom de compte, le journal contient
+<code>&quot;utilisateur&quot;:&quot;(invalide)&quot;</code>. Un mot de passe tapé au mauvais endroit n'y apparaît donc pas.</p>
+<p>Les fichiers à donner à CrowdSec sont prêts, à relire et à adapter : le parseur <code>deploy/crowdsec/mirador-logs.yaml</code> et
+le scénario <code>deploy/crowdsec/mirador-bf.yaml</code>. Il reste à déclarer la source :</p>
 <pre><code class="language-yaml"># /etc/crowdsec/acquis.d/mirador.yaml
 source: docker
 container_name:
@@ -232,7 +263,23 @@ container_name:
 labels:
   type: mirador
 </code></pre>
-<h2 id="5-secours-on-ne-peut-plus-entrer">5. Secours (on ne peut plus entrer)</h2>
+<h3 id="messages-de-sécurité">Messages de sécurité</h3>
+<p>Mirador vous prévient aussi lui-même, sur le canal de notification principal, une fois par heure et par sujet au
+plus :</p>
+<ul>
+<li>Un code 2FA faux après un mot de passe juste ;</li>
+<li>Un compte verrouillé ;</li>
+<li>Une connexion réussie depuis une nouvelle adresse. La première connexion après un redémarrage du serveur compte
+comme telle.</li>
+</ul>
+<h3 id="verrouillage">Verrouillage</h3>
+<p>Après trop d'échecs, l'adresse ou le compte est verrouillé, 15 minutes par défaut. Chaque nouveau verrou de la même
+adresse ou du même compte dure deux fois plus longtemps : 30 minutes, 1 heure, et ainsi de suite jusqu'à 24 heures.
+Pour tout lever, utilisez <code>utilisateur-secours</code>, décrit <a href="#retrouver-lacc%C3%A8s">ci-dessous</a>.</p>
+<p><a id="5-secours-on-ne-peut-plus-entrer"></a></p>
+<h2 id="retrouver-laccès">Retrouver l'accès</h2>
+<p>Ces commandes, lancées sur le serveur, vous font rentrer quand la 2FA est perdue, le mot de passe oublié ou la liste
+d'adresses fausse :</p>
 <pre><code class="language-bash"># 2FA perdue ou mot de passe oublié : mot de passe provisoire, 2FA effacée
 docker exec mirador-server /mirador-server -config /etc/mirador/server.conf utilisateur-secours admin
 # liste d'adresses fausse
@@ -240,411 +287,495 @@ docker exec mirador-server /mirador-server -config /etc/mirador/server.conf cons
 # comptes
 docker exec mirador-server /mirador-server -config /etc/mirador/server.conf utilisateurs
 </code></pre>
-<p>Effet en 10 s au plus, sans redémarrage. Un redémarrage du serveur ferme
-toutes les sessions (elles sont en mémoire).</p>
-<h2 id="6-pages">6. Pages</h2>
+<p>Elles prennent effet en 10 secondes au plus, sans redémarrage. Redémarrer le serveur ferme toutes les sessions, sauf
+celles des appareils de confiance.</p>
+<p><a id="6-pages"></a></p>
+<h2 id="les-pages-du-menu">Les pages du menu</h2>
+<p>Les pages sont présentées ici dans l'ordre du menu : quatre toujours visibles, puis quatre groupes à déplier.
+Certaines n'apparaissent que si vous avez activé la fonction ou réglé le serveur concerné, et d'autres sont réservées
+aux administrateurs ; c'est alors précisé. Chacun peut <a href="aide-interface.html#menu-de-gauche">réordonner son menu</a>.</p>
+<h3 id="toujours-visibles">Toujours visibles</h3>
+<h4 id="vue-densemble">Vue d'ensemble</h4>
+<p>C'est la page d'accueil : machines, machines muettes, alertes en cours, canaux de notification, sauvegarde, stockage
+et état du parc. Elle se rafraîchit chaque minute, et se met en pause quand l'onglet est caché.</p>
+<p>Le tableau des machines s'adapte à ce que vous cherchez :</p>
+<ul>
+<li><strong>Trier</strong> : cliquez sur un titre de colonne. Un deuxième clic inverse l'ordre, un troisième revient à l'ordre par
+gravité.</li>
+<li><strong>« Afficher »</strong> ne garde que les machines à regarder (critiques, muettes ou en avertissement), une seule gravité,
+ou celles qui ont des éléments <a href="#choisir-ce-qui-est-surveill%C3%A9-sur-chaque-machine">à valider</a>.</li>
+<li><strong>« Filtre »</strong> cherche dans le nom, le site, le type et le groupe.</li>
+<li><strong>« Colonnes »</strong> masque des colonnes.</li>
+</ul>
+<p>Le tri et les colonnes sont retenus dans le navigateur.</p>
+<h4 id="alertes">Alertes</h4>
+<p>La page montre les alertes en cours, avec à part celles qui sont ouvertes depuis 7 jours ou plus. Depuis une alerte,
+vous pouvez l'acquitter pour dire que vous vous en occupez, poser un silence en un clic, ou ouvrir le formulaire déjà
+rempli pour une autre durée ou une maintenance récurrente.</p>
+<p>L'onglet <strong>Silences et maintenances</strong> regroupe les silences, les maintenances, les inhibitions et les dépendances.
+Vous choisissez la cible dans des listes (alerte, machines, étiquette), pour une durée ou jusqu'à une date, et un
+aperçu montre les alertes touchées. Tout se modifie après coup. Un calendrier affiche les silences et les maintenances
+du mois. Une inhibition s'écrit sans PromQL : « quand cette alerte est en cours, taire … sur la même machine ».</p>
+<p>L'onglet <strong>Envois</strong> liste les messages partis. L'onglet <strong>Historique</strong> réunit les événements, les incidents, la
+disponibilité, le <a href="aide-cybersecurite.html#rapport-du-mois">rapport du mois</a> à imprimer et les coupures de site, avec le bilan des
+données rattrapées ensuite. Quand toutes les machines d'un site se taisent en même temps, vous recevez un seul
+message, « Site X injoignable », et un bandeau s'affiche.</p>
+<h4 id="logs">Logs</h4>
+<p>Vous cherchez ici dans les logs de tout le parc. Les onglets séparent les sources (« Tout », « Système », « Docker »,
+« Équipements »), et le filtre « Unité » ou « Conteneur » est mis en avant selon l'onglet. Chaque ligne porte sa
+source et son programme.</p>
+<ul>
+<li><strong>Recherche</strong> : elle rend les 2 000 lignes les plus récentes. Le graphique, lui, compte sur toute la période.</li>
+<li><strong>Lecture</strong> : les répétitions sont repliées, un palmarès montre les messages les plus fréquents, et un message JSON
+est mis en forme dans le détail. Adresses, nombres, clés, codes HTTP et erreurs sont colorés ; décochez
+« Coloration » pour le texte brut.</li>
+<li><strong>Docker</strong> : le niveau d'une ligne est deviné d'après le message (<code>level=error</code>, <code>[warn]</code>, <code>ERROR</code>…). La mention
+« stderr » n'apparaît pas sur une ligne info, notice ou debug.</li>
+</ul>
+<h4 id="cybersécurité">Cybersécurité</h4>
+<p>Réservée aux administrateurs, cette page commence par « À traiter » : ce qui demande une action, rangé par gravité,
+sujet ou machine, avec l'âge de chaque point et ce qui a été réglé. Les autres onglets donnent le bilan de sécurité de
+chaque machine avec sa note sur 100, les clés SSH et les connexions, qui a accès à quoi et les départs, les attaques,
+ce qui se voit d'Internet, la chronologie, et un rapport du mois à imprimer. <a href="aide.html#cybers%C3%A9curit%C3%A9">Aide</a></p>
+<h3 id="infrastructure">Infrastructure</h3>
+<h4 id="machines">Machines</h4>
+<p>C'est la liste de vos machines, et l'endroit où vous en ajoutez. La commande d'installation contient un jeton, auquel
+vous pouvez associer un nom, un site, un type et un groupe. La nouvelle machine attend ensuite
+<a href="aide-machines.html#machines-en-attente">votre approbation</a> ; vous pouvez corriger son nom à ce moment-là.</p>
+<p>La fiche d'une machine rassemble tout ce que Mirador sait d'elle :</p>
+<ul>
+<li><strong>En ce moment</strong> : cliquez sur une tuile pour le détail (processeur par cœur, mémoire, disques, réseau). Vos
+<a href="aide-machines.html#notes-machine">notes libres</a> s'affichent au-dessus des onglets.</li>
+<li><strong>Paquets et Services</strong> : ces blocs repliables s'ouvrent d'eux-mêmes s'il y a un problème.</li>
+<li><strong>Onglet Activité</strong> : une frise des 7 derniers jours montre alertes, pannes, coupures d'envoi et changements. Plus
+bas, le <a href="aide-machines.html#carnet">carnet d'interventions</a> garde ce que vous avez fait dessus.</li>
+<li><strong>Onglet Système</strong> : résumé, inventaire, et <a href="aide-machines.html#failles-cve">failles corrigées</a> par chaque paquet de sécurité
+si vous avez activé cette fonction.</li>
+<li><strong>Réglages de la machine</strong> : étiquettes, adresses, jeton, version d'agent visée, suppression. Si vous la renommez,
+l'historique de l'ancien nom la suit dans les graphiques et les logs.</li>
+<li><strong>« Si elle s'arrête »</strong> : ce bouton montre <a href="aide-sauvegardes.html#si-elle-s-arrete">ce qui tomberait avec elle</a>.</li>
+</ul>
+<p>Les autres onglets de la page Machines portent sur tout le parc.</p>
+<p><strong>Mises à jour système</strong> montre les paquets en attente (apt, dnf, zypper) relevés par les agents, par machine ou par
+paquet, et depuis quand. La pastille orange compte les machines qui ont des mises à jour de sécurité. Mirador
+n'installe rien : il donne la commande à copier.</p>
+<p><strong>Inventaire</strong> s'ouvre sur « Matériel et système » : fabricant, modèle, type, BIOS, système, processeur et mise à
+l'heure (NTP) de chaque machine, avec recherche et export CSV. La garantie et la fin de support y figurent aussi, sauf
+si vous coupez cette fonction. <a href="aide-machines.html#inventaire">Aide</a></p>
 <table>
 <thead>
 <tr>
-<th>Page</th>
-<th>Contenu</th>
+<th>Page de l'inventaire</th>
+<th>Ce qu'elle montre</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Vue d'ensemble</td>
-<td>machines, muettes, alertes, canaux, sauvegarde, stockage, état du parc (rafraîchi chaque minute, en pause si l'onglet est caché) ; tableau des machines avec barres, tri, filtre, colonnes masquables, alertes et éléments « à valider » (§ 10)</td>
+<td>Disques</td>
+<td>La santé de tous les disques, et les commandes <code>smartctl</code> à copier. <a href="aide-machines.html#disques">Aide</a></td>
 </tr>
 <tr>
-<td>Machines</td>
-<td>jeton (nom facultatif, site, type, groupe), approbation (nom corrigeable), étiquettes, renommage (historique de l'ancien nom rattaché au nouveau dans les graphiques et les logs), adresses, token, version cible, suppression ; graphiques de la machine ; blocs repliables Paquets et Services (ouverts d'office s'il y a un problème) ; détail au clic sur les tuiles « En ce moment » (processeur par cœur, mémoire, disques, réseau) ; <strong>notes libres</strong> au-dessus des onglets ; <strong>frise des 7 derniers jours</strong> en tête de l'onglet Activité (alertes, pannes, coupures d'envoi, changements) ; onglet Système : tuiles de résumé, bloc Inventaire, colonne « Failles corrigées » des paquets de sécurité (si activée, <a href="aide.html#failles-cve">aide</a>) ; fiche d'une sonde : « Chemin réseau » (<a href="aide.html#chemin-reseau">aide</a>)</td>
+<td>Taille des VM</td>
+<td>Les VM trop grandes ou trop petites. <a href="aide-vm-conteneurs-bases.html#taille-des-vm">Aide</a></td>
 </tr>
 <tr>
-<td>Mises à jour</td>
-<td>versions publiées, version globale, fenêtre horaire, publication (manifeste signé + binaire)</td>
+<td>Échéances</td>
+<td>Toutes les dates de fin du parc. En bas, vos contrats, licences et abonnements, avec une alerte avant la date. <a href="aide-machines.html#echeances">Aide</a></td>
 </tr>
 <tr>
-<td>Conteneurs</td>
-<td>tous les conteneurs Docker du parc, problèmes en premier (compteur dans le menu) ; processeur et mémoire chaque seconde, page ouverte ; filtres machine et état ; bouton « Logs » ; « Depuis » et la liste des paquets demandent un agent à jour</td>
+<td>Comparer</td>
+<td>Deux machines côte à côte. <a href="aide-machines.html#comparer">Aide</a></td>
 </tr>
 <tr>
-<td>Bases de données</td>
-<td>PostgreSQL, MySQL, MariaDB, MongoDB, Redis et Valkey lus par leur exporteur : état, connexions, mémoire, copies, dernier export ; courbes ; SQLite et DuckDB trouvés par l'agent : taille, progression, dernière écriture ; aide pour suivre une base. Au menu dès qu'il y en a une (<a href="aide.html#bases-de-donn%C3%A9es">aide</a>)</td>
-</tr>
-<tr>
-<td>Consommation électrique</td>
-<td>watts des onduleurs et des cartes de gestion, kWh et coût par mois, courbe sur 30 jours ; prix du kWh et puissance des onduleurs à régler. Au menu dès qu'un appareil donne sa consommation (<a href="aide.html#consommation">aide</a>)</td>
-</tr>
-<tr>
-<td>Sauvegardes</td>
-<td>toutes les sauvegardes, à ce seul endroit (elles ne sont plus dans Tâches planifiées), quelle que soit la source : Proxmox VE et Backup Server, timers systemd et conteneurs (restic, borg, pg_dump…, reconnus par leur nom), signal par adresse (format Healthchecks.io et Uptime Kuma : <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, taille <code>octets=</code> et <code>fichiers=</code>), fichiers contrôlés, Windows Server Backup et Veeam Agent (agent Windows). Filtre « En problème », par site, chronologie (une pastille par exécution sur 24 h, 7 ou 30 jours : réussies, échecs, retards, et celles des prochains jours), sauvegardes détectées à suivre, machines sans aucune sauvegarde (« Ne pas surveiller »), place des datastores PBS (cache S3 reconnu) avec leur dernière vérification et leur dernier nettoyage, dernière copie par VM ou machine (quand, où, combien de copies), essais de restauration à noter avec rappel, rapport de la semaine désactivable, guide « Ajouter une sauvegarde » par outil. Réglage « Sauvegarde » (automatique / oui / non) de chaque tâche. Module désactivable (Réglages › Fonctions). Mirador ne lance ni ne restaure rien</td>
-</tr>
-<tr>
-<td>Domaines</td>
-<td>sous Sondes : « À faire » avec la ligne DNS à copier ; expiration, bureau d'enregistrement et verrou, certificat, serveurs DNS, mails de chaque nom ; changements sur 30 jours (DNS, registre, adresse des sites) ; certificats à vérifier (décoché par défaut) ; « Relire maintenant ». Une fiche par domaine (<code>/domains/&lt;domaine&gt;</code>) : sites et sous-domaines, SPF / DKIM / DMARC, chiffrement, autorités permises (CAA), notes (<a href="aide.html#domaines">aide</a>)</td>
-</tr>
-<tr>
-<td>CrowdSec</td>
-<td>administrateurs, dès qu'un CrowdSec est réglé : attaques vues, bannissements, alertes, recherche, mesures (<a href="aide.html#crowdsec">aide</a>)</td>
-</tr>
-<tr>
-<td>Tunnels</td>
-<td>administrateurs, dès qu'un serveur Pangolin est réglé : état du tunnel de chaque site, version de Newt, trafic (<a href="aide.html#tunnels">aide</a>)</td>
-</tr>
-<tr>
-<td>CrowdSec</td>
-<td>administrateurs, dès qu'il est réglé : alertes et bannissements de votre CrowdSec, bannir et débannir, listes blanches (<a href="aide.html#crowdsec">aide</a>)</td>
-</tr>
-<tr>
-<td>Messagerie</td>
-<td>administrateurs, dès qu'un serveur mailcow ou Stalwart est réglé : messages (résumé, journal, antispam et sécurité de chacun), file d'attente, quarantaine, protection, boîtes, rapports DMARC, état ; jamais le contenu d'un mail (<a href="aide.html#messagerie">aide</a>)</td>
-</tr>
-<tr>
-<td>Cybersécurité</td>
-<td>administrateurs ; « À traiter » par gravité, sujet ou machine, avec l'âge de chaque point et ce qui a été réglé ; Machines (bilan de sécurité, note sur 100), Accès (clés SSH, connexions), Personnes (qui ouvre quoi, départs), Attaques, Vu d'Internet, Chronologie, Rapport du mois à imprimer (<a href="aide.html#cybers%C3%A9curit%C3%A9">aide</a>)</td>
-</tr>
-<tr>
-<td>Alertes</td>
-<td>en cours, ouvertes depuis 7 jours ou plus à part, historique, détail, accusé de réception, silence en un clic (ou « Autre durée… », « Maintenance récurrente… » préremplis) ; silences, maintenances, inhibitions, dépendances, modifiables après ajout, cible choisie dans des listes (alerte, machines, une étiquette) avec aperçu des alertes touchées, durée ou date de fin ; envois ; coupures de site (bilan du rattrapage des données). Quand toutes les machines d'un site se taisent en même temps : un seul message « Site X injoignable » et un bandeau. Page Silences et maintenances : <strong>calendrier du mois</strong> (maintenances récurrentes dépliées, silences)</td>
-</tr>
-<tr>
-<td>Règles</td>
-<td>liste par groupe (repliés, sauf ceux qui ont une alerte ou une erreur), recherche et filtres (en alerte, désactivées, en erreur, avec machines exclues) ; modèles, formulaire, test sur 24 h ou 7 jours, comparé à la règle enregistrée ; <strong>machines exclues</strong> d'une règle, ou un groupe / un site entier qui suit le parc (bouton « Exclure… », ou « Ne plus alerter pour cette machine » sur une alerte : pas de date de fin, aussi pour les règles des modèles) ; onglets Import / export YAML et Modifications (journal d'audit filtré sur les règles)</td>
-</tr>
-<tr>
-<td>Logs</td>
-<td>onglets de source (Tout · Système · Docker · Équipements ; filtre Unité ou Conteneur en évidence), pastille de source et programme sur chaque ligne, « stderr » des conteneurs (pas affiché sur une ligne info, notice ou debug), niveau des lignes Docker deviné d'après le message (level=error, [warn], ERROR…) ; recherche bornée (2 000 lignes les plus récentes), graphique compté sur toute la période, répétitions repliées, palmarès ; coloration (adresses, nombres, clés, codes HTTP, erreurs…), case « Coloration » pour le texte brut, message JSON mis en forme dans le détail ; flux bloqués</td>
-</tr>
-<tr>
-<td>Tableaux</td>
-<td>Serveurs Linux, Proxmox, OPNsense, Synology, UniFi, Certificats (convertis des tableaux Grafana), et ceux créés ici ; tous modifiables (§ 9)</td>
-</tr>
-<tr>
-<td>Flux bloqués</td>
-<td>au menu, dans Réseau : flux bloqués par les pare-feu, en direct, sur une carte du monde et sur « Mon réseau » ; liste de blocage (<a href="administration-serveur.html">détail</a>)</td>
-</tr>
-<tr>
-<td>Écran mural</td>
-<td><code>/wall</code> (menu, sous Tableaux) : pour un écran au mur, même bandeau que la vue d'ensemble, machines à regarder en tête, jauges, texte des alertes dans les tuiles, bouton Plein écran ; tient à l'écran même avec des centaines de machines ; <code>/wall?site=…</code> pour un seul site</td>
-</tr>
-<tr>
-<td>Réglages</td>
-<td>fonctions (tout ce qui s'active ou se coupe : modules, IPAM, GéoIP, failles des mises à jour, Explorer, page de statut, connexion unique, messagerie, tunnels, CrowdSec ; ce qui sort du serveur est écrit), notifications, (Olvid), conservation, sauvegarde de Mirador, sites / types / groupes de configuration, accès (utilisateurs, sécurité, connexion unique, audit), interface (fuseau, langue, adresses, apparence), export / import ; mêmes noms et même ordre dans les onglets et les cartes. En bas, « Ailleurs dans Mirador » : les réglages rangés avec ce qu'ils concernent (configuration et mises à jour des agents dans Machines, silences dans Alertes, éléments et étiquettes)</td>
-</tr>
-<tr>
-<td>Configuration des agents</td>
-<td>onglet de Machines : par défaut → groupe → machine</td>
-</tr>
-<tr>
-<td>Mises à jour système</td>
-<td>onglet de Machines : paquets en attente (apt, dnf, zypper), relevés par les agents ; vue par machine ou par paquet, « En attente depuis », commande à copier (Mirador n'installe rien) ; pastille orange = machines avec des mises à jour de sécurité</td>
-</tr>
-<tr>
-<td>Inventaire</td>
-<td>onglet de Machines : fabricant, modèle, type, BIOS, système, processeur et mise à l'heure (NTP, serveur utilisé) de chaque machine, recherche, export CSV ; garantie et fin de support, module désactivable (<a href="aide.html#inventaire">aide</a>)</td>
-</tr>
-<tr>
-<td>Disques, Taille des VM, Échéances</td>
-<td>onglets de Machines › Inventaire : santé de tous les disques, commandes <code>smartctl</code> à copier (<a href="aide.html#disques">aide</a>) ; VM trop grandes ou trop petites (<a href="aide.html#taille-des-vm">aide</a>) ; dates de fin de tout le parc (<a href="aide.html#echeances">aide</a>)</td>
-</tr>
-<tr>
-<td>Comparer, Hors du site, Carnet d'interventions</td>
-<td>onglet de Machines › Inventaire : deux machines côte à côte (<a href="aide.html#comparer">aide</a>) ; onglet de Sauvegardes : ce qui n'a pas de copie ailleurs (<a href="aide.html#hors-site">aide</a>) ; page d'une machine › Activité : ce que vous avez fait dessus (<a href="aide.html#carnet">aide</a>)</td>
-</tr>
-<tr>
-<td>Contrats et licences, Si elle s'arrête, Reprise</td>
-<td>bas de la page Échéances : ce que vous écrivez à la main, avec une alerte avant la date (<a href="aide.html#echeances">aide</a>) ; bouton de la page d'une machine : ce qui tombe avec elle (<a href="aide.html#si-elle-s-arrete">aide</a>) ; onglet de Machines › Inventaire, administrateurs : dans quel ordre tout rallumer, à télécharger d'avance (<a href="aide.html#dossier-de-reprise">aide</a>)</td>
-</tr>
-<tr>
-<td>Place à récupérer</td>
-<td>onglet de Conteneurs : images et volumes Docker sans conteneur, cache de construction, commandes à copier (<a href="aide.html#place-docker">aide</a>)</td>
-</tr>
-<tr>
-<td>Connexion Internet, Rapport du mois</td>
-<td>onglet de Sondes : pertes et mauvaises heures par site (<a href="aide.html#connexion-internet">aide</a>) ; Alertes › Historique : le mois du parc, à imprimer (<a href="aide.html#rapport-du-mois">aide</a>)</td>
-</tr>
-<tr>
-<td>Utilisateurs, Sécurité, Audit</td>
-<td>Réglages › Accès : comptes, sessions, verrouillage, liste d'adresses, journal d'audit (compte « lecture » : boîtes, adresses IP et comptes venus des pages réservées aux administrateurs masqués par « ••• »)</td>
-</tr>
-<tr>
-<td>Santé de Mirador</td>
-<td>ce qui fait tourner Mirador : serveur, collecteurs, agents, et ce que le serveur va chercher dehors ; « à regarder » seulement si une panne dure</td>
+<td>Reprise</td>
+<td>Pour les administrateurs, l'ordre dans lequel tout rallumer, à télécharger d'avance. <a href="aide-sauvegardes.html#dossier-de-reprise">Aide</a></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Choisir des machines</strong> : partout le même sélecteur
-(silences, maintenances, dépendances, Sites et groupes, Machines exclues,
-Adresses SSH connues, Nouvelle règle). Taper une partie du nom, filtrer
-par site ou groupe, cocher ; « Tout cocher » prend les résultats affichés
-(50 au plus) ; « + tout le site X » / « + tout le groupe Y » prend le site
-ou le groupe entier. Les machines choisies sont des cases cochées :
-décocher pour retirer. Sans script, coller les noms dans le champ prévu.
-<strong>Modifier</strong> existe aussi pour les destinataires par site ou groupe, les
-adresses SSH connues et les recherches de logs enregistrées (✎).
-Inhibitions : « quand cette alerte est en cours, taire … sur la même
-machine », sans PromQL, avec un aperçu.</p>
-<p>Couleurs et formes : dans <strong>Mon compte</strong>, la case « Couleurs et formes »
-ajoute un signe aux couleurs d'état (✓ bon, ▲ attention, ✕ erreur, ● info),
-utile si l'on distingue mal le rouge du vert. Retenue dans le compte.
-Toutes les couleurs de texte ont un contraste d'au moins 4,5:1, en clair
-comme en sombre.</p>
-<p>Thème : <strong>Jour / Nuit / Auto</strong> en bas du menu (Auto suit l'ordinateur ou le
-téléphone). Le choix est retenu dans le compte de chaque utilisateur ; le
-thème de Réglages › Interface sert aux comptes qui n'ont rien choisi.</p>
-<p>Aides : <strong>Avec aides / Sans aides</strong>, juste au-dessus (retenu dans le compte).
-« Sans aides » masque les aides sous les champs ; les avertissements restent.
-Le détail des aides est dans <a href="aide.html"><code>aide.md</code></a> (liens « En savoir plus »).</p>
-<h2 id="7-olvid-depuis-linterface">7. Olvid depuis l'interface</h2>
+<p><strong>Agents</strong> règle les agents eux-mêmes. « Mises à jour des agents » liste les versions publiées et fixe la version du
+parc et la fenêtre horaire ; vous pouvez aussi y publier une version (manifeste signé et binaire). « Configuration des
+agents » s'applique en cascade : les valeurs par défaut, puis celles du groupe, puis celles de la machine.</p>
+<h4 id="conteneurs">Conteneurs</h4>
+<p>Tous les conteneurs du parc sont là, ceux qui ont un problème en premier ; le menu en affiche le nombre. Processeur et
+mémoire se mettent à jour chaque seconde tant que la page est ouverte. Vous filtrez par machine et par état, et le
+bouton « Logs » ouvre ceux du conteneur. La colonne « Depuis » et la liste des paquets demandent un agent à jour.</p>
+<p>L'onglet <strong>Place à récupérer</strong> montre les images et les volumes Docker sans conteneur et le cache de construction,
+avec les commandes à copier. <a href="aide-vm-conteneurs-bases.html#place-docker">Aide</a></p>
+<h4 id="applications">Applications</h4>
+<p>Une application regroupe ce qui fait marcher un même service : machines, conteneurs, sondes. Vous voyez son état d'un
+coup d'œil : en panne si un élément marqué « clé » a un problème, dégradée si c'en est un autre. Mirador en propose à
+partir de vos conteneurs ; vous pouvez aussi composer les vôtres.</p>
+<h4 id="bases-de-données">Bases de données</h4>
+<p>La page apparaît dès que Mirador suit une base. PostgreSQL, MySQL, MariaDB, MongoDB, Redis et Valkey sont lus par leur
+exporteur : état, connexions, mémoire, copies, dernier export et courbes. L'agent trouve lui-même les fichiers SQLite
+et DuckDB, et donne leur taille, leur progression et leur dernière écriture. <a href="aide.html#bases-de-donn%C3%A9es">Aide</a></p>
+<h4 id="tâches-planifiées">Tâches planifiées</h4>
+<p>Crons, timers et conteneurs planifiés : la page vérifie que chaque tâche tourne à l'heure et réussit. Vous suivez
+celles que les agents ont détectées, ou vous en ajoutez une, qui prévient Mirador à chaque exécution par une adresse à
+appeler. Les sauvegardes ont leur propre page.</p>
+<h4 id="sauvegardes">Sauvegardes</h4>
+<p>Toutes les sauvegardes sont réunies ici, quel que soit l'outil. Mirador les lit ou les reçoit ; il n'en lance et n'en
+restaure aucune. Il connaît ces sources :</p>
+<ul>
+<li>Proxmox VE et Proxmox Backup Server ;</li>
+<li>Les timers systemd et les conteneurs dont le nom désigne une sauvegarde (restic, borg, pg_dump…) ;</li>
+<li>Un signal envoyé à une adresse, au format Healthchecks.io ou Uptime Kuma : <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, avec la
+taille (<code>octets=</code>) et le nombre de fichiers (<code>fichiers=</code>) ;</li>
+<li>Un fichier ou un dossier de sauvegarde, dont Mirador contrôle la date et la taille ;</li>
+<li>Windows Server Backup et Veeam Agent, lus par l'agent Windows.</li>
+</ul>
+<p>Le bouton « Ajouter une sauvegarde » guide outil par outil. Si une tâche est mal reconnue, son réglage « Sauvegarde »
+(automatique, oui ou non) permet de le corriger.</p>
+<p>La liste se filtre par site ou sur « En problème ». Les onglets donnent ensuite :</p>
+<ul>
+<li><strong>Chronologie</strong> : une pastille par exécution sur 24 heures, 7 ou 30 jours (réussies, échecs, retards), et celles des
+prochains jours.</li>
+<li><strong>Couverture</strong> : les machines sans aucune sauvegarde. « Ne pas surveiller » écarte celles qui n'en ont pas besoin.</li>
+<li><strong>Copies par VM</strong> : la dernière copie de chaque VM ou machine, où elle est, et combien il y en a.</li>
+<li><strong>Hors du site</strong> : ce qui n'a pas de copie ailleurs. <a href="aide-sauvegardes.html#hors-site">Aide</a></li>
+<li><strong>Stockage</strong> : la place des datastores Proxmox Backup Server, leur dernière vérification et leur dernier nettoyage.
+Un cache S3 est reconnu.</li>
+<li><strong>Essais</strong> : les restaurations que vous avez testées, avec un rappel pour recommencer.</li>
+</ul>
+<p>Un rapport part chaque semaine, et vous pouvez le désactiver. Pour couper toute la page : Réglages › Fonctions.</p>
+<h4 id="consommation">Consommation</h4>
+<p>La page apparaît dès qu'un onduleur ou une carte de gestion donne ses watts. Elle montre la puissance, les kWh et le
+coût par mois, et une courbe sur 30 jours. Donnez-lui le prix du kWh et, si besoin, la puissance de l'onduleur.
+<a href="aide-equipements.html#consommation">Aide</a></p>
+<h3 id="réseau">Réseau</h3>
+<h4 id="sondes">Sondes</h4>
+<p>Une sonde essaie régulièrement un service, comme le ferait un utilisateur : page web, port, ping ou DNS. Vous
+choisissez si l'essai part du serveur ou d'un collecteur sur votre réseau. En cas d'échec, la fiche de la sonde montre
+le <a href="aide-reseau-sondes.html#chemin-reseau">chemin réseau</a> jusqu'à la cible. <a href="aide-reseau-sondes.html#sondes">Aide</a></p>
+<p>L'onglet <strong>Connexion Internet</strong> donne, site par site, les pertes et les heures où la ligne va mal.
+<a href="aide-reseau-sondes.html#connexion-internet">Aide</a></p>
+<h4 id="domaines">Domaines</h4>
+<p>Pour chacun de vos noms de domaine, la page suit l'expiration, le bureau d'enregistrement et son verrou, le
+certificat, les serveurs DNS et la protection des mails. « À faire » liste ce qui manque, avec la ligne DNS à copier.
+Plus bas viennent les changements des 30 derniers jours (DNS, registre, adresse des sites). « Relire maintenant »
+évite d'attendre la lecture du lendemain.</p>
+<p>Chaque domaine a sa fiche (<code>/domains/&lt;domaine&gt;</code>) : sites et sous-domaines, SPF, DKIM et DMARC, chiffrement, autorités
+permises (CAA) et vos notes. La fonction « Certificats à vérifier » est décochée par défaut. <a href="aide-messagerie-domaines.html#domaines">Aide</a></p>
+<h4 id="messagerie">Messagerie</h4>
+<p>Cette page est pour les administrateurs, dès qu'un serveur mailcow ou Stalwart est réglé. Vous y suivez le trajet de
+chaque message (résumé, journal, antispam, sécurité), la file d'attente, la quarantaine, la protection, les boîtes,
+les rapports DMARC et l'état du serveur. Mirador ne lit jamais le contenu d'un mail. <a href="aide-messagerie-domaines.html#messagerie">Aide</a></p>
+<h4 id="tunnels">Tunnels</h4>
+<p>Dès qu'un serveur Pangolin est réglé, les administrateurs voient ici l'état du tunnel de chaque site, la version de
+Newt et le trafic. <a href="aide-reseau-sondes.html#tunnels">Aide</a></p>
+<h4 id="bande-passante">Bande passante</h4>
+<p>La page montre quelles machines consomment le plus de réseau en ce moment, avec une valeur par seconde en direct, ou
+sur une période passée. Marquez une machine d'une étoile pour la suivre même quand elle n'est pas parmi les premières.</p>
+<h4 id="flux-bloqués">Flux bloqués</h4>
+<p>Ce sont les paquets arrêtés par vos pare-feu : en direct, sur une carte du monde, et sur « Mon réseau », qui montre
+d'où ils viennent, qui les bloque et ce qu'ils visent. La <a href="administration-serveur.html">liste de blocage</a> se gère au
+même endroit.</p>
+<h4 id="crowdsec">CrowdSec</h4>
+<p>Dès que votre CrowdSec est réglé, les administrateurs voient ses attaques, ses alertes, ses bannissements, ses mesures
+et ses listes blanches, avec une recherche. Vous pouvez aussi bannir et débannir une adresse depuis cette page.
+<a href="aide-cybersecurite.html#crowdsec">Aide</a></p>
+<h4 id="trafic-web">Trafic web</h4>
+<p>Cette page demande d'activer la fonction dans Réglages › Fonctions. L'agent lit alors les journaux d'accès de vos
+serveurs web, et vous voyez par site les requêtes, les erreurs, les temps de réponse et les volumes.
+<a href="aide-trafic-web.html#trafic-web">Aide</a></p>
+<h4 id="ipam">IPAM</h4>
+<p>Une fois l'IPAM activé, vos sous-réseaux et leurs adresses se remplissent tout seuls à partir des agents et des
+sources choisies dans Réglages › IPAM. La page signale les appareils inconnus, les conflits et les sous-réseaux
+presque pleins. <a href="aide-reseau-sondes.html#ipam">Aide</a></p>
+<h4 id="schéma-réseau">Schéma réseau</h4>
+<p>Mirador dessine votre réseau avec ce qu'il connaît déjà : sous-réseaux, machines, hyperviseurs, conteneurs et ports de
+switch. Cliquez sur un élément pour son détail. <a href="aide-reseau-sondes.html#schema-reseau">Aide</a></p>
+<h3 id="analyse">Analyse</h3>
+<h4 id="tableaux">Tableaux</h4>
+<p>Les graphiques sont rangés par sujet, et chaque tableau se filtre par site, par machine et par période. Mirador en
+fournit pour les serveurs Linux, Proxmox, OPNsense, Synology, UniFi, les certificats, les bases de données, les
+conteneurs et les onduleurs. Vous pouvez <a href="#modifier-les-tableaux">les modifier et créer les vôtres</a>.</p>
+<h4 id="explorer">Explorer</h4>
+<p>Pour les administrateurs, quand la fonction est activée : tracez une requête PromQL libre sans créer de tableau.</p>
+<h4 id="écran-mural">Écran mural</h4>
+<p><code>/wall</code> est fait pour un écran au mur : le bandeau de la vue d'ensemble, les machines à regarder en tête, des jauges,
+et le texte des alertes dans les tuiles. Tout tient à l'écran, même avec des centaines de machines. Un bouton passe en
+plein écran, et <code>/wall?site=…</code> se limite à un site.</p>
+<h3 id="configuration">Configuration</h3>
+<h4 id="règles">Règles</h4>
+<p>Les règles décident quand une alerte se déclenche. Elles sont rangées par groupe ; seuls les groupes qui ont une
+alerte ou une erreur sont ouverts. La recherche et les filtres retrouvent celles qui sont en alerte, désactivées, en
+erreur ou avec des machines exclues.</p>
+<ul>
+<li><strong>Écrire une règle</strong> : partez d'un modèle ou du formulaire, puis essayez-la sur 24 heures ou 7 jours. Le résultat
+est comparé à la règle enregistrée.</li>
+<li><strong>Exclure des machines</strong> : la règle ne sonne plus pour elles, sans date de fin. Vous pouvez aussi exclure un groupe
+ou un site entier, qui suit alors les changements du parc. Utilisez « Exclure des machines… » sur la règle, ou « Ne
+plus alerter pour… » sur une alerte. Cela marche aussi pour les règles des modèles.</li>
+<li><strong>Onglets</strong> : « Import / export » en YAML, et « Modifications », le journal d'audit filtré sur les règles.</li>
+</ul>
+<h4 id="intégrations">Intégrations</h4>
+<p>Les administrateurs trouvent ici tout ce que Mirador relève et tous les canaux par lesquels il prévient. Une
+intégration en erreur passe en rouge. C'est aussi un bon point de départ pour ajouter un appareil ou un service.</p>
+<h4 id="réglages">Réglages</h4>
+<ul>
+<li><strong>Fonctions</strong> : tout ce qui s'active ou se coupe, dont les pages facultatives, la page de statut, la connexion
+unique, la messagerie, les tunnels et CrowdSec. Ce qui sort du serveur est écrit pour chaque fonction.</li>
+<li><strong>Alertes et envois</strong> : notifications, page de statut, et Olvid s'il est activé.</li>
+<li><strong>Données</strong> : conservation, sauvegarde de Mirador, export et import de la configuration.</li>
+<li><strong>Serveur</strong> : mise à jour du serveur, certificats, et l'interface elle-même (fuseau horaire, langue, adresses,
+apparence).</li>
+<li><strong>Accès</strong> : utilisateurs, sécurité (sessions, verrouillage, liste d'adresses), connexion unique, journal d'audit.
+Pour un compte « lecture », l'audit remplace par « ••• » les boîtes, adresses IP et comptes venus des pages
+réservées aux administrateurs.</li>
+<li><strong>Inventaire</strong> : sites, types et groupes de configuration, IPAM, trafic web.</li>
+</ul>
+<p>En bas de page, « Ailleurs dans Mirador » mène aux réglages rangés avec ce qu'ils concernent : configuration et mises
+à jour des agents dans Machines, silences dans Alertes, éléments et étiquettes.</p>
+<h4 id="santé-de-mirador">Santé de Mirador</h4>
+<p>Cette page surveille Mirador lui-même : le serveur, les collecteurs, les agents, et ce que le serveur va chercher
+dehors. Un service n'y est marqué à regarder que si la panne dure.</p>
+<h3 id="choisir-des-machines-dans-un-formulaire">Choisir des machines dans un formulaire</h3>
+<p>Silences, maintenances, dépendances, sites et groupes, machines exclues, adresses SSH connues, nouvelle règle :
+partout, le même sélecteur sert à choisir des machines. Tapez une partie du nom, filtrez par site ou par groupe, puis
+cochez.</p>
+<ul>
+<li>« Tout cocher » prend les résultats affichés, 50 au plus.</li>
+<li>« + tout le site X » et « + tout le groupe Y » prennent le site ou le groupe entier.</li>
+<li>Les machines choisies restent affichées sous forme de cases cochées : décochez pour en retirer une.</li>
+<li>Si JavaScript est coupé dans le navigateur, collez les noms dans le champ prévu.</li>
+</ul>
+<p>Les destinataires par site ou groupe, les adresses SSH connues et les recherches de logs enregistrées (✎) se modifient
+aussi après coup.</p>
+<h3 id="thème-couleurs-et-aides">Thème, couleurs et aides</h3>
+<p>Ces choix sont retenus dans votre compte et vous suivent d'un appareil à l'autre.</p>
+<ul>
+<li><strong>« Jour », « Nuit » ou « Auto »</strong>, en bas du menu. « Auto » suit l'ordinateur ou le téléphone. Le thème de
+Réglages › Interface sert aux comptes qui n'ont rien choisi.</li>
+<li><strong>« Avec aides » ou « Sans aides »</strong>, juste au-dessus. « Sans aides » masque les textes sous les champs, mais les
+avertissements restent. Le détail est dans l'<a href="aide.html">aide de l'interface</a>, où mènent les liens « En savoir plus ».</li>
+<li><strong>« Couleurs et formes »</strong>, dans « Mon compte », ajoute un signe aux couleurs d'état (✓ bon, ▲ attention, ✕ erreur,
+● info). C'est utile si vous distinguez mal le rouge du vert.</li>
+</ul>
+<p>Toutes les couleurs de texte ont un contraste d'au moins 4,5:1, de jour comme de nuit.</p>
+<p><a id="7-olvid-depuis-linterface"></a></p>
+<h2 id="installer-olvid-depuis-linterface">Installer Olvid depuis l'interface</h2>
+<p>Olvid est une messagerie chiffrée où Mirador peut envoyer vos alertes, par un bot. L'installation se fait depuis
+l'interface, sauf une étape : lancer le daemon sur le serveur. Le détail est dans <a href="https://github.com/prohand/mirador-stack/blob/main/docs/olvid.md">olvid.md</a>.</p>
 <ol>
-<li>Réglages › Notifications › Olvid › <strong>assistant d'installation</strong>
-(docs/olvid.md § 0) : lancer le daemon (profil <code>olvid</code> du compose), coller
-sa clé admin ; Mirador crée le bot et active Olvid. L'onglet « Olvid »
-n'apparaît qu'une fois Olvid activé.</li>
-<li>Réglages › Olvid : dans l'application Olvid du téléphone, <em>ajouter un
-contact</em> et scanner le QR code du bot.</li>
-<li>La demande apparaît dans « Invitations en cours » : <strong>Accepter</strong>, puis
-échanger les codes à 4 chiffres (celui affiché ici, à saisir sur le
-téléphone ; celui du téléphone, à saisir ici).</li>
-<li>Choisir la discussion qui reçoit les alertes (code 2FA), puis « Tester
-Olvid » dans Réglages › Notifications.</li>
+<li>Dans Réglages › Notifications › Olvid, ouvrez l'assistant d'installation. Lancez le daemon (profil <code>olvid</code> du
+compose), puis collez sa clé admin. Mirador crée le bot et active Olvid ; l'onglet « Olvid » n'apparaît dans les
+réglages qu'à ce moment-là.</li>
+<li>Ouvrez Réglages › Olvid. Sur votre téléphone, dans l'application Olvid, choisissez <em>ajouter un contact</em> et scannez
+le QR code du bot.</li>
+<li>La demande apparaît dans « Invitations en cours ». Cliquez sur « Accepter », puis échangez les codes à 4 chiffres :
+celui de la page se saisit sur le téléphone, celui du téléphone se saisit sur la page.</li>
+<li>Choisissez la discussion qui reçoit les alertes (un code 2FA est demandé), puis cliquez sur « Tester Olvid » dans
+Réglages › Notifications.</li>
 </ol>
-<h2 id="8-géoip">8. GéoIP</h2>
+<p><a id="8-géoip"></a></p>
+<h2 id="pays-des-adresses-géoip">Pays des adresses (GéoIP)</h2>
+<p>Mirador peut afficher le pays d'une adresse IP. Il télécharge pour cela la base DB-IP chaque mois, avec un premier
+essai 5 minutes après le démarrage. Le serveur doit pouvoir joindre <code>https://download.db-ip.com</code> en sortie.</p>
+<p>Vous voyez l'état de la base et vous pouvez couper la fonction dans Réglages › Fonctions.</p>
+<p><a id="9-modifier-les-tableaux-admins"></a></p>
+<h2 id="modifier-les-tableaux">Modifier les tableaux</h2>
+<p>Les administrateurs peuvent changer tous les tableaux, y compris ceux fournis avec Mirador, et en créer.</p>
+<p>La page <strong>Tableaux</strong> sert à créer, dupliquer, exporter en JSON, importer et supprimer un tableau (la suppression
+demande un code 2FA). L'import accepte un export Grafana ou un tableau de Mirador.</p>
+<p>Les tableaux fournis sont proposés en bas de cette page : cliquez sur « Aperçu », puis « Installer ». Une fois
+installés, ils se modifient et se suppriment comme les autres. « Rétablir l'original » remet la version livrée, et un
+tableau fourni que vous avez supprimé est de nouveau proposé.</p>
+<h3 id="changer-la-disposition">Changer la disposition</h3>
+<p>Ouvrez un tableau, puis « Modifier ». Vous pouvez alors :</p>
 <ul>
-<li>Automatique : le serveur télécharge la base DB-IP chaque mois (premier
-essai 5 min après le démarrage). Il doit pouvoir joindre
-<code>https://download.db-ip.com</code> en sortie.</li>
-<li>État et désactivation : Réglages › Fonctions.</li>
+<li>Glisser-déposer les panneaux, même d'une rangée à l'autre, et les rangées par leur poignée ⠿. C'est enregistré au
+lâcher.</li>
+<li>Choisir la largeur de chaque panneau : auto, ¼, ⅓, ½, ⅔, ¾ ou pleine.</li>
+<li>Ajouter, renommer, replier ou supprimer une rangée.</li>
+<li>Changer les propriétés du tableau : titre, description, période et filtres.</li>
 </ul>
-<h2 id="9-modifier-les-tableaux-admins">9. Modifier les tableaux (admins)</h2>
+<p>Utilisez un ordinateur pour la disposition : le glisser-déposer n'est pas garanti sur téléphone.</p>
+<h3 id="modifier-un-panneau">Modifier un panneau</h3>
+<p>Un panneau peut être une courbe, un chiffre, des barres ou un tableau. Vous réglez ses requêtes PromQL, son unité, ses
+seuils de couleur, les textes à montrer à la place des valeurs et ses colonnes. Le bouton « Aperçu » montre le
+résultat avant d'enregistrer.</p>
+<p>Vous n'avez pas besoin de connaître PromQL. « Requête toute faite » en propose par thème, dont les températures. Un
+assistant en construit une à partir d'une métrique, d'un calcul, d'un regroupement et d'un filtre. Sous chaque
+requête, une vérification en direct donne l'erreur éventuelle, une explication en français, des étiquettes cliquables
+pour la légende et une unité.</p>
+<p>Chaque modification est vérifiée (seule une partie du langage PromQL est permise) et notée dans l'audit. Si le même
+tableau est ouvert dans deux onglets, la seconde modification est refusée : « le tableau a changé entre-temps ».</p>
+<p><a id="10-choisir-ce-qui-est-surveillé-sur-chaque-machine"></a></p>
+<h2 id="choisir-ce-qui-est-surveillé-sur-chaque-machine">Choisir ce qui est surveillé sur chaque machine</h2>
+<p>L'agent découvre ce que contient une machine, et vous décidez de ce qui mérite une surveillance. Tout se passe sur la
+page de la machine, dans le bloc « À surveiller sur cette machine ».</p>
 <ul>
-<li><strong>Tableaux</strong> › « Gérer les tableaux » : créer, dupliquer, exporter (JSON),
-importer (export Grafana ou tableau Mirador), supprimer (code 2FA).</li>
-<li>Les 6 tableaux <strong>fournis</strong> sont proposés (en bas de la page Tableaux) :
-« Aperçu » puis « Installer ». Une fois installés, ils se modifient et se
-suppriment comme les autres ; « Rétablir l'original » remet la version
-livrée ; un tableau fourni supprimé est de nouveau proposé.</li>
-<li>Dans un tableau, « Modifier ce tableau » :
-<ul>
-<li><strong>glisser-déposer</strong> les panneaux (d'une rangée à l'autre aussi) et les
-rangées par leur poignée ⠿ ; enregistré au lâcher ;</li>
-<li><strong>largeur</strong> de chaque panneau : auto, ¼, ⅓, ½, ⅔, ¾, pleine ;</li>
-<li>rangées : ajouter, renommer, replier, supprimer ;</li>
-<li>requêtes : <strong>requête toute faite</strong> (liste par thème, dont les
-températures), <strong>assistant sans PromQL</strong> (métrique, calcul, regroupement,
-filtre), et sous chaque requête une <strong>vérification en direct</strong> (erreur,
-explication en français, étiquettes cliquables pour la légende, unité
-proposée) ;</li>
-<li>panneau : type (courbe, chiffre, barres, tableau), requêtes PromQL,
-unité, seuils de couleur, textes à la place des valeurs, colonnes ;
-bouton <strong>Aperçu</strong> avant d'enregistrer ;</li>
-<li>propriétés : titre, description, période, filtres.</li>
+<li><strong>« Détecté, à valider »</strong> : ce que l'agent a trouvé et qui n'est pas encore surveillé, comme des ventilateurs, des
+pools ZFS, un RAID logiciel ou de nouveaux services. Choisissez « Surveiller », « Ignorer » ou « Plus tard ».</li>
+<li><strong>« Surveillé »</strong> : ce que la machine envoie. Un point rouge signale un problème. « Retirer » arrête l'envoi, donc
+aussi les alertes liées ; l'historique reste.</li>
+<li><strong>« Ignoré ou absent »</strong> : « Rétablir » remet la valeur par défaut.</li>
 </ul>
-</li>
-<li>Toute modification est vérifiée (langage PromQL restreint) et écrite dans
-l'audit. Deux onglets ouverts : la seconde modification est refusée
-(« le tableau a changé entre-temps »).</li>
-<li>Sur téléphone, le glisser-déposer n'est pas garanti : utiliser un
-ordinateur pour la disposition.</li>
-</ul>
-<h2 id="10-choisir-ce-qui-est-surveillé-sur-chaque-machine">10. Choisir ce qui est surveillé sur chaque machine</h2>
-<p>Sur la page d'une machine, bloc « À surveiller sur cette machine ».</p>
+<p>Pour finir, tapez votre code 2FA et cliquez sur « Enregistrer les choix » (ou « Tout surveiller », ou « Tout
+ignorer »). La machine applique le choix à sa prochaine demande, 5 minutes plus tard au plus, et l'agent redémarre
+seul.</p>
+<p>Un chiffre orange sur « Machines », dans le menu, compte les machines qui ont quelque chose à valider. Vous les
+retrouvez dans la colonne « À valider » de la liste des machines et de la vue d'ensemble, et par une pastille à côté
+de leur nom.</p>
+<h3 id="appliquer-à-tout-un-groupe">Appliquer à tout un groupe</h3>
+<p>Avec « Appliquer à », choisissez tout le groupe : le choix vaut alors pour toutes les machines du groupe de
+configuration. Les services font exception, ils se règlent machine par machine.</p>
+<h3 id="services-systemd">Services systemd</h3>
+<p>Par défaut, tous les services lancés au démarrage de la machine sont suivis automatiquement. Pour garder la main,
+réglez « Nouveaux services » sur « Me les proposer avant de les surveiller ». Ceux qui sont déjà suivis le restent, et
+chaque nouveau service passe d'abord par « à valider ».</p>
+<h3 id="disques-interfaces-et-montages">Disques, interfaces et montages</h3>
+<p>Sous « Système : disques, interfaces, montages », vous gardez ou retirez un disque, une interface réseau ou un point
+de montage précis. « Rétablir » le remet.</p>
+<h3 id="certificats">Certificats</h3>
+<p>Sous « Certificats », la liste montre les certificats trouvés et les jours restants ; vous gardez ou retirez chacun.
+Pour en chercher ailleurs, utilisez « Ajouter des chemins », un par ligne, par exemple <code>/etc/nginx/ssl/*.crt</code>. Un
+chemin doit respecter ces règles :</p>
 <ul>
-<li><strong>Détecté, à valider</strong> : ce que l'agent a trouvé et qui n'est pas encore
-surveillé (ventilateurs, pools ZFS, RAID logiciel, nouveaux services).
-Choisir « Surveiller », « Ignorer » ou laisser « Plus tard ».</li>
-<li><strong>Surveillé</strong> : ce que la machine envoie. Un point rouge signale un
-problème. « Retirer » arrête l'envoi (et donc les alertes liées) ;
-l'historique reste.</li>
-<li><strong>Ignoré ou absent</strong> : « Rétablir » remet la valeur par défaut.</li>
-<li>Taper le <strong>code 2FA</strong>, puis « Enregistrer les choix » (ou « Tout
-surveiller » / « Tout ignorer »). La machine applique le choix à sa
-prochaine demande (5 min au plus) ; l'agent redémarre seul.</li>
-<li>« Appliquer à : tout le groupe » enregistre le choix pour toutes les
-machines du groupe de configuration. Les services restent par machine.</li>
-<li><strong>Services systemd</strong> : par défaut, tous les services démarrés au boot sont
-suivis automatiquement. Avec « Nouveaux services : me les proposer avant
-de les surveiller », ceux suivis aujourd'hui le restent, et chaque nouveau
-service apparaît dans « à valider ».</li>
-<li>Un agent trop ancien affiche un message : les réglages nouveaux sont
-grisés jusqu'à sa mise à jour ; le reste fonctionne.</li>
-<li>Retirer « Disques SMART », « Pare-feu » ou « Certificats » arrête l'envoi,
-pas l'assistant root de la machine. Pour l'arrêter aussi : <code>MIRADOR_SMART=non</code>
-(ou <code>MIRADOR_PAREFEU=non</code>) dans <code>/etc/mirador-agent/agent.conf</code>.</li>
-<li><strong>Élément par élément</strong> (agent récent) :
-<ul>
-<li>« Système : disques, interfaces, montages » : garder ou retirer un
-disque, une interface réseau ou un point de montage précis ;
-« Rétablir » le remet ;</li>
-<li>« Certificats » : la liste des certificats trouvés, avec les jours
-restants ; garder ou retirer chacun. « Ajouter des chemins » : un par
-ligne, par exemple <code>/etc/nginx/ssl/*.crt</code>. Règles : sous <code>/etc</code>,
-<code>/opt</code>, <code>/srv</code>, <code>/var/lib</code> ou <code>/usr/local</code>, nom en <code>.pem</code>, <code>.crt</code>,
-<code>.cer</code> ou <code>.cert</code>, jamais une clé privée, 3 jokers au plus, 20 chemins.
-Lu au prochain passage de l'assistant root (15 min au plus) ;</li>
-<li>une machine peut refuser les chemins venus de l'interface :
-<code>MIRADOR_CERTIFICATS_DISTANTS=non</code> dans son fichier local.</li>
+<li>Il est sous <code>/etc</code>, <code>/opt</code>, <code>/srv</code>, <code>/var/lib</code> ou <code>/usr/local</code> ;</li>
+<li>Le nom finit par <code>.pem</code>, <code>.crt</code>, <code>.cer</code> ou <code>.cert</code>, et ne désigne jamais une clé privée ;</li>
+<li>Il contient 3 jokers au plus, et la machine a 20 chemins au plus.</li>
 </ul>
-</li>
-<li><strong>Signal « à valider »</strong> : compteur orange sur « Machines » dans le menu
-(nombre de machines concernées), colonne « À valider » dans la liste des
-machines et la vue d'ensemble, pastille à côté du nom de la machine.</li>
-</ul>
-<p>Vue d'ensemble :</p>
+<p>Les nouveaux chemins sont lus au prochain passage de l'assistant root, dans les 15 minutes. Une machine peut refuser
+ceux qui viennent de l'interface, avec <code>MIRADOR_CERTIFICATS_DISTANTS=non</code> dans son fichier local.</p>
+<h3 id="agent-trop-ancien-assistant-root">Agent trop ancien, assistant root</h3>
+<p>Si l'agent est trop ancien, un message le dit et les réglages qu'il ne connaît pas sont grisés jusqu'à sa mise à jour.
+Le reste fonctionne.</p>
+<p>Retirer « Disques SMART », « Pare-feu » ou « Certificats » arrête l'envoi, mais l'assistant root de la machine
+continue ses relevés. Pour l'arrêter aussi, mettez <code>MIRADOR_SMART=non</code> (ou <code>MIRADOR_PAREFEU=non</code>) dans
+<code>/etc/mirador-agent/agent.conf</code>.</p>
+<p><a id="11-codes-de-secours-et-passkeys--mon-compte-"></a></p>
+<h2 id="codes-de-secours-et-passkeys">Codes de secours et passkeys</h2>
+<p>Un code de secours vous fait entrer quand le téléphone de la 2FA est perdu. Une passkey remplace le code 2FA, ou même
+le mot de passe, par l'empreinte, le visage ou le code PIN d'un appareil. Les deux se créent dans « Mon compte ».</p>
+<h3 id="codes-de-secours">Codes de secours</h3>
+<p>Préparez-les avant d'en avoir besoin : « Mon compte » › « Codes de secours », saisissez un code 2FA, puis « Créer 10
+nouveaux codes ». Ils ne s'affichent qu'une fois. Rangez-les dans votre gestionnaire de mots de passe ou sur papier.</p>
+<p>Le jour où le téléphone est perdu :</p>
+<ol>
+<li>Connectez-vous avec votre mot de passe, puis cliquez sur « Téléphone perdu ? Utiliser un code de secours ». Un code
+ne sert qu'une fois.</li>
+<li>Dans « Double authentification », ouvrez « Téléphone perdu » et préparez une nouvelle 2FA avec un autre code de
+secours.</li>
+</ol>
+<p>Chaque usage envoie un message sur le canal de notification. Si vous n'avez plus ni code ni téléphone, lancez
+<code>utilisateur-secours NOM</code> sur le serveur (<a href="administration-serveur.html">administration du serveur</a>).</p>
+<h3 id="passkeys">Passkeys</h3>
+<p>Pour en créer une, allez dans « Mon compte » › « Passkeys », donnez un nom et un code 2FA, cliquez sur « Continuer »,
+puis sur « Créer la passkey sur cet appareil ».</p>
+<p>À la connexion, vous avez deux façons de l'utiliser :</p>
 <ul>
-<li>un clic sur « Machine », « État », « CPU », « Mémoire », « Disque »,
-« Alertes », « À valider » ou « Vu » trie ; un deuxième inverse ; un
-troisième revient à l'ordre par gravité ;</li>
-<li>« Afficher » ne garde que les machines à regarder (critique, muette ou
-avertissement), une seule gravité, ou celles qui ont des éléments à
-valider ;</li>
-<li>« Filtre » cherche dans le nom, le site, le type et le groupe ;</li>
-<li>« Colonnes » masque des colonnes ; tri et colonnes sont retenus dans le
-navigateur.</li>
+<li>Saisissez votre mot de passe, puis « Utiliser une passkey » à la place du code ;</li>
+<li>Ou cliquez sur « Se connecter avec une passkey », sans mot de passe. L'appareil demande alors son code PIN,
+l'empreinte ou le visage. Pour interdire cette seconde façon, décochez « Connexion par passkey seule (sans mot de
+passe) » dans Réglages › Sécurité.</li>
 </ul>
-<h2 id="11-codes-de-secours-et-passkeys--mon-compte-">11. Codes de secours et passkeys (« Mon compte »)</h2>
-<p>SPEC § 20.</p>
-<p><strong>Codes de secours</strong> (téléphone de la 2FA perdu) :</p>
+<p>Quelques limites à connaître :</p>
 <ul>
-<li>« Mon compte » › « Codes de secours » › code 2FA › « Créer 10 nouveaux
-codes ». Ils ne sont affichés <strong>qu'une fois</strong> : les ranger dans le
-gestionnaire de mots de passe ou sur papier.</li>
-<li>À la connexion, après le mot de passe : « Téléphone perdu ? Utiliser un
-code de secours ». Un code ne sert qu'une fois.</li>
-<li>Une fois connecté : « Double authentification » › « Téléphone perdu » pour
-préparer une nouvelle 2FA avec un autre code de secours.</li>
-<li>Chaque usage envoie un message sur le canal de notification.</li>
-<li>Plus de code, plus de téléphone : <code>utilisateur-secours NOM</code> sur le serveur
-(<code>docs/administration-serveur.md</code>).</li>
-</ul>
-<p><strong>Passkeys</strong> :</p>
-<ul>
-<li>« Mon compte » › « Passkeys » › nom + code 2FA › « Continuer », puis
-« Créer la passkey sur cet appareil ».</li>
-<li>À la connexion, deux façons :
-<ul>
-<li>mot de passe, puis « Utiliser une passkey » à la place du code ;</li>
-<li>« Se connecter avec une passkey », sans mot de passe : l'appareil
-demande alors son code PIN, l'empreinte ou le visage.</li>
-</ul>
-</li>
-<li>Pour interdire la passkey seule : « Sécurité » › décocher « Autoriser la
-connexion par passkey seule ».</li>
-<li>Il faut ouvrir l'interface par son <strong>nom de domaine en HTTPS</strong> (pas par
-une adresse IP). nginx doit transmettre l'en-tête <code>Host</code> (déjà le cas avec
-la configuration du § 2).</li>
-<li>Une passkey ne marche que sous le domaine où elle a été créée : si le
-domaine de l'interface change, il faut la recréer.</li>
+<li>Ouvrez l'interface par son nom de domaine en HTTPS, pas par une adresse IP. nginx doit transmettre l'en-tête <code>Host</code>,
+ce que fait déjà <a href="#configurer-nginx">la configuration ci-dessus</a>.</li>
+<li>Une passkey ne marche que sous le domaine où elle a été créée. Si l'interface change de domaine, recréez-la.</li>
 <li>Le code 2FA reste demandé pour les actions sensibles.</li>
 </ul>
-<h2 id="12-raccourcis-et-lien-du-token-à-la-machine">12. Raccourcis et lien du token à la machine</h2>
+<p><a id="12-raccourcis-et-lien-du-token-à-la-machine"></a></p>
+<h2 id="raccourcis-et-jeton-lié-à-la-machine">Raccourcis, et jeton lié à la machine</h2>
+<p><strong>Ctrl+K</strong>, ou « Aller à… » dans le menu, vous emmène vers une machine, un tableau ou une page en quelques lettres.</p>
+<p>Sur un graphique de 6 courbes ou plus, le champ « Filtrer les courbes… » ne garde que celles dont le nom contient
+votre texte.</p>
+<h3 id="lier-le-jeton-à-la-machine">Lier le jeton à la machine</h3>
+<p>Un jeton lié à sa machine est refusé s'il est copié sur une autre. Cochez cette protection sur la page de la machine,
+dans « Modifier la machine ».</p>
+<p>Déliez le jeton avant de réinstaller ou de cloner la machine, ou de revenir à un agent plus ancien. Si une machine
+liée devient muette après une réinstallation, cliquez sur « Délier », attendez une minute, puis « Lier ».</p>
+<p><a id="13-sur-téléphone-et-comme-application"></a></p>
+<h2 id="sur-téléphone-et-comme-application">Sur téléphone, et comme application</h2>
+<p>L'interface s'adapte au téléphone, et vous pouvez l'installer sur l'écran d'accueil comme une application. Il n'y a
+rien à installer sur le serveur.</p>
 <ul>
-<li><strong>Ctrl+K</strong> (ou « Aller à… » dans le menu) : aller à une machine, un
-tableau ou une page en tapant quelques lettres.</li>
-<li><strong>Filtre des courbes</strong> : sur un graphique de 6 courbes ou plus, le champ
-« Filtrer les courbes… » ne garde que celles dont le nom contient le texte.</li>
-<li><strong>Lier le token à la machine</strong> (page de la machine › « Modifier la
-machine ») : le token est alors refusé s'il est copié sur une autre
-machine. À délier avant de réinstaller ou de cloner la machine, ou de
-revenir à un agent plus ancien. Si une machine liée devient muette après
-une réinstallation : « Délier », attendre une minute, « Lier ».</li>
+<li><strong>iPhone et iPad</strong> (Safari) : Partager › « Sur l'écran d'accueil ».</li>
+<li><strong>Android</strong> (Chrome) : menu ⋮ › « Installer l'application ». Un appui long sur l'icône propose ensuite Alertes,
+Machines et Logs.</li>
 </ul>
-<h2 id="13-sur-téléphone-et-comme-application">13. Sur téléphone, et comme application</h2>
-<p>Installer Mirador sur l'écran d'accueil (rien à installer sur le serveur) :</p>
+<h3 id="ce-qui-change-sur-un-petit-écran">Ce qui change sur un petit écran</h3>
 <ul>
-<li><strong>iPhone / iPad</strong> (Safari) : Partager › « Sur l'écran d'accueil ».</li>
-<li><strong>Android</strong> (Chrome) : menu ⋮ › « Installer l'application ».</li>
+<li>La barre du bas donne Accueil, Alertes, Machines, Logs, et « Plus » pour tout le menu. La loupe, en haut, ouvre
+« Aller à… ».</li>
+<li>Les tableaux deviennent des cartes. Sur la page d'une machine, seule la première section est ouverte à la première
+visite ; ce que vous ouvrez ensuite est retenu.</li>
+<li>Touchez une courbe pour lire les valeurs à cet instant. La période se choisit avec les boutons 1 h, 6 h, 24 h… Les
+exports PNG et CSV restent sur grand écran.</li>
 </ul>
-<p>Un appui long sur l'icône propose Alertes, Machines et Logs (Android).</p>
-<p>Sur téléphone :</p>
-<ul>
-<li>barre en bas : Accueil, Alertes, Machines, Logs, et « Plus » pour tout le
-menu ; la loupe en haut ouvre « Aller à… » ;</li>
-<li>les tableaux deviennent des cartes ; sur la page d'une machine, seule la
-première section est ouverte à la première visite (ce que l'on ouvre est
-retenu) ;</li>
-<li>toucher une courbe affiche les valeurs à cet instant ; la période se
-choisit avec les boutons 1 h, 6 h, 24 h… ; les exports PNG et CSV restent
-sur grand écran.</li>
-</ul>
-<p>Connexion :</p>
-<ul>
-<li>la <strong>passkey</strong> est proposée en premier (un geste) ;</li>
-<li>un lien reçu par Telegram ou e-mail ouvre directement la bonne page ; si
-la session est finie, on y arrive après la connexion.</li>
-</ul>
-<p>Les sessions restent courtes (30 min sans activité par défaut, Réglages ›
-Sécurité). Il n'y a pas de mode hors ligne.</p>
+<h3 id="se-connecter">Se connecter</h3>
+<p>La passkey est proposée en premier : un geste suffit. Un lien reçu par Telegram ou par mail ouvre directement la bonne
+page, après la connexion si votre session est finie.</p>
+<p>Par défaut, une session se ferme après 30 minutes sans activité (Réglages › Sécurité). Pour ne pas vous reconnecter à
+chaque ouverture, cochez « Rester connecté sur cet appareil ». Il n'y a pas de mode hors ligne.</p>
+<p></p>
 <h3 id="notifications-et-pastille-de-licône">Notifications et pastille de l'icône</h3>
+<p>L'application peut afficher les alertes en notification, et leur nombre sur son icône.</p>
 <ol>
-<li>Un administrateur active le canal dans Réglages › Notifications ›
-<strong>Application</strong> (case « Recevoir aussi les alertes en notification sur
-les appareils, en plus de Telegram » cochée : les appareils reçoivent
-aussi ce que Telegram reçoit).</li>
-<li>Chacun, sur son téléphone : « Mon compte » › <strong>Notifications sur cet
-appareil</strong> › Activer, puis « Envoyer une notification d'essai ».</li>
+<li>Un administrateur active le canal <strong>Application</strong> dans Réglages › Notifications. S'il coche « Recevoir aussi les
+alertes en notification sur les appareils, en plus… », les appareils reçoivent aussi ce que reçoit le canal
+principal, Telegram par exemple.</li>
+<li>Chacun, sur son téléphone, va dans « Mon compte » › « Notifications sur cet appareil » et active les notifications,
+puis clique sur « Envoyer une notification d'essai ».</li>
 </ol>
-<p>Sur iPhone : seulement depuis l'application installée sur l'écran
-d'accueil. Toucher une notification ouvre l'alerte. Détail, pare-feu et
-dépannage : <code>docs/aide.md</code> (« Notifications : application »).</p>
-<h2 id="14-connexion-unique-openid-connect">14. Connexion unique (OpenID Connect)</h2>
-<p>Keycloak, Authentik, Entra ID, Google, Okta… remplacent le mot de passe.
-Tout se règle dans <strong>Réglages › Connexion unique</strong> (code 2FA demandé).</p>
+<p>Sur iPhone, cela ne marche que depuis l'application installée sur l'écran d'accueil. Toucher une notification ouvre
+l'alerte. Pour le détail, le pare-feu et le dépannage, voyez l'<a href="aide-alertes.html#application">aide des notifications</a>.</p>
+<p><a id="14-connexion-unique-openid-connect"></a></p>
+<h2 id="connexion-unique-openid-connect">Connexion unique (OpenID Connect)</h2>
+<p>Vos utilisateurs peuvent se connecter avec leur compte Keycloak, Authentik, Entra ID, Google ou Okta à la place du mot
+de passe de Mirador. Tout se règle dans <strong>Réglages › Connexion unique</strong>, avec un code 2FA. La connexion par mot de
+passe reste possible, pour le jour où le fournisseur est en panne.</p>
+<h3 id="mise-en-place">Mise en place</h3>
 <ol>
-<li>Chez le fournisseur : créer un client « confidentiel » (code
-d'autorisation), avec l'<strong>adresse de retour</strong> affichée par la page
-(<code>https://VOTRE-CONSOLE/login/oidc/callback</code>).</li>
-<li>Dans Mirador : adresse du fournisseur (émetteur, ex.
-<code>https://idp.exemple.fr/realms/maison</code>), identifiant et secret du
-client, cocher « Activer ». L'adresse de l'interface se saisit une seule
-fois, dans Réglages › Interface : la changer demande le code
-2FA et change l'adresse de retour à déclarer.</li>
+<li>Chez le fournisseur, créez un client « confidentiel » (code d'autorisation) avec l'adresse de retour affichée par
+la page (<code>https://VOTRE-CONSOLE/login/oidc/callback</code>).</li>
+<li>Dans Mirador, saisissez l'adresse du fournisseur (l'émetteur, par exemple <code>https://idp.exemple.fr/realms/maison</code>),
+l'identifiant et le secret du client, puis cochez la case qui active la connexion unique.</li>
 <li>Un bouton apparaît sur la page de connexion.</li>
 </ol>
-<p>Comptes :</p>
+<p>L'adresse de retour vient de l'adresse de l'interface, qui se saisit une seule fois dans Réglages › Interface. Si vous
+la changez, un code 2FA est demandé et il faut déclarer la nouvelle adresse de retour chez le fournisseur.</p>
+<h3 id="lien-entre-un-compte-et-une-identité">Lien entre un compte et une identité</h3>
+<p>Le nom du compte Mirador vient de la revendication <code>preferred_username</code>, que vous pouvez changer. Si c'est une adresse
+mail, seul le domaine que vous indiquez est accepté, et le nom est la partie avant « @ ».</p>
+<p>À la première connexion, le compte est lié à une identité du fournisseur, et aucune autre ne peut plus l'ouvrir. Pour
+défaire ce lien : Utilisateurs › « Modifier » › « Retirer le lien SSO ».</p>
 <ul>
-<li><strong>Nom du compte</strong> = revendication <code>preferred_username</code> (réglable). Une
-adresse e-mail n'est acceptée que du domaine indiqué ; le nom est la
-partie avant « @ ».</li>
-<li>Chaque compte est <strong>lié à une identité</strong> du fournisseur à la première
-connexion ; une autre identité ne peut plus l'ouvrir. Retirer le lien :
-Utilisateurs › Modifier › « Retirer le lien SSO ».</li>
-<li><strong>Compte repris en main</strong> (<code>utilisateur-secours</code>, 2FA effacée, ou mot de
-passe changé avec la case « effacer aussi les passkeys et codes ») : le lien
-est retiré et cette identité ne revient pas toute seule. La personne se
-connecte par mot de passe, puis la lie de nouveau depuis « Mon compte ».</li>
-<li><strong>Compte existant</strong> : chacun le lie depuis <strong>Mon compte › Lier mon
-compte</strong> (après une connexion par mot de passe). Option : lier tout seul
-un compte « lecture » du même nom. Jamais un compte admin tout seul.</li>
-<li><strong>Nouveau compte</strong> (option « Créer le compte ») : rôle « lecture », ou
-« admin » si la personne est dans le <strong>groupe des administrateurs</strong>.</li>
-<li><strong>Groupe requis</strong> (option) : seuls ses membres entrent.</li>
-<li><strong>2FA</strong> : toujours celle de Mirador pour les admins (actions sensibles) ;
-pour les comptes « lecture », seulement si l'option est cochée (sinon,
-activer la double authentification chez le fournisseur).</li>
-<li>La connexion par mot de passe reste possible (secours si le fournisseur
-est en panne).</li>
+<li><strong>Compte existant</strong> : chacun le lie depuis « Mon compte » › « Lier mon compte », après une connexion par mot de
+passe. Une option lie automatiquement un compte « lecture » du même nom, mais jamais un compte admin.</li>
+<li><strong>Nouveau compte</strong> : avec l'option « Créer le compte à la première connexion », la personne reçoit le rôle
+« lecture », ou « admin » si elle est dans le groupe des administrateurs.</li>
+<li><strong>Compte repris en main</strong> : après <code>utilisateur-secours</code>, une suppression de la 2FA, ou un mot de passe changé avec
+la case qui supprime les passkeys et les codes de secours, le lien est retiré et l'identité ne revient pas toute
+seule. La personne se connecte par mot de passe, puis lie de nouveau son compte.</li>
 </ul>
+<h3 id="qui-peut-entrer-et-la-2fa">Qui peut entrer, et la 2FA</h3>
+<p>Avec l'option « Groupe requis », seuls les membres de ce groupe du fournisseur entrent.</p>
+<p>La 2FA de Mirador est toujours demandée aux administrateurs, pour les actions sensibles. Aux comptes « lecture », elle
+n'est demandée que si vous cochez l'option. Sinon, activez la double authentification chez le fournisseur.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/interface-web.md">Source de cette page sur GitHub</a></p>
   </main>
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
-    <a href="#1-premier-administrateur">1. Premier administrateur</a>
-    <a href="#2-nginx-vhost-de-la-console">2. nginx (vhost de la console)</a>
-    <a href="#3-rôles-et-actions-sensibles">3. Rôles et actions sensibles</a>
-    <a href="#4-crowdsec">4. CrowdSec</a>
-    <a href="#5-secours-on-ne-peut-plus-entrer">5. Secours (on ne peut plus entrer)</a>
-    <a href="#6-pages">6. Pages</a>
-    <a href="#7-olvid-depuis-linterface">7. Olvid depuis l'interface</a>
-    <a href="#8-géoip">8. GéoIP</a>
-    <a href="#9-modifier-les-tableaux-admins">9. Modifier les tableaux (admins)</a>
-    <a href="#10-choisir-ce-qui-est-surveillé-sur-chaque-machine">10. Choisir ce qui est surveillé sur chaque machine</a>
-    <a href="#11-codes-de-secours-et-passkeys--mon-compte-">11. Codes de secours et passkeys (« Mon compte »)</a>
-    <a href="#12-raccourcis-et-lien-du-token-à-la-machine">12. Raccourcis et lien du token à la machine</a>
-    <a href="#13-sur-téléphone-et-comme-application">13. Sur téléphone, et comme application</a>
-    <a href="#14-connexion-unique-openid-connect">14. Connexion unique (OpenID Connect)</a>
+    <a href="#premier-administrateur">Premier administrateur</a>
+    <a href="#configurer-nginx">Configurer nginx</a>
+    <a href="#rôles-et-actions-sensibles">Rôles et actions sensibles</a>
+    <a href="#bloquer-les-échecs-de-connexion-avec-crowdsec">Bloquer les échecs de connexion avec CrowdSec</a>
+    <a href="#retrouver-laccès">Retrouver l'accès</a>
+    <a href="#les-pages-du-menu">Les pages du menu</a>
+    <a href="#installer-olvid-depuis-linterface">Installer Olvid depuis l'interface</a>
+    <a href="#pays-des-adresses-géoip">Pays des adresses (GéoIP)</a>
+    <a href="#modifier-les-tableaux">Modifier les tableaux</a>
+    <a href="#choisir-ce-qui-est-surveillé-sur-chaque-machine">Choisir ce qui est surveillé sur chaque machine</a>
+    <a href="#codes-de-secours-et-passkeys">Codes de secours et passkeys</a>
+    <a href="#raccourcis-et-jeton-lié-à-la-machine">Raccourcis, et jeton lié à la machine</a>
+    <a href="#sur-téléphone-et-comme-application">Sur téléphone, et comme application</a>
+    <a href="#connexion-unique-openid-connect">Connexion unique (OpenID Connect)</a>
   </nav>
 </div>
 <footer>

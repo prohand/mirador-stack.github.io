@@ -339,6 +339,11 @@ footer { padding: 52px 0 32px; font-size: .97rem; background: var(--surface); bo
 .prose p:has(> a[id]:empty:only-child) { margin: 0; }
 .prose p, .prose ul, .prose ol { margin: 0 0 16px; }
 .prose ul, .prose ol { padding-left: 1.4em; }
+/* L'aide par sujet : les titres de chaque page, sur deux colonnes. */
+.prose .sujets { list-style: none; padding: 0; columns: 2 260px; column-gap: 32px; }
+.prose .sujets li { break-inside: avoid; margin: 0; padding: 3px 0; }
+.sommaire .sous, .sommaire-repli .sous { padding-left: 14px; }
+.prose .sujets li:target, .prose .sujets li:has(:target) { font-weight: 600; }
 .prose li { margin: 5px 0; }
 .prose li > ul, .prose li > ol { margin: 4px 0; }
 .prose pre { margin: 0 0 20px; }

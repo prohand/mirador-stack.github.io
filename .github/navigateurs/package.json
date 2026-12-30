@@ -1,0 +1,9 @@
+{
+  "name": "mirador-essai-navigateurs",
+  "description": "Essai du site dans Firefox, Safari (WebKit) et Chromium. Outil de test : rien n'en va sur le site.",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

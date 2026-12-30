@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les VM, les conteneurs et les bases de données — Mirador</title>
+<meta name="description" content="Ce chapitre explique comment Mirador trouve vos machines virtuelles, vos conteneurs et vos bases de données, et ce que vous devez régler pour chacun. Il aide aussi à repérer ce qui est mal dimensionné ou inutilement gardé.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-vm-conteneurs-bases.html">
+<meta property="og:title" content="Les VM, les conteneurs et les bases de données — Mirador">
+<meta property="og:description" content="Ce chapitre explique comment Mirador trouve vos machines virtuelles, vos conteneurs et vos bases de données, et ce que vous devez régler pour chacun. Il aide aussi à repérer ce qui est mal dimensionné ou inutilement gardé.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-vm-conteneurs-bases.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-vms-containers-databases.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-vm-conteneurs-bases.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/help-vms-containers-databases.html" hreflang="en" lang="en">EN</a>
+        <a href="aide-vm-conteneurs-bases.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html" aria-current="page">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html" aria-current="page">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#taille-des-vm">Taille des VM</a>
+    <a href="#cluster-proxmox">Cluster Proxmox</a>
+    <a href="#libvirtkvm-incus-lxd-nspawn-et-podman">Libvirt/KVM, Incus, LXD, nspawn et Podman</a>
+    <a href="#machines-virtuelles-hyper-v">Machines virtuelles Hyper-V</a>
+    <a href="#donner-le-droit-de-lire-les-vm" class="sous">Donner le droit de lire les VM</a>
+    <a href="#lecture-alerte-et-séries" class="sous">Lecture, alerte et séries</a>
+    <a href="#hôtes-vmware-esxi-vcenter">Hôtes VMware (ESXi, vCenter)</a>
+    <a href="#ajouter-un-hôte" class="sous">Ajouter un hôte</a>
+    <a href="#à-savoir" class="sous">À savoir</a>
+    <a href="#place-à-récupérer-avec-docker">Place à récupérer avec Docker</a>
+    <a href="#ouvrir-la-lecture-une-seule-fois" class="sous">Ouvrir la lecture, une seule fois</a>
+    <a href="#à-savoir-1" class="sous">À savoir</a>
+    <a href="#bases-de-données">Bases de données</a>
+    <a href="#lire-la-page" class="sous">Lire la page</a>
+    <a href="#suivre-une-base-sous-docker" class="sous">Suivre une base sous Docker</a>
+    <a href="#suivre-une-base-sans-docker" class="sous">Suivre une base sans Docker</a>
+    <a href="#alertes-communes-à-tous-les-moteurs" class="sous">Alertes communes à tous les moteurs</a>
+    <a href="#postgresql-mysql-et-mariadb" class="sous">PostgreSQL, MySQL et MariaDB</a>
+    <a href="#mongodb" class="sous">MongoDB</a>
+    <a href="#redis-et-valkey" class="sous">Redis et Valkey</a>
+    <a href="#exports" class="sous">Exports</a>
+    <a href="#sqlite-et-duckdb" class="sous">SQLite et DuckDB</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="les-vm-les-conteneurs-et-les-bases-de-données">Les VM, les conteneurs et les bases de données</h1>
+<p>Ce chapitre explique comment Mirador trouve vos machines virtuelles, vos conteneurs et vos bases de données, et ce que
+vous devez régler pour chacun. Il aide aussi à repérer ce qui est mal dimensionné ou inutilement gardé.</p>
+<p></p>
+<h2 id="taille-des-vm">Taille des VM</h2>
+<p>Cette page compare ce que vous avez donné à chaque VM ou conteneur avec ce qui lui a vraiment servi : sa demi-heure la
+plus chargée sur les 30 derniers jours. Ouvrez-la depuis Machines › Inventaire › <strong>Taille des VM</strong>. Mirador ne change
+rien, il propose.</p>
+<p>Les hôtes Proxmox (avec l'agent et son assistant root sur chaque nœud), ESXi, Hyper-V et libvirt y figurent.</p>
+<p>La mémoire d'une VM est lue par l'agent installé dedans. Sans agent, elle n'est pas jugée : l'hôte compte aussi le cache,
+et le chiffre serait trop haut.</p>
+<p>L'avis « trop tôt » veut dire qu'il n'y a pas encore 7 jours de mesures à la taille actuelle. Le compte repart de zéro à
+chaque changement de taille. Pour décider, mieux vaut attendre 30 jours.</p>
+<p>Pour Proxmox seulement, la page donne les commandes à copier. Une VM prend sa nouvelle taille après un arrêt complet puis
+un démarrage. Avant de réduire, pensez aux travaux rares, comme la clôture de l'année ou une grosse mise à jour.</p>
+<p>Le calcul est gardé une heure : une mesure toute récente peut donc ne pas y être encore.</p>
+<p></p>
+<h2 id="cluster-proxmox">Cluster Proxmox</h2>
+<p>La fiche d'un nœud contient un bloc « Cluster Proxmox », avec les nœuds en ligne, le quorum et les réplications.</p>
+<p>C'est l'assistant root de l'agent qui lit les fichiers de Proxmox, toutes les 5 minutes et sans lancer de commande. Si le
+bloc manque, mettez l'assistant à jour : il lui faut le format 14 ou plus.</p>
+<p>Mirador vous alerte dans trois cas :</p>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Au bout de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le quorum est perdu (critique)</td>
+<td>2 min</td>
+</tr>
+<tr>
+<td>Un nœud est sorti du cluster</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Une réplication a raté</td>
+<td>2 essais de suite</td>
+</tr>
+</tbody>
+</table>
+<p>Dans un cluster de deux nœuds, il suffit que l'un s'arrête pour perdre le quorum. Un « QDevice » sur une troisième machine
+l'évite.</p>
+<p><a id="hyperviseurs-linux"></a><a id="agent-linux--libvirtkvm-incus-lxd-nspawn-podman"></a></p>
+<h2 id="libvirtkvm-incus-lxd-nspawn-et-podman">Libvirt/KVM, Incus, LXD, nspawn et Podman</h2>
+<p>L'agent Linux trouve seul les VM et les conteneurs de ces hyperviseurs. Vous n'avez rien à régler et aucun droit à donner.
+Ils apparaissent dans <strong>Schéma réseau › Hébergement</strong>, comme ceux de Proxmox.</p>
+<p>Les informations viennent de deux endroits :</p>
+<ul>
+<li>L'agent lit chaque minute les invités en marche dans les cgroups du noyau : processeur, mémoire utilisée et limites.</li>
+<li>L'assistant root lit toutes les 15 minutes la liste complète : VM arrêtées, vCPU, mémoire prévue, système, instantanés.</li>
+</ul>
+<p>L'assistant ne fait que lire, et sa source dépend de l'hyperviseur :</p>
+<ul>
+<li><strong>Libvirt/KVM</strong> : les fichiers XML des VM (<code>/etc/libvirt/qemu</code>) et ceux des instantanés. Il ne se connecte pas à libvirtd.</li>
+<li><strong>Incus et LXD</strong> : l'API locale, par son socket Unix et en GET seulement, pour tous les projets.</li>
+<li><strong>Nspawn</strong> : les machines rangées dans <code>/var/lib/machines</code>.</li>
+</ul>
+<p>Sans assistant root, vous ne voyez que les invités en marche, sans leurs instantanés. Avec LXC seul, sans Incus ni LXD,
+les conteneurs en marche apparaissent sous le nom « LXC ».</p>
+<p>Podman est lu par le même relais en lecture seule que Docker, car son API est compatible. Le schéma affiche alors
+« Podman ». Le script d'installation monte le socket de Docker, que le paquet <code>podman-docker</code> fournit. Vous pouvez aussi
+donner l'adresse d'un relais avec <code>--docker-proxy</code>, ce qui n'a pas encore été essayé sur un vrai Podman.</p>
+<p>Un instantané libvirt ou Incus de plus de 7 jours déclenche l'alerte <em>InstantaneAncien</em>.</p>
+<p>Mirador ne lit pas encore bhyve et les jails (FreeBSD), les VM de libvirt en mode session (non root) ni les LXC de libvirt.</p>
+<p>S'il manque une VM ou un conteneur, ces commandes montrent sur l'hôte ce que l'agent et son assistant peuvent voir :</p>
+<pre><code class="language-sh">ls /sys/fs/cgroup/machine.slice /sys/fs/cgroup | grep -E 'machine-|nspawn|lxc.payload'
+sudo ls /etc/libvirt/qemu /var/lib/libvirt/qemu/snapshot
+sudo head -c 2000 /run/mirador-agent/root.json
+</code></pre>
+<p>Pour vos tableaux et vos règles, les séries sont <code>mirador_invite_*</code> (plateformes <code>libvirt</code>, <code>incus</code>, <code>lxd</code>, <code>lxc</code> et
+<code>nspawn</code>) et <code>mirador_conteneurs_moteur_info{moteur,version}</code>.</p>
+<p><a id="hyperv"></a><a id="agent-windows--machines-virtuelles-hyper-v"></a></p>
+<h2 id="machines-virtuelles-hyper-v">Machines virtuelles Hyper-V</h2>
+<p>Sur un hôte Windows avec le rôle Hyper-V, l'agent lit les VM dans WMI et les montre dans <strong>Schéma réseau › Hébergement</strong>.
+Pour chacune, vous avez l'état, les processeurs et leur utilisation, la mémoire de démarrage, le système invité, les
+services d'intégration (pulsation) et les <strong>points de contrôle</strong>, avec leur nombre et la date du plus ancien. La mémoire
+utilisée par chaque VM n'est pas encore lue.</p>
+<h3 id="donner-le-droit-de-lire-les-vm">Donner le droit de lire les VM</h3>
+<p>Windows ne laisse lire les VM qu'aux administrateurs et au groupe local <strong>« Administrateurs Hyper-V »</strong>. L'agent tourne
+sans droits, avec le compte <code>NT SERVICE\mirador-agent</code> : par défaut, il voit Hyper-V mais aucune VM. Le volet de l'hôte
+affiche alors « VM non lues : droits à donner au compte de l'agent ».</p>
+<blockquote>
+<p><strong>Avant d'ajouter l'agent à ce groupe</strong></p>
+<p>Hyper-V n'a pas de droit « lecture seule ». Ce groupe peut aussi démarrer, arrêter, modifier ou supprimer les VM. L'agent
+n'appelle jamais ces actions, mais un agent compromis le pourrait. Ne le faites que si vous tenez à voir les VM de cet hôte.</p>
+</blockquote>
+<p>Sur l'hôte, dans un PowerShell administrateur :</p>
+<pre><code class="language-powershell"># Groupe « Administrateurs Hyper-V » (S-1-5-32-578, même nom dans toutes les langues)
+Add-LocalGroupMember -SID S-1-5-32-578 -Member &quot;NT SERVICE\mirador-agent&quot;
+Restart-Service mirador-agent
+</code></pre>
+<p>Pour revenir en arrière :</p>
+<pre><code class="language-powershell">Remove-LocalGroupMember -SID S-1-5-32-578 -Member &quot;NT SERVICE\mirador-agent&quot;
+Restart-Service mirador-agent
+</code></pre>
+<h3 id="lecture-alerte-et-séries">Lecture, alerte et séries</h3>
+<p>L'agent lit Hyper-V une fois par minute, avec 7 requêtes WMI.</p>
+<p>Un point de contrôle de plus de 7 jours déclenche l'alerte <em>InstantaneAncien</em>. Ceux de « récupération », que laissent
+parfois les logiciels de sauvegarde, comptent aussi.</p>
+<p>Les séries sont <code>mirador_hyperv_vms</code>, <code>mirador_hyperv_releve_erreur{motif}</code> (<code>droits</code> ou <code>wmi</code>) et <code>mirador_invite_*</code>
+(plateforme <code>hyperv</code>).</p>
+<p><a id="vsphere"></a><a id="collecteur--hôtes-vmware-esxi-vcenter"></a></p>
+<h2 id="hôtes-vmware-esxi-vcenter">Hôtes VMware (ESXi, vCenter)</h2>
+<p>Un collecteur peut lire vos hôtes ESXi et vos vCenter par l'API vSphere (en SOAP, la seule d'un ESXi seul). Il ne fait que
+lire et n'agit jamais sur les VM. Celles-ci apparaissent dans <strong>Schéma réseau › Hébergement</strong>, sauf les modèles
+(templates), qui sont écartés.</p>
+<p>Vous y trouvez :</p>
+<ul>
+<li>Pour chaque VM : allumée ou non, processeurs et leur utilisation, mémoire, système, état des VMware Tools, nombre
+d'<strong>instantanés</strong> et date du plus ancien.</li>
+<li>Pour l'hôte : processeur et mémoire utilisés.</li>
+<li>Pour les banques de données : taille, place libre, montée ou non.</li>
+</ul>
+<h3 id="ajouter-un-hôte">Ajouter un hôte</h3>
+<ol>
+<li>Rattachez d'abord l'hôte au collecteur : il doit figurer dans son bloc « Équipements relevés ».</li>
+<li>Créez un compte de lecture. Sur un ESXi (Hôte › Actions › Autorisations), créez un utilisateur local et donnez-lui le
+rôle <strong>« Lecture seule »</strong> (Read-only) à la racine. Sur un vCenter, donnez ce rôle au niveau du vCenter et cochez
+« Propager aux enfants ».</li>
+<li>Ouvrez la page du collecteur, onglet Collecte, bloc <strong>Hôtes VMware</strong>, puis « + Lire un hôte VMware ».</li>
+<li>Donnez l'adresse, sous la forme <code>192.168.1.30</code> ou <code>https://192.168.1.30:443</code>, puis le compte.</li>
+<li>Une fois l'hôte lu, cliquez sur « Retenir ce certificat ». Tout autre certificat sera ensuite refusé.</li>
+</ol>
+<p>Le certificat d'un ESXi est souvent fait maison. Tant que vous ne l'avez pas retenu, ou que vous n'avez pas donné son
+empreinte, il n'est pas vérifié.</p>
+<h3 id="à-savoir">À savoir</h3>
+<ul>
+<li>Le mot de passe est chiffré sur le serveur et jamais réaffiché. Si vous changez l'adresse ou l'utilisateur, il faut le
+ressaisir.</li>
+<li>L'hôte est lu toutes les 2 minutes, réglable de 1 à 15 minutes, avec 20 hôtes au plus.</li>
+<li>La session reste ouverte entre deux lectures, pour ne pas remplir les journaux de l'hôte de connexions. Elle est fermée
+à l'arrêt.</li>
+<li>Un collecteur avec <code>MIRADOR_SONDES=non</code> ne lit aucun hôte.</li>
+</ul>
+<p>Un instantané de plus de 7 jours déclenche l'alerte <em>InstantaneAncien</em> (avertissement), car il grossit sans fin et
+ralentit la VM.</p>
+<p>Les séries portent le job <code>vsphere</code> : <code>up</code>, <code>mirador_vsphere_info</code>, <code>mirador_vsphere_hote_cpu_ratio</code>,
+<code>mirador_vsphere_hote_memoire_octets</code>, <code>mirador_vsphere_banque_octets</code>, <code>mirador_vsphere_banque_libre_octets</code>,
+<code>mirador_vsphere_banque_accessible</code>, <code>mirador_vsphere_certificat_info</code> et <code>mirador_invite_*</code>, le format commun à tous les
+invités. En cas d'échec, <code>mirador_releve_erreur{motif}</code> donne la raison.</p>
+<p><a id="place-docker"></a><a id="docker--place-à-récupérer"></a></p>
+<h2 id="place-à-récupérer-avec-docker">Place à récupérer avec Docker</h2>
+<p>Cette page montre ce qui occupe le disque sans servir : les images et les volumes qu'aucun conteneur n'utilise, même
+arrêté, et le cache de construction. Ouvrez-la depuis Conteneurs › <strong>Place à récupérer</strong>.</p>
+<p>Mirador ne supprime rien. Il vous donne les commandes à copier, avec chaque nom écrit.</p>
+<ul>
+<li><strong>Images</strong> : vous pouvez les supprimer sans risque si elles viennent d'un registre, Docker les télécharge à nouveau. Une
+image faite sur place serait à refaire.</li>
+<li><strong>Volumes</strong> : ils contiennent des données et leur suppression est définitive. Regardez dedans et sauvegardez avant.</li>
+</ul>
+<h3 id="ouvrir-la-lecture-une-seule-fois">Ouvrir la lecture, une seule fois</h3>
+<p>Relancez le script d'installation de l'agent sur la machine, avec la commande que donne la page. Il met l'agent à jour et
+ouvre trois lectures de plus au relais Docker, qui reste en lecture seule. Vos réglages et la clé sont gardés.</p>
+<p>Si vous utilisez votre propre relais (<code>--docker-proxy</code>), autorisez-y en plus <code>GET /images/json</code>, <code>/volumes</code> et
+<code>/system/df</code>. Avec le relais tecnativa, ce sont <code>IMAGES=1</code>, <code>VOLUMES=1</code> et <code>SYSTEM=1</code>.</p>
+<h3 id="à-savoir-1">À savoir</h3>
+<ul>
+<li>Le relevé a lieu une fois par heure. Après un ménage, attendez le suivant.</li>
+<li>La taille des volumes n'est pas relevée, parce que Docker devrait lire tous leurs fichiers. Une commande à copier la donne.</li>
+<li>Avec Podman, la page est la même et les commandes sont en <code>podman</code>. Il n'y a pas de cache de construction.</li>
+</ul>
+<p><a id="exporteurs"></a></p>
+<h2 id="bases-de-données">Bases de données</h2>
+<p>La page <strong>Bases de données</strong> réunit vos bases PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey, SQLite et DuckDB. Elle
+apparaît dans le menu dès qu'une base est connue. Avant cela, ouvrez l'adresse <code>/databases</code>.</p>
+<h3 id="lire-la-page">Lire la page</h3>
+<p>En haut, vous voyez le nombre de bases suivies, leur taille totale et celles qui ont un export. Le bloc « À faire » réunit
+ensuite ce qui manque, dit une seule fois, avec les bases concernées.</p>
+<p>Pour les courbes, choisissez la mesure (activité, connexions, mémoire ou taille) et la période, de 1 heure à 30 jours. Ce
+choix vaut pour toutes les bases. Glissez pour zoomer : toutes les courbes passent au même moment. Un double-clic revient en
+arrière. Un trait rouge marque la limite quand une base s'en approche.</p>
+<p>Un bord rouge ou orange signale un problème de la base elle-même. Une sauvegarde manquante ou une version ancienne reste
+dans « À faire ».</p>
+<p>Deux états se ressemblent :</p>
+<ul>
+<li><strong>« injoignable »</strong> : l'exporteur répond, mais il n'arrive pas à lire la base.</li>
+<li><strong>« plus de relevé »</strong> : l'exporteur, le collecteur ou l'agent ne répond plus.</li>
+</ul>
+<h3 id="suivre-une-base-sous-docker">Suivre une base sous Docker</h3>
+<p>L'agent de la machine trouve les bases tout seul. Sous « Trouvées sous Docker, pas encore suivies », la page vous donne
+<strong>un seul bloc à coller</strong> sur la machine. Ce bloc crée un compte qui ne voit que l'état de la base et lance un petit
+conteneur, l'exporteur. Il n'y a ni port à ouvrir ni collecteur à installer, et cela marche aussi sur un VPS.</p>
+<p>Si quelque chose ne va pas :</p>
+<ul>
+<li><strong>Aucune base n'apparaît</strong> : l'agent est trop ancien, ou il ne lit pas Docker. Dans ce cas, la page Conteneurs est vide.</li>
+<li><strong>« Access denied » avec MySQL ou MariaDB</strong> : le mot de passe root a changé depuis la création du conteneur. Créez le
+compte à la main.</li>
+<li><strong>Vous avez lancé l'exporteur vous-même</strong> : ajoutez-lui l'étiquette <code>mirador.base=NOM_DU_CONTENEUR</code>. Avec
+<code>mirador.base=non</code>, l'agent ne le lit pas.</li>
+</ul>
+<p>Pour ne plus suivre une base, lancez <code>docker rm -f mirador-NOM</code>, puis supprimez le compte <code>mirador</code> dans la base.</p>
+<h3 id="suivre-une-base-sans-docker">Suivre une base sans Docker</h3>
+<p>Il vous faut un collecteur sur le même réseau local et l'exporteur qui correspond à la base : <code>postgres_exporter</code>,
+<code>mysqld_exporter</code>, <code>mongodb_exporter</code> ou <code>redis_exporter</code>. Le bloc « Suivre une base » de la page donne les commandes et le
+filtre à coller dans « Garder ».</p>
+<p>Une base PostgreSQL ou MySQL installée sans Docker sur un VPS ne peut donc pas être suivie s'il n'y a pas de collecteur.</p>
+<h3 id="alertes-communes-à-tous-les-moteurs">Alertes communes à tous les moteurs</h3>
+<p>Deux alertes sont prêtes quel que soit l'exporteur : la base est injoignable, ou 85 % de ses connexions sont prises.</p>
+<h3 id="postgresql-mysql-et-mariadb">PostgreSQL, MySQL et MariaDB</h3>
+<p>La page montre les connexions prises, les transactions ou requêtes par seconde, les requêtes lentes, la part lue en
+mémoire, les interblocages et le retard des copies. Pour PostgreSQL, elle donne aussi la taille de chaque base et sa
+progression en 7 jours. Elle signale une version qui ne reçoit plus de correctifs et une machine sans sauvegarde connue.</p>
+<p>Vous êtes prévenu dans ces cas :</p>
+<ul>
+<li>Une copie est arrêtée, ou en retard de plus de 5 minutes.</li>
+<li>Une transaction est oubliée depuis plus de 30 minutes.</li>
+<li>Une base PostgreSQL a grossi en un jour de plus de la moitié de sa taille et de plus de 2 Go.</li>
+</ul>
+<p>Une copie PostgreSQL peut se dire « à jour » alors que la base principale est arrêtée, si rien n'était en attente. C'est
+l'alerte « base injoignable » sur la principale qui vous prévient.</p>
+<h3 id="mongodb">MongoDB</h3>
+<p>La page montre les connexions, les opérations, le cache, la taille, les membres du groupe de copies et leur retard. Une
+alerte part si un membre est perdu ou si une copie a plus de 5 minutes de retard.</p>
+<h3 id="redis-et-valkey">Redis et Valkey</h3>
+<p>La page montre la mémoire et sa limite, les clés chassées faute de place, la dernière écriture sur le disque et la copie.
+Une alerte part dans ces cas :</p>
+<ul>
+<li>La mémoire est prise à 90 % et Redis n'a pas le droit de supprimer des clés.</li>
+<li>Une écriture sur le disque a raté.</li>
+<li>Une copie ne joint plus la base principale.</li>
+</ul>
+<p>Les Redis et Valkey que vous ne suivez pas sont rangés à part, dans un volet replié : c'est souvent un simple cache.</p>
+<h3 id="exports">Exports</h3>
+<p>Un export est une sauvegarde faite pour la base elle-même, avec <code>pg_dump</code>, <code>mysqldump</code>, <code>mongodump</code>… Mirador le reconnaît
+parmi les sauvegardes qu'il suit déjà et n'exporte rien lui-même. Sous Docker, « Faire un export chaque nuit » vous donne
+le script.</p>
+<p>« aucun connu » n'est pas une alerte : la copie de la machine reste une sauvegarde.</p>
+<h3 id="sqlite-et-duckdb">SQLite et DuckDB</h3>
+<p>Ces bases sont de simples fichiers, sans serveur à interroger. Sous Linux, l'agent trouve toutes les 15 minutes celles
+qu'un programme garde ouvertes, conteneurs compris. Vous n'avez rien à régler.</p>
+<p>La page donne la taille, la progression en 7 jours, le journal, la dernière écriture, le programme ou le conteneur, et
+signale une machine sans sauvegarde connue. Mirador ne lit jamais les données : il ne regarde que la taille et les 16
+premiers octets, qui donnent le type du fichier.</p>
+<p>Si une base manque :</p>
+<ul>
+<li><strong>Elle n'est ouverte que de temps en temps</strong> : donnez son chemin dans <code>/etc/mirador-agent/agent.conf</code>, par exemple
+<code>MIRADOR_BASES_CHEMINS=/srv/app/ventes.duckdb</code>. Séparez plusieurs chemins par des virgules ; <code>*</code> est accepté.</li>
+<li><strong>Aucune n'apparaît, ou il manque celle d'un conteneur</strong> : ouvrez « Pas cherchées, ou pas partout » sous le tableau. Vous
+y trouvez les machines sans assistant root, celles dont l'assistant est trop ancien ou n'a pas tous ses droits, et la
+commande à relancer.</li>
+<li><strong>Elle est dans un conteneur LXC ou Incus</strong> : installez un agent dedans, car celui de l'hôte ne regarde pas à l'intérieur.</li>
+</ul>
+<p>Les bases chiffrées ne sont pas trouvées, et celles des navigateurs sont écartées exprès. Seules les 30 plus grosses bases
+de chaque machine sont gardées.</p>
+<p>Deux alertes sont prêtes :</p>
+<ul>
+<li>La base a grossi en un jour de plus de la moitié de sa taille et de plus de 2 Go.</li>
+<li>Le journal dépasse 1 Go et n'a pas été vidé depuis 6 heures. Redémarrez alors l'application.</li>
+</ul>
+<blockquote>
+<p><strong>Ne supprimez jamais le fichier <code>-wal</code> ou <code>.wal</code></strong></p>
+<p>Ce journal contient des données de la base.</p>
+</blockquote>
+<p>Pour ne pas chercher ces bases, ajoutez <code>MIRADOR_BASES_FICHIERS=non</code> dans le même fichier <code>agent.conf</code>.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#taille-des-vm">Taille des VM</a>
+    <a href="#cluster-proxmox">Cluster Proxmox</a>
+    <a href="#libvirtkvm-incus-lxd-nspawn-et-podman">Libvirt/KVM, Incus, LXD, nspawn et Podman</a>
+    <a href="#machines-virtuelles-hyper-v">Machines virtuelles Hyper-V</a>
+    <a href="#donner-le-droit-de-lire-les-vm" class="sous">Donner le droit de lire les VM</a>
+    <a href="#lecture-alerte-et-séries" class="sous">Lecture, alerte et séries</a>
+    <a href="#hôtes-vmware-esxi-vcenter">Hôtes VMware (ESXi, vCenter)</a>
+    <a href="#ajouter-un-hôte" class="sous">Ajouter un hôte</a>
+    <a href="#à-savoir" class="sous">À savoir</a>
+    <a href="#place-à-récupérer-avec-docker">Place à récupérer avec Docker</a>
+    <a href="#ouvrir-la-lecture-une-seule-fois" class="sous">Ouvrir la lecture, une seule fois</a>
+    <a href="#à-savoir-1" class="sous">À savoir</a>
+    <a href="#bases-de-données">Bases de données</a>
+    <a href="#lire-la-page" class="sous">Lire la page</a>
+    <a href="#suivre-une-base-sous-docker" class="sous">Suivre une base sous Docker</a>
+    <a href="#suivre-une-base-sans-docker" class="sous">Suivre une base sans Docker</a>
+    <a href="#alertes-communes-à-tous-les-moteurs" class="sous">Alertes communes à tous les moteurs</a>
+    <a href="#postgresql-mysql-et-mariadb" class="sous">PostgreSQL, MySQL et MariaDB</a>
+    <a href="#mongodb" class="sous">MongoDB</a>
+    <a href="#redis-et-valkey" class="sous">Redis et Valkey</a>
+    <a href="#exports" class="sous">Exports</a>
+    <a href="#sqlite-et-duckdb" class="sous">SQLite et DuckDB</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

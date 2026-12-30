@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect CrowdSec — Mirador</title>
+<meta name="description" content="Already running CrowdSec? Mirador shows its alerts and bans, and lets you ban or unban without opening a terminal.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/connect-crowdsec.html">
+<meta property="og:title" content="Connect CrowdSec — Mirador">
+<meta property="og:description" content="Already running CrowdSec? Mirador shows its alerts and bans, and lets you ban or unban without opening a terminal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/connect-crowdsec.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/connect-crowdsec.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/brancher-crowdsec.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="connect-crowdsec.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/brancher-crowdsec.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html" aria-current="page">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html" aria-current="page">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#create-an-account-for-mirador">Create an account for Mirador</a>
+    <a href="#give-mirador-the-address">Give Mirador the address</a>
+    <a href="#see-what-is-going-on">See what is going on</a>
+    <a href="#ban-an-address">Ban an address</a></nav></details>
+  <main id="contenu" class="prose">
+<h1>Connect CrowdSec</h1>
+<p class="chapeau">Already running CrowdSec? Mirador shows its alerts and bans, and lets you ban or unban without opening a terminal.</p>
+<dl class="fiche"><div><dt>In Mirador</dt><dd>Settings › Features › CrowdSec</dd></div><div><dt>You need</dt><dd>A running CrowdSec, and access to its machine</dd></div></dl>
+<h2 class="etape" id="create-an-account-for-mirador"><span class="no">1</span> Create an account for Mirador</h2>
+<p>Mirador connects to CrowdSec with its own account. On the machine running CrowdSec, pick a long password and run one of these commands.</p>
+<div class="terminal onglets"><input type="radio" name="term0" id="term0-0" checked><label for="term0-0">On the machine</label><div class="vue"><pre tabindex="0"><code><span class="s">sudo cscli machines add mirador --password 'YOUR-PASSWORD' -f /dev/null</span></code></pre></div><input type="radio" name="term0" id="term0-1"><label for="term0-1">In Docker</label><div class="vue"><pre tabindex="0"><code><span class="s">docker exec crowdsec cscli machines add mirador --password 'YOUR-PASSWORD' -f /dev/null</span></code></pre></div><button type="button" class="copier" data-copie="Copied" hidden>Copy</button></div>
+<blockquote>
+<p><strong>Keep the end of the command</strong></p>
+<p>Without <code>-f /dev/null</code>, the command overwrites the credentials CrowdSec uses for itself.</p>
+</blockquote>
+<h2 class="etape" id="give-mirador-the-address"><span class="no">2</span> Give Mirador the address</h2>
+<p>Open Settings › Features and click CrowdSec. If you have several, add them one by one, ten at most.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-crowdsec-setup-nuit.webp"><img src="../assets/img/en/guide-crowdsec-setup.webp" alt="CrowdSec page, Settings tab" width="900" height="608" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:66.8%;top:17.3%">1</span><span class="repere" style="left:66.8%;top:53.2%">2</span><span class="repere" style="left:21.2%;top:93.1%">3</span></div></div><figcaption><ol class="legende"><li><span>The address of CrowdSec's API, usually on port 8080. Tick “Private network” if it is on your network or in Docker.</span></li><li><span>The password you chose in the previous step. It is stored encrypted and never shown again.</span></li><li><span>Mirador tries the connection before saving.</span></li></ol></figcaption></figure>
+<p>If both run in Docker on the same machine, put them on the same Docker network and write <code>http://crowdsec:8080</code>. Otherwise, go through your local network or a VPN. Don't open this API to the Internet.</p>
+<h2 class="etape" id="see-what-is-going-on"><span class="no">3</span> See what is going on</h2>
+<p>The CrowdSec page is now in the menu, under Network.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-crowdsec-nuit.webp"><img src="../assets/img/en/guide-crowdsec.webp" alt="CrowdSec overview" width="1200" height="1130" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:29.3%;top:30.7%">1</span><span class="repere" style="left:20.1%;top:86.5%">2</span></div></div><figcaption><ol class="legende"><li><span>Today's figure, compared with the day before.</span></li><li><span>What deserves a look: an address that comes back after every ban, or an attack that is new to you.</span></li></ol></figcaption></figure>
+<h2 class="etape" id="ban-an-address"><span class="no">4</span> Ban an address</h2>
+<p>In the Bans tab, enter the address and the duration. A /24 or a /64 works too.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-crowdsec-ban-nuit.webp"><img src="../assets/img/en/guide-crowdsec-ban.webp" alt="Bans tab" width="1200" height="720" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:20.4%;top:37.4%">1</span><span class="repere" style="left:63%;top:43.7%">2</span></div></div><figcaption><ol class="legende"><li><span>The address to ban. The same box is on every address's own page.</span></li><li><span>CrowdSec gets the order right away, and your bouncers apply it.</span></li></ol></figcaption></figure>
+<p>You can't lock yourself out: Mirador refuses to ban your machines, your own address and anything on an allowlist.</p>
+<p>To unban, tick the address in the list. If it starts again, CrowdSec will ban it again. When it is an address you trust, add it to an allowlist instead.</p>
+
+<h2 class="et-apres">What next?</h2>
+<div class="suite"><a href="see-attacks.html"><strong>See who is attacking you</strong><span>The map, all sources together</span></a><a href="help-cybersecurity.html#crowdsec"><strong>Help on CrowdSec</strong><span>Search, metrics, several servers</span></a></div>
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack.github.io/blob/main/guides/en/connect-crowdsec.md">Edit this guide on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#create-an-account-for-mirador">Create an account for Mirador</a>
+    <a href="#give-mirador-the-address">Give Mirador the address</a>
+    <a href="#see-what-is-going-on">See what is going on</a>
+    <a href="#ban-an-address">Ban an address</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

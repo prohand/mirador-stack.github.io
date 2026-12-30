@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch a site, a port or a device — Mirador</title>
+<meta name="description" content="A site showing an error, a closed port, a printer that is off: a probe tries them for you, all day long.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/watch-a-site.html">
+<meta property="og:title" content="Watch a site, a port or a device — Mirador">
+<meta property="og:description" content="A site showing an error, a closed port, a printer that is off: a probe tries them for you, all day long.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/watch-a-site.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/watch-a-site.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/surveiller-un-site.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="watch-a-site.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/surveiller-un-site.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html" aria-current="page">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html" aria-current="page">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#create-the-probe">Create the probe</a>
+    <a href="#read-the-probes-page">Read the Probes page</a>
+    <a href="#know-when-you-will-be-warned">Know when you will be warned</a></nav></details>
+  <main id="contenu" class="prose">
+<h1>Watch a site, a port or a device</h1>
+<p class="chapeau">A site showing an error, a closed port, a printer that is off: a probe tries them for you, all day long.</p>
+<dl class="fiche"><div><dt>In Mirador</dt><dd>Probes</dd></div><div><dt>You need</dt><dd>An administrator account</dd></div></dl>
+<h2 class="etape" id="create-the-probe"><span class="no">1</span> Create the probe</h2>
+<p>In Probes, click “+ Add a probe”. For a site, choose “Web page” and enter the address your visitors use.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-probe-add-nuit.webp"><img src="../assets/img/en/guide-probe-add.webp" alt="Add a probe, “Web page” type" width="1000" height="765" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:49.6%;top:17.7%">1</span><span class="repere" style="left:38.1%;top:71.7%">2</span><span class="repere" style="left:34.7%;top:80.9%">3</span><span class="repere" style="left:19.6%;top:95.6%">4</span></div></div><figcaption><ol class="legende"><li><span>The type of probe. “From a machine” lists the ports the agent has already found, so you only have to tick them.</span></li><li><span>The address of the page.</span></li><li><span>A word that is always on the page. A broken site sometimes still answers, with an error page.</span></li><li><span>Mirador tries it right away and shows you the result.</span></li></ol></figcaption></figure>
+<blockquote>
+<p><strong>Where does the test run from?</strong></p>
+<p>From the Mirador server by default, which is what you want for a public site. For a NAS or a router on your own network, open “Options” and choose your collector. The server refuses private addresses.</p>
+</blockquote>
+<h2 class="etape" id="read-the-probes-page"><span class="no">2</span> Read the Probes page</h2>
+<p>Beyond thirty probes, they are grouped by machine, with the failing ones first.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-probes-nuit.webp"><img src="../assets/img/en/guide-probes.webp" alt="Probes page, one probe failing" width="1000" height="640" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:69.7%;top:65.1%">1</span><span class="repere" style="left:87.1%;top:79.5%">2</span><span class="repere" style="left:82.4%;top:5%">3</span></div></div><figcaption><ol class="legende"><li><span>The last 24 hours. Each red bar is a time when the probe failed.</span></li><li><span>Just fixed it? Run the test again without waiting for the next one.</span></li><li><span>To add another probe.</span></li></ol></figcaption></figure>
+<p>Click a probe's name to see its response times and the reason for the last failure.</p>
+<h2 class="etape" id="know-when-you-will-be-warned"><span class="no">3</span> Know when you will be warned</h2>
+<p>There is no rule to create. An alert goes out after two failed tests in a row, the second about 20 seconds after the first. Another one goes out when the answer stays too slow for five minutes.</p>
+<p>During maintenance work, pause the probe from its own page. It keeps its settings and its history.</p>
+
+<h2 class="et-apres">What next?</h2>
+<div class="suite"><a href="get-alerts.html"><strong>Get the alerts</strong><span>To hear about it when a probe fails</span></a><a href="help-network-probes.html"><strong>All about probes</strong><span>How often, slowness, ping, network path</span></a></div>
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack.github.io/blob/main/guides/en/watch-a-site.md">Edit this guide on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#create-the-probe">Create the probe</a>
+    <a href="#read-the-probes-page">Read the Probes page</a>
+    <a href="#know-when-you-will-be-warned">Know when you will be warned</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

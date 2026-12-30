@@ -42,29 +42,38 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
     <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html" aria-current="page">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html" aria-current="page">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#what-is-backed-up">What is backed up</a>
-    <a href="#weekly-read-back-check">Weekly read-back check</a>
-    <a href="#read-back-of-remote-copies">Read-back of remote copies</a>
+    <a href="#checking-the-local-archive">Checking the local archive</a>
+    <a href="#checking-the-remote-copies">Checking the remote copies</a>
     <a href="#settings">Settings</a>
+    <a href="#copy-over-sftp" class="sous">Copy over SFTP</a>
+    <a href="#copy-to-s3" class="sous">Copy to S3</a>
+    <a href="#keeping-an-eye-on-backups" class="sous">Keeping an eye on backups</a>
+    <a href="#disk-space" class="sous">Disk space</a>
     <a href="#back-up-now">Back up now</a>
-    <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
+    <a href="#check-an-archive">Check an archive</a>
     <a href="#restore">Restore</a>
-    <a href="#what-ci-checks-on-each-push">What CI checks on each push</a></nav></details>
+    <a href="#the-automatic-test">The automatic test</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="backing-up-and-restoring-mirador-server">Backing up and restoring mirador-server</h1>
-<p><code>MS</code> = <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>
-(see <code>docs/en/server-administration.md</code>).</p>
+<p>Mirador backs itself up every night. This page explains what an archive contains, how to send it to another machine,
+and how to start over from it. You can set almost everything in “Settings › Mirador backup”; the commands are mostly
+for the day when the interface is gone.</p>
+<p>In the examples, <code>MS</code> stands for <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>. The
+other server commands are in <a href="server-administration.html">Administering mirador-server from the command line</a>.</p>
 <h2 id="what-is-backed-up">What is backed up</h2>
 <table>
 <thead>
@@ -76,23 +85,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Configuration: SQLite database (machines, hashed tokens, settings, audit…), agent binaries published by hand (not those from GitHub), startup file (for reference)</td>
-<td>always</td>
-<td>a few MB</td>
+<td>The configuration: SQLite database (machines, hashed tokens, settings, audit…), agent binaries published by hand, and the startup file for reference</td>
+<td>Always</td>
+<td>A few MB</td>
 </tr>
 <tr>
-<td>Metrics (consistent snapshot)</td>
-<td>option <code>metriques</code></td>
-<td>~1 to 1.5 GB for 7 days</td>
+<td>The metrics, in a consistent snapshot</td>
+<td>With the <code>metriques</code> option</td>
+<td>About 1 to 1.5 GB for 7 days</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td>option <code>logs</code></td>
-<td>~1 GB for 30 days</td>
+<td>The logs</td>
+<td>With the <code>logs</code> option</td>
+<td>About 1 GB for 30 days</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Not in the archive</strong>, on purpose (space, and short-lived data):</p>
+<p>Some data is <strong>not in the archive</strong>, because it takes up space and is only useful for a while. Its settings (lists,
+keys, servers) are in the database, so those are backed up.</p>
 <table>
 <thead>
 <tr>
@@ -105,7 +115,7 @@
 <tr>
 <td>Traffic blocked by firewalls, failed SSH logins</td>
 <td><code>flux.db</code>, <code>flux-sortants.db</code></td>
-<td>history starts from zero</td>
+<td>The history starts from zero</td>
 </tr>
 <tr>
 <td>CrowdSec alerts and bans</td>
@@ -115,49 +125,49 @@
 <tr>
 <td>Mail trace, DMARC reports</td>
 <td><code>mail-*.db</code></td>
-<td>history starts from zero</td>
+<td>The history starts from zero</td>
 </tr>
 <tr>
 <td>Agent binaries from GitHub</td>
 <td><code>versions/</code></td>
-<td>&quot;Fetch from GitHub again&quot; (see below)</td>
+<td>One click on “Fetch from GitHub again” brings them back, see <a href="#restore">Restore</a></td>
 </tr>
 </tbody>
 </table>
-<p>The settings of these features (lists, keys, servers) are in the database: they are backed up.</p>
-<p>The archive is <strong>encrypted</strong> with the server's secrets key
-(<code>/run/secrets/mirador_cle</code>). The key is never in the archive.</p>
+<p>The archive is <strong>encrypted</strong> with the server's secrets key (<code>/run/secrets/mirador_cle</code>). That key is never in the
+archive.</p>
 <blockquote>
-<p><strong>Keep a copy of the secrets key off the VPS</strong> (password manager, USB
-stick). Without it, no archive can be restored, and the secrets in the
-database (SFTP, S3, later the notification channels) cannot be read.</p>
+<p><strong>Keep a copy of the secrets key off the VPS</strong>, in a password manager or on a USB stick. Without it, no archive can be
+restored, and the secrets in the database (SFTP, S3, notification channels) can't be read.</p>
 </blockquote>
-<h2 id="weekly-read-back-check">Weekly read-back check</h2>
+<p><a id="weekly-read-back-check"></a></p>
+<h2 id="checking-the-local-archive">Checking the local archive</h2>
+<p>Once a week, right after a backup, Mirador reads the latest <strong>local</strong> archive in full to make sure it can be used. It
+decrypts it, verifies the fingerprint of every file and checks the database.</p>
+<p>The result is shown in “Settings › Mirador backup”, in the “Status” block. If the archive is damaged, you get the
+critical alert “Mirador backup unreadable”. The next archive is then checked as soon as it is made, and the alert
+closes if that one is good.</p>
+<p><a id="relecture-des-copies-distantes"></a><a id="read-back-of-remote-copies"></a></p>
+<h2 id="checking-the-remote-copies">Checking the remote copies</h2>
+<p>Once a month and for each destination (SFTP, S3), Mirador downloads the latest copy right after a backup and checks it
+like the local archive. Nothing stays on the server, except the database during the check. A check takes at most one
+hour per destination. This means one full download of the archive per month and per destination, which some S3
+providers charge for.</p>
+<p>If the copy is damaged, missing or the wrong size, you get the critical alert “Mirador remote copy unreadable”. The
+next copy is checked at once, and the alert closes if that one is good.</p>
+<p>Two situations prevent the check without raising an alert:</p>
 <ul>
-<li>Once a week, right after a backup, Mirador reads the last <strong>local</strong> archive back in full:
-decryption, fingerprint of every file, check of the database.</li>
-<li>Result in <em>Backups</em>, &quot;Status&quot; block. Damaged archive: critical alert &quot;Mirador backup unreadable&quot;.</li>
-<li>The next archive is read back at once: if it is good, the alert closes.</li>
-</ul>
-<p><a id="relecture-des-copies-distantes"></a></p>
-<h2 id="read-back-of-remote-copies">Read-back of remote copies</h2>
-<ul>
-<li>Once a month and per destination (SFTP, S3), right after a backup, Mirador downloads the last copy and checks it like the
-local archive. Nothing is kept on the server, except the database during the check.</li>
-<li>Traffic: one download of the archive per month and per destination (some S3 providers charge for it).</li>
-<li>Damaged or missing copy, or wrong size: critical alert &quot;Mirador remote copy unreadable&quot;. The next copy is read back at
-once: if it is good, the alert closes.</li>
-<li><strong>S3 key that can only write</strong> (the safest setting): the copy cannot be read back, and no alert is sent. The page says so.
-To check one, download it with another key, then run <code>verifier-sauvegarde</code>.</li>
-<li>Network down: new attempt the next day, three times, then the following month. Duration: one hour at most per destination.</li>
+<li><strong>The S3 key can only write.</strong> This is the safest setting, and the page tells you that the copy isn't checked. To
+check one from time to time, download it with another key, then run <code>verifier-sauvegarde</code>.</li>
+<li><strong>The network is down.</strong> Mirador tries again the next day, three times in a row, then waits until the following
+month.</li>
 </ul>
 <h2 id="settings">Settings</h2>
-<p>By default: a backup of the configuration every night at 02:43 (UTC), 14
-archives kept in the volume (<code>/var/lib/mirador/archives</code>). A time chosen in
-the interface is kept in the interface's time zone: the backup runs at the
-same time in summer and winter (<code>fuseau</code> field).</p>
-<p>To change this (secrets are given in clear text and encrypted when saved;
-<code>&quot;***&quot;</code> keeps the secret already saved):</p>
+<p>Out of the box, you get a backup of the configuration every night at 02:43 (UTC), and the last 14 archives stay in the
+volume, in <code>/var/lib/mirador/archives</code>. A time chosen in the interface follows the interface's time zone, so the
+backup runs at the same time in summer and winter. That time zone is stored in the <code>fuseau</code> field.</p>
+<p>You can set everything from the command line. Give the secrets in clear text, they are encrypted when saved. Write
+<code>&quot;***&quot;</code> to keep a secret that is already saved.</p>
 <pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf sauvegarde-reglages - &lt;&lt;'EOF'
 {
   &quot;actif&quot;: true,
@@ -175,16 +185,19 @@ same time in summer and winter (<code>fuseau</code> field).</p>
 }
 EOF
 </code></pre>
+<h3 id="copy-over-sftp">Copy over SFTP</h3>
 <ul>
-<li><code>empreinte_hote</code> is <strong>required</strong>: on the SFTP server,
-<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. A different
-fingerprint = connection refused (fake server).</li>
-<li>The SSH key: a dedicated key, without a passphrase
-(<code>ssh-keygen -t ed25519 -N &quot;&quot; -f mirador-sauvegarde</code>), allowed only on
-the backup account.</li>
-<li>Mirador also keeps <code>conserver</code> archives on the SFTP server.</li>
+<li><code>empreinte_hote</code> is <strong>required</strong>. To get it, run <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> on the SFTP
+server. If the fingerprint doesn't match, Mirador refuses the connection: this is what protects it from a fake
+server.</li>
+<li>For <code>cle_ssh</code>, create a key just for this, without a passphrase
+(<code>ssh-keygen -t ed25519 -N &quot;&quot; -f mirador-sauvegarde</code>), and allow it only on the backup account.</li>
+<li>The number of archives to keep (<code>conserver</code>) also applies to the SFTP server.</li>
 </ul>
-<p>For S3 (Scaleway, OVH, AWS…), instead of <code>sftp</code> or in addition:</p>
+<p>After the upload, Mirador compares the size of the file with the local archive before giving it its final name. If
+they differ, the upload counts as failed and the temporary file is deleted.</p>
+<h3 id="copy-to-s3">Copy to S3</h3>
+<p>Scaleway, OVH, AWS and others are all set up the same way, instead of <code>sftp</code> or in addition to it:</p>
 <pre><code class="language-json">&quot;s3&quot;: {
   &quot;adresse&quot;: &quot;https://s3.fr-par.scw.cloud&quot;,
   &quot;region&quot;: &quot;fr-par&quot;,
@@ -195,94 +208,82 @@ the backup account.</li>
   &quot;style_hote&quot;: false
 }
 </code></pre>
-<ul>
-<li>Mirador <strong>deletes nothing</strong> on S3: give it a key that can only
-<strong>write</strong> (even a compromised server will not be able to destroy the
-backups), and set the retention period with a <strong>lifecycle rule</strong> on the
-bucket (e.g. expiry after 30 days).</li>
-<li>An S3 upload is limited to 5 GiB: above that (metrics and logs
-included over a long period), use SFTP.</li>
-</ul>
-<p>See the settings (secrets hidden), the history and the archives:</p>
+<p>Mirador <strong>deletes nothing</strong> on S3. Give it a key that can only <strong>write</strong>: even if the server is compromised, your
+backups can't be destroyed. To limit how many you keep, set a <strong>lifecycle rule</strong> on the bucket, for example expiry
+after 30 days.</p>
+<p>An S3 upload is limited to 5 GiB. If your archive is larger than that, with metrics and logs over a long period, use
+SFTP.</p>
+<h3 id="keeping-an-eye-on-backups">Keeping an eye on backups</h3>
+<p>This command shows the settings (secrets hidden), the history and the archives:</p>
 <pre><code class="language-bash">MS sauvegardes
 </code></pre>
-<p>A failing remote destination makes the backup fail (the local archive is
-kept): the history shows the error, and the &quot;backup failed or too old&quot;
-alert (step 4) will warn you.</p>
-<p>Since 0.6.36:</p>
-<ul>
-<li><strong>Free space checked before starting</strong>: the backup is refused
-(&quot;place insuffisante…&quot;, not enough space) if less than the last archive
-× 1.2 plus 10 % of the disk is left. The failed backup alert warns you.</li>
-<li><strong>Retention before the archive</strong>: the oldest archives are removed
-before writing the new one (never the last one), so never more than
-<code>conserver</code> archives on the disk, even during the backup.</li>
-<li><strong>SFTP</strong>: the size of the uploaded file is compared with the local
-archive before renaming it; otherwise the upload fails and the
-temporary file is deleted.</li>
-<li><strong>&quot;Before migration&quot; copies</strong> (<code>/var/lib/mirador/sauvegardes</code>): only
-the 3 most recent are kept.</li>
-</ul>
+<p>If a remote copy fails, the whole backup is recorded as failed, but the local archive is kept. The history gives the
+error, and an alert warns you. Another alert is sent when the last successful backup is too old.</p>
+<h3 id="disk-space">Disk space</h3>
+<p>Mirador checks the free space before it starts. It needs at least 1.2 times the size of the last archive, plus 10 % of
+the disk. Otherwise the backup is refused with the message “place insuffisante…” (not enough space), and the failed
+backup alert warns you.</p>
+<p>The oldest archives are deleted before the new one is written, and the latest one is never touched. So there are never
+more than <code>conserver</code> archives on the disk, even during a backup.</p>
+<p>Before changing its database during an update, the server also keeps a copy of it in <code>/var/lib/mirador/sauvegardes</code>.
+Only the 3 most recent copies stay.</p>
 <h2 id="back-up-now">Back up now</h2>
+<p>You may want a backup right before you work on the server, for example. The second command adds the metrics and the
+logs.</p>
 <pre><code class="language-bash">MS sauvegarder
 MS sauvegarder -metriques -logs
 </code></pre>
-<p>The backup is made by the running server (consistent copy, no
-downtime). Measured throughput: ~280 MB/s, so a few seconds even with
-metrics and logs.</p>
-<p>Get a local archive on the VPS (it stays encrypted):</p>
+<p>The running server makes the copy, without stopping. Even with metrics and logs, it takes a few seconds.</p>
+<p>To get an archive out of the volume, copy it to the VPS. It stays encrypted.</p>
 <pre><code class="language-bash">docker cp mirador-server:/var/lib/mirador/archives/mirador-20261110-024300.sauvegarde .
 </code></pre>
-<h2 id="check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</h2>
+<p><a id="check-an-archive-without-restoring-anything"></a></p>
+<h2 id="check-an-archive">Check an archive</h2>
+<p>This command decrypts the whole archive and checks every fingerprint, then deletes its working copy. It doesn't
+restore anything.</p>
 <pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf verifier-sauvegarde - &lt; mirador-20261110-024300.sauvegarde
 </code></pre>
-<p>Decrypts everything, checks each fingerprint, then deletes the working
-copy.</p>
 <h2 id="restore">Restore</h2>
-<p>Restoring is <strong>always done into an empty volume</strong>: it never replaces
-existing data.</p>
-<p>On a new machine (or after losing the VPS):</p>
+<p>A restore is <strong>always done into an empty volume</strong>, so it can never replace existing data.</p>
+<p>On a new machine, or after losing the VPS:</p>
 <ol>
 <li>
-<p>Put back <code>docker-compose.yml</code>, <code>config/server.conf</code> and <strong>the same
-secrets key</strong> (file of the <code>mirador_cle</code> secret).</p>
+<p>Put back <code>docker-compose.yml</code>, <code>config/server.conf</code> and <strong>the same secrets key</strong>, that is, the file of the
+<code>mirador_cle</code> secret.</p>
 </li>
 <li>
 <p>Copy the archive to the machine.</p>
 </li>
 <li>
-<p>Restore <strong>before</strong> the first start (the volume is still empty).
-The archive goes through standard input (<code>-T</code>): no folder to mount
-and no file permissions to set:</p>
+<p>Restore <strong>before</strong> the first start, while the volume is still empty. With <code>-T</code>, the archive goes through standard
+input, so you have no folder to mount and no file permissions to set.</p>
 <pre><code class="language-bash">docker compose run --rm -T mirador-server restaurer - &lt; mirador-20261110-024300.sauvegarde
 </code></pre>
 </li>
 <li>
-<p>Start:</p>
+<p>Start the server:</p>
 <pre><code class="language-bash">docker compose up -d
 </code></pre>
 </li>
 </ol>
-<p>On the same machine (damaged data): stop (<code>docker compose down</code>), change
-the volume name in <code>docker-compose.yml</code> (e.g. <code>mirador-donnees-2</code>: the
-old one is kept until you delete it), then steps 3 and 4.</p>
-<p>After restoring:</p>
+<p>If you stay on the same machine because its data is damaged, stop the server with <code>docker compose down</code>. Then change
+the volume name in <code>docker-compose.yml</code>, for example to <code>mirador-donnees-2</code>, and carry on with steps 3 and 4. The old
+volume stays there until you delete it.</p>
+<p>An archive made by a newer version of the server is refused: update the server first.</p>
+<p>Once the server is running again:</p>
 <ul>
-<li>the agents carry on with their token (nothing to redo on the machines);</li>
-<li><em>Agent updates</em>: a version marked &quot;program missing&quot; comes from GitHub and was
-not in the archive. &quot;Fetch from GitHub again&quot; puts it back (signature checked).
-Agents already installed do not need it to work;</li>
-<li>the original startup file is in
-<code>/var/lib/mirador/restauration/server.conf</code>, for comparison;</li>
-<li>an archive from a newer server version is refused: update the server
-first.</li>
+<li>The agents carry on with their token, so there is nothing to redo on the machines.</li>
+<li>In “Agent updates”, a version marked “program missing” came from GitHub and wasn't in the archive. Click “Fetch from
+GitHub again”: Mirador downloads it again and checks its signature. Agents that are already installed don't need it
+to work.</li>
+<li>The original startup file is in <code>/var/lib/mirador/restauration/server.conf</code>, if you want to compare.</li>
 </ul>
-<h2 id="what-ci-checks-on-each-push">What CI checks on each push</h2>
-<p>Test <code>TestSauvegardeRestauration</code>: a server receives data (machine,
-token, configuration, metrics, logs); hot backup with the command; stop;
-check; restore into an empty instance; restart; the token works, the
-configuration, metrics and logs are found again; another key and a
-non-empty folder are refused.</p>
+<p><a id="what-ci-checks-on-each-push"></a></p>
+<h2 id="the-automatic-test">The automatic test</h2>
+<p>Every time Mirador's code changes, the <code>TestSauvegardeRestauration</code> test goes through a complete restore. It backs up
+a running server with the command, stops it, checks the archive, restores it into an empty instance and starts again.
+A machine's token must still work, and the configuration, metrics and logs must be there. It also checks that a
+different key and a non-empty folder are refused.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/backup-restore.md">Source of this page on GitHub</a></p>
   </main>
@@ -290,13 +291,17 @@ non-empty folder are refused.</p>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
     <a href="#what-is-backed-up">What is backed up</a>
-    <a href="#weekly-read-back-check">Weekly read-back check</a>
-    <a href="#read-back-of-remote-copies">Read-back of remote copies</a>
+    <a href="#checking-the-local-archive">Checking the local archive</a>
+    <a href="#checking-the-remote-copies">Checking the remote copies</a>
     <a href="#settings">Settings</a>
+    <a href="#copy-over-sftp" class="sous">Copy over SFTP</a>
+    <a href="#copy-to-s3" class="sous">Copy to S3</a>
+    <a href="#keeping-an-eye-on-backups" class="sous">Keeping an eye on backups</a>
+    <a href="#disk-space" class="sous">Disk space</a>
     <a href="#back-up-now">Back up now</a>
-    <a href="#check-an-archive-without-restoring-anything">Check an archive (without restoring anything)</a>
+    <a href="#check-an-archive">Check an archive</a>
     <a href="#restore">Restore</a>
-    <a href="#what-ci-checks-on-each-push">What CI checks on each push</a>
+    <a href="#the-automatic-test">The automatic test</a>
   </nav>
 </div>
 <footer>

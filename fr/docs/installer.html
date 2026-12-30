@@ -42,13 +42,15 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Pages de la documentation">
     <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html" aria-current="page">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html" aria-current="page">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
@@ -67,10 +69,10 @@
 <div class="terminal"><button type="button" class="copier" data-copie="Copié" hidden>Copier</button><pre tabindex="0"><code><span class="cmd"><span class="p">$</span> <kbd>git clone https://github.com/prohand/mirador-stack.git</kbd></span>
 <span class="cmd"><span class="p">$</span> <kbd>cd mirador-stack/deploy/demarrage-rapide</kbd></span>
 <span class="cmd"><span class="p">$</span> <kbd>cp .env.exemple .env</kbd></span></code></pre></div>
-<p>Ouvrez ensuite deux fichiers avec votre éditeur. Dans <code>.env</code>, indiquez la version à lancer et votre fuseau horaire :</p>
+<p>Ouvrez ensuite deux fichiers avec votre éditeur. Dans <code>.env</code>, indiquez la version à lancer et votre fuseau horaire :</p>
 <div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:0.55.1</span>
 <span class="s">TZ=Europe/Paris</span></code></pre></div>
-<p>Dans <code>server.conf</code>, une seule ligne à changer, celle de votre nom DNS :</p>
+<p>Dans <code>server.conf</code>, une seule ligne à changer, celle de votre nom DNS :</p>
 <div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_TLS_AUTO=mirador.example.org</span></code></pre></div>
 <p>Le port 443 sert à l'interface et au certificat. Le port 9440 sert aux agents.</p>
 <h2 class="etape" id="créer-la-clé-secrète"><span class="no">2</span> Créer la clé secrète</h2>
@@ -95,9 +97,9 @@
 <h2 class="etape" id="répondre-à-lassistant"><span class="no">5</span> Répondre à l'assistant</h2>
 <p>Il pose quelques questions, puis vous laisse tranquille. Tout peut se changer plus tard dans les réglages.</p>
 <figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-setup-nuit.webp"><img src="../../assets/img/fr/guide-setup.webp" alt="Assistant de premier démarrage" width="1000" height="488" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:23.8%;top:25.5%">1</span><span class="repere" style="left:19.2%;top:63.4%">2</span></div></div><figcaption><ol class="legende"><li><span>Votre langue, et votre fuseau horaire pour que les heures soient justes.</span></li><li><span>L'adresse que vous ouvrez dans votre navigateur, et celle que les agents utilisent, avec le port 9440.</span></li></ol></figcaption></figure>
-<p>Cochez ensuite ce que vous avez vraiment : Docker, onduleurs, trafic web… Le reste disparaît des menus.</p>
+<p>Cochez ensuite ce que vous avez vraiment : Docker, onduleurs, trafic web… Le reste disparaît des menus.</p>
 
-<h2 class="et-apres">Et après ?</h2>
+<h2 class="et-apres">Et après ?</h2>
 <div class="suite"><a href="ajouter-une-machine.html"><strong>Ajouter une machine</strong><span>L'étape d'après, et la plus rapide</span></a><a href="demarrage-rapide.html"><strong>L'installation en détail</strong><span>Réseau local sans nom public, certificat d'entreprise</span></a></div>
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack.github.io/blob/main/guides/fr/installer.md">Modifier ce guide sur GitHub</a></p>
   </main>

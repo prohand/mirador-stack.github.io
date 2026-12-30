@@ -42,73 +42,121 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
     <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html" aria-current="page">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html" aria-current="page">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#supported-systems">Supported systems</a>
-    <a href="#installation-one-command">Installation (one command)</a>
+    <a href="#installing-the-agent">Installing the agent</a>
     <a href="#service">Service</a>
     <a href="#what-is-collected">What is collected</a>
     <a href="#monitoring-template">Monitoring template</a>
     <a href="#files">Files</a>
-    <a href="#update-uninstall">Update, uninstall</a>
+    <a href="#updating-or-uninstalling">Updating or uninstalling</a>
     <a href="#security">Security</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="freebsd-agent">FreeBSD agent</h1>
-<p><code>mirador-agent</code> also runs on FreeBSD, as an rc.d service. Same rules as on
-Linux: it <strong>opens no port</strong>, <strong>runs no order</strong> received from the server,
-runs under an unprivileged account and only sends over HTTPS.</p>
+<p>On FreeBSD, <code>mirador-agent</code> runs as an rc.d service, under an unprivileged account. It follows the same rules as on Linux:
+it <strong>opens no port</strong>, <strong>runs no command</strong> received from the server and only sends its data over HTTPS.</p>
 <h2 id="supported-systems">Supported systems</h2>
 <ul>
-<li>FreeBSD 14 and 15 (tested on every agent change: 14.5 and 15.1, in a
-real CI VM); 13 should work, untested.</li>
-<li>amd64 and arm64. No 32-bit ARMv7.</li>
+<li>FreeBSD 14 and 15. Every change to the agent is tested on 14.5 and 15.1, in real VMs. FreeBSD 13 should work, but it
+isn't tested.</li>
+<li>Processors: amd64 and arm64. 32-bit ARMv7 isn't supported.</li>
 <li>Physical machine, VM, or jail with its own network stack (VNET).</li>
 </ul>
-<h2 id="installation-one-command">Installation (one command)</h2>
-<p>In Mirador: <em>Machines › Add › Linux, Windows or FreeBSD machine</em>, create the
-installation command, then on the FreeBSD machine, <strong>as root</strong> (sh or csh),
-paste the FreeBSD command shown. It looks like:</p>
+<p><a id="installation-one-command"></a></p>
+<h2 id="installing-the-agent">Installing the agent</h2>
+<p>Mirador writes a command, which you paste on the machine. You need <code>curl</code> first (<code>pkg install curl</code>): <code>fetch</code>, the tool in
+the base system, can't send the token in a header, and a token in the address would end up in the server logs.</p>
+<ol>
+<li>In Mirador, open <em>Machines › Add a machine</em>, keep “Linux, Windows or FreeBSD machine” and create the install command.</li>
+<li>On the machine, <strong>as root</strong> (sh or csh), paste the FreeBSD command shown.</li>
+<li>Approve the machine in <em>Machines › To approve</em>.</li>
+</ol>
+<p>The command looks like this:</p>
 <pre><code class="language-sh">curl -fsSL https://mirador.example.org:9440/api/agent/v1/install/freebsd -o mirador-agent-install-freebsd.sh
 env MIRADOR_JETON=mirador_enrol_… sh mirador-agent-install-freebsd.sh --serveur https://mirador.example.org:9440
 </code></pre>
-<p>Then approve the machine in <em>Machines › Pending approval</em>.</p>
-<p><code>curl</code> is required (<code>pkg install curl</code>): <code>fetch</code>, the base system tool,
-cannot send the token in a header (putting it in the URL would show it in
-the server logs).</p>
-<p>The script:</p>
+<p>Here's what the script does:</p>
 <ol>
-<li>downloads <code>mirador-agent</code> (FreeBSD, amd64 or arm64) from your server,
-with the token in a header, and checks its SHA-256 fingerprint;</li>
-<li>creates the <code>mirador-agent</code> system account (no password, no shell);</li>
-<li>copies the binary to <code>/usr/local/sbin/mirador-agent</code> (root: the agent
-cannot change it);</li>
-<li>writes <code>/usr/local/etc/mirador-agent/agent.conf</code> (root, readable by the
-agent) and the token in <code>/var/db/mirador-agent/</code> (agent only);</li>
-<li>checks the configuration under the agent account;</li>
-<li>writes the <code>/usr/local/etc/rc.d/mirador_agent</code> service, enables it
-(<code>sysrc mirador_agent_enable=YES</code>) and starts it.</li>
+<li>It downloads <code>mirador-agent</code> for your processor from your server, with the token in a header, and checks its SHA-256
+hash.</li>
+<li>It creates the <code>mirador-agent</code> system account, with no password and no shell.</li>
+<li>It copies the binary to <code>/usr/local/sbin/mirador-agent</code>. The file belongs to root, so the agent can't change it.</li>
+<li>It writes the configuration to <code>/usr/local/etc/mirador-agent/agent.conf</code>, which belongs to root and which the agent can
+read. The token goes in <code>/var/db/mirador-agent/</code>, reserved for the agent.</li>
+<li>It checks the configuration under the agent's account.</li>
+<li>It writes the <code>/usr/local/etc/rc.d/mirador_agent</code> service, enables it (<code>sysrc mirador_agent_enable=YES</code>) and starts it.</li>
 </ol>
-<p>Options: <code>--nom</code>, <code>--site</code>, <code>--env</code>, <code>--sans-logs</code>, <code>--sans-metriques</code>,
-<code>--ca FILE</code> (internal authority), <code>--proxy URL</code> (outgoing proxy, see
-<a href="agents.html#proxy">Installing agents</a>), <code>--binaire FILE</code> (install an already
-downloaded file), <code>--sha256 FINGERPRINT</code> (refuse a binary with another
-fingerprint), <code>--afficher-config</code>, <code>--desinstaller</code>, <code>--langue fr|en</code>.
-Running the script again keeps the current choices (<code>--avec-logs</code>,
-<code>--avec-metriques</code> to undo them) and the settings added by hand in
-<code>agent.conf</code>.</p>
+<p>The script accepts these options:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--nom</code></td>
+<td>Names the machine.</td>
+</tr>
+<tr>
+<td><code>--site</code>, <code>--env</code></td>
+<td>Suggests a site and a type.</td>
+</tr>
+<tr>
+<td><code>--sans-logs</code>, <code>--sans-metriques</code></td>
+<td>Doesn't send the logs, or doesn't send the metrics.</td>
+</tr>
+<tr>
+<td><code>--avec-logs</code>, <code>--avec-metriques</code></td>
+<td>Undoes one of those two choices.</td>
+</tr>
+<tr>
+<td><code>--ca FILE</code></td>
+<td>Accepts the certificate of an internal authority.</td>
+</tr>
+<tr>
+<td><code>--proxy URL</code></td>
+<td>Goes out through a proxy (see <a href="agents.html#proxy">Installing agents</a>).</td>
+</tr>
+<tr>
+<td><code>--binaire FILE</code></td>
+<td>Installs a file you've already downloaded.</td>
+</tr>
+<tr>
+<td><code>--sha256 HASH</code></td>
+<td>Refuses a binary with a different hash.</td>
+</tr>
+<tr>
+<td><code>--afficher-config</code></td>
+<td>Shows the configuration and stops.</td>
+</tr>
+<tr>
+<td><code>--desinstaller</code></td>
+<td>Uninstalls the agent.</td>
+</tr>
+<tr>
+<td><code>--langue fr|en</code></td>
+<td>Sets the language of the messages.</td>
+</tr>
+</tbody>
+</table>
+<p>When you run the script again, it keeps the current choices and the settings you added by hand in <code>agent.conf</code>.</p>
 <h2 id="service">Service</h2>
-<p>The service starts the agent through <code>daemon(8)</code>: restarted 10 s after a
-stop, under the <code>mirador-agent</code> account, its messages in syslog (tag
-<code>mirador-agent</code>, so in <code>/var/log/messages</code>).</p>
+<p>The service starts the agent through <code>daemon(8)</code>, under the <code>mirador-agent</code> account. If the agent stops, it's started again
+after 10 seconds. Its messages go to syslog with the <code>mirador-agent</code> tag, so you'll find them in <code>/var/log/messages</code>.</p>
 <pre><code class="language-sh">service mirador_agent status
 service mirador_agent restart
 grep mirador-agent /var/log/messages | tail -30
@@ -116,9 +164,8 @@ grep mirador-agent /var/log/messages | tail -30
 /usr/local/sbin/mirador-agent -diagnostic -config /usr/local/etc/mirador-agent/agent.conf   # link to the server
 </code></pre>
 <h2 id="what-is-collected">What is collected</h2>
-<p>Same metric names as on Linux: dashboards and rules work for both.
-Everything is read with <code>sysctl</code>, <code>getfsstat</code> and <code>statfs</code>, without external
-programs or root rights.</p>
+<p>The metrics have the same names as on Linux, so that dashboards and rules work for both. The agent reads everything with
+<code>sysctl</code>, <code>getfsstat</code> and <code>statfs</code>, without running any external program and without root rights.</p>
 <table>
 <thead>
 <tr>
@@ -137,11 +184,11 @@ programs or root rights.</p>
 </tr>
 <tr>
 <td><code>node_boot_time_seconds</code>, <code>node_time_seconds</code></td>
-<td><code>kern.boottime</code>, clock</td>
+<td><code>kern.boottime</code> and the clock</td>
 </tr>
 <tr>
 <td><code>node_memory_MemTotal/MemFree/MemAvailable_bytes</code></td>
-<td><code>hw.physmem</code>, free pages; available = free + inactive + laundry</td>
+<td><code>hw.physmem</code> and the free pages. Available memory counts free, inactive and laundry pages.</td>
 </tr>
 <tr>
 <td><code>node_memory_SwapTotal/SwapFree_bytes</code></td>
@@ -149,11 +196,11 @@ programs or root rights.</p>
 </tr>
 <tr>
 <td><code>node_filesystem_size/free/avail_bytes</code>, <code>files</code>, <code>files_free</code>, <code>readonly</code></td>
-<td><code>getfsstat</code> (list) and <code>statfs</code> (current figures); devfs, tmpfs, nullfs, procfs… ignored</td>
+<td><code>getfsstat</code> for the list, <code>statfs</code> for the current figures. File systems such as devfs, tmpfs, nullfs and procfs are ignored.</td>
 </tr>
 <tr>
 <td><code>node_network_*</code> (bytes, packets, errors, drops, state, speed)</td>
-<td><code>net.link.generic.ifdata</code> (loopback, pflog, pfsync, enc, epair, bridge, tap, tun ignored)</td>
+<td><code>net.link.generic.ifdata</code>. Loopback, pflog, pfsync, enc, epair, bridge, tap and tun interfaces are ignored.</td>
 </tr>
 <tr>
 <td><code>node_uname_info{sysname=&quot;FreeBSD&quot;, release, version}</code></td>
@@ -161,22 +208,19 @@ programs or root rights.</p>
 </tr>
 </tbody>
 </table>
-<p>Noise thresholds and exclusions: adjustable in <em>Settings › Agent
-configuration</em>, as on Linux.</p>
-<p>Not (yet) on FreeBSD: disk activity, temperatures, SMART, ZFS (pool
-state), pf firewall, rc.d services, pending package updates, certificates,
-Docker, processes, open ports, IPAM, live check, automatic updates, &quot;process&quot; and &quot;ping&quot; checks.</p>
-<p><strong>Logs</strong>: <code>/var/log/messages</code> (world-readable with FreeBSD's default
-settings), read every 2 s; rotation by <code>newsyslog</code> is followed. BSD syslog
-format: <code>ident</code> = program (e.g. <code>sshd</code>), level guessed from the text
-(<em>error</em>, <em>warning</em>…) since the file does not record it. Same noise and
-masking filters as on Linux.</p>
+<p>You can adjust the noise thresholds and the exclusions in <em>Machines › Agent configuration</em>, as on Linux.</p>
+<p>Some of the Linux agent's features don't exist on FreeBSD yet: disk activity, temperatures, SMART, ZFS pool state, pf
+firewall, rc.d services, pending package updates, certificates, Docker, processes, open ports, IPAM, live view, automatic
+updates, and the &quot;process&quot; and &quot;ping&quot; checks.</p>
+<p><strong>For logs</strong>, the agent reads <code>/var/log/messages</code> every 2 seconds and follows the rotation done by <code>newsyslog</code>. With
+FreeBSD's default settings, everyone can read this file. In each line, <code>ident</code> is the program name, for example <code>sshd</code>. As
+the file doesn't record the level, the agent guesses it from the text (<em>error</em>, <em>warning</em>…). The noise and masking filters
+are the same as on Linux.</p>
 <h2 id="monitoring-template">Monitoring template</h2>
-<p>The <strong>FreeBSD</strong> template applies to machines sending
-<code>node_uname_info{sysname=&quot;FreeBSD&quot;}</code>. Rules (thresholds adjustable per
-machine or per group): CPU, load per core, available memory, disk space,
-inodes (UFS only: ZFS has no fixed limit), disk full within 4 days,
-network errors, reboot, incoming traffic.</p>
+<p>The <strong>FreeBSD</strong> template applies automatically to machines that send <code>node_uname_info{sysname=&quot;FreeBSD&quot;}</code>. It watches CPU,
+load per core, available memory, disk space, inodes, a disk that will be full within 4 days, network errors, reboots and
+incoming traffic. Inodes are only watched on UFS, because ZFS has no fixed limit. You can adjust the thresholds per machine
+or per group.</p>
 <h2 id="files">Files</h2>
 <table>
 <thead>
@@ -189,47 +233,41 @@ network errors, reboot, incoming traffic.</p>
 <tbody>
 <tr>
 <td><code>/usr/local/sbin/mirador-agent</code></td>
-<td>agent</td>
+<td>The agent</td>
 <td>root, 0755</td>
 </tr>
 <tr>
 <td><code>/usr/local/etc/mirador-agent/agent.conf</code></td>
-<td>configuration</td>
+<td>The configuration</td>
 <td>root:mirador-agent, 0640</td>
 </tr>
 <tr>
 <td><code>/usr/local/etc/rc.d/mirador_agent</code></td>
-<td>service</td>
+<td>The service</td>
 <td>root, 0555</td>
 </tr>
 <tr>
 <td><code>/var/db/mirador-agent/</code></td>
-<td>token, enrolment token, state, buffer, syslog position</td>
+<td>The machine token, enrolment token, state, buffer and syslog position</td>
 <td>mirador-agent, 0700</td>
 </tr>
 </tbody>
 </table>
-<h2 id="update-uninstall">Update, uninstall</h2>
-<ul>
-<li><strong>Update</strong>: run the installation command again (no enrolment token
-needed once the machine is enrolled: the script uses the machine token).
-No automatic update on FreeBSD for now: only Linux builds are signed and
-published as updates.</li>
-<li><strong>Uninstall</strong>: <code>sh mirador-agent-install-freebsd.sh --desinstaller</code>, then
-remove the machine in the interface.</li>
-</ul>
+<p><a id="update-uninstall"></a></p>
+<h2 id="updating-or-uninstalling">Updating or uninstalling</h2>
+<p><strong>To update</strong>, run the install command again. You don't need a new enrolment token: the script uses the machine's own. The
+FreeBSD agent can't update itself yet, because only the Linux builds are signed and published as updates.</p>
+<p><strong>To uninstall</strong>, run <code>sh mirador-agent-install-freebsd.sh --desinstaller</code>, then delete the machine in the interface.</p>
 <h2 id="security">Security</h2>
 <ul>
-<li>The FreeBSD binary <strong>is not signed</strong> (as on Windows). The script compares
-it with the fingerprint sent by your server in the same HTTPS connection,
-and with <code>--sha256</code> if given. Safest check: download
-<code>mirador-agent-X.Y.Z-freebsd-amd64</code> and <code>SHA256SUMS</code> from the project's
-releases page, then <code>--binaire</code> + <code>--sha256</code>.</li>
-<li>The token and the proxy go through a curl configuration file (root 0700
-temporary folder): never on a command line visible in <code>ps</code>.</li>
-<li>The agent files are written with <code>install -S</code> (temporary file, then
-rename): a symbolic link planted in <code>/var/db/mirador-agent</code> is never
-followed by root.</li>
+<li>The FreeBSD binary <strong>isn't signed</strong>, like the Windows one. The script compares it with the hash sent by your server over
+the same HTTPS connection, and with <code>--sha256</code> if you gave one. For the strongest check, download
+<code>mirador-agent-X.Y.Z-freebsd-amd64</code> and <code>SHA256SUMS</code> from the project's releases page, then use <code>--binaire</code> and
+<code>--sha256</code>.</li>
+<li>The token and the proxy go through a curl configuration file, in a temporary folder reserved for root (0700). They never
+appear on a command line that <code>ps</code> can show.</li>
+<li>The agent's files are written with <code>install -S</code>, which writes a temporary file and then renames it. Root therefore never
+follows a symbolic link planted in <code>/var/db/mirador-agent</code>.</li>
 </ul>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/freebsd.md">Source of this page on GitHub</a></p>
@@ -238,12 +276,12 @@ followed by root.</li>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
     <a href="#supported-systems">Supported systems</a>
-    <a href="#installation-one-command">Installation (one command)</a>
+    <a href="#installing-the-agent">Installing the agent</a>
     <a href="#service">Service</a>
     <a href="#what-is-collected">What is collected</a>
     <a href="#monitoring-template">Monitoring template</a>
     <a href="#files">Files</a>
-    <a href="#update-uninstall">Update, uninstall</a>
+    <a href="#updating-or-uninstalling">Updating or uninstalling</a>
     <a href="#security">Security</a>
   </nav>
 </div>

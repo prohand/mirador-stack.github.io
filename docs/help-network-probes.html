@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network and probes — Mirador</title>
+<meta name="description" content="This chapter shows how to check that your services and your internet connection respond, and how to see what your network looks like. It also covers DHCP servers and Pangolin tunnels.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/help-network-probes.html">
+<meta property="og:title" content="Network and probes — Mirador">
+<meta property="og:description" content="This chapter shows how to check that your services and your internet connection respond, and how to see what your network looks like. It also covers DHCP servers and Pangolin tunnels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/help-network-probes.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-network-probes.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-reseau-sondes.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="help-network-probes.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/aide-reseau-sondes.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html" aria-current="page">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html" aria-current="page">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#probes">Probes</a>
+    <a href="#choose-where-the-probe-runs-from" class="sous">Choose where the probe runs from</a>
+    <a href="#create-probes-from-a-machine" class="sous">Create probes from a machine</a>
+    <a href="#understand-the-suggested-names" class="sous">Understand the suggested names</a>
+    <a href="#edit-rename-pause" class="sous">Edit, rename, pause</a>
+    <a href="#get-warned" class="sous">Get warned</a>
+    <a href="#read-the-state-and-the-chart" class="sous">Read the state and the chart</a>
+    <a href="#follow-a-lot-of-probes" class="sous">Follow a lot of probes</a>
+    <a href="#allow-ping-on-a-collector" class="sous">Allow ping on a collector</a>
+    <a href="#update-an-old-collector" class="sous">Update an old collector</a>
+    <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
+    <a href="#probes-network-path">Probes: network path</a>
+    <a href="#internet-connection">Internet connection</a>
+    <a href="#set-up-the-measurements" class="sous">Set up the measurements</a>
+    <a href="#read-the-page" class="sous">Read the page</a>
+    <a href="#before-you-call-the-provider" class="sous">Before you call the provider</a>
+    <a href="#network-map">Network map</a>
+    <a href="#logical-view" class="sous">Logical view</a>
+    <a href="#hosting" class="sous">Hosting</a>
+    <a href="#physical-view" class="sous">Physical view</a>
+    <a href="#firewalls-aggregated-ports-and-other-cases" class="sous">Firewalls, aggregated ports and other cases</a>
+    <a href="#link-slower-than-usual" class="sous">Link slower than usual</a>
+    <a href="#live-throughput" class="sous">Live throughput</a>
+    <a href="#missing-vlan-number" class="sous">Missing VLAN number</a>
+    <a href="#network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</a>
+    <a href="#zoom-and-full-screen" class="sous">Zoom and full screen</a>
+    <a href="#export-the-map" class="sous">Export the map</a>
+    <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
+    <a href="#range-almost-full" class="sous">Range almost full</a>
+    <a href="#unknown-dhcp-server" class="sous">Unknown DHCP server</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#add-a-server" class="sous">Add a server</a>
+    <a href="#alerts-and-limits" class="sous">Alerts and limits</a>
+    <a href="#turn-the-feature-off" class="sous">Turn the feature off</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="network-and-probes">Network and probes</h1>
+<p>This chapter shows how to check that your services and your internet connection respond, and how to see what your
+network looks like. It also covers DHCP servers and Pangolin tunnels.</p>
+<p><a id="sondes"></a></p>
+<h2 id="probes">Probes</h2>
+<p>A probe tests a service at regular intervals, the way a user would, and warns you when it stops responding. There
+are four types:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What the probe checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP(S)</td>
+<td>The page returns the right code (200 to 399 by default), contains the expected text and doesn't contain the forbidden text (“Must not contain”, for example “maintenance”)</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>The port is open (SSH, database…)</td>
+</tr>
+<tr>
+<td>Ping</td>
+<td>The machine responds</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>The DNS server responds for a name, with the right address</td>
+</tr>
+</tbody>
+</table>
+<p>A ping probe sends 3 echoes per test. One reply is enough for it to be OK. The loss is shown (“loss 33 %”), and the
+time is the average round trip. If the name has both an IPv4 and an IPv6 address, Mirador tries the second one when
+the first doesn't respond.</p>
+<h3 id="choose-where-the-probe-runs-from">Choose where the probe runs from</h3>
+<ul>
+<li><strong>From a collector</strong>: for LAN services, such as Home Assistant, a NAS or your router.</li>
+<li><strong>From the Mirador server</strong>: to see a Nextcloud or a public site from outside. Local and private addresses are
+refused.</li>
+</ul>
+<h3 id="create-probes-from-a-machine">Create probes from a machine</h3>
+<p>Open the machine's page and go to the “Probes” block. Mirador suggests what the agent found there.</p>
+<p><strong>For a ping</strong>, tick one or more of the addresses given by the agent, then click “Save the ping”. The one used by
+the default route comes first. You can type others, separated by commas. Each address gets its own ping. It runs
+from the collector of the machine's site, which is picked for you. If the machine has no site, choose one from the
+list.</p>
+<p><strong>For services</strong>, the agent lists the open ports and tries each one once, locally, to find out whether it speaks
+HTTPS, HTTP or SSH. Tick the ones you want under “Suggested probes”, then click “Save the probes”.</p>
+<p>Unticking a ping or a probe that already exists for the machine removes it.</p>
+<p>An HTTPS probe that targets an IP address doesn't verify the certificate, because a certificate can't match an
+address. To verify it, click “Edit” on the probe's page, target the site's name and untick “Do not verify”.</p>
+<p>An agent older than version 0.3.9 doesn't report its addresses. You can still ping the machine by typing the
+address.</p>
+<h3 id="understand-the-suggested-names">Understand the suggested names</h3>
+<p>Mirador suggests the type followed by the machine: “PING - nas”, “SSH - nas”, “HTTPS - nas”.</p>
+<ul>
+<li>The port is added when it isn't the usual one (SSH 22, HTTP 80, HTTPS 443): “SSH 2222 - nas”, “HTTPS 8443 - nas”.
+For TCP it's always there: “TCP 9999 - nas”.</li>
+<li>A known service keeps its name: “Proxmox - pve1”, “SMB 445 - nas”.</li>
+</ul>
+<p>Alerts use the full name. Where the machine is already shown (per-machine view, machine page), you only see “SSH”.</p>
+<h3 id="edit-rename-pause">Edit, rename, pause</h3>
+<p>You'll find the “Edit” link on the Probes page, in the machine's “Probes” block and on the probe's own page. If you
+rename a probe, the new name follows in the applications and labels, but the metrics history starts again from zero
+under that name.</p>
+<p>Before doing maintenance, click “⏸ Pause” on the probe's page or on the Probes page. The probe is kept, with no
+tests and no alerts, until you click “▶ Resume”.</p>
+<h3 id="get-warned">Get warned</h3>
+<p>Two alerts are included:</p>
+<ul>
+<li><em>SondeEnEchec</em> (probe failing) goes out after two failed tests in a row. The second test runs 20 s after the
+first, whatever the probe's interval. The reason for the failure is written on the Probes page.</li>
+<li><em>SondeLente</em> (probe slow) goes out when the response stays above the threshold for 5 min.</li>
+</ul>
+<p>Tests can be up to 1 h apart. The last result then stays on screen, and is still used by the alerts, until the next
+one.</p>
+<h3 id="read-the-state-and-the-chart">Read the state and the chart</h3>
+<p>Under each probe's state you can read the time of the last test (“Last test 14:32:05”) and of the next one (“Next
+around 14:33:05”). A result takes a few seconds to arrive. If it's still missing 30 s after the expected time, the
+page says “Late (due around …)”.</p>
+<p>A probe has “no news” when no test has arrived for two intervals plus 2 min. It's then neither OK nor failing. Check
+the state of the collector: it may be stopped, or cut off from the network.</p>
+<p>On the “Response time” chart of the probe's page, hover to read a value, drag to zoom, double-click to go back. The
+slow threshold is written under the title, and drawn in red when it's close to the measurements.</p>
+<h3 id="follow-a-lot-of-probes">Follow a lot of probes</h3>
+<p>Mirador accepts 1,000 probes at most. Above 30, the Probes page groups them by machine, or by target address for
+those without a machine. Groups with a problem are open and come first, the others are folded (“Show the N probes”).</p>
+<p>The “Per machine / List” button switches views. The list stops at 250 rows, with failing probes first. Above a
+hundred probes or so, “Uptime 24 h” is computed from one point every few minutes. The Uptime page stays exact.</p>
+<h3 id="allow-ping-on-a-collector">Allow ping on a collector</h3>
+<p>The collector runs without special privileges. To ping, it needs the <code>net.ipv4.ping_group_range</code> setting to include
+its group. The install script takes care of it, in the file <code>/etc/sysctl.d/60-mirador-collector-ping.conf</code>. That
+file is applied again each time the collector starts, because an LXC container doesn't do it on its own.</p>
+<p>If a collector that's already installed shows “ping impossible sans droits” (ping not possible without privileges),
+run the install script again. You can also type these commands on the collector, as root:</p>
+<pre><code class="language-sh">G=$(id -g mirador-collector)
+echo &quot;net.ipv4.ping_group_range = $G $G&quot; &gt; /etc/sysctl.d/60-mirador-collector-ping.conf
+sysctl -p /etc/sysctl.d/60-mirador-collector-ping.conf
+</code></pre>
+<p>To see the current setting: <code>sysctl net.ipv4.ping_group_range</code>. If it prints <code>1 0</code>, the range is empty and nobody
+can ping.</p>
+<h3 id="update-an-old-collector">Update an old collector</h3>
+<ul>
+<li>With more than 50 probes on one collector, it needs version 0.7.16 or later. Update it before you add the probes:
+an older collector keeps the configuration it has and stops applying any change.</li>
+<li>A collector too old to know about probes doesn't get any until it's updated.</li>
+<li>A collector that doesn't know about forbidden text runs the probe without that check. The page tells you:
+“forbidden text not checked”.</li>
+</ul>
+<p><a id="decouverte"></a></p>
+<h2 id="probes-services-found-on-the-lan">Probes: services found on the LAN</h2>
+<p>Once a day, the collectors can look for open services on the LAN: SSH, web, DNS, Proxmox VE and Backup Server,
+Synology, Home Assistant, printers… The Probes page then offers to turn them into probes in one click.</p>
+<p>This search is off by default. Turn it on in <strong>Settings › IPAM</strong>, “Service discovery”. IPAM itself doesn't have to
+be on.</p>
+<p>Each suggestion uses the name known to IPAM, or that of the machine in your fleet. A service you already monitor
+isn't suggested again. The probe runs from the collector that found the service.</p>
+<p>The search stays light:</p>
+<ul>
+<li>The collector only tries devices already in its ARP table. If you also turn on the IPAM ping scan, it finds more.</li>
+<li>The list of 17 TCP ports is built into the collector. The server can't choose the ports or the addresses.</li>
+<li>Each attempt opens a connection and closes it straight away, without sending anything. It tries 4 devices at a
+time, 1,024 at most.</li>
+</ul>
+<p>A collector set up with <code>MIRADOR_SONDES=non</code> refuses this search.</p>
+<p><a id="chemin-reseau"></a></p>
+<h2 id="probes-network-path">Probes: network path</h2>
+<p>When a probe starts failing (two failed tests in a row), Mirador traces the path to its target, like “traceroute”
+does. You get the list of routers crossed, in the “Network path” block of the probe's page. The last trace stays
+there for 7 days.</p>
+<p>The last router that responds shows where things get stuck: your router, the provider or the host. A star (“*”) is a
+router that doesn't respond, which is often normal.</p>
+<p>The trace is made by the server or the collector that runs the probe, never by an agent, and at most once every
+quarter of an hour. For probes run by the server, the “Trace the path” button starts one at any time.</p>
+<p>Each hop gets one ICMP echo, up to 30 hops, without root privileges. It needs the same setting as ping probes:
+<code>net.ipv4.ping_group_range</code> must cover the service's group, otherwise the trace shows an error naming that setting.
+The collector must also be version 0.19 or later.</p>
+<p><a id="connexion-internet"></a></p>
+<h2 id="internet-connection">Internet connection</h2>
+<p>The <strong>Probes › Internet connection</strong> page shows how good your line is, with one card per site. Its main use is to
+tell whether a problem comes from your side or from the provider.</p>
+<h3 id="set-up-the-measurements">Set up the measurements</h3>
+<p>Add two ping probes per site, run by the site's collector, to two different providers (for example <code>1.1.1.1</code> and
+<code>9.9.9.9</code>). For each hour, Mirador keeps the better of the two. A target that goes down therefore doesn't make your
+connection look bad.</p>
+<p>Throughput isn't measured: a regular test would fill the line and get in your users' way.</p>
+<h3 id="read-the-page">Read the page</h3>
+<p>With less than 0.5% of packets lost, the line is good. From 2%, it's bad. A test with no reply at all counts as a
+total loss.</p>
+<p>“Bad hours” shows one box per hour of the week. A band that comes back every evening means the line is full at that
+time, at your end or at the provider's.</p>
+<h3 id="before-you-call-the-provider">Before you call the provider</h3>
+<ol>
+<li>Compare with a ping probe to your router. If the router loses packets too, the problem is on your side: cable or
+Wi-Fi.</li>
+<li>If the router is fine, choose “30 days”, then “Print”. You have a file to send.</li>
+</ol>
+<p><a id="schema-reseau"></a></p>
+<h2 id="network-map">Network map</h2>
+<p>Mirador draws your network by itself, from what it already knows. If the page is no use to you, untick it in
+<strong>Settings › Features</strong>: nothing is computed or collected any more.</p>
+<h3 id="logical-view">Logical view</h3>
+<p>It shows the IPAM subnets and their addresses. A subnet without a name shows its prefix; give it a name in IPAM. The
+machines' internal bridges (Docker, LXD, Incus, libvirt…) are ignored.</p>
+<h3 id="hosting">Hosting</h3>
+<p>It places VMs, LXCs and containers under their host. The information comes from Proxmox, ESXi, Hyper-V, libvirt/KVM,
+Incus, LXD, LXC, nspawn, Docker and Podman (see <a href="help-vms-containers-databases.html#hyperviseurs-linux">Linux hypervisors</a>).</p>
+<h3 id="physical-view">Physical view</h3>
+<p>It shows which device is plugged into which port of which switch. Two sources feed it:</p>
+<ul>
+<li><strong>Switches read over SNMP</strong> (v1, v2c or v3), from any vendor, declared on the collector's page. LLDP, CDP (old
+Cisco) and the MAC table are read automatically, every 5 min.</li>
+<li><strong>The UniFi controller</strong>: access points, switches, wired and Wi-Fi clients.</li>
+</ul>
+<p>A solid line is a cable that was seen. A dashed line is a deduced link: an unmanaged switch when several devices are
+behind one port, or a VM without an agent.</p>
+<p>Known VMs and containers sit under their host rather than on the switch port, whose throughput is the host's. A
+Proxmox VM is linked to its host by the MAC address of its network cards, even when its name in Proxmox differs from
+the machine's. This needs the root helper in format 10 or later.</p>
+<p>Machines with no known switch have their own groups:</p>
+<ul>
+<li><strong>Direct Internet access</strong>: their default route goes out through a public address, like a VPS.</li>
+<li><strong>Unknown connection</strong>: every other machine whose cable isn't known.</li>
+</ul>
+<h3 id="firewalls-aggregated-ports-and-other-cases">Firewalls, aggregated ports and other cases</h3>
+<p><strong>Firewall without an agent.</strong> OPNsense and pfSense monitored through Telegraf are recognised as routers, placed at
+the top with Internet above them. To link yours to its switch, give its name (for example <code>fw</code>) to its LAN-side
+address in IPAM, or as an alias in UniFi. The UniFi controller doesn't list another vendor's gateway, but the MAC
+table of its ports is enough.</p>
+<p><strong>Aggregated UniFi ports (LAG).</strong> They show as a single link, “Port 12+13”, with speeds and throughput added up.</p>
+<p><strong>IP phone.</strong> If it's seen through LLDP, the computer plugged into its socket is drawn behind it.</p>
+<p><strong>Two devices with the same name.</strong> Two <code>raspberrypi</code> machines are drawn separately, each recognised by its MAC
+address. For two UniFi devices, the controller doesn't say which one the port measurements come from, so neither
+speed nor throughput is shown. Give them different names in UniFi.</p>
+<h3 id="link-slower-than-usual">Link slower than usual</h3>
+<p>The <em>LienPlusLent</em> alert (slower link, warning) reports a connected port whose speed has been lower, for 15 min,
+than its highest of the last 7 days. It's often a damaged cable or a loose plug. The link turns orange on the map.</p>
+<h3 id="live-throughput">Live throughput</h3>
+<p>The “Throughput (live)” view adds the throughput of each link to the physical map. It updates every 30 s for 15 min;
+the “Stop” link ends it sooner. Click a device to see its throughput and the chart of the last hour.</p>
+<p>The colour shows how busy the link is:</p>
+<table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green</td>
+<td>Under 50%</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>50 to 80%</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>Over 80%</td>
+</tr>
+<tr>
+<td>Grey</td>
+<td>Throughput unknown</td>
+</tr>
+</tbody>
+</table>
+<p>The ↓ arrow goes to the device, ↑ to its parent, in bit/s.</p>
+<p>Throughput is read on the switch ports (SNMP, UniFi). Failing that, Mirador uses the machine's main network card, as
+reported by the agent. The WAN is shown if the router has the agent. For a VM, it's the throughput of its own card
+if it has the agent, otherwise nothing. For a VPS, it's that of its card.</p>
+<h3 id="missing-vlan-number">Missing VLAN number</h3>
+<p>The number comes from Leazone. If it's missing, an administrator can enter it: open the subnet in IPAM and fill in
+“VLAN number”. Your value takes precedence over Leazone's. Clear the field to go back to automatic.</p>
+<p><a id="schema-export"></a></p>
+<h2 id="network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</h2>
+<p>The buttons above the map let you enlarge or export it.</p>
+<h3 id="zoom-and-full-screen">Zoom and full screen</h3>
+<p>Zoom with the − and + buttons, or with Ctrl + wheel. Once the map is enlarged, drag it with the mouse to move
+around. “Fit” goes back to the width of the card or, in full screen, to the whole map.</p>
+<p>“Full screen” fills the window, and Esc gets you out. Clicking an element opens its details on top, on the right;
+the × closes them.</p>
+<h3 id="export-the-map">Export the map</h3>
+<p>The “Export” menu uses the view and the site on screen. Any account that can see the page can export, and every
+export is recorded in the Audit log (“Network map exported”).</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SVG image</strong></td>
+<td>The map as on screen, with the same groups folded or unfolded, sharp at any size. The file stands alone, with no links</td>
+</tr>
+<tr>
+<td><strong>PNG image</strong></td>
+<td>The same image, made by the browser (needs JavaScript)</td>
+</tr>
+<tr>
+<td><strong>draw.io</strong></td>
+<td>Editable boxes and links, to open in diagrams.net (draw.io). The map is complete, with “+ N more” unfolded, and laid out automatically</td>
+</tr>
+<tr>
+<td><strong>GraphML</strong></td>
+<td>The complete map, for yEd (boxes laid out) or Gephi</td>
+</tr>
+<tr>
+<td><strong>CSV</strong></td>
+<td>One line per element, then one per link, for a spreadsheet (“;” separator)</td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>Every detail, for a script</td>
+</tr>
+</tbody>
+</table>
+<p>The JSON has two lists, with French field names. <code>elements</code> gives each element's id, kind, name, state, site,
+parent, IP, MAC, machine and other information. <code>liens</code> (links) gives the source, target, kind, ports and speed,
+plus the throughput if you export from the throughput view.</p>
+<p><a id="ipam"></a></p>
+<h2 id="ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</h2>
+<p>Mirador warns you when a DHCP range fills up, and when an unknown DHCP server shows up on the network.</p>
+<h3 id="range-almost-full">Range almost full</h3>
+<p>The alert goes out at 90%, then at 100%. The collector has to read Leazone for this. Mirador doesn't know which
+addresses you excluded in Leazone, so a range with exclusions may be full a little before 100%.</p>
+<h3 id="unknown-dhcp-server">Unknown DHCP server</h3>
+<p>Every 15 min, the collector asks the network who hands out addresses. It never takes one.</p>
+<ol>
+<li>Run the collector's installation again with <code>--dhcp</code> (<code>--sans-dhcp</code> stops the search).</li>
+<li>If the collector's machine has a firewall, let UDP port 68 in. Without it, no answer gets through.</li>
+<li>The first time, your own server is reported as unknown, unless it's Leazone. On the IPAM page, click “It's mine”.</li>
+</ol>
+<p>The collector only sees the networks where it has an interface. It can't search a VLAN it isn't part of. A fake
+server that copies the address of the real one can't be told apart from it.</p>
+<p><a id="tunnels"></a></p>
+<h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
+<p>Mirador can follow your Pangolin servers and warn you when the tunnel to a site goes down. The <strong>Network › Tunnels</strong>
+page shows one line per site: open or down, Newt version, traffic. You can follow five servers at most.</p>
+<h3 id="add-a-server">Add a server</h3>
+<p>The page only appears in the menu once a server is set up. For the first one, go through <strong>Settings › Features</strong> or
+<strong>Integrations</strong>.</p>
+<ol>
+<li>If you host Pangolin yourself, turn on its integration API in <code>config.yml</code>:
+<code>flags: enable_integration_api: true</code>.</li>
+<li>Give that API an https address that leads to port 3003. The Pangolin documentation has an example for Traefik
+(“Integration API”). This address only needs to be open to the public IP address of the Mirador server.</li>
+<li>In the Pangolin organisation, open “API Keys” and create a key with only the “List Sites” permission. Mirador
+uses no other.</li>
+<li>In Mirador, enter the address of the API (<code>https://api.example.org</code>), not that of the Pangolin dashboard.</li>
+</ol>
+<h3 id="alerts-and-limits">Alerts and limits</h3>
+<p><em>TunnelCoupe</em> (tunnel down, critical) goes out after 5 min. <em>PangolinIllisible</em> (Pangolin unreadable) goes out when
+Mirador hasn't been able to read the API for 15 min. A site that never connected, or is waiting for approval, raises
+nothing.</p>
+<p>If Mirador itself sits behind this Pangolin and the whole server goes down, it still warns you, because its messages
+go out without passing through Pangolin. Its page, though, can no longer be reached from outside.</p>
+<h3 id="turn-the-feature-off">Turn the feature off</h3>
+<p>Untick it in <strong>Settings › Features</strong>, as for mail. Nothing is read any more, no alert goes out and the page leaves
+the menu. Your settings are kept.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#probes">Probes</a>
+    <a href="#choose-where-the-probe-runs-from" class="sous">Choose where the probe runs from</a>
+    <a href="#create-probes-from-a-machine" class="sous">Create probes from a machine</a>
+    <a href="#understand-the-suggested-names" class="sous">Understand the suggested names</a>
+    <a href="#edit-rename-pause" class="sous">Edit, rename, pause</a>
+    <a href="#get-warned" class="sous">Get warned</a>
+    <a href="#read-the-state-and-the-chart" class="sous">Read the state and the chart</a>
+    <a href="#follow-a-lot-of-probes" class="sous">Follow a lot of probes</a>
+    <a href="#allow-ping-on-a-collector" class="sous">Allow ping on a collector</a>
+    <a href="#update-an-old-collector" class="sous">Update an old collector</a>
+    <a href="#probes-services-found-on-the-lan">Probes: services found on the LAN</a>
+    <a href="#probes-network-path">Probes: network path</a>
+    <a href="#internet-connection">Internet connection</a>
+    <a href="#set-up-the-measurements" class="sous">Set up the measurements</a>
+    <a href="#read-the-page" class="sous">Read the page</a>
+    <a href="#before-you-call-the-provider" class="sous">Before you call the provider</a>
+    <a href="#network-map">Network map</a>
+    <a href="#logical-view" class="sous">Logical view</a>
+    <a href="#hosting" class="sous">Hosting</a>
+    <a href="#physical-view" class="sous">Physical view</a>
+    <a href="#firewalls-aggregated-ports-and-other-cases" class="sous">Firewalls, aggregated ports and other cases</a>
+    <a href="#link-slower-than-usual" class="sous">Link slower than usual</a>
+    <a href="#live-throughput" class="sous">Live throughput</a>
+    <a href="#missing-vlan-number" class="sous">Missing VLAN number</a>
+    <a href="#network-map-zoom-full-screen-exports">Network map: zoom, full screen, exports</a>
+    <a href="#zoom-and-full-screen" class="sous">Zoom and full screen</a>
+    <a href="#export-the-map" class="sous">Export the map</a>
+    <a href="#ipam-dhcp-servers-and-ranges">IPAM: DHCP servers and ranges</a>
+    <a href="#range-almost-full" class="sous">Range almost full</a>
+    <a href="#unknown-dhcp-server" class="sous">Unknown DHCP server</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#add-a-server" class="sous">Add a server</a>
+    <a href="#alerts-and-limits" class="sous">Alerts and limits</a>
+    <a href="#turn-the-feature-off" class="sous">Turn the feature off</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

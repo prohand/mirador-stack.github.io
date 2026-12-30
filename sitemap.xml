@@ -4,17 +4,31 @@
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/add-a-machine.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/agents.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/backup-restore.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/connect-crowdsec.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/distribution.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/freebsd.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/get-alerts.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-alerts.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-backups.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-cybersecurity.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-devices-power.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-interface.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-machines.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-mail-domains.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-network-probes.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-vms-containers-databases.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help-web-traffic.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/help.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/install.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/keep-up-to-date.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/quickstart.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/reverse-proxy.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/search-logs.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/see-attacks.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/server-administration.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/translation.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/watch-a-site.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/watch-backups.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/docs/whats-new.html</loc></url>
@@ -22,8 +36,20 @@
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/administration-serveur.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/agents.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-alertes.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-cybersecurite.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-equipements.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-interface.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-machines.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-messagerie-domaines.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-reseau-sondes.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-sauvegardes.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-trafic-web.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-vm-conteneurs-bases.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/aide.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/ajouter-une-machine.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/brancher-crowdsec.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/chercher-dans-les-logs.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/demarrage-rapide.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/distribution.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/freebsd.html</loc></url>
@@ -35,6 +61,8 @@
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/recevoir-les-alertes.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/sauvegarde-restauration.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/suivre-les-sauvegardes.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/surveiller-un-site.html</loc></url>
+  <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/tenir-a-jour.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/traduction.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/voir-les-attaques.html</loc></url>
   <url><loc>https://prohand.github.io/mirador-stack.github.io/fr/docs/windows.html</loc></url>

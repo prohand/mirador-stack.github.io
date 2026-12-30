@@ -42,13 +42,15 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
     <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html" aria-current="page">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html" aria-current="page">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
@@ -56,20 +58,21 @@
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#caddy">Caddy</a>
     <a href="#traefik">Traefik</a>
     <a href="#nginx">nginx</a>
-    <a href="#pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</a>
+    <a href="#pangolin">Pangolin</a>
     <a href="#crowdsec-appsec-exclude-the-agents-api">CrowdSec AppSec: exclude the agents' API</a>
     <a href="#check">Check</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="mirador-server-behind-a-reverse-proxy">mirador-server behind a reverse proxy</h1>
-<p>The proxy does HTTPS; Mirador listens in clear text on the Docker network,
-with no published port. Two <strong>separate</strong> names (or ports):</p>
+<p>If you already run a reverse proxy, it takes care of HTTPS. Mirador then listens in clear text on the Docker network,
+and none of its ports are published. You need two <strong>separate</strong> names (or ports), one for the interface and one for the
+agents:</p>
 <table>
 <thead>
 <tr>
 <th>Use</th>
 <th>Example</th>
 <th>To</th>
-<th>Content</th>
+<th>What goes through</th>
 </tr>
 </thead>
 <tbody>
@@ -77,35 +80,38 @@ with no published port. Two <strong>separate</strong> names (or ports):</p>
 <td>Interface</td>
 <td><code>mirador.example.org</code></td>
 <td><code>mirador-server:9441</code></td>
-<td>everything</td>
+<td>Everything</td>
 </tr>
 <tr>
 <td>Agents</td>
 <td><code>agents.mirador.example.org</code></td>
 <td><code>mirador-server:9440</code></td>
-<td>only <code>/api/agent/</code> and <code>/sante</code></td>
+<td>Only <code>/api/agent/</code> and <code>/sante</code></td>
 </tr>
 </tbody>
 </table>
-<p>Common rules:</p>
+<p>Whichever proxy you use, the setting to get right is <code>MIRADOR_PROXY</code>, in <code>server.conf</code>. Set it to <strong>the proxy's
+address as seen from the container</strong>, or to a small network that contains only the proxy. Mirador trusts the
+<code>X-Forwarded-For</code> header only when it comes from there, and its interface refuses any direct access with a 403 error.</p>
+<blockquote>
+<p><strong>The whole interface answers 403?</strong></p>
+<p>The value of <code>MIRADOR_PROXY</code> is wrong. Look for <code>connexion directe refusée</code> in the server log: the address it saw is
+right next to it, in <code>ip=…</code>.</p>
+</blockquote>
+<p>The agent listener, on port 9440, follows the same rule: only the proxy and the host itself are accepted, everyone
+else gets a 403. If your agents reach it directly, without going through the proxy, set
+<code>MIRADOR_AGENTS_SEULEMENT_PROXY=non</code>.</p>
+<p>The proxy also has to meet these few points:</p>
 <ul>
-<li><code>MIRADOR_PROXY</code> (<code>server.conf</code>) = <strong>the proxy's address as seen from the
-container</strong> (or a small network holding only it). Mirador trusts
-<code>X-Forwarded-For</code> only from there; the interface refuses direct access
-(403). If the whole interface answers 403, the value is wrong: the server
-log shows the address seen (<code>connexion directe refusée</code>, <code>ip=…</code>).</li>
-<li>The agent listener (9440) follows the same rule: only the proxy and the
-host itself (403 otherwise). For agents that reach it directly, without
-the proxy: <code>MIRADOR_AGENTS_SEULEMENT_PROXY=non</code>.</li>
-<li>The proxy must pass <code>Host</code> (form origin check) and set <code>X-Forwarded-For</code>
-to the real client address.</li>
-<li>Request size: 8 MB for agents, 32 MB for <code>/updates/publish</code> (interface),
-2 MB elsewhere.</li>
-<li>Read timeout: 600 s for agents (update downloads).</li>
+<li>It passes <code>Host</code>, which is used to check where forms come from, and puts the real client address in
+<code>X-Forwarded-For</code>.</li>
+<li>It accepts requests of 8 MB for the agents and 32 MB for <code>/updates/publish</code>, in the interface. 2 MB is enough
+everywhere else.</li>
+<li>It waits up to 600 s when reading for the agents, so that they have time to download their updates.</li>
 </ul>
 <h2 id="caddy">Caddy</h2>
-<p>Ready to use: <code>deploy/demarrage-rapide/avec-caddy/</code> (compose, Caddyfile,
-server.conf). Caddy gets the certificates itself (ports 80 and 443).</p>
+<p>The <code>deploy/demarrage-rapide/avec-caddy/</code> folder has everything you need: the compose file, the <code>Caddyfile</code> and
+<code>server.conf</code>. Caddy gets the certificates by itself, using ports 80 and 443.</p>
 <pre><code class="language-bash">cd deploy/demarrage-rapide/avec-caddy
 cp .env.exemple .env      # MIRADOR_IMAGE, MIRADOR_DOMAINE, MIRADOR_DOMAINE_AGENTS, TZ
 mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle
@@ -113,14 +119,14 @@ sudo chown 65532:65532 secrets/mirador_cle server.conf
 sudo chmod 0400 secrets/mirador_cle server.conf
 docker compose up -d
 </code></pre>
-<p>Subnet <code>172.31.250.0/29</code> must be free; otherwise change it in
-<code>docker-compose.yml</code> <strong>and</strong> <code>MIRADOR_PROXY</code>.</p>
-<p>Caddy already running elsewhere: copy the two blocks of the <code>Caddyfile</code>, and
-put its address in <code>MIRADOR_PROXY</code>.</p>
+<p>The <code>172.31.250.0/29</code> subnet must be free on your side. If it isn't, change it in <code>docker-compose.yml</code> <strong>and</strong> in
+<code>MIRADOR_PROXY</code>.</p>
+<p>If you already have Caddy somewhere else, copy the two blocks of the <code>Caddyfile</code> and put that Caddy's address in
+<code>MIRADOR_PROXY</code>.</p>
 <h2 id="traefik">Traefik</h2>
-<p>Mirador and Traefik on a dedicated Docker network (e.g. <code>proxy</code>, subnet
-<code>172.31.251.0/29</code>, Traefik at <code>172.31.251.2</code>); <code>MIRADOR_PROXY=172.31.251.2</code>.</p>
-<p>Labels of the <code>mirador-server</code> service:</p>
+<p>Put Mirador and Traefik on a dedicated Docker network. In this example it is called <code>proxy</code>, its subnet is
+<code>172.31.251.0/29</code> and Traefik has the address <code>172.31.251.2</code> on it, which gives <code>MIRADOR_PROXY=172.31.251.2</code>.</p>
+<p>Add these labels to the <code>mirador-server</code> service in your compose file:</p>
 <pre><code class="language-yaml">    labels:
       traefik.enable: &quot;true&quot;
       # Interface
@@ -136,50 +142,81 @@ put its address in <code>MIRADOR_PROXY</code>.</p>
       traefik.http.routers.mirador-agents.service: mirador-agents
       traefik.http.services.mirador-agents.loadbalancer.server.port: &quot;9440&quot;
 </code></pre>
-<p><code>certresolver</code>: the name of the ACME resolver of <strong>your</strong> Traefik. Traefik
-passes <code>Host</code> and <code>X-Forwarded-For</code> by default.</p>
+<p>In <code>certresolver</code>, write the name of the ACME resolver of <strong>your</strong> Traefik. There is nothing to set for <code>Host</code> and
+<code>X-Forwarded-For</code>: Traefik passes them by default.</p>
 <h2 id="nginx">nginx</h2>
-<p>Interface virtual host: <a href="../fr/docs/interface-web.html#2-nginx-vhost-de-la-console">interface-web.md § 2</a>
-(French). Agents virtual host: example in
-<a href="../fr/docs/proxy-inverse.html#nginx">proxy-inverse.md › nginx</a> (French; the
-nginx block itself needs no translation).
-In those examples Mirador has a fixed address (<code>172.30.0.20</code>) and
-<code>MIRADOR_PROXY</code> is the Docker network gateway (nginx on the host).</p>
-<h2 id="pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</h2>
-<p>Full guide (French): <a href="https://github.com/prohand/mirador-stack/blob/main/docs/pangolin.md">pangolin.md</a>.</p>
+<p>The virtual host for the interface is in <a href="web-interface.html#2-nginx-console-vhost">mirador-server web interface</a>. Here is the one for
+the agents. Replace <code>INGESTION</code> with the name you chose:</p>
+<pre><code class="language-nginx"># http context (e.g. /etc/nginx/conf.d/mirador.conf): rate limit.
+limit_req_zone $binary_remote_addr zone=mirador_ingestion:1m rate=20r/s;
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name INGESTION;                       # the name chosen for the agents
+  ssl_certificate     /etc/letsencrypt/live/INGESTION/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/INGESTION/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  server_tokens off;
+
+  # Optional: allowed addresses (Mirador still checks the token).
+  # allow 203.0.113.0/24;
+  # deny  all;
+
+  location /api/agent/ {
+    limit_req zone=mirador_ingestion burst=50 nodelay;
+    proxy_pass         http://172.30.0.20:9440;
+    proxy_http_version 1.1;
+    proxy_set_header   Host $host;
+    proxy_set_header   X-Forwarded-For $remote_addr;
+    proxy_set_header   Connection &quot;&quot;;
+    client_max_body_size 8m;
+    proxy_read_timeout 600s;                    # agent updates
+  }
+  location = /sante { proxy_pass http://172.30.0.20:9440; }
+  location / { return 404; }
+}
+</code></pre>
+<p>In these examples, nginx is installed on the host. It reaches Mirador through its fixed address, <code>172.30.0.20</code>, and
+<code>MIRADOR_PROXY</code> is the gateway of the Docker network.</p>
+<p><a id="pangolin-tunnel-no-open-port-at-home"></a></p>
+<h2 id="pangolin">Pangolin</h2>
+<p>Pangolin uses a tunnel, so you don't open any port at home. It has its own guide, in French:
+<a href="https://github.com/prohand/mirador-stack/blob/main/docs/pangolin.md">pangolin.md</a>.</p>
 <h2 id="crowdsec-appsec-exclude-the-agents-api">CrowdSec AppSec: exclude the agents' API</h2>
-<p>Since CrowdSec 1.8.3, AppSec logs “unable to decompress request body (snappy)”
-each time metrics are sent: it does not know this format. Nothing is blocked,
-but its logs fill up. CrowdSec allowlists and hooks do not help (the message
-comes before them): exclude the agents' API <strong>in the proxy</strong>.</p>
+<p>If CrowdSec AppSec inspects the traffic of your agents, its logs fill up with “unable to decompress request body
+(snappy)” messages. Since version 1.8.3, it writes one each time metrics are sent, because it doesn't know this
+format. Nothing is blocked. CrowdSec allowlists and hooks don't help, because the message comes before them: you have
+to exclude the agents' API <strong>in the proxy</strong>.</p>
 <ul>
 <li>
-<p><strong>Traefik</strong>: <code>crowdsec-bouncer-traefik-plugin</code> 1.8.2 or later; in the CrowdSec
-middleware, at the same level as <code>crowdsecAppsecEnabled</code>:</p>
+<p><strong>Traefik</strong>: you need <code>crowdsec-bouncer-traefik-plugin</code> version 1.8.2 or later. In the CrowdSec middleware, at the
+same level as <code>crowdsecAppsecEnabled</code>, write:</p>
 <pre><code class="language-yaml">crowdsecAppsecExcludedLocations:
   - agents.mirador.example.org/api/agent/
 </code></pre>
 </li>
 <li>
-<p><strong>nginx</strong>: in the agents virtual host only:</p>
+<p><strong>nginx</strong>: in the agents virtual host, and only there, write:</p>
 <pre><code class="language-nginx">location /api/agent/ {
   set $crowdsec_disable_appsec 1;
   # … the rest unchanged
 }
 </code></pre>
 </li>
-<li>
-<p><strong>Never exclude the interface.</strong> Address bans stay active (except Traefik with
-<code>crowdsecMode: appsec</code>, which never reads them).</p>
-</li>
 </ul>
+<p><strong>Never exclude the interface.</strong> Address bans stay active despite the exclusion, except with Traefik in
+<code>crowdsecMode: appsec</code>, which never reads them.</p>
 <h2 id="check">Check</h2>
+<p>Three requests are enough to know whether everything is connected properly. The expected answer is written at the end
+of each line.</p>
 <pre><code class="language-bash">curl -s https://mirador.example.org/sante                       # {&quot;etat&quot;:&quot;ok&quot;}
 curl -s -o /dev/null -w '%{http_code}\n' -X POST https://agents.mirador.example.org/api/agent/v1/metrics   # 401
 curl -s -o /dev/null -w '%{http_code}\n' https://agents.mirador.example.org/login                         # 404
 </code></pre>
-<p>401 without a token: the request reaches Mirador. 404 for <code>/login</code> on the
-agents name: the interface is not exposed there.</p>
+<p>The 401 is normal: the request has no token, but it did reach Mirador. The 404 for <code>/login</code> shows that the interface
+isn't exposed on the agents name.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/reverse-proxy.md">Source of this page on GitHub</a></p>
   </main>
@@ -189,7 +226,7 @@ agents name: the interface is not exposed there.</p>
     <a href="#caddy">Caddy</a>
     <a href="#traefik">Traefik</a>
     <a href="#nginx">nginx</a>
-    <a href="#pangolin-tunnel-no-open-port-at-home">Pangolin (tunnel, no open port at home)</a>
+    <a href="#pangolin">Pangolin</a>
     <a href="#crowdsec-appsec-exclude-the-agents-api">CrowdSec AppSec: exclude the agents' API</a>
     <a href="#check">Check</a>
   </nav>

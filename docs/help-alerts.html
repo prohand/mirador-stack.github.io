@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts and notifications — Mirador</title>
+<meta name="description" content="This chapter has two parts. The first helps you understand an alert and follow it up; the second covers who gets the messages, through which channel and with what wording.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/help-alerts.html">
+<meta property="og:title" content="Alerts and notifications — Mirador">
+<meta property="og:description" content="This chapter has two parts. The first helps you understand an alert and follow it up; the second covers who gets the messages, through which channel and with what wording.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/help-alerts.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-alerts.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-alertes.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="help-alerts.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/aide-alertes.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html" aria-current="page">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html" aria-current="page">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#find-the-logs-behind-an-alert">Find the logs behind an alert</a>
+    <a href="#processor-taken-by-the-hosting-provider-alert">“Processor taken by the hosting provider” alert</a>
+    <a href="#log-alerts">Log alerts</a>
+    <a href="#incident-follow-up">Incident follow-up</a>
+    <a href="#phone-and-browser-notifications">Phone and browser notifications</a>
+    <a href="#recipients-per-site-or-group">Recipients per site or group</a>
+    <a href="#message-templates">Message templates</a>
+    <a href="#heartbeat">Heartbeat</a>
+    <a href="#custom-templates-lists">Custom templates: lists</a>
+    <a href="#custom-templates-rules">Custom templates: rules</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="alerts-and-notifications">Alerts and notifications</h1>
+<p>This chapter has two parts. The first helps you understand an alert and follow it up; the second covers who gets the
+messages, through which channel and with what wording.</p>
+<p><a id="alert-see-the-original-logs"></a></p>
+<h2 id="find-the-logs-behind-an-alert">Find the logs behind an alert</h2>
+<p>When an alert comes from the logs, its page has a “Logs that triggered the alert” link. It opens the Logs page with
+the machine, the address (or your search) and the time already filled in. You'll find it on web attacks, SSH and
+Windows logins, stolen mail passwords and your own log alerts.</p>
+<p>For a container, the link is called “Container logs at that time”. It covers the 15 min before the alert and the hour
+that follows.</p>
+<p>If the page says “Original lines not in the Logs page”, there are two possible reasons:</p>
+<ul>
+<li>The log is read and counted on the machine without being sent. That's the case for a web server's file.</li>
+<li>The lines have already been deleted. You set how long they're kept in Settings › Retention.</li>
+</ul>
+<p></p>
+<h2 id="processor-taken-by-the-hosting-provider-alert">“Processor taken by the hosting provider” alert</h2>
+<p>This alert tells you that the hypervisor isn't leaving your machine enough processor. The lost time is called “steal”,
+and your programs have nothing to do with it.</p>
+<p>It fires when steal goes over 10 % for 5 min, and closes once it's back under 5 %. You can change these values in
+Configuration › Rules. The “High CPU” and load alerts also give the share taken by the hosting provider, from 5 % up.</p>
+<ul>
+<li><strong>With a hosting provider</strong>: send them the figure and the time, and ask for another physical machine. <code>sar -u</code> gives
+the value, in the <code>%steal</code> column.</li>
+<li><strong>On your own hypervisor</strong>: it's carrying too many virtual processors.</li>
+</ul>
+<h2 id="log-alerts">Log alerts</h2>
+<p>Mirador can warn you when too many lines match a search, for example “10 lines in 5 min”.</p>
+<ol>
+<li>On the Logs page, run your search.</li>
+<li>Open “Alert”, then “Alert on this search”.</li>
+<li>Choose the number of lines and the duration.</li>
+</ol>
+<p>Lines are counted machine by machine, as they arrive. A new alert therefore doesn't look at older ones.</p>
+<p>The “Log alerts” page is where you pause, edit or delete them. You can have 30 at most.</p>
+<h2 id="incident-follow-up">Incident follow-up</h2>
+<p>An incident's page lets you say where you stand: “I'm on it”, “Close” or “Reopen”, with a note if you need one.</p>
+<p>Closing an incident doesn't stop the alert. If the problem goes on, the alert stays on the Alerts page. And if a new
+alert lands in a closed incident, the incident reopens.</p>
+<p><a id="application"></a><a id="notifications-app-push"></a></p>
+<h2 id="phone-and-browser-notifications">Phone and browser notifications</h2>
+<p>Mirador can send alerts as notifications to your phones and browsers. The app icon then carries a badge with the
+number of current alerts.</p>
+<p>First, an administrator opens the channel in Settings › Notifications › Application:</p>
+<ul>
+<li>“Active” creates the channel. You can then pick it as the main or the backup channel.</li>
+<li>“Also receive alerts as notifications on the devices, in addition to Telegram” (you'll see the name of your own main
+channel) sends a copy to the devices when another channel carries the message. These copies don't count for the
+switch to the backup channel.</li>
+</ul>
+<p>Then each person subscribes their own devices in “My account”, under “Notifications on this device”. It takes a 2FA
+code or admin mode, and an account can have ten devices at most.</p>
+<p><strong>iPhone and iPad.</strong> First add Mirador to the home screen (Share › Add to Home Screen), then turn notifications on
+from the app. You need iOS 16.4 or newer.</p>
+<p><strong>The route a message takes.</strong> It goes through the browser's push service: Google, Apple, Mozilla or Microsoft. It's
+encrypted for the device, so that service can't read it. It does know the address of your interface and the time of
+each message.</p>
+<p>The server's firewall must allow outgoing HTTPS to:</p>
+<ul>
+<li><code>fcm.googleapis.com</code></li>
+<li><code>*.push.apple.com</code></li>
+<li><code>*.push.services.mozilla.com</code></li>
+<li><code>*.notify.windows.com</code></li>
+</ul>
+<p><strong>When the badge changes.</strong> It updates with each notification and each time you open the app. If you don't get
+notifications (shadow mode, or “Also receive alerts…” unticked), it only changes when you open the app.</p>
+<p><strong>A device no longer receives anything.</strong> Try “Send a test notification”. If nothing arrives, remove the device and
+subscribe it again. When the push service refuses a subscription, for example because the app was uninstalled, Mirador
+deletes it by itself.</p>
+<p><strong>After a restore.</strong> If the server was restored without its database, or if the secrets key has changed, the
+notification key changes too. Every device then has to be subscribed again.</p>
+<p><a id="destinataires"></a><a id="notifications-recipients-per-site-or-group"></a></p>
+<h2 id="recipients-per-site-or-group">Recipients per site or group</h2>
+<p>You can notify a team for its own machines only: the Lyon team for the lyon site, the backup team for the backup
+group. You set this up in Settings › Notifications › “Recipients per site or group”.</p>
+<p>The main channel still receives everything, so you lose nothing if a recipient is misconfigured or unreachable.</p>
+<p>A recipient uses a channel you've already set up, with another destination:</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telegram</td>
+<td>Another chat, <code>-100…</code> or <code>@channel</code>, to which the same bot has been added</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>Other addresses, with the same mail server</td>
+</tr>
+<tr>
+<td>ntfy</td>
+<td>Another topic, on the same server</td>
+</tr>
+</tbody>
+</table>
+<p>The message only contains alerts for the machines of that site or group. Messages about Mirador itself, such as a
+channel being down, aren't sent there.</p>
+<p>“Test” sends the recipient a test message. In the delivery history, its messages show up as “telegram → site:lyon”. A
+recipient has no backup channel and no queue: only the main channel has them. In shadow mode, it receives nothing
+either.</p>
+<p><a id="modeles"></a><a id="notifications-message-templates"></a></p>
+<h2 id="message-templates">Message templates</h2>
+<p>If you don't like the wording of the messages, rewrite it in Settings › Notifications › “Edit templates”.</p>
+<p>There's one template per type of message: alert, resolution, reminder, escalation and site unreachable. Each applies
+to all channels or to just one; a channel's own template takes precedence over the one for all channels.</p>
+<p>The syntax is that of Go templates:</p>
+<table>
+<thead>
+<tr>
+<th>What you write</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{.Nb}}</code></td>
+<td>Shows a value</td>
+</tr>
+<tr>
+<td><code>{{range .Alertes}}…{{end}}</code></td>
+<td>Repeats the text for each alert</td>
+</tr>
+<tr>
+<td><code>{{if .Machine}}…{{end}}</code></td>
+<td>Shows the text only if the value exists</td>
+</tr>
+</tbody>
+</table>
+<p>Write plain text, without HTML tags. Emojis are typed as they are. The title is sent separately for ntfy, email (it's
+the subject), phones, Gotify and the webhook's JSON. Elsewhere it becomes the first line, in bold on Telegram.</p>
+<p>“Preview” shows the result on sample alerts, without saving anything. “Save and send a test” sends those same alerts
+to the channel you choose.</p>
+<p>A mistake in a template never costs you an alert. An unreadable template is refused when you save it, and if it still
+fails when a message is sent, the message goes out with Mirador's own formatting.</p>
+<p><a id="notifications-heartbeat"></a></p>
+<h2 id="heartbeat">Heartbeat</h2>
+<p>The heartbeat warns you when Mirador itself stops. At each interval, the server makes a simple GET request to the
+address of an outside service. If it can no longer evaluate its rules, the calls stop and that service alerts you. It
+doesn't depend on any other notification channel.</p>
+<p>If the service is on your local network (Uptime Kuma…), tick “Allow private addresses” at the top of the page. The
+same box applies to every channel.</p>
+<p><a id="modele-listes"></a><a id="custom-templates-lists-to-test"></a></p>
+<h2 id="custom-templates-lists">Custom templates: lists</h2>
+<p>A list holds what the agent has to test. You create it in the template, then fill it in for each group or machine,
+with one value per line.</p>
+<p>Each line becomes an agent test, labelled <code>modele=&quot;&lt;nom&gt;&quot;</code>. If a line has several fields, separate them with “|”.</p>
+<p><a id="modele-regles"></a></p>
+<h2 id="custom-templates-rules">Custom templates: rules</h2>
+<p>A rule raises an alert from the result of these tests. You write it in PromQL, as on the Rules page. The tests'
+metrics are called <code>mirador_check_ok</code>, <code>mirador_check_duree_secondes</code>, <code>mirador_check_http_code</code>… and carry the label
+<code>modele=&quot;…&quot;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Replaces”</td>
+<td>The name of an imported rule to silence on the template's machines, to avoid duplicate alerts</td>
+</tr>
+<tr>
+<td>“Recovery margin”</td>
+<td>How far back past the threshold the value must go before the alert closes, in the threshold's unit. A value hovering around the threshold then no longer makes the alert flap</td>
+</tr>
+<tr>
+<td>“Pace”</td>
+<td>How often the rule is evaluated. Empty means 1 min</td>
+</tr>
+</tbody>
+</table>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#find-the-logs-behind-an-alert">Find the logs behind an alert</a>
+    <a href="#processor-taken-by-the-hosting-provider-alert">“Processor taken by the hosting provider” alert</a>
+    <a href="#log-alerts">Log alerts</a>
+    <a href="#incident-follow-up">Incident follow-up</a>
+    <a href="#phone-and-browser-notifications">Phone and browser notifications</a>
+    <a href="#recipients-per-site-or-group">Recipients per site or group</a>
+    <a href="#message-templates">Message templates</a>
+    <a href="#heartbeat">Heartbeat</a>
+    <a href="#custom-templates-lists">Custom templates: lists</a>
+    <a href="#custom-templates-rules">Custom templates: rules</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

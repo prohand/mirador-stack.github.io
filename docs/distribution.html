@@ -42,25 +42,28 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
     <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html" aria-current="page">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html" aria-current="page">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#1-official-build">1. Official build</a>
-    <a href="#2a-your-github-fork-your-own-signing-ci">2a. Your GitHub fork (your own signing CI)</a>
+    <a href="#2a-your-github-fork">2a. Your GitHub fork</a>
     <a href="#2b-without-github">2b. Without GitHub</a>
     <a href="#what-never-changes">What never changes</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="official-build-or-your-own-build">Official build or your own build</h1>
-<p>Two ways to get Mirador. They do not mix: an installation only trusts the
-public keys set in its interface.</p>
+<p>You can install the version published by the project, or build and sign your own. The two don't mix: an installation
+only trusts the public keys set in its interface.</p>
+<p>The table helps you choose. The official build suits most installations.</p>
 <table>
 <thead>
 <tr>
@@ -75,7 +78,7 @@ public keys set in its interface.</p>
 <td>Server image</td>
 <td><code>ghcr.io/prohand/mirador-server:X.Y.Z</code></td>
 <td><code>ghcr.io/YOU/mirador-server:X.Y.Z</code></td>
-<td><code>docker build</code> at home</td>
+<td><code>docker build</code> on your side</td>
 </tr>
 <tr>
 <td>Agents</td>
@@ -85,71 +88,72 @@ public keys set in its interface.</p>
 </tr>
 <tr>
 <td>Signature</td>
-<td>project key (CI)</td>
-<td><strong>your</strong> key (your fork's CI)</td>
-<td><strong>your</strong> key, on your workstation</td>
+<td>Project key, by the CI</td>
+<td><strong>Your</strong> key, by your fork's CI</td>
+<td><strong>Your</strong> key, on your workstation</td>
 </tr>
 <tr>
 <td>Updates from the interface</td>
-<td>yes</td>
-<td>yes (set the repository)</td>
-<td>agents: yes (manual upload); server: by hand</td>
+<td>Yes</td>
+<td>Yes, once the repository is set</td>
+<td>Agents: yes, by publishing them manually. Server: by hand</td>
 </tr>
 </tbody>
 </table>
 <h2 id="1-official-build">1. Official build</h2>
+<p>You use the image and the agents published by the project, and check its key once.</p>
 <ol>
-<li><code>.env</code>: <code>MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:X.Y.Z</code> (fixed
-version, see the repository's Releases page).</li>
-<li>Project public key: file <code>mirador-cle-publique.txt</code> of the Release.
-Check its fingerprint against the one published below, then paste it in
-<em>Agent updates › Public signing key</em>.</li>
-<li>New versions: <em>Agent updates › Import from GitHub</em>
-(<code>vX.Y.Z</code>); server: <em>Settings › Server update</em>, or change the version
-then <code>docker compose pull &amp;&amp; docker compose up -d</code>.</li>
+<li>In <code>.env</code>, write <code>MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:X.Y.Z</code> with a fixed version. The repository's
+Releases page shows the latest one.</li>
+<li>Get the project's public key, in the <code>mirador-cle-publique.txt</code> file of the Release. Compare its fingerprint with
+the one given below, then paste the key in “Agent updates › Public signing key”.</li>
 </ol>
-<p>Fingerprint of the official key: <code>b16dcfedb63fcc3b</code> (shown
-by the interface once pasted, and by <code>mirador-release cle</code>).</p>
-<h2 id="2a-your-github-fork-your-own-signing-ci">2a. Your GitHub fork (your own signing CI)</h2>
+<p>The fingerprint of the official key is <code>b16dcfedb63fcc3b</code>. The interface shows it once the key is pasted.</p>
+<p>When a new version comes out, get the one for the agents in “Agent updates”, on the “Import from GitHub” card
+(<code>vX.Y.Z</code>). For the server, use “Settings › Server update”, or change the version in <code>.env</code> and run
+<code>docker compose pull &amp;&amp; docker compose up -d</code>.</p>
+<p><a id="2a-your-github-fork-your-own-signing-ci"></a></p>
+<h2 id="2a-your-github-fork">2a. Your GitHub fork</h2>
+<p>Your fork's CI builds the image and the agents, and signs them with your key.</p>
 <ol>
 <li>Fork the repository.</li>
-<li>Create your key on a trusted workstation: <code>mirador-release cle</code> →
-<code>cle-mirador.json</code> (encrypted with a passphrase) and the <strong>public</strong> key.
-Keep a copy elsewhere: a lost key cannot be recovered.</li>
-<li>In the fork, <em>Settings › Environments</em>: environment <code>signature</code> (tags
-<code>v*</code> only), secrets <code>MIRADOR_CLE_SIGNATURE</code> (content of
-<code>cle-mirador.json</code>) and <code>MIRADOR_PHRASE</code>.</li>
-<li>Publish a version: <em>Actions › Release › Run workflow</em>. Image
-<code>ghcr.io/YOU/mirador-server</code>, signed binaries and <code>mirador-cle-publique.txt</code>
-in the Release.</li>
-<li>Interface: <em>Agent updates</em> › <strong>GitHub repository</strong> = <code>YOU/mirador-stack</code>,
-and your public key.</li>
-<li>Server updates from the interface:
+<li>Create your key on a trusted workstation with <code>mirador-release cle</code>. You get <code>cle-mirador.json</code>, encrypted with a
+passphrase, and the command shows the <strong>public</strong> key and its fingerprint. Keep a copy of the file and the
+passphrase somewhere other than that workstation: a lost key can't be recovered.</li>
+<li>In the fork, open “Settings › Environments” and create the <code>signature</code> environment, limited to <code>v*</code> tags. Add two
+secrets to it: <code>MIRADOR_CLE_SIGNATURE</code>, with the content of <code>cle-mirador.json</code>, and <code>MIRADOR_PHRASE</code>, with the
+passphrase.</li>
+<li>Publish a version with “Actions › Release › Run workflow”. You get the <code>ghcr.io/YOU/mirador-server</code> image and, in
+the Release, the signed binaries and <code>mirador-cle-publique.txt</code>.</li>
+<li>In the Mirador interface, on the “Agent updates” page, set “GitHub repository” to <code>YOU/mirador-stack</code> and paste
+your public key.</li>
+<li>To update the server from the interface, install the update service with
 <code>installer-maj-serveur.sh --depot YOU/mirador-stack …</code>.</li>
 </ol>
-<p>A private repository gives private images: <code>docker login ghcr.io</code> with a
+<p>If your repository is private, so are its images. In that case, log the server in with <code>docker login ghcr.io</code> and a
 token limited to <code>read:packages</code>.</p>
 <h2 id="2b-without-github">2b. Without GitHub</h2>
-<p>On a machine with Go and Docker, from a copy of the repository:</p>
+<p>You build everything yourself, on a machine with Go and Docker, from a copy of the repository:</p>
 <pre><code class="language-bash"># Server (image)
 docker build -f deploy/serveur/Dockerfile --build-arg VERSION=1.2.3 -t mirador-server:1.2.3 .
 # Agents and signing tool
 make agent release VERSION=1.2.3
 </code></pre>
-<p><code>.env</code>: <code>MIRADOR_IMAGE=mirador-server:1.2.3</code> (or your internal registry).</p>
-<p>Sign the agents on your workstation (never on the server):</p>
+<p>Then write <code>MIRADOR_IMAGE=mirador-server:1.2.3</code> in <code>.env</code>, or the address of your internal registry.</p>
+<p>Sign the agents on your workstation, never on the server:</p>
 <pre><code class="language-bash">dist/mirador-release-linux-amd64 cle            # once
 dist/mirador-release-linux-amd64 signer -cle cle-mirador.json -version 1.2.3 -arch amd64 dist/mirador-agent-linux-amd64
 </code></pre>
-<p>Then in the interface: public key (<em>Agent updates › Public signing key</em>)
-and <em>Publish a version manually</em> (binary + manifest).</p>
-<p>The built image embeds the agent of the same version: new machines install
-it straight from the server, without GitHub.</p>
+<p>In the interface, paste your public key in “Agent updates › Public signing key”. Then open “Publish a version
+manually” and upload the binary with its manifest.</p>
+<p>The image you just built contains the agent of the same version. New machines install it straight from your server,
+without going through GitHub.</p>
 <h2 id="what-never-changes">What never changes</h2>
+<p>In all three cases, two rules protect your machines:</p>
 <ul>
-<li>The private key <strong>never</strong> goes to the server; the server only verifies.</li>
-<li>An agent refuses a version whose signature matches no key in
-<code>/etc/mirador-agent/cles-publiques.txt</code> (written by the install script).</li>
+<li>The private key <strong>never</strong> goes to the server, which only verifies signatures.</li>
+<li>An agent refuses any version whose signature doesn't match one of the keys in
+<code>/etc/mirador-agent/cles-publiques.txt</code>. The install script writes that file.</li>
 </ul>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/distribution.md">Source of this page on GitHub</a></p>
@@ -158,7 +162,7 @@ it straight from the server, without GitHub.</p>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
     <a href="#1-official-build">1. Official build</a>
-    <a href="#2a-your-github-fork-your-own-signing-ci">2a. Your GitHub fork (your own signing CI)</a>
+    <a href="#2a-your-github-fork">2a. Your GitHub fork</a>
     <a href="#2b-without-github">2b. Without GitHub</a>
     <a href="#what-never-changes">What never changes</a>
   </nav>

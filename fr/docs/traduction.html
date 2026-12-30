@@ -42,13 +42,15 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Pages de la documentation">
     <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html" aria-current="page">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html" aria-current="page">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
@@ -59,28 +61,29 @@
     <a href="#ce-qui-ne-se-traduit-pas">Ce qui ne se traduit pas</a>
     <a href="#vérifications">Vérifications</a>
     <a href="#bon-à-savoir">Bon à savoir</a>
-    <a href="#lexique-pour-garder-les-mêmes-mots-partout">Lexique (pour garder les mêmes mots partout)</a></nav></details>
+    <a href="#lexique">Lexique</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="traduction-français--anglais">Traduction (français / anglais)</h1>
-<p>Interface en français et en anglais (demande du 08/12).</p>
+<p>L'interface de Mirador existe en français et en anglais. Cette page s'adresse à ceux qui modifient le code ou les
+textes : elle explique comment écrire un texte traduisible, comment vérifier qu'il l'est, et quels mots employer.</p>
 <h2 id="qui-choisit-la-langue">Qui choisit la langue</h2>
+<p>Il y a deux réglages séparés, un pour l'écran et un pour les messages envoyés.</p>
 <ul>
-<li><strong>Interface</strong> : chaque compte, dans « Mon compte › Langue ». Par défaut,
-la langue du navigateur (anglais si le navigateur préfère l'anglais au
-français), sinon le français. La page de connexion a un lien
-« English / Français » (gardé dans un cookie <code>mirador_langue</code>).</li>
-<li><strong>Messages envoyés</strong> (Telegram, e-mails, ntfy…), résumé de la semaine et
-page de statut publique : un réglage à part, « Réglages › Interface ›
-Langue des messages » (français par défaut).</li>
-<li>Les <strong>journaux du serveur</strong> (logs) restent en français : CrowdSec lit
-« console : échec de connexion ».</li>
+<li><strong>L'interface</strong> : chacun choisit sa langue dans « Mon compte › Langue ». Par défaut, Mirador prend celle du
+navigateur : l'anglais si le navigateur le préfère au français, le français sinon. La page de connexion a aussi un
+lien « English / Français », dont le choix est gardé dans un cookie <code>mirador_langue</code>.</li>
+<li><strong>Les messages envoyés</strong> (Telegram, mail, ntfy…), le résumé de la semaine et la page de statut publique suivent
+« Réglages › Interface › Langue des messages ». C'est le français par défaut.</li>
 </ul>
+<p>Le <strong>journal du serveur</strong> reste toujours en français, parce que CrowdSec y cherche la phrase « console : échec de
+connexion ».</p>
 <h2 id="principe">Principe</h2>
-<p>Le texte français reste écrit tel quel dans les gabarits et le code : il
-sert de <strong>clé</strong>. Le catalogue anglais est dans <code>internal/i18n/en/*.json</code>
-(<code>{&quot;texte français&quot;: &quot;English text&quot;}</code>). Un texte sans traduction reste en
-français (jamais de page vide).</p>
+<p>Le texte français est écrit tel quel dans les gabarits et dans le code, et il sert de <strong>clé</strong> pour trouver sa
+traduction. Le catalogue anglais est dans <code>internal/i18n/en/*.json</code>, sous la forme
+<code>{&quot;texte français&quot;: &quot;English text&quot;}</code>. Un texte qui n'a pas de traduction s'affiche en français : la page n'est jamais
+vide.</p>
 <h2 id="écrire-un-texte">Écrire un texte</h2>
+<p>La façon d'écrire dépend de l'endroit :</p>
 <table>
 <thead>
 <tr>
@@ -95,15 +98,15 @@ français (jamais de page vide).</p>
 </tr>
 <tr>
 <td>Gabarit, avec des valeurs</td>
-<td><code>{{tf &quot;%d machine(s) muette(s)&quot; .N}}</code> (accordé tout seul)</td>
+<td><code>{{tf &quot;%d machine(s) muette(s)&quot; .N}}</code>, accordé tout seul</td>
 </tr>
 <tr>
 <td>Gabarit, accord seul</td>
-<td><code>{{.N}} {{accord .N &quot;alerte(s)&quot;}}</code> (la clé <code>&quot;alerte(s)&quot;</code> est au catalogue)</td>
+<td><code>{{.N}} {{accord .N &quot;alerte(s)&quot;}}</code>, avec la clé <code>&quot;alerte(s)&quot;</code> au catalogue</td>
 </tr>
 <tr>
 <td>Gabarit, texte venu du code</td>
-<td><code>{{t .Titre}}</code> (traduit si la phrase est au catalogue)</td>
+<td><code>{{t .Titre}}</code>, traduit si la phrase est au catalogue</td>
 </tr>
 <tr>
 <td>Gabarit, attribut</td>
@@ -114,65 +117,65 @@ français (jamais de page vide).</p>
 <td><code>q.T(&quot;texte&quot;)</code>, <code>q.Tf(&quot;%d règle(s)&quot;, n)</code></td>
 </tr>
 <tr>
-<td>Message de retour / erreur</td>
-<td>rien à faire : <code>c.retour</code>, <code>c.flash</code> et les erreurs passent par <code>i18n.Message</code> ; il suffit que la phrase (ou son modèle avec <code>%d</code>, <code>%s</code>, <code>%q</code>) soit au catalogue</td>
+<td>Message de retour ou d'erreur</td>
+<td>Rien à faire dans le code : <code>c.retour</code>, <code>c.flash</code> et les erreurs passent par <code>i18n.Message</code>. Il suffit que la phrase, ou son modèle avec <code>%d</code>, <code>%s</code>, <code>%q</code>, soit au catalogue</td>
 </tr>
 <tr>
 <td>Code Go sans requête</td>
-<td><code>i18n.T(l, &quot;texte&quot;)</code>, <code>i18n.Tf(l, …)</code> avec la langue passée en paramètre</td>
+<td><code>i18n.T(l, &quot;texte&quot;)</code>, <code>i18n.Tf(l, …)</code>, avec la langue passée en paramètre</td>
 </tr>
 <tr>
 <td>Valeur mise en forme</td>
-<td><code>q.V(depuis(ms))</code> en Go ; dans les gabarits, <code>depuisMs</code>, <code>duree</code>, <code>taille</code>, <code>nombre</code>… écrivent déjà à l'anglaise</td>
+<td><code>q.V(depuis(ms))</code> en Go. Dans les gabarits, <code>depuisMs</code>, <code>duree</code>, <code>taille</code>, <code>nombre</code>… écrivent déjà à l'anglaise</td>
 </tr>
 <tr>
 <td>Script (<code>statique/*.js</code>)</td>
-<td><code>T(&quot;texte&quot;)</code>, traduction dans <code>internal/i18n/en/js.json</code></td>
+<td><code>T(&quot;texte&quot;)</code>, avec la traduction dans <code>internal/i18n/en/js.json</code></td>
 </tr>
 </tbody>
 </table>
-<p>Les accords : <code>(s)</code>, <code>(es)</code>, <code>(x)</code> dans la clé française comme dans la
-traduction anglaise (<code>&quot;%d adresse(s)&quot;</code> → <code>&quot;%d address(es)&quot;</code>). En anglais,
-le pluriel commence à 0 (« 0 machines »).</p>
-<p>Un modèle avec plusieurs valeurs peut changer leur ordre en anglais :
+<p>Pour les accords, écrivez <code>(s)</code>, <code>(es)</code> ou <code>(x)</code> dans la clé française comme dans la traduction : <code>&quot;%d adresse(s)&quot;</code> →
+<code>&quot;%d address(es)&quot;</code>. En anglais, zéro est au pluriel (« 0 machines »).</p>
+<p>Quand un modèle contient plusieurs valeurs, l'anglais peut les mettre dans un autre ordre :
 <code>&quot;%s : %d adresse(s) sur %s&quot;</code> → <code>&quot;%[3]s: %[2]d address(es) of %[1]s&quot;</code>.</p>
 <h2 id="ce-qui-ne-se-traduit-pas">Ce qui ne se traduit pas</h2>
-<p>Noms des machines, des règles écrites par l'utilisateur, notes, lignes de
-logs, noms de métriques et d'étiquettes, codes d'audit (<code>reglages_ipam</code>),
-noms des champs de formulaire et des paramètres d'adresse, classes CSS,
-valeurs en base, messages des journaux du serveur (<code>slog</code>).</p>
+<p>Tout ce qui vient des utilisateurs ou des machines reste tel quel : noms des machines, règles et notes écrites par
+l'utilisateur, lignes de logs, noms de métriques et d'étiquettes.</p>
+<p>C'est pareil pour ce qui ne sert qu'au code : codes d'audit (<code>reglages_ipam</code>), noms des champs de formulaire et des
+paramètres d'adresse, classes CSS, valeurs en base, messages du journal du serveur (<code>slog</code>).</p>
 <h2 id="vérifications">Vérifications</h2>
-<p><code>go test ./internal/server/console/ -run 'TestGabaritsSansTexteNonTraduit|TestClesTraduites'</code> :</p>
+<p>Lancez ces tests après avoir touché à un texte :
+<code>go test ./internal/server/console/ -run 'TestGabaritsSansTexteNonTraduit|TestClesTraduites'</code>. Ils contrôlent trois
+choses :</p>
 <ul>
-<li>aucun texte visible d'un gabarit sans <code>{{t}}</code> ;</li>
-<li>chaque clé utilisée (gabarits, <code>q.T</code>, <code>i18n.T</code>, messages de retour,
-erreurs, <code>T()</code> des scripts) a sa traduction ;</li>
-<li>une même phrase traduite de deux façons différentes est refusée.</li>
+<li>Aucun texte visible d'un gabarit n'est écrit sans <code>{{t}}</code>.</li>
+<li>Chaque clé utilisée a sa traduction, qu'elle vienne des gabarits, de <code>q.T</code>, de <code>i18n.T</code>, des messages de retour, des
+erreurs ou des <code>T()</code> des scripts.</li>
+<li>Une même phrase n'est pas traduite de deux façons différentes.</li>
 </ul>
-<p>Une ligne de Go dont le texte n'est jamais montré (erreur interne) peut
-porter le commentaire <code>// i18n:non</code>.</p>
-<p>Diagnostic de tout le site en anglais (données de démonstration, liste des
-morceaux qui ressemblent à du français) :
-<code>I18N_RESTE=1 go test -run TestResteDuFrancais -v ./internal/server/console/</code>.</p>
+<p>Si une ligne de Go contient un texte qui n'est jamais montré, une erreur interne par exemple, ajoutez-lui le
+commentaire <code>// i18n:non</code>.</p>
+<p>Pour chercher ce qui reste en français sur tout le site, lancez
+<code>I18N_RESTE=1 go test -run TestResteDuFrancais -v ./internal/server/console/</code>. Ce test affiche les pages en anglais
+avec des données de démonstration, et liste les morceaux qui ressemblent à du français.</p>
 <h2 id="bon-à-savoir">Bon à savoir</h2>
 <ul>
-<li>Un mot français peut n'avoir qu'<strong>une</strong> traduction (« Tableau » =
-« Table » ; le tableau de bord du menu de recherche a sa clé à part
-dans <code>statique/js/06-go-to.js</code>). Pour deux sens, écrire deux phrases
-françaises différentes.</li>
-<li><code>{{t}}</code>, <code>{{tf}}</code>, <code>{{accord}}</code> rendent un texte prêt pour la page (seuls
-<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code> échappés) : l'apostrophe reste telle quelle, comme avant.
-Une fonction de gabarit qui attend une chaîne et reçoit <code>(t &quot;…&quot;)</code> doit
-passer par <code>texteBrut</code>.</li>
-<li><code>{{t &quot;texte fixe&quot;}}</code> est remplacé par sa traduction à la lecture des
-gabarits (<code>preTraduire</code>) : même rendu, moins de mémoire.</li>
-<li><code>{{message .X}}</code> / <code>{{valeur .X}}</code> : comme <code>t</code> / la mise en forme, mais
-rendent une simple chaîne (rien ne change en français).</li>
-<li>Une phrase avec des valeurs se traduit par modèle (<code>&quot;%s : %d&quot;</code>) : le
-modèle qui a le plus de texte fixe gagne. Éviter les modèles trop
-vagues (<code>&quot;%s %s&quot;</code>).</li>
+<li>Un même texte français ne peut avoir qu'<strong>une</strong> traduction. « Tableau » donne « Table », par exemple. Si un mot a
+deux sens, écrivez deux phrases françaises différentes. Le tableau de bord du menu de recherche a ainsi sa propre
+clé, dans <code>statique/js/06-go-to.js</code>.</li>
+<li><code>{{t}}</code>, <code>{{tf}}</code> et <code>{{accord}}</code> rendent un texte prêt pour la page. Seuls <code>&amp;</code>, <code>&lt;</code> et <code>&gt;</code> sont échappés,
+l'apostrophe reste telle quelle. Une fonction de gabarit qui attend une chaîne et reçoit <code>(t &quot;…&quot;)</code> doit donc passer
+par <code>texteBrut</code>.</li>
+<li><code>{{t &quot;texte fixe&quot;}}</code> est remplacé par sa traduction dès la lecture des gabarits, par <code>preTraduire</code>. Le rendu est le
+même et prend moins de mémoire.</li>
+<li><code>{{message .X}}</code> et <code>{{valeur .X}}</code> font comme <code>t</code> et comme la mise en forme, mais rendent une simple chaîne. En
+français, elles ne changent rien.</li>
+<li>Une phrase avec des valeurs se traduit par son modèle (<code>&quot;%s : %d&quot;</code>). Si plusieurs modèles conviennent, celui qui a
+le plus de texte fixe l'emporte. Évitez donc les modèles trop vagues comme <code>&quot;%s %s&quot;</code>.</li>
 </ul>
-<h2 id="lexique-pour-garder-les-mêmes-mots-partout">Lexique (pour garder les mêmes mots partout)</h2>
+<p><a id="lexique-pour-garder-les-mêmes-mots-partout"></a></p>
+<h2 id="lexique">Lexique</h2>
+<p>Employez ces mots partout, pour qu'une même chose porte toujours le même nom.</p>
 <table>
 <thead>
 <tr>
@@ -182,64 +185,64 @@ vagues (<code>&quot;%s %s&quot;</code>).</li>
 </thead>
 <tbody>
 <tr>
-<td>parc</td>
-<td>fleet</td>
+<td>Parc</td>
+<td>Fleet</td>
 </tr>
 <tr>
-<td>machine</td>
-<td>machine</td>
+<td>Machine</td>
+<td>Machine</td>
 </tr>
 <tr>
-<td>agent / collecteur</td>
-<td>agent / collector</td>
+<td>Agent / collecteur</td>
+<td>Agent / collector</td>
 </tr>
 <tr>
-<td>sonde</td>
-<td>probe</td>
+<td>Sonde</td>
+<td>Probe</td>
 </tr>
 <tr>
-<td>alerte / règle</td>
-<td>alert / rule</td>
+<td>Alerte / règle</td>
+<td>Alert / rule</td>
 </tr>
 <tr>
-<td>gravité : critique, avertissement, info</td>
-<td>severity: critical, warning, info</td>
+<td>Gravité : critique, avertissement, info</td>
+<td>Severity: critical, warning, info</td>
 </tr>
 <tr>
-<td>silence / sourdine</td>
-<td>silence / mute</td>
+<td>Silence / sourdine</td>
+<td>Silence / mute</td>
 </tr>
 <tr>
-<td>maintenance</td>
-<td>maintenance</td>
+<td>Maintenance</td>
+<td>Maintenance</td>
 </tr>
 <tr>
-<td>acquitter</td>
-<td>acknowledge</td>
+<td>Acquitter</td>
+<td>Acknowledge</td>
 </tr>
 <tr>
-<td>à regarder</td>
-<td>needs attention</td>
+<td>À regarder</td>
+<td>Needs attention</td>
 </tr>
 <tr>
-<td>tableau (de bord) / panneau</td>
-<td>dashboard / panel</td>
+<td>Tableau (de bord) / panneau</td>
+<td>Dashboard / panel</td>
 </tr>
 <tr>
-<td>modèle</td>
-<td>template</td>
+<td>Modèle</td>
+<td>Template</td>
 </tr>
 <tr>
-<td>élément</td>
-<td>item</td>
+<td>Élément</td>
+<td>Item</td>
 </tr>
 <tr>
-<td>tâche planifiée</td>
-<td>scheduled task</td>
+<td>Tâche planifiée</td>
+<td>Scheduled task</td>
 </tr>
 <tr>
-<td>réglages</td>
-<td>settings</td>
+<td>Réglages</td>
+<td>Settings</td>
 </tr>
 <tr>
 <td>Mon compte</td>
@@ -254,88 +257,88 @@ vagues (<code>&quot;%s %s&quot;</code>).</li>
 <td>Mirador health</td>
 </tr>
 <tr>
-<td>journal d'audit</td>
-<td>audit log</td>
+<td>Journal d'audit</td>
+<td>Audit log</td>
 </tr>
 <tr>
-<td>sauvegarde</td>
-<td>backup</td>
+<td>Sauvegarde</td>
+<td>Backup</td>
 </tr>
 <tr>
-<td>conservation (des données)</td>
-<td>(data) retention</td>
+<td>Conservation (des données)</td>
+<td>(Data) retention</td>
 </tr>
 <tr>
-<td>mise à jour</td>
-<td>update</td>
+<td>Mise à jour</td>
+<td>Update</td>
 </tr>
 <tr>
-<td>flux bloqués</td>
-<td>blocked flows</td>
+<td>Flux bloqués</td>
+<td>Blocked flows</td>
 </tr>
 <tr>
-<td>bande passante</td>
-<td>bandwidth</td>
+<td>Bande passante</td>
+<td>Bandwidth</td>
 </tr>
 <tr>
-<td>coupure</td>
-<td>outage</td>
+<td>Coupure</td>
+<td>Outage</td>
 </tr>
 <tr>
-<td>disponibilité</td>
-<td>uptime</td>
+<td>Disponibilité</td>
+<td>Uptime</td>
 </tr>
 <tr>
-<td>envoi (d'un message)</td>
-<td>delivery</td>
+<td>Envoi (d'un message)</td>
+<td>Delivery</td>
 </tr>
 <tr>
-<td>en attente (d'approbation)</td>
-<td>pending (approval)</td>
+<td>En attente (d'approbation)</td>
+<td>Pending (approval)</td>
 </tr>
 <tr>
-<td>approuver</td>
-<td>approve</td>
+<td>Approuver</td>
+<td>Approve</td>
 </tr>
 <tr>
-<td>jeton</td>
-<td>token</td>
+<td>Jeton</td>
+<td>Token</td>
 </tr>
 <tr>
-<td>mode administration</td>
-<td>admin mode</td>
+<td>Mode administration</td>
+<td>Admin mode</td>
 </tr>
 <tr>
-<td>mode ombre</td>
-<td>shadow mode</td>
+<td>Mode ombre</td>
+<td>Shadow mode</td>
 </tr>
 <tr>
-<td>écran mural</td>
-<td>wall display</td>
+<td>Écran mural</td>
+<td>Wall display</td>
 </tr>
 <tr>
-<td>site / groupe / étiquette</td>
-<td>site / group / label</td>
+<td>Site / groupe / étiquette</td>
+<td>Site / group / label</td>
 </tr>
 <tr>
-<td>sous-réseau</td>
-<td>subnet</td>
+<td>Sous-réseau</td>
+<td>Subnet</td>
 </tr>
 <tr>
-<td>codes de secours</td>
-<td>recovery codes</td>
+<td>Codes de secours</td>
+<td>Recovery codes</td>
 </tr>
 <tr>
-<td>double authentification (2FA)</td>
-<td>two-factor authentication (2FA)</td>
+<td>Double authentification (2FA)</td>
+<td>Two-factor authentication (2FA)</td>
 </tr>
 <tr>
-<td>muette (machine)</td>
-<td>silent</td>
+<td>Muette (machine)</td>
+<td>Silent</td>
 </tr>
 <tr>
-<td>en ligne / hors ligne</td>
-<td>online / offline</td>
+<td>En ligne / hors ligne</td>
+<td>Online / offline</td>
 </tr>
 <tr>
 <td>Enregistrer / Annuler / Supprimer / Modifier / Ajouter</td>
@@ -343,8 +346,8 @@ vagues (<code>&quot;%s %s&quot;</code>).</li>
 </tr>
 </tbody>
 </table>
-<p>Style anglais : phrases courtes, majuscule au premier mot seulement
-(« Scheduled tasks »), pas d'espace avant « : », guillemets droits &quot; &quot;.</p>
+<p>En anglais, faites des phrases courtes. Mettez une majuscule au premier mot seulement (« Scheduled tasks »), pas
+d'espace avant « : », et des guillemets droits &quot; &quot;.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/traduction.md">Source de cette page sur GitHub</a></p>
   </main>
@@ -357,7 +360,7 @@ vagues (<code>&quot;%s %s&quot;</code>).</li>
     <a href="#ce-qui-ne-se-traduit-pas">Ce qui ne se traduit pas</a>
     <a href="#vérifications">Vérifications</a>
     <a href="#bon-à-savoir">Bon à savoir</a>
-    <a href="#lexique-pour-garder-les-mêmes-mots-partout">Lexique (pour garder les mêmes mots partout)</a>
+    <a href="#lexique">Lexique</a>
   </nav>
 </div>
 <footer>

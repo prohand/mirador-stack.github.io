@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le réseau et les sondes — Mirador</title>
+<meta name="description" content="Ce chapitre explique comment vérifier que vos services et votre connexion Internet répondent, et comment voir à quoi ressemble votre réseau. Il couvre aussi les serveurs DHCP et les tunnels Pangolin.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-reseau-sondes.html">
+<meta property="og:title" content="Le réseau et les sondes — Mirador">
+<meta property="og:description" content="Ce chapitre explique comment vérifier que vos services et votre connexion Internet répondent, et comment voir à quoi ressemble votre réseau. Il couvre aussi les serveurs DHCP et les tunnels Pangolin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-reseau-sondes.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-network-probes.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-reseau-sondes.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/help-network-probes.html" hreflang="en" lang="en">EN</a>
+        <a href="aide-reseau-sondes.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html" aria-current="page">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html" aria-current="page">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#sondes">Sondes</a>
+    <a href="#choisir-doù-part-la-sonde" class="sous">Choisir d'où part la sonde</a>
+    <a href="#créer-des-sondes-depuis-une-machine" class="sous">Créer des sondes depuis une machine</a>
+    <a href="#comprendre-les-noms-proposés" class="sous">Comprendre les noms proposés</a>
+    <a href="#modifier-renommer-mettre-en-pause" class="sous">Modifier, renommer, mettre en pause</a>
+    <a href="#être-prévenu" class="sous">Être prévenu</a>
+    <a href="#lire-létat-et-la-courbe" class="sous">Lire l'état et la courbe</a>
+    <a href="#suivre-beaucoup-de-sondes" class="sous">Suivre beaucoup de sondes</a>
+    <a href="#autoriser-le-ping-sur-un-collecteur" class="sous">Autoriser le ping sur un collecteur</a>
+    <a href="#mettre-à-jour-un-ancien-collecteur" class="sous">Mettre à jour un ancien collecteur</a>
+    <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
+    <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
+    <a href="#connexion-internet">Connexion Internet</a>
+    <a href="#préparer-les-mesures" class="sous">Préparer les mesures</a>
+    <a href="#lire-la-page" class="sous">Lire la page</a>
+    <a href="#avant-dappeler-lopérateur" class="sous">Avant d'appeler l'opérateur</a>
+    <a href="#schéma-réseau">Schéma réseau</a>
+    <a href="#vue-logique" class="sous">Vue logique</a>
+    <a href="#hébergement" class="sous">Hébergement</a>
+    <a href="#vue-physique" class="sous">Vue physique</a>
+    <a href="#pare-feu-ports-agrégés-et-autres-cas" class="sous">Pare-feu, ports agrégés et autres cas</a>
+    <a href="#lien-plus-lent-que-dhabitude" class="sous">Lien plus lent que d'habitude</a>
+    <a href="#débits-en-direct" class="sous">Débits en direct</a>
+    <a href="#numéro-de-vlan-absent" class="sous">Numéro de VLAN absent</a>
+    <a href="#schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</a>
+    <a href="#zoom-et-plein-écran" class="sous">Zoom et plein écran</a>
+    <a href="#exporter-le-schéma" class="sous">Exporter le schéma</a>
+    <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
+    <a href="#plage-presque-pleine" class="sous">Plage presque pleine</a>
+    <a href="#serveur-dhcp-inconnu" class="sous">Serveur DHCP inconnu</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#ajouter-un-serveur" class="sous">Ajouter un serveur</a>
+    <a href="#alertes-et-limites" class="sous">Alertes et limites</a>
+    <a href="#éteindre-la-fonction" class="sous">Éteindre la fonction</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="le-réseau-et-les-sondes">Le réseau et les sondes</h1>
+<p>Ce chapitre explique comment vérifier que vos services et votre connexion Internet répondent, et comment voir à quoi
+ressemble votre réseau. Il couvre aussi les serveurs DHCP et les tunnels Pangolin.</p>
+<p></p>
+<h2 id="sondes">Sondes</h2>
+<p>Une sonde essaie un service à intervalle régulier, comme le ferait un utilisateur, et vous prévient quand il ne
+répond plus. Il en existe quatre types :</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Ce que la sonde vérifie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP(S)</td>
+<td>La page répond avec le bon code (200 à 399 par défaut), contient le texte attendu et ne contient pas le texte interdit (« Ne doit pas contenir », par exemple « maintenance »)</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>Le port est ouvert (SSH, base de données…)</td>
+</tr>
+<tr>
+<td>Ping</td>
+<td>La machine répond</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Le serveur DNS répond pour un nom, et avec la bonne adresse</td>
+</tr>
+</tbody>
+</table>
+<p>Une sonde ping envoie 3 échos par essai. Un seul retour suffit pour qu'elle soit OK. La perte est affichée (« perte
+33 % ») et le temps est l'aller-retour moyen. Si le nom a une adresse IPv4 et une IPv6, Mirador essaie la seconde
+quand la première ne répond pas.</p>
+<h3 id="choisir-doù-part-la-sonde">Choisir d'où part la sonde</h3>
+<ul>
+<li><strong>Depuis un collecteur</strong> : pour les services du LAN, comme Home Assistant, un NAS ou la box.</li>
+<li><strong>Depuis le serveur Mirador</strong> : pour voir de l'extérieur un Nextcloud ou un site public. Les adresses locales et
+privées sont refusées.</li>
+</ul>
+<h3 id="créer-des-sondes-depuis-une-machine">Créer des sondes depuis une machine</h3>
+<p>Ouvrez la page de la machine, bloc « Sondes ». Mirador y propose ce que l'agent a trouvé.</p>
+<p><strong>Pour un ping</strong>, cochez une ou plusieurs des adresses données par l'agent, puis « Enregistrer le ping ». Celle de
+la route par défaut vient en premier. Vous pouvez en taper d'autres, séparées par des virgules. Chaque adresse a son
+propre ping. Il part du collecteur du site de la machine, choisi d'office. Si la machine n'a pas de site,
+choisissez-le dans la liste.</p>
+<p><strong>Pour les services</strong>, l'agent liste les ports ouverts et essaie chacun une fois, en local, pour savoir s'il parle
+HTTPS, HTTP ou SSH. Cochez ce qui vous intéresse sous « Sondes proposées », puis « Enregistrer les sondes ».</p>
+<p>Décocher un ping ou une sonde déjà créés pour la machine les retire.</p>
+<p>Une sonde HTTPS qui vise une adresse IP ne vérifie pas le certificat, car il ne peut pas correspondre à une adresse.
+Pour le vérifier, cliquez sur « Modifier » dans la fiche de la sonde, visez le nom du site et décochez « Ne pas
+vérifier ».</p>
+<p>Un agent antérieur à la version 0.3.9 ne donne pas ses adresses. Le ping reste possible si vous tapez l'adresse.</p>
+<h3 id="comprendre-les-noms-proposés">Comprendre les noms proposés</h3>
+<p>Mirador propose le type suivi de la machine : « PING - nas », « SSH - nas », « HTTPS - nas ».</p>
+<ul>
+<li>Le port est ajouté quand il n'est pas le port habituel (SSH 22, HTTP 80, HTTPS 443) : « SSH 2222 - nas », « HTTPS
+8443 - nas ». Pour TCP, il est toujours écrit : « TCP 9999 - nas ».</li>
+<li>Un service connu garde son nom : « Proxmox - pve1 », « SMB 445 - nas ».</li>
+</ul>
+<p>Les alertes utilisent le nom complet. Là où la machine est déjà écrite (vue par machine, fiche de la machine), vous
+ne lisez que « SSH ».</p>
+<h3 id="modifier-renommer-mettre-en-pause">Modifier, renommer, mettre en pause</h3>
+<p>Le lien « Modifier » se trouve sur la page Sondes, dans le bloc « Sondes » de la machine et sur la fiche de la
+sonde. Si vous renommez une sonde, le nouveau nom suit dans les applications et les étiquettes, mais l'historique
+des mesures repart de zéro sous ce nom.</p>
+<p>Avant des travaux, cliquez sur « ⏸ Pause » dans la fiche de la sonde ou sur la page Sondes. La sonde est gardée,
+sans essai ni alerte, jusqu'à ce que vous cliquiez sur « ▶ Reprendre ».</p>
+<h3 id="être-prévenu">Être prévenu</h3>
+<p>Deux alertes sont fournies :</p>
+<ul>
+<li><em>SondeEnEchec</em> part après deux essais ratés de suite. Le second est fait 20 s après le premier, quel que soit le
+rythme de la sonde. La raison de l'échec est écrite sur la page Sondes.</li>
+<li><em>SondeLente</em> part quand la réponse dépasse le seuil pendant 5 min.</li>
+</ul>
+<p>Vous pouvez espacer les essais jusqu'à 1 h. Le dernier essai reste alors affiché, et suivi par les alertes, jusqu'au
+suivant.</p>
+<h3 id="lire-létat-et-la-courbe">Lire l'état et la courbe</h3>
+<p>Sous l'état de chaque sonde, vous lisez l'heure du dernier essai (« Dernier essai 14:32:05 ») et celle du prochain
+(« Prochain vers 14:33:05 »). Un résultat met quelques secondes à arriver. S'il manque encore 30 s après l'heure
+prévue, la page écrit « En retard (prévu vers …) ».</p>
+<p>Une sonde est « sans nouvelles » quand aucun essai n'est arrivé depuis deux intervalles et 2 min. Elle n'est alors
+ni OK ni en échec. Regardez l'état du collecteur : il est peut-être arrêté, ou coupé du réseau.</p>
+<p>Sur la courbe « Temps de réponse » de la fiche, survolez pour lire une valeur, glissez pour zoomer, double-cliquez
+pour revenir. Le seuil de lenteur est écrit sous le titre, et tracé en rouge s'il est proche des mesures.</p>
+<h3 id="suivre-beaucoup-de-sondes">Suivre beaucoup de sondes</h3>
+<p>Mirador accepte 1 000 sondes au plus. Au-delà de 30, la page Sondes les range par machine, ou par adresse visée pour
+celles qui n'ont pas de machine. Les groupes en problème sont ouverts et en tête, les autres sont repliés (« Voir
+les N sondes »).</p>
+<p>Le bouton « Par machine / Liste » change de vue. La liste s'arrête à 250 lignes, sondes en problème en tête. Au-delà
+d'une centaine de sondes, la « Dispo 24 h » est calculée sur un point toutes les quelques minutes. La page
+Disponibilité reste exacte.</p>
+<h3 id="autoriser-le-ping-sur-un-collecteur">Autoriser le ping sur un collecteur</h3>
+<p>Le collecteur tourne sans droits particuliers. Pour pinguer, il lui faut le réglage <code>net.ipv4.ping_group_range</code>, qui
+doit contenir son groupe. Le script d'installation s'en charge, dans le fichier
+<code>/etc/sysctl.d/60-mirador-collector-ping.conf</code>. Ce fichier est réappliqué à chaque démarrage du collecteur, parce
+qu'un conteneur LXC ne le fait pas tout seul.</p>
+<p>Si vous lisez « ping impossible sans droits » sur un collecteur déjà installé, relancez le script d'installation.
+Vous pouvez aussi taper ces commandes sur le collecteur, en root :</p>
+<pre><code class="language-sh">G=$(id -g mirador-collector)
+echo &quot;net.ipv4.ping_group_range = $G $G&quot; &gt; /etc/sysctl.d/60-mirador-collector-ping.conf
+sysctl -p /etc/sysctl.d/60-mirador-collector-ping.conf
+</code></pre>
+<p>Pour voir le réglage actuel : <code>sysctl net.ipv4.ping_group_range</code>. La réponse <code>1 0</code> veut dire que la plage est vide
+et que personne ne peut pinguer.</p>
+<h3 id="mettre-à-jour-un-ancien-collecteur">Mettre à jour un ancien collecteur</h3>
+<ul>
+<li>Au-delà de 50 sondes sur un même collecteur, il lui faut la version 0.7.16 ou plus récente. Mettez-le à jour avant
+d'ajouter les sondes : un collecteur plus ancien garde sa configuration du moment et n'applique plus aucun
+changement.</li>
+<li>Un collecteur trop ancien pour connaître les sondes n'en reçoit aucune tant qu'il n'est pas à jour.</li>
+<li>Un collecteur qui ne connaît pas le texte interdit fait la sonde sans ce contrôle. La page le signale : « texte
+interdit pas vérifié ».</li>
+</ul>
+<p><a id="decouverte"></a></p>
+<h2 id="sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</h2>
+<p>Une fois par jour, les collecteurs peuvent chercher les services ouverts du LAN : SSH, web, DNS, Proxmox VE et
+Backup Server, Synology, Home Assistant, imprimantes… La page Sondes vous propose ensuite d'en faire des sondes en
+un clic.</p>
+<p>La recherche est coupée par défaut. Allumez-la dans <strong>Réglages › IPAM</strong>, « Découverte des services ». L'IPAM
+lui-même n'a pas besoin d'être activé.</p>
+<p>Chaque proposition reprend le nom connu de l'IPAM, ou celui de la machine du parc. Un service déjà surveillé n'est
+pas proposé de nouveau. La sonde est faite depuis le collecteur qui a trouvé le service.</p>
+<p>La recherche reste discrète :</p>
+<ul>
+<li>Le collecteur n'essaie que les appareils déjà dans sa table ARP. Le scan ping de l'IPAM, si vous le cochez aussi,
+en trouve davantage.</li>
+<li>La liste des 17 ports TCP est fixée dans le collecteur. Le serveur ne peut choisir ni les ports ni les adresses.</li>
+<li>Chaque essai ouvre une connexion et la referme aussitôt, sans rien envoyer. Le collecteur essaie
+4 appareils à la fois, 1 024 au plus.</li>
+</ul>
+<p>Un collecteur réglé avec <code>MIRADOR_SONDES=non</code> refuse cette recherche.</p>
+<p><a id="chemin-reseau"></a></p>
+<h2 id="sondes--chemin-réseau">Sondes : chemin réseau</h2>
+<p>Quand une sonde tombe en échec (deux essais ratés de suite), Mirador trace le chemin vers sa cible, comme le fait
+« traceroute ». Vous obtenez la liste des routeurs traversés, dans le bloc « Chemin réseau » de la fiche de la
+sonde. La dernière trace reste visible 7 jours.</p>
+<p>Le dernier routeur qui répond montre où ça coince : la box, l'opérateur ou l'hébergeur. Une étoile (« * ») désigne
+un routeur qui ne répond pas, ce qui est souvent normal.</p>
+<p>La trace est faite par le serveur ou le collecteur qui porte la sonde, jamais par un agent, et une fois par quart
+d'heure au plus. Pour les sondes du serveur, le bouton « Tracer le chemin » en lance une à tout moment.</p>
+<p>Chaque saut reçoit un écho ICMP, dans la limite de 30 sauts, sans droits root. Il faut le même réglage que pour les
+sondes ping : <code>net.ipv4.ping_group_range</code> doit couvrir le groupe du service, sinon vous lisez « ping impossible sans
+droits ». Il faut aussi un collecteur en version 0.19 ou plus.</p>
+<p></p>
+<h2 id="connexion-internet">Connexion Internet</h2>
+<p>La page <strong>Sondes › Connexion Internet</strong> montre la qualité de votre ligne, avec une carte par site. Elle sert surtout
+à savoir si un problème vient de chez vous ou de l'opérateur.</p>
+<h3 id="préparer-les-mesures">Préparer les mesures</h3>
+<p>Ajoutez deux sondes ping par site, faites par le collecteur du site, vers deux opérateurs différents (par exemple
+<code>1.1.1.1</code> et <code>9.9.9.9</code>). À chaque heure, Mirador retient la meilleure des deux. Une cible en panne ne fait donc pas
+accuser votre connexion.</p>
+<p>Le débit n'est pas mesuré : un test régulier remplirait la ligne et gênerait les utilisateurs.</p>
+<h3 id="lire-la-page">Lire la page</h3>
+<p>Moins de 0,5 % de paquets perdus, la ligne est bonne. À partir de 2 %, elle est mauvaise. Un essai sans aucune
+réponse compte comme une perte totale.</p>
+<p>« Les mauvaises heures » affiche une case par heure de la semaine. Une bande qui revient chaque soir indique une
+ligne pleine à ce moment-là, chez vous ou chez l'opérateur.</p>
+<h3 id="avant-dappeler-lopérateur">Avant d'appeler l'opérateur</h3>
+<ol>
+<li>Comparez avec une sonde ping vers la box. Si la box perd aussi des paquets, le souci est chez vous : câble ou
+Wi-Fi.</li>
+<li>Si la box va bien, choisissez « 30 jours », puis « Imprimer ». Vous avez un dossier à envoyer.</li>
+</ol>
+<p><a id="schema-reseau"></a></p>
+<h2 id="schéma-réseau">Schéma réseau</h2>
+<p>Mirador dessine votre réseau tout seul, à partir de ce qu'il connaît déjà. Si la page ne vous sert pas, décochez-la
+dans <strong>Réglages › Fonctions</strong> : plus rien n'est calculé ni relevé.</p>
+<h3 id="vue-logique">Vue logique</h3>
+<p>Elle montre les sous-réseaux de l'IPAM et leurs adresses. Un sous-réseau sans nom affiche son préfixe ; donnez-lui
+un nom dans l'IPAM. Les ponts internes des machines (Docker, LXD, Incus, libvirt…) sont ignorés.</p>
+<h3 id="hébergement">Hébergement</h3>
+<p>Elle range les VM, les LXC et les conteneurs sous leur hôte. Les informations viennent de Proxmox, ESXi, Hyper-V,
+libvirt/KVM, Incus, LXD, LXC, nspawn, Docker et Podman (voir <a href="aide-vm-conteneurs-bases.html#hyperviseurs-linux">hyperviseurs Linux</a>).</p>
+<h3 id="vue-physique">Vue physique</h3>
+<p>Elle montre quel appareil est branché sur quel port de quel switch. Deux sources la remplissent :</p>
+<ul>
+<li><strong>Les switchs lus en SNMP</strong> (v1, v2c ou v3), de toutes marques, à déclarer sur la page du collecteur. LLDP, CDP
+(vieux Cisco) et la table des MAC sont lus tout seuls, toutes les 5 min.</li>
+<li><strong>Le contrôleur UniFi</strong> : bornes, switchs, clients filaires et Wi-Fi.</li>
+</ul>
+<p>Un trait plein est un câble vu. Des pointillés signalent un lien déduit : un switch non géré quand plusieurs
+appareils sont derrière un même port, ou une VM sans agent.</p>
+<p>Les VM et les conteneurs connus sont rangés sous leur hôte et non sur le port du switch, dont le débit est celui de
+l'hôte. Une VM Proxmox est reliée à son hôte par l'adresse MAC de ses cartes, même si son nom dans Proxmox diffère
+de celui de la machine. Il faut pour cela l'assistant root au format 10 ou plus.</p>
+<p>Les machines sans switch connu ont leur propre groupe :</p>
+<ul>
+<li><strong>Accès Internet direct</strong> : leur route par défaut sort sur une adresse publique, comme un VPS.</li>
+<li><strong>Branchement inconnu</strong> : toutes les autres machines dont le câble n'est pas connu.</li>
+</ul>
+<h3 id="pare-feu-ports-agrégés-et-autres-cas">Pare-feu, ports agrégés et autres cas</h3>
+<p><strong>Pare-feu sans agent.</strong> OPNsense et pfSense suivis par Telegraf sont reconnus comme routeurs, placés en haut avec
+Internet au-dessus. Pour relier le vôtre à son switch, donnez son nom (par exemple <code>fw</code>) à son adresse côté LAN dans
+l'IPAM, ou en alias dans UniFi. Le contrôleur UniFi ne liste pas une passerelle d'un autre fabricant, mais la table
+des MAC de ses ports suffit.</p>
+<p><strong>Ports agrégés (LAG) UniFi.</strong> Ils forment un seul lien, « Port 12+13 », avec les vitesses et les débits
+additionnés.</p>
+<p><strong>Téléphone IP.</strong> S'il est vu par LLDP, le poste branché sur sa prise est dessiné derrière lui.</p>
+<p><strong>Deux appareils du même nom.</strong> Deux <code>raspberrypi</code> sont dessinés séparément, chacun reconnu par son adresse MAC.
+Pour deux équipements UniFi, le contrôleur ne dit pas duquel viennent les mesures des ports : ni vitesse ni débit ne
+s'affichent. Donnez-leur des noms différents dans UniFi.</p>
+<h3 id="lien-plus-lent-que-dhabitude">Lien plus lent que d'habitude</h3>
+<p>L'alerte <em>LienPlusLent</em> (avertissement) signale un port branché dont la vitesse est, depuis 15 min, plus basse que
+la plus haute des 7 derniers jours. C'est souvent un câble abîmé ou une prise mal enfoncée. Le lien passe en orange
+sur le schéma.</p>
+<h3 id="débits-en-direct">Débits en direct</h3>
+<p>La vue « Débits (direct) » ajoute au schéma physique le débit de chaque lien. Elle se met à jour toutes les 30 s
+pendant 15 min ; le lien « Arrêter » coupe avant. Cliquez sur un appareil pour voir son débit et la courbe de la
+dernière heure.</p>
+<p>La couleur donne l'occupation du lien :</p>
+<table>
+<thead>
+<tr>
+<th>Couleur</th>
+<th>Occupation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vert</td>
+<td>Moins de 50 %</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>50 à 80 %</td>
+</tr>
+<tr>
+<td>Rouge</td>
+<td>Plus de 80 %</td>
+</tr>
+<tr>
+<td>Gris</td>
+<td>Débit inconnu</td>
+</tr>
+</tbody>
+</table>
+<p>La flèche ↓ va vers l'appareil, ↑ vers son parent, en bit/s.</p>
+<p>Les débits sont lus sur les ports des switchs (SNMP, UniFi). À défaut, Mirador prend celui de la carte principale de
+la machine, donné par l'agent. Le WAN s'affiche si le routeur a l'agent. Pour une VM, c'est le débit de sa propre
+carte si elle a l'agent, sinon rien. Pour un VPS, c'est celui de sa carte.</p>
+<h3 id="numéro-de-vlan-absent">Numéro de VLAN absent</h3>
+<p>Le numéro vient de Leazone. S'il manque, un administrateur peut le saisir : ouvrez le sous-réseau dans l'IPAM et
+remplissez « Numéro de VLAN ». Votre valeur passe devant celle de Leazone. Videz le champ pour revenir à
+l'automatique.</p>
+<p><a id="schema-export"></a></p>
+<h2 id="schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</h2>
+<p>Au-dessus du dessin, des boutons permettent de l'agrandir ou de l'exporter.</p>
+<h3 id="zoom-et-plein-écran">Zoom et plein écran</h3>
+<p>Zoomez avec les boutons − et +, ou avec Ctrl + molette. Une fois le dessin agrandi, glissez-le à la souris pour le
+déplacer. « Ajuster » revient à la largeur de la carte ou, en plein écran, à tout le dessin.</p>
+<p>« Plein écran » occupe toute la fenêtre, et Échap en sort. Un clic sur un élément ouvre son détail par-dessus, à
+droite ; le × le ferme.</p>
+<h3 id="exporter-le-schéma">Exporter le schéma</h3>
+<p>Le menu « Exporter » prend la vue et le site affichés. Tout compte qui voit la page peut exporter, et chaque export
+est noté dans l'Audit (« Schéma réseau exporté »).</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Ce que vous obtenez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Image SVG</strong></td>
+<td>Le dessin comme à l'écran, avec les mêmes groupes repliés ou dépliés, net à toute taille. Le fichier est autonome, sans lien</td>
+</tr>
+<tr>
+<td><strong>Image PNG</strong></td>
+<td>La même image, faite par le navigateur (il faut JavaScript)</td>
+</tr>
+<tr>
+<td><strong>draw.io</strong></td>
+<td>Des boîtes et des liens modifiables, à ouvrir dans diagrams.net (draw.io). Le schéma est complet, « + N autres » dépliés, et placé tout seul</td>
+</tr>
+<tr>
+<td><strong>GraphML</strong></td>
+<td>Le schéma complet, pour yEd (boîtes placées) ou Gephi</td>
+</tr>
+<tr>
+<td><strong>CSV</strong></td>
+<td>Une ligne par élément, puis une par lien, pour un tableur (séparateur « ; »)</td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>Tout le détail, pour un script</td>
+</tr>
+</tbody>
+</table>
+<p>Le JSON contient deux listes. <code>elements</code> donne pour chaque élément l'identifiant, le genre, le nom, l'état, le site,
+le parent, l'IP, la MAC, la machine et les autres infos. <code>liens</code> donne la source, la cible, le genre, les ports et
+la vitesse, plus les débits si vous exportez depuis la vue des débits.</p>
+<p><a id="ipam"></a></p>
+<h2 id="ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</h2>
+<p>Mirador vous prévient quand une plage DHCP se remplit, et quand un serveur DHCP inconnu apparaît sur le réseau.</p>
+<h3 id="plage-presque-pleine">Plage presque pleine</h3>
+<p>L'alerte part à 90 %, puis à 100 %. Il faut que le collecteur lise Leazone. Mirador ne connaît pas les adresses que
+vous avez exclues dans Leazone : une plage avec des exclusions peut donc être pleine un peu avant 100 %.</p>
+<h3 id="serveur-dhcp-inconnu">Serveur DHCP inconnu</h3>
+<p>Toutes les 15 min, le collecteur demande sur le réseau qui distribue des adresses. Il n'en prend jamais.</p>
+<ol>
+<li>Relancez l'installation du collecteur avec <code>--dhcp</code> (<code>--sans-dhcp</code> arrête la recherche).</li>
+<li>Si la machine du collecteur a un pare-feu, laissez entrer le port UDP 68. Sans cela, aucune réponse n'arrive.</li>
+<li>La première fois, votre propre serveur est signalé comme inconnu, sauf si c'est Leazone. Sur la page IPAM,
+cliquez sur « C'est le mien ».</li>
+</ol>
+<p>Le collecteur ne voit que les réseaux où il a une carte. Un VLAN où il n'est pas présent échappe à la recherche. Un
+faux serveur qui copie l'adresse du vrai n'en est pas distingué.</p>
+<p><a id="tunnels"></a></p>
+<h2 id="tunnels-pangolin">Tunnels (Pangolin)</h2>
+<p>Mirador peut suivre vos serveurs Pangolin et vous prévenir quand le tunnel vers un site est coupé. La page <strong>Réseau
+› Tunnels</strong> affiche une ligne par site : ouvert ou coupé, version de Newt, trafic. Vous pouvez suivre cinq serveurs
+au plus.</p>
+<h3 id="ajouter-un-serveur">Ajouter un serveur</h3>
+<p>La page n'apparaît dans le menu qu'une fois un serveur réglé. Pour le premier, passez par <strong>Réglages › Fonctions</strong>
+ou par <strong>Intégrations</strong>.</p>
+<ol>
+<li>Si Pangolin est hébergé chez vous, allumez son API d'intégration dans <code>config.yml</code> :
+<code>flags: enable_integration_api: true</code>.</li>
+<li>Donnez à cette API une adresse en https qui mène au port 3003. La documentation de Pangolin donne un exemple pour
+Traefik (« Integration API »). Cette adresse n'a besoin d'être ouverte qu'à l'adresse IP publique du serveur
+Mirador.</li>
+<li>Dans l'organisation Pangolin, ouvrez « API Keys » et créez une clé avec le seul droit « List Sites ». Mirador
+n'en utilise pas d'autre.</li>
+<li>Dans Mirador, saisissez l'adresse de l'API (<code>https://api.example.org</code>), pas celle du tableau de bord de Pangolin.</li>
+</ol>
+<h3 id="alertes-et-limites">Alertes et limites</h3>
+<p><em>TunnelCoupe</em> (critique) part après 5 min de coupure. <em>PangolinIllisible</em> part quand Mirador ne peut plus lire l'API
+depuis 15 min. Un site jamais connecté, ou à approuver, ne déclenche rien.</p>
+<p>Si Mirador est lui-même derrière ce Pangolin et que le serveur entier tombe, il vous prévient toujours, car ses
+messages sortent sans passer par Pangolin. En revanche, sa page n'est plus joignable de l'extérieur.</p>
+<h3 id="éteindre-la-fonction">Éteindre la fonction</h3>
+<p>Décochez-la dans <strong>Réglages › Fonctions</strong>, comme pour la messagerie. Plus rien n'est lu, aucune alerte ne part et la
+page quitte le menu. Vos réglages sont gardés.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#sondes">Sondes</a>
+    <a href="#choisir-doù-part-la-sonde" class="sous">Choisir d'où part la sonde</a>
+    <a href="#créer-des-sondes-depuis-une-machine" class="sous">Créer des sondes depuis une machine</a>
+    <a href="#comprendre-les-noms-proposés" class="sous">Comprendre les noms proposés</a>
+    <a href="#modifier-renommer-mettre-en-pause" class="sous">Modifier, renommer, mettre en pause</a>
+    <a href="#être-prévenu" class="sous">Être prévenu</a>
+    <a href="#lire-létat-et-la-courbe" class="sous">Lire l'état et la courbe</a>
+    <a href="#suivre-beaucoup-de-sondes" class="sous">Suivre beaucoup de sondes</a>
+    <a href="#autoriser-le-ping-sur-un-collecteur" class="sous">Autoriser le ping sur un collecteur</a>
+    <a href="#mettre-à-jour-un-ancien-collecteur" class="sous">Mettre à jour un ancien collecteur</a>
+    <a href="#sondes--services-trouvés-sur-le-lan">Sondes : services trouvés sur le LAN</a>
+    <a href="#sondes--chemin-réseau">Sondes : chemin réseau</a>
+    <a href="#connexion-internet">Connexion Internet</a>
+    <a href="#préparer-les-mesures" class="sous">Préparer les mesures</a>
+    <a href="#lire-la-page" class="sous">Lire la page</a>
+    <a href="#avant-dappeler-lopérateur" class="sous">Avant d'appeler l'opérateur</a>
+    <a href="#schéma-réseau">Schéma réseau</a>
+    <a href="#vue-logique" class="sous">Vue logique</a>
+    <a href="#hébergement" class="sous">Hébergement</a>
+    <a href="#vue-physique" class="sous">Vue physique</a>
+    <a href="#pare-feu-ports-agrégés-et-autres-cas" class="sous">Pare-feu, ports agrégés et autres cas</a>
+    <a href="#lien-plus-lent-que-dhabitude" class="sous">Lien plus lent que d'habitude</a>
+    <a href="#débits-en-direct" class="sous">Débits en direct</a>
+    <a href="#numéro-de-vlan-absent" class="sous">Numéro de VLAN absent</a>
+    <a href="#schéma-réseau--zoom-plein-écran-exports">Schéma réseau : zoom, plein écran, exports</a>
+    <a href="#zoom-et-plein-écran" class="sous">Zoom et plein écran</a>
+    <a href="#exporter-le-schéma" class="sous">Exporter le schéma</a>
+    <a href="#ipam--serveurs-dhcp-et-plages">IPAM : serveurs DHCP et plages</a>
+    <a href="#plage-presque-pleine" class="sous">Plage presque pleine</a>
+    <a href="#serveur-dhcp-inconnu" class="sous">Serveur DHCP inconnu</a>
+    <a href="#tunnels-pangolin">Tunnels (Pangolin)</a>
+    <a href="#ajouter-un-serveur" class="sous">Ajouter un serveur</a>
+    <a href="#alertes-et-limites" class="sous">Alertes et limites</a>
+    <a href="#éteindre-la-fonction" class="sous">Éteindre la fonction</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

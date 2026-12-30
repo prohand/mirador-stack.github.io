@@ -66,6 +66,10 @@ de la page). `_versions` ajoute à une version un résumé, ce qu'il faut mettre
 à jour (`maj`) et des captures (`assets/img/<langue>/<image>.webp` et
 `-nuit.webp`, 1000 × 667, prises sans le menu).
 
+L'aide (`docs/aide.md`) est découpée en une page par chapitre : liste `SUJETS`, dans
+l'ordre des titres « ## » du fichier. `aide.html` reste l'index, et les anciens
+liens `aide.html#…` mènent au bon sujet.
+
 Pages publiées : liste `PAGES` en tête du script ; menu rangé par besoin : `MENU`. Les
 guides propres à une installation (migration, Olvid, Pangolin) et le cahier
 des charges restent seulement dans le dépôt : leurs liens mènent à GitHub.
@@ -76,6 +80,17 @@ des charges restent seulement dans le dépôt : leurs liens mènent à GitHub.
 place des repères numérotés dans `outils/reperes.json`. Convertir ensuite les
 PNG en WebP dans `assets/img/<langue>/`, puis relancer `construire-docs.py`.
 Le nombre de repères et de textes doit être le même, sinon le script s'arrête.
+
+## Essayer le site
+
+`.github/navigateurs/essai.js` ouvre toutes les pages (quatre largeurs, jour et
+nuit), vérifie les liens, les ancres, les contrastes et les images, puis essaie la
+recherche, la copie, les onglets et la console de l'accueil. GitHub le lance dans
+Firefox, WebKit (le moteur de Safari) et Chromium à chaque pull request. À la main :
+
+```bash
+cd .github/navigateurs && npm ci && cd ../.. && node .github/navigateurs/essai.js chromium
+```
 
 ## Publier
 
