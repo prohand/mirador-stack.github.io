@@ -42,18 +42,20 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
     <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html" aria-current="page">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html" aria-current="page">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#how-it-works">How it works</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#adding-a-machine">Adding a machine</a>
     <a href="#linux">Linux</a>
     <a href="#freebsd">FreeBSD</a>
     <a href="#windows">Windows</a>
@@ -64,42 +66,37 @@
     <a href="#common-problems">Common problems</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="installing-agents">Installing agents</h1>
-<p><code>mirador-agent</code> sends a machine's metrics and logs to mirador-server, over
-HTTPS. It <strong>opens no port</strong> and <strong>runs no command</strong> received from the
-server. Français : <a href="../fr/docs/agents.html">Installer les agents</a>.</p>
-<h2 id="how-it-works">How it works</h2>
+<p><code>mirador-agent</code> is the small program that sends a machine's metrics and logs to Mirador over HTTPS. It <strong>opens no port</strong>
+and <strong>runs no command</strong> received from the server. Français : <a href="../fr/docs/agents.html">Installer les agents</a>.</p>
+<p><a id="how-it-works"></a></p>
+<h2 id="adding-a-machine">Adding a machine</h2>
+<p>Mirador writes the install command, you paste it on the machine, then you give your approval.</p>
 <ol>
-<li>In Mirador: <em>Machines › Add › Linux, Windows or FreeBSD machine</em>. Optionally pick
-the name, site, type and group, then <strong>Create the install command</strong>: an
-<strong>enrolment token</strong> is created.</li>
-<li>Paste the command shown on the machine (as root on Linux, as
-administrator on Windows).</li>
-<li>The machine shows up in <em>Machines › To approve</em>: approve it. It then
-gets its own token and starts sending.</li>
+<li>In Mirador, open <em>Machines › Add a machine</em> and keep “Linux, Windows or FreeBSD machine”. The name, site, type and
+group are optional. Click “Create the install command”: the command appears, with an <strong>enrolment token</strong> in it.</li>
+<li>Paste that command on the machine, as root on Linux and FreeBSD, as administrator on Windows.</li>
+<li>The machine shows up in <em>Machines › To approve</em>. Approve it: it then gets its own token and starts sending data.</li>
 </ol>
-<p>The token is single-use and expires (1 h, 24 h or 7 days). It is shown only
-once. For many machines, see <a href="#mass-installation">Mass installation</a>.</p>
-<p>Address to give to the agents (the command shown by Mirador already has the
-right one):</p>
+<p>The enrolment token works only once and expires after 1 hour, 24 hours or 7 days, whichever you chose. It's shown only
+once. If you have many machines, read <a href="#mass-installation">Mass installation</a> instead.</p>
+<p>The command already contains the right server address. If you have to write it yourself:</p>
 <ul>
-<li><a href="quickstart.html">quick start</a> setup: your name <strong>with port 9440</strong>,
-e.g. <code>https://mirador.example.org:9440</code>;</li>
-<li>behind a <a href="reverse-proxy.html">reverse proxy</a>: the name kept for the agents, without a
-port, e.g. <code>https://agents.mirador.example.org</code>.</li>
+<li>After a <a href="quickstart.html">quick start</a> setup, it's your name <strong>with port 9440</strong>, for example
+<code>https://mirador.example.org:9440</code>.</li>
+<li>Behind a <a href="reverse-proxy.html">reverse proxy</a>, it's the name you keep for the agents, without a port, for example
+<code>https://agents.mirador.example.org</code>.</li>
 </ul>
-<p>The machine's token is <strong>changed automatically every 90 days</strong>: the agent
-receives the new one, saves it and restarts; the old one stays valid for
-24 h after the first send with the new one. Nothing to do (a &quot;token
-renewed automatically&quot; line in the audit log). A token given by hand
-(Telegraf, script) is never changed.</p>
+<p>The machine's own token is <strong>renewed automatically every 90 days</strong>. The agent receives the new one, saves it and
+restarts; the old one stays valid for 24 hours after the first send with the new one. You have nothing to do, and the
+audit log keeps a trace of it (“Token of … renewed automatically”). A token you gave to Telegraf or to a script yourself
+is never changed.</p>
 <h2 id="linux">Linux</h2>
-<p>Any distribution <strong>with systemd</strong>: Debian, Ubuntu, RHEL, Rocky, Alma,
-Fedora, openSUSE, Arch… CPUs: amd64, arm64 and <strong>armv7</strong> (Raspberry Pi on a
-32-bit system).</p>
+<p>The agent runs on any distribution <strong>with systemd</strong>: Debian, Ubuntu, RHEL, Rocky, Alma, Fedora, openSUSE, Arch… It's
+built for amd64, arm64 and <strong>armv7</strong> (Raspberry Pi on a 32-bit system).</p>
 <pre><code class="language-sh">curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o mirador-agent-install.sh
 MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org:9440
 </code></pre>
-<p>Useful options (full list: header of the script):</p>
+<p>These are the most useful options. The full list is at the top of the script.</p>
 <table>
 <thead>
 <tr>
@@ -110,135 +107,126 @@ MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://
 <tbody>
 <tr>
 <td><code>--nom NAME</code></td>
-<td>machine name (default: short hostname; a name that is too common, such as <code>localhost</code>, is refused)</td>
+<td>Names the machine. The default is the short hostname; a name that's too common, such as <code>localhost</code>, is refused.</td>
 </tr>
 <tr>
 <td><code>--site S</code>, <code>--env T</code></td>
-<td>proposed site and type (the interface decides at approval)</td>
+<td>Suggests a site and a type. The final choice is made in the interface, at approval.</td>
 </tr>
 <tr>
 <td><code>--sans-logs</code>, <code>--sans-metriques</code></td>
-<td>send only metrics, or only logs</td>
+<td>Sends only the metrics, or only the logs.</td>
 </tr>
 <tr>
 <td><code>--auto-update</code></td>
-<td>signed updates installed automatically</td>
+<td>Installs signed updates automatically.</td>
 </tr>
 <tr>
 <td><code>--avec-logs</code>, <code>--avec-metriques</code>, <code>--sans-auto-update</code></td>
-<td>the opposite; without these options, running the script again keeps the current choices</td>
+<td>Does the opposite of the options above. Without them, running the script again keeps the current choices.</td>
 </tr>
 <tr>
 <td><code>--docker</code>, <code>--pare-feu</code>, <code>--smart</code> <code>oui|non|auto</code></td>
-<td>force (<code>oui</code>) or refuse (<code>non</code>) a collection (default: detection); the choice is kept when the script is run again, <code>auto</code> to go back to detection</td>
+<td>Forces (<code>oui</code>) or refuses (<code>non</code>) a collection: Docker, firewall or SMART. By default, the script detects what's there. Your choice is kept when you run the script again; <code>auto</code> goes back to detection.</td>
 </tr>
 <tr>
 <td><code>--ca FILE</code></td>
-<td>internal certificate authority (PEM), when the server certificate comes from a company PKI; copied to <code>/etc/mirador-agent/ca.pem</code></td>
+<td>Accepts the certificate of an internal authority (PEM), when the server's own comes from a company PKI. The file is copied to <code>/etc/mirador-agent/ca.pem</code>.</td>
 </tr>
 <tr>
 <td><code>--proxy URL</code></td>
-<td>outgoing HTTP(S) proxy (<code>http://host:port</code>, <code>https://</code>, <code>socks5://</code>, or <code>direct</code>): see <a href="#proxy">Outgoing proxy</a></td>
+<td>Goes out through an HTTP(S) proxy (<code>http://host:port</code>, <code>https://</code>, <code>socks5://</code>, or <code>direct</code>). See <a href="#proxy">Outgoing proxy</a>.</td>
 </tr>
 <tr>
 <td><code>--langue fr|en</code></td>
-<td>language of the messages (default: the system's)</td>
+<td>Sets the language of the messages. The default is the system's language.</td>
 </tr>
 <tr>
 <td><code>--direct</code></td>
-<td>old mode without mirador-server (VictoriaMetrics / VictoriaLogs behind a proxy)</td>
+<td>Sends straight to VictoriaMetrics and VictoriaLogs behind a proxy, without mirador-server. This is an old mode.</td>
 </tr>
 <tr>
 <td><code>--desinstaller</code></td>
-<td>remove the agent (then delete the machine in the interface)</td>
+<td>Uninstalls the agent. You then have to delete the machine in the interface.</td>
 </tr>
 </tbody>
 </table>
-<p>What the script does: <code>mirador-agent</code> system user without root rights,
-binary in <code>/var/lib/mirador-agent/bin</code>, configuration in
-<code>/etc/mirador-agent</code>, hardened systemd service, small root helper (every
-15 min) for the measurements that need root.</p>
-<p>Running the script again (or the Windows, FreeBSD or collector one) keeps the
-settings added by hand in <code>agent.conf</code> (<code>MIRADOR_CHECKS=non</code>,
-<code>MIRADOR_MASQUAGE_PLANCHER</code>…) and lists them on screen. A setting unknown to
-the installed version is removed, with a message: it would prevent startup.</p>
+<p>The script creates a <code>mirador-agent</code> system user without root rights, puts the binary in <code>/var/lib/mirador-agent/bin</code> and
+the configuration in <code>/etc/mirador-agent</code>, then starts a hardened systemd service. A small root helper runs separately
+every 15 minutes, for the measurements only root can read.</p>
+<p>You can safely run the script again, and that's true of the Windows, FreeBSD and collector scripts as well. It keeps the
+settings you added by hand in <code>agent.conf</code> (<code>MIRADOR_CHECKS=non</code>, <code>MIRADOR_MASQUAGE_PLANCHER</code>…) and lists them on screen.
+If the installed version doesn't know a setting, the script removes it and tells you, because the agent would refuse to
+start.</p>
 <h3 id="pending-updates">Pending updates</h3>
-<p>The agent counts the packages to update with the machine's own tool: <code>apt</code>
-(Debian, Ubuntu), <code>dnf</code> (RHEL, Rocky, Alma, Fedora) or <code>zypper</code> (openSUSE).
-It runs them <strong>without root</strong>, on the local cache, every 6 h. The system
-keeps the cache up to date (<code>apt</code>, <code>dnf-makecache</code>, <code>zypper</code> jobs): nothing
-to do.</p>
-<p>With <code>dnf</code> 5 or <code>zypper</code>, the memory limit of the service goes from 150 to
-300 MB (these tools take ~150 MB for a few seconds).</p>
-<h3 id="load-average-in-an-lxc-or-a-container">Load average in an LXC or a container</h3>
-<p>A container usually sees the load of <strong>its host</strong>, not its own. The agent
-detects this and does not send it: no load chart, and no false alert. The host
-still sends its own. CPU and memory do not change.</p>
-<p>To get the load of each LXC, <code>lxcfs</code> must run with the <code>-l</code> option on the
-Proxmox host; the agent then sends it by itself.</p>
+<p>The agent counts the packages to update with the machine's own tool: <code>apt</code> (Debian, Ubuntu), <code>dnf</code> (RHEL, Rocky, Alma,
+Fedora) or <code>zypper</code> (openSUSE). It runs it every 6 hours, <strong>without root</strong>, on the local cache. The system keeps that
+cache up to date with its own <code>apt</code>, <code>dnf-makecache</code> or <code>zypper</code> jobs, so there's nothing to set up.</p>
+<p><code>dnf</code> 5 and <code>zypper</code> use about 150 MB for a few seconds. On those machines, the service's memory limit is therefore
+raised from 150 to 300 MB.</p>
+<p><a id="load-average-in-an-lxc-or-a-container"></a></p>
+<h3 id="load-average-in-an-lxc-or-container">Load average in an LXC or container</h3>
+<p>A container usually sees the load of <strong>its host</strong>, not its own. The agent notices this and doesn't send it, which avoids
+false alerts; the machine then has no load chart. The host keeps sending its own load, and the container's CPU and memory
+figures aren't affected.</p>
+<p>To get the load of each LXC, run <code>lxcfs</code> with the <code>-l</code> option on the Proxmox host. The agent then sends it without any
+other setting.</p>
 <h3 id="selinux">SELinux</h3>
-<p>With SELinux &quot;enforcing&quot; (RHEL, Rocky, Alma, Fedora), the script labels the
-binary folders (<code>bin_t</code>); otherwise systemd refuses to start the agent. The
-label is removed on uninstall.</p>
+<p>When SELinux is in &quot;enforcing&quot; mode (RHEL, Rocky, Alma, Fedora), systemd refuses to start a program from a folder that
+doesn't have the right label. The script therefore puts the <code>bin_t</code> label on the binary folders. The label is removed when
+you uninstall.</p>
 <h2 id="freebsd">FreeBSD</h2>
-<p>FreeBSD 14 and 15, amd64 and arm64: paste the FreeBSD command shown by the
-interface into a root shell (sh or csh). rc.d service, unprivileged
-account, no automatic update. Details: <a href="freebsd.html">FreeBSD agent</a>.</p>
+<p>The agent runs on FreeBSD 14 and 15, on amd64 and arm64. Paste the FreeBSD command shown by the interface into a root
+shell (sh or csh). The agent becomes an rc.d service, under an unprivileged account. It doesn't update itself.
+<a href="freebsd.html">FreeBSD agent</a> has all the details.</p>
 <h2 id="windows">Windows</h2>
-<p>Windows Server 2016 to 2025, Windows 10 and 11, 64-bit. Details:
-<a href="windows.html">Windows agent</a>.</p>
-<p><strong>One machine</strong>: paste the Windows command shown by the interface into
-PowerShell as administrator.</p>
-<p><strong>Many machines</strong>: MSI package (GPO, Intune, <code>msiexec</code>), see below.</p>
+<p>The agent runs on Windows Server 2016 to 2025, Windows 10 and 11, 64-bit. <a href="windows.html">Windows agent</a> has all the details.</p>
+<p>For <strong>a single machine</strong>, paste the Windows command shown by the interface into PowerShell, opened as administrator. For
+<strong>many machines</strong>, use the MSI package with a GPO, Intune or <code>msiexec</code>, as described below.</p>
 <h2 id="mass-installation">Mass installation</h2>
 <h3 id="deployment-token">Deployment token</h3>
-<p>In <em>Machines › Add</em>, open <strong>Options</strong> and set <strong>Machines</strong> above 1 (up to
-10,000); validity up to <strong>30 days</strong>. The same token then works for that
-number of machines. No name is imposed: each machine keeps its hostname.
-Each machine still has <strong>to be approved</strong> (button &quot;Approve the N&quot; in
-<em>Machines</em>, above the pending machines).</p>
-<p>From the command line on the server:</p>
+<p>A deployment token works for several machines, so you only have one command to roll out.</p>
+<p>In <em>Machines › Add a machine</em>, unfold the options and set “Machines” above 1 (10,000 at most). The token can last up to
+<strong>30 days</strong>. Leave the name empty: each machine keeps its hostname. Each one still has <strong>to be approved</strong>, and an
+“Approve all N” button above the pending machines accepts them all at once.</p>
+<p>You can also create the token from the command line, on the server:</p>
 <pre><code class="language-sh">mirador-server jeton -machines 200 -duree 720h -site hq -groupe desktops
 </code></pre>
 <h3 id="windows-msi-package">Windows: MSI package</h3>
-<p>Download the MSI from <em>Machines › Add</em> (<strong>Download the MSI</strong> button) or from
+<p>Download the MSI from <em>Machines › Add a machine</em> (the “Download the MSI (amd64)” button, shown with the command) or from
 the releases page (<code>mirador-agent-VERSION-windows-amd64.msi</code>).</p>
-<p><strong>Intune or msiexec</strong> (silent):</p>
+<p><strong>With Intune or msiexec</strong>, the installation is silent:</p>
 <pre><code class="language-bat">msiexec /i mirador-agent-windows-amd64.msi /qn SERVEUR=https://mirador.example.org:9440 JETON=mirador_enrol_…
 </code></pre>
-<p>Properties: <code>SERVEUR</code> (server), <code>JETON</code> (token), <code>NOM</code> (name), <code>SITE</code>,
-<code>ENV</code>, <code>CA</code> (PEM file), <code>PROXY</code> (outgoing proxy), <code>SANSLOGS=1</code> (no logs),
-<code>SANSMETRIQUES=1</code> (no metrics); <code>0</code> for the opposite; without them, a
-reinstallation keeps the current choice. Neither the token nor the proxy is written to
+<p>The available properties are <code>SERVEUR</code> (server), <code>JETON</code> (token), <code>NOM</code> (name), <code>SITE</code>, <code>ENV</code> (type), <code>CA</code> (a PEM file),
+<code>PROXY</code> (the outgoing proxy), <code>SANSLOGS=1</code> (no logs) and <code>SANSMETRIQUES=1</code> (no metrics). For the last two, <code>0</code> does the
+opposite; if you leave them out, a reinstallation keeps the current choice. Neither the token nor the proxy is written to
 the msiexec log.</p>
-<p><strong>GPO</strong> (software installation, which passes no properties): put a
-<code>mirador-deploiement.conf</code> file next to the MSI, on the same share (the
-interface shows its content):</p>
+<p><strong>With a GPO</strong> (software installation), you can't pass properties. Put a <code>mirador-deploiement.conf</code> file next to the MSI,
+on the same share. The interface gives you its content:</p>
 <pre><code class="language-ini">MIRADOR_SERVEUR=https://mirador.example.org:9440
 MIRADOR_JETON=mirador_enrol_…
 </code></pre>
-<p>Possible keys: <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>,
-<code>MIRADOR_SITE</code>, <code>MIRADOR_ENV</code>, <code>MIRADOR_CA</code> (name of a PEM file next to the
-MSI), <code>MIRADOR_PROXY</code>, <code>MIRADOR_JOURNAL=non</code>, <code>MIRADOR_METRIQUES=non</code>.
-Removing a <code>=non</code> line keeps the current choice: write <code>=oui</code> (yes) to undo it.</p>
-<p><strong>Update</strong>: deploy the MSI of the new version, without properties: the
-configuration is kept. <strong>Removal</strong>: uninstall the &quot;mirador-agent&quot; product
-(the configuration stays in <code>C:\ProgramData\mirador-agent</code>).</p>
-<p>The MSI is not signed (Authenticode): compare its hash with the release's
-<code>SHA256SUMS</code>.</p>
-<p>A <strong>repair</strong> of the MSI never changes the configuration (even with
-<code>SERVEUR=…</code>): to change the address, see
-<a href="#changer-adresse">Changing the server address</a>. A
-<code>C:\ProgramData\mirador-agent</code> folder created beforehand by a user (not by an
-administrator) is moved aside (<code>mirador-agent.suspect-…</code>) and the agent
-starts from a fresh folder.</p>
-<p><strong>Leaked token</strong> (GPO share readable by every computer of the domain,
-<code>msiexec</code> command line kept by Windows auditing or the EDR…):
-<em>Machines › Add a machine › Active tokens › Revoke</em> (or
-<code>mirador-server jetons</code> then <code>revoquer-jeton NUMBER</code>). Machines already
-pending still need approval or refusal.</p>
+<p>This file accepts the keys <code>MIRADOR_SERVEUR</code>, <code>MIRADOR_JETON</code>, <code>MIRADOR_NOM</code>, <code>MIRADOR_SITE</code>, <code>MIRADOR_ENV</code>, <code>MIRADOR_CA</code>
+(the name of a PEM file next to the MSI), <code>MIRADOR_PROXY</code>, <code>MIRADOR_JOURNAL=non</code> (no logs) and <code>MIRADOR_METRIQUES=non</code> (no
+metrics). Removing a <code>=non</code> line doesn't change the current choice: write <code>=oui</code> (yes) to undo it.</p>
+<p><strong>To update</strong>, deploy the MSI of the new version, without properties. The configuration is kept.</p>
+<p><strong>To uninstall</strong>, go through Windows (&quot;mirador-agent&quot; product). The configuration stays in <code>C:\ProgramData\mirador-agent</code>.</p>
+<p>A few things to know:</p>
+<ul>
+<li>The MSI isn't signed (Authenticode). Compare its hash with the release's <code>SHA256SUMS</code> file.</li>
+<li><strong>Repairing</strong> the MSI never changes the configuration, even with <code>SERVEUR=…</code>. To change the address, see
+<a href="#changer-adresse">Changing the server address</a>.</li>
+<li>If an ordinary user (not an administrator) created the <code>C:\ProgramData\mirador-agent</code> folder beforehand, that folder is
+moved aside as <code>mirador-agent.suspect-…</code> and the agent starts from a fresh one.</li>
+</ul>
+<p><strong>If the token has leaked</strong>, revoke it. This happens easily: every computer of the domain can read the GPO share, and
+Windows auditing or the EDR sometimes keeps the <code>msiexec</code> command line. Go to
+<em>Machines › Add a machine › Active tokens</em> and click “Revoke”. On the server, <code>mirador-server jetons</code> lists the numbers,
+then <code>revoquer-jeton NUMBER</code> revokes the right one. Machines that are already pending still need to be approved or
+refused.</p>
 <h3 id="linux-ansible-salt-scripts">Linux: Ansible, Salt, scripts</h3>
-<p>The same deployment token works for all machines:</p>
+<p>The same deployment token works for all the machines. With Ansible, a single task is enough:</p>
 <pre><code class="language-yaml">- name: Install mirador-agent
   ansible.builtin.shell: |
     curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o /tmp/mirador-agent-install.sh
@@ -250,27 +238,21 @@ pending still need approval or refusal.</p>
   no_log: true
 </code></pre>
 <h3 id="many-machines-behind-one-address-nat">Many machines behind one address (NAT)</h3>
-<p>The server limits requests per address: 20 in a row, then one per second.
-A refused machine retries on its own (30 s to 5 min): nothing is lost, the
-arrivals are just spread out.</p>
+<p>The server limits enrolment requests per address: 20 in a row, then one per second. A machine that's turned away tries
+again on its own, after 30 seconds to 5 minutes. None is lost, they just arrive more spread out.</p>
 <h2 id="internal-certificate-authority">Internal certificate authority</h2>
-<p>If the server certificate is signed by a company authority (not a public
-one like Let's Encrypt), give its certificate (PEM) to the agent: <code>--ca</code>
-(Linux), <code>-Ca</code> (PowerShell), <code>CA=</code> (MSI). It is <strong>added</strong> to the system's
-authorities; only authority certificates are accepted.</p>
+<p>If the server certificate is signed by your company's own authority, and not by a public one like Let's Encrypt, the agent
+doesn't recognize it. Give it that authority's certificate (PEM): <code>--ca</code> on Linux, <code>-Ca</code> with PowerShell, <code>CA=</code> with the
+MSI. It's <strong>added</strong> to the ones the system already knows. Only an authority certificate is accepted.</p>
 <p><a id="proxy"></a></p>
 <h2 id="outgoing-proxy">Outgoing proxy</h2>
-<p>For a machine that only reaches the Internet through a company proxy.</p>
-<p><strong>At installation</strong>: <em>Machines › Add › Options › HTTP(S) proxy</em>. The proxy is
-added to the commands shown (download included): <code>--proxy</code> (Linux,
-collector), <code>-Proxy</code> (PowerShell), <code>PROXY=</code> (MSI), <code>MIRADOR_PROXY=</code> (GPO
-file). It is kept in <code>agent.conf</code> (<code>MIRADOR_PROXY</code>).</p>
-<p><strong>Later, in the interface</strong>: <em>Settings › Agent configuration › HTTP(S) proxy
-to this server</em>, for all machines, a group or one machine. If the server
-cannot be reached through this proxy for 5 minutes, the agent goes back to
-its local setting on its own (a typo never cuts a machine off) and writes it
-to its log.</p>
-<p>Values:</p>
+<p>This setting is for machines that can only reach the Internet through a company proxy.</p>
+<p><strong>During installation</strong>, fill in “HTTP(S) proxy” in the options of <em>Machines › Add a machine</em>. The proxy is added to the
+commands shown, download included: <code>--proxy</code> on Linux and for the collector, <code>-Proxy</code> with PowerShell, <code>PROXY=</code> with the
+MSI, <code>MIRADOR_PROXY=</code> in the GPO file. It's then kept in <code>agent.conf</code> (<code>MIRADOR_PROXY</code>).</p>
+<p><strong>Later on</strong>, change it in <em>Machines › Agent configuration</em>, field “HTTP(S) proxy to this server”, for all machines, a
+group or a single machine. A typo never cuts a machine off: if the server stays unreachable through this proxy for
+5 minutes, the agent goes back to its local setting and writes it to its log.</p>
 <table>
 <thead>
 <tr>
@@ -281,80 +263,71 @@ to its log.</p>
 <tbody>
 <tr>
 <td><code>http://host:port</code></td>
-<td>HTTP proxy (<code>CONNECT</code> tunnel: HTTPS stays end to end)</td>
+<td>Goes through an HTTP proxy, in a <code>CONNECT</code> tunnel: HTTPS stays encrypted end to end.</td>
 </tr>
 <tr>
 <td><code>https://host:port</code>, <code>socks5://host:port</code></td>
-<td>proxy over HTTPS, or SOCKS5</td>
+<td>Goes through a proxy over HTTPS, or through a SOCKS5 proxy.</td>
 </tr>
 <tr>
 <td><code>direct</code></td>
-<td>never a proxy, even if <code>HTTPS_PROXY</code> is set</td>
+<td>Never uses a proxy, even if <code>HTTPS_PROXY</code> is set.</td>
 </tr>
 <tr>
-<td>empty</td>
-<td>the service's <code>HTTPS_PROXY</code> / <code>NO_PROXY</code> variables (default)</td>
+<td>Empty</td>
+<td>Follows the service's <code>HTTPS_PROXY</code> and <code>NO_PROXY</code> variables. This is the default.</td>
 </tr>
 </tbody>
 </table>
-<p>A proxy <strong>with a password</strong> (<code>http://account:password@host:port</code>) is only
-set in <code>agent.conf</code> (Linux: <code>--proxy</code>, mode 0640; Windows: <code>-Proxy</code> or
-<code>PROXY=</code>): never in the interface (it would be stored in clear in the
-database and sent to every machine). NTLM / Kerberos proxies are not
-supported: ask for an exception without authentication for the server
-address.</p>
-<p>On Windows, the service sees neither the user's proxy nor the WinHTTP one
-(<code>netsh winhttp</code>): this setting is what counts.</p>
+<p>A proxy <strong>with a password</strong> (<code>http://account:password@host:port</code>) can only be set in <code>agent.conf</code>: with <code>--proxy</code> on Linux
+(the file has mode 0640), with <code>-Proxy</code> or <code>PROXY=</code> on Windows. Don't put it in the interface: it would be stored in clear
+text in the database and sent to every machine.</p>
+<p>NTLM and Kerberos proxies aren't supported. Ask for an exception without authentication for the server address.</p>
+<p>On Windows, the service sees neither the user's proxy nor the WinHTTP one (<code>netsh winhttp</code>). This setting is the only one
+it looks at.</p>
 <p><a id="changer-adresse"></a></p>
 <h2 id="changing-the-server-address">Changing the server address</h2>
-<p>The server address is in each machine's local file (<code>MIRADOR_SERVEUR</code>): the
-server cannot change it remotely (by design). The token stays in place: no
-re-enrolment.</p>
+<p>Each machine keeps the server address in a local file (<code>MIRADOR_SERVEUR</code>). By design, the server can't change it
+remotely, so you have to go through the machines. Their tokens stay in place, so you don't have to enrol them again.</p>
 <ol>
-<li>Make the new address reachable <strong>in addition to</strong> the old one (DNS,
-proxy); in Mirador, Settings › Interface: interface address and
-ingestion address.</li>
-<li>Switch the machines:
+<li>Make the new address reachable <strong>in addition to</strong> the old one (DNS, proxy). In Mirador, open <em>Settings › Interface</em> and
+change the interface address and the ingestion address.</li>
+<li>Switch the machines over:
 <ul>
-<li>Linux: <code>sed -i 's|^MIRADOR_SERVEUR=.*|MIRADOR_SERVEUR=https://new.address|' /etc/mirador-agent/agent.conf</code>
-then <code>systemctl restart mirador-agent</code> (collector:
-<code>/etc/mirador-collector/collector.conf</code>, <code>mirador-collector</code>);</li>
-<li>Windows: the <code>MIRADOR_SERVEUR=</code> line of
-<code>C:\ProgramData\mirador-agent\agent.conf</code> (UTF-8 without BOM), then
-<code>Restart-Service mirador-agent</code>;</li>
-<li>at scale: playbook
-<a href="https://github.com/prohand/mirador-stack/blob/main/deploy/ansible/mirador-changer-serveur.yml"><code>mirador-changer-serveur.yml</code></a>
-(Linux and Windows, agents and collectors; Ansible or Semaphore). From
-each machine it checks that the new address answers before touching
-it, changes only the <code>MIRADOR_SERVEUR</code> line, keeps a copy on Linux and
-restarts the service. Variables: <code>mirador_serveur</code> (required),
-<code>mirador_ancien_serveur</code> (recommended), <code>mirador_hotes</code>, <code>mirador_lot</code>.
-Try check mode (<code>--check</code>) first.</li>
+<li>On Linux, run
+<code>sed -i 's|^MIRADOR_SERVEUR=.*|MIRADOR_SERVEUR=https://new.address|' /etc/mirador-agent/agent.conf</code>,
+then <code>systemctl restart mirador-agent</code>. For a collector, the file is <code>/etc/mirador-collector/collector.conf</code> and the
+service is <code>mirador-collector</code>.</li>
+<li>On Windows, change the <code>MIRADOR_SERVEUR=</code> line of <code>C:\ProgramData\mirador-agent\agent.conf</code> (UTF-8 without BOM), then
+run <code>Restart-Service mirador-agent</code>.</li>
+<li>For a whole fleet, use the
+<a href="https://github.com/prohand/mirador-stack/blob/main/deploy/ansible/mirador-changer-serveur.yml"><code>mirador-changer-serveur.yml</code></a> playbook, described below.</li>
 </ul>
 </li>
-<li>Check in Machines that all are seen within the last minute and that the
-<strong>Address used</strong> column shows the new address, then remove the old one.
-A machine still calling an address other than the configured ingestion
-address gets an « other address » badge and is listed in a banner at the
-top of the page (ignore it if the name is intended, for example an
-internal LAN address).</li>
+<li>On the Machines page, check that every machine was seen less than a minute ago and that the “Address used” column shows
+the new address. You can then remove the old one.</li>
 </ol>
-<p>Interface under a new name: passkeys (bound to the name), trusted devices
-and Web Push notifications have to be set up again.</p>
+<p>The playbook runs with Ansible or Semaphore, on Linux and Windows, for agents and collectors. It first checks, from each
+machine, that the new address answers. It then changes only the <code>MIRADOR_SERVEUR</code> line, keeps a copy of the file on Linux
+and restarts the service. It takes four variables: <code>mirador_serveur</code> (required), <code>mirador_ancien_serveur</code> (the old
+address, recommended), <code>mirador_hotes</code> (hosts) and <code>mirador_lot</code> (batch). Try it in check mode (<code>--check</code>) first.</p>
+<p>A machine that still calls an address other than the configured ingestion address gets an “other address” badge. A banner
+at the top of the Machines page lists them. Ignore it if you did mean to use that name, for example an internal address on
+the local network.</p>
+<p>If the interface gets a new name too, passkeys (they're tied to the name), trusted devices and Web Push notifications have
+to be set up again.</p>
 <p><a id="problemes-courants"></a></p>
 <h2 id="common-problems">Common problems</h2>
-<p><strong>A machine no longer sends?</strong> Run the diagnostic on the machine:</p>
+<p>When a machine stops sending, run the diagnostic on that machine:</p>
 <pre><code class="language-sh">sudo /var/lib/mirador-agent/bin/current -diagnostic     # Linux
 sudo /usr/local/sbin/mirador-agent -diagnostic          # FreeBSD
 sudo /var/lib/mirador-collector/bin/current -diagnostic # collector
 </code></pre>
 <pre><code class="language-powershell">&amp; 'C:\Program Files\mirador-agent\mirador-agent.exe' -diagnostic -config C:\ProgramData\mirador-agent\agent.conf
 </code></pre>
-<p>It checks, in order, the address, the proxy, DNS, the port, the
-certificate, the server's answer to the token, the machine's clock and the
-batches waiting on disk, then says where it is blocked and what to do (in
-French). A single request to the server, which changes nothing; the token
-is not shown.</p>
+<p>It follows the path of a send: the address, the proxy, DNS, the port, the certificate, the server's answer to the token,
+the machine's clock and the batches waiting on disk. It tells you where things are stuck and what to do, in French. It
+sends a single request to the server, which changes nothing, and never shows the token.</p>
 <table>
 <thead>
 <tr>
@@ -365,23 +338,23 @@ is not shown.</p>
 <tbody>
 <tr>
 <td>&quot;jeton d'enrôlement invalide, déjà utilisé ou expiré&quot; (invalid, used or expired token)</td>
-<td>token used up or expired: create another one</td>
+<td>The token has already been used or has expired. Create another one.</td>
 </tr>
 <tr>
 <td>&quot;nom déjà utilisé par une autre machine&quot; (name already used)</td>
-<td>pick another name (<code>--nom</code>, <code>NOM=</code>)</td>
+<td>Pick another name (<code>--nom</code>, <code>NOM=</code>).</td>
 </tr>
 <tr>
-<td>The machine does not show up in <em>To approve</em></td>
-<td>can the machine reach the server over HTTPS? <code>journalctl -u mirador-agent</code> (Linux), <code>C:\ProgramData\mirador-agent\donnees\agent.log</code> (Windows)</td>
+<td>The machine doesn't show up in <em>To approve</em></td>
+<td>The machine probably can't reach the server over HTTPS. Look at <code>journalctl -u mirador-agent</code> on Linux, <code>C:\ProgramData\mirador-agent\donnees\agent.log</code> on Windows.</td>
 </tr>
 <tr>
 <td><code>x509: certificate signed by unknown authority</code></td>
-<td>internal authority: <code>--ca</code> option</td>
+<td>The certificate comes from an internal authority. Add the <code>--ca</code> option.</td>
 </tr>
 <tr>
-<td>PowerShell: download fails (Windows Server 2016/2019, Windows 10)</td>
-<td>server in TLS 1.3 only: tick Security › Access › Accept TLS 1.2 (or <code>MIRADOR_TLS_12=oui</code> in <code>server.conf</code>), or use the MSI</td>
+<td>PowerShell can't download (Windows Server 2016/2019, Windows 10)</td>
+<td>The server only accepts TLS 1.3. Tick “Accept TLS 1.2 (older Windows)” in <em>Settings › Security</em>, “Access” block (or set <code>MIRADOR_TLS_12=oui</code> in <code>server.conf</code>), or use the MSI.</td>
 </tr>
 </tbody>
 </table>
@@ -391,7 +364,7 @@ is not shown.</p>
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
-    <a href="#how-it-works">How it works</a>
+    <a href="#adding-a-machine">Adding a machine</a>
     <a href="#linux">Linux</a>
     <a href="#freebsd">FreeBSD</a>
     <a href="#windows">Windows</a>

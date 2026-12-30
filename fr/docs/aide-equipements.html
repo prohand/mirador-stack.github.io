@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les équipements sans agent et le courant — Mirador</title>
+<meta name="description" content="Certains équipements n&#x27;acceptent pas d&#x27;agent : contrôleur Wi-Fi, carte de gestion d&#x27;un serveur, onduleur. Ce chapitre explique comment les faire lire par un collecteur, et comment Mirador suit les coupures de courant et la consommation.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-equipements.html">
+<meta property="og:title" content="Les équipements sans agent et le courant — Mirador">
+<meta property="og:description" content="Certains équipements n&#x27;acceptent pas d&#x27;agent : contrôleur Wi-Fi, carte de gestion d&#x27;un serveur, onduleur. Ce chapitre explique comment les faire lire par un collecteur, et comment Mirador suit les coupures de courant et la consommation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-equipements.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-devices-power.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-equipements.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/help-devices-power.html" hreflang="en" lang="en">EN</a>
+        <a href="aide-equipements.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html" aria-current="page">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html" aria-current="page">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#contrôleur-unifi">Contrôleur UniFi</a>
+    <a href="#cartes-de-gestion-idrac-ilo-ipmi">Cartes de gestion (iDRAC, iLO, IPMI)</a>
+    <a href="#ajouter-une-carte" class="sous">Ajouter une carte</a>
+    <a href="#alertes" class="sous">Alertes</a>
+    <a href="#à-savoir" class="sous">À savoir</a>
+    <a href="#exporteurs-prometheus">Exporteurs Prometheus</a>
+    <a href="#onduleur-avec-carte-réseau">Onduleur avec carte réseau</a>
+    <a href="#coupure-de-courant">Coupure de courant</a>
+    <a href="#ce-quil-faut" class="sous">Ce qu'il faut</a>
+    <a href="#pendant-la-coupure" class="sous">Pendant la coupure</a>
+    <a href="#consommation-électrique">Consommation électrique</a>
+    <a href="#régler-la-page" class="sous">Régler la page</a>
+    <a href="#ne-pas-compter-deux-fois" class="sous">Ne pas compter deux fois</a>
+    <a href="#à-savoir-1" class="sous">À savoir</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="les-équipements-sans-agent-et-le-courant">Les équipements sans agent et le courant</h1>
+<p>Certains équipements n'acceptent pas d'agent : contrôleur Wi-Fi, carte de gestion d'un serveur, onduleur. Ce chapitre
+explique comment les faire lire par un collecteur, et comment Mirador suit les coupures de courant et la consommation.</p>
+<p><a id="unifi"></a><a id="collecteur--contrôleur-unifi"></a></p>
+<h2 id="contrôleur-unifi">Contrôleur UniFi</h2>
+<p>Un collecteur peut lire votre contrôleur UniFi : ses bornes, ses switchs et ses clients filaires et Wi-Fi.</p>
+<p>Créez pour cela un compte local en <strong>lecture seule</strong> : dans UniFi › Admins, ajoutez un compte avec le rôle « View Only » et
+l'accès local seulement. Avec UniFi OS, une clé API convient aussi.</p>
+<p>Si le certificat du contrôleur est fait maison, donnez son empreinte. Lancez cette commande depuis le collecteur :</p>
+<pre><code class="language-bash">openssl s_client -connect IP:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -fingerprint -sha256
+</code></pre>
+<p>Vous pouvez coller le résultat tel quel, les « : » sont retirés tout seuls.</p>
+<p>Le mot de passe et la clé API sont chiffrés sur le serveur et jamais réaffichés.</p>
+<p><a id="bmc"></a><a id="collecteur--cartes-de-gestion-idrac-ilo-ipmi"></a></p>
+<h2 id="cartes-de-gestion-idrac-ilo-ipmi">Cartes de gestion (iDRAC, iLO, IPMI)</h2>
+<p>La carte de gestion d'un serveur connaît l'état de son matériel, même quand le système ne répond plus. Un collecteur peut y
+lire la santé globale (système, processeurs, mémoire), si le serveur est sous tension, les températures, les ventilateurs,
+les blocs d'alimentation et la consommation en watts. Le tout s'affiche sur la fiche de l'équipement, bloc « Matériel ».</p>
+<p>Mirador ne fait que lire. Il n'allume et n'éteint jamais le serveur, et n'ouvre pas sa console.</p>
+<h3 id="ajouter-une-carte">Ajouter une carte</h3>
+<ol>
+<li>Créez sur la carte un compte <strong>en lecture seule</strong> : rôle « Read Only » sur iDRAC, seulement le droit « Login » sur iLO,
+privilège « User » en IPMI.</li>
+<li>Ouvrez la page du collecteur, onglet Collecte, bloc <strong>Cartes de gestion</strong>, puis « + Lire une carte de gestion ».</li>
+<li>Choisissez le protocole d'après le tableau, puis donnez l'adresse et le compte.</li>
+<li>En Redfish, une fois la carte lue, cliquez sur « Retenir ce certificat ». Tout autre certificat sera ensuite refusé.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Protocole</th>
+<th>Pour quelles cartes</th>
+<th>Adresse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Redfish</strong> (HTTPS)</td>
+<td>iDRAC 8 et 9, iDRAC 7 au firmware 2.40 ou plus ; iLO 5, 6 et 7, iLO 4 au firmware 2.30 ou plus ; Supermicro X10 et plus ; Lenovo XClarity ; OpenBMC</td>
+<td><code>192.168.1.50</code> ou <code>https://192.168.1.50:8443</code></td>
+</tr>
+<tr>
+<td><strong>IPMI 2.0</strong> (UDP 623)</td>
+<td>Les cartes plus anciennes</td>
+<td>L'adresse IP seulement, pas de nom</td>
+</tr>
+</tbody>
+</table>
+<p>Le certificat d'une carte est souvent fait maison. Tant que vous ne l'avez pas retenu, ou que vous n'avez pas donné son
+empreinte, il n'est pas vérifié.</p>
+<p>En IPMI, activez « IPMI over LAN » sur la carte. Le mot de passe est limité à 20 caractères.</p>
+<h3 id="alertes">Alertes</h3>
+<table>
+<thead>
+<tr>
+<th>Alerte</th>
+<th>Gravité</th>
+<th>Quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>BmcSanteDegradee</em></td>
+<td>Avertissement</td>
+<td>La carte signale une santé dégradée depuis 10 min</td>
+</tr>
+<tr>
+<td><em>BmcSanteCritique</em></td>
+<td>Critique</td>
+<td>La carte signale une santé critique depuis 5 min</td>
+</tr>
+<tr>
+<td><em>BmcCapteurEnPanne</em></td>
+<td>Critique</td>
+<td>Un capteur est en panne depuis 5 min</td>
+</tr>
+<tr>
+<td><em>BmcInjoignable</em></td>
+<td>Avertissement</td>
+<td>La carte n'a pas pu être lue depuis 15 min</td>
+</tr>
+</tbody>
+</table>
+<h3 id="à-savoir">À savoir</h3>
+<ul>
+<li>Le mot de passe est chiffré sur le serveur et jamais réaffiché. Si vous changez l'adresse, le protocole ou l'utilisateur,
+il faut le ressaisir.</li>
+<li>La carte est lue toutes les 2 minutes, réglable de 1 à 15 minutes, avec 20 cartes au plus.</li>
+<li>Un collecteur avec <code>MIRADOR_SONDES=non</code> ne lit aucune carte.</li>
+</ul>
+<p>Les séries sont <code>up</code>, <code>mirador_bmc_info</code>, <code>mirador_bmc_allume</code>, <code>mirador_bmc_sante{partie}</code>,
+<code>mirador_bmc_capteur_sante{type,capteur}</code>, <code>mirador_bmc_temperature_celsius</code>, <code>mirador_bmc_ventilateur</code>,
+<code>mirador_bmc_puissance_watts</code> et <code>mirador_bmc_certificat_info</code>. En cas d'échec, <code>mirador_releve_erreur{motif}</code> donne la
+raison.</p>
+<p><a id="collecteur--exporteurs-prometheus"></a></p>
+<h2 id="exporteurs-prometheus">Exporteurs Prometheus</h2>
+<p>Si une application ou un appareil de votre réseau a déjà un exporteur Prometheus, un collecteur peut le lire. Rattachez
+d'abord l'équipement au collecteur. Ouvrez ensuite la page du collecteur, onglet Collecte, bloc <strong>Exporteurs Prometheus</strong>, puis
+« + Lire un exporteur ».</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Ce qu'il faut mettre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Équipement</td>
+<td>La machine sous laquelle les séries sont rangées</td>
+</tr>
+<tr>
+<td>Nom (job)</td>
+<td>Par exemple <code>node</code>, <code>nut</code> ou <code>app</code></td>
+</tr>
+<tr>
+<td>Adresse</td>
+<td>Une adresse du LAN, en <code>http://</code> ou <code>https://</code>, avec le chemin (souvent <code>/metrics</code>). Ni redirection, ni proxy</td>
+</tr>
+<tr>
+<td>Intervalle</td>
+<td>De 15 s à 10 min, 1 min par défaut</td>
+</tr>
+<tr>
+<td>Garder</td>
+<td>Une expression régulière sur le nom des séries, pour n'en garder qu'une partie</td>
+</tr>
+<tr>
+<td>Jeton</td>
+<td>Envoyé en <code>Authorization: Bearer</code>, en https seulement. Il est chiffré sur le serveur et jamais réaffiché</td>
+</tr>
+<tr>
+<td>Empreinte</td>
+<td>Pour un certificat fait maison, avec la même commande que pour <a href="aide-equipements.html#unifi">UniFi</a></td>
+</tr>
+</tbody>
+</table>
+<p>Par exemple, <code>node_(cpu|memory|filesystem)_.*</code> dans « Garder » ne laisse passer que le processeur, la mémoire et les
+systèmes de fichiers de <code>node_exporter</code>.</p>
+<p>Ces noms de job sont réservés : <code>snmp</code>, <code>unifi</code>, <code>leazone</code>, <code>sondes</code>, <code>certificats</code>, <code>netflow</code>, <code>syslog</code>, <code>mirador-agent</code> et
+<code>mirador-collector</code>.</p>
+<p>Un collecteur lit 20 exporteurs au plus. Pour chacun, il garde 2 000 séries et coupe le reste, avec 8 étiquettes par série
+et une page de 8 Mio au maximum.</p>
+<p>Les séries <code>up</code> et <code>mirador_…</code> de l'exporteur sont ignorées. Ses étiquettes <code>instance</code>, <code>job</code>, <code>site</code>… deviennent
+<code>exported_…</code>.</p>
+<p>Mirador ajoute ses propres séries : <code>up</code> (1 si l'exporteur a été lu, 0 en cas d'échec), <code>mirador_exporteur_series</code>,
+<code>mirador_exporteur_series_coupees</code> et <code>mirador_exporteur_duree_secondes</code>. En cas d'échec, <code>mirador_releve_erreur{motif}</code>
+donne la raison.</p>
+<p>Comme pour les sondes, un collecteur avec <code>MIRADOR_SONDES=non</code> dans son fichier local ne lit aucun exporteur.</p>
+<p><a id="onduleur-reseau"></a></p>
+<h2 id="onduleur-avec-carte-réseau">Onduleur avec carte réseau</h2>
+<p>Un onduleur qui a sa propre carte réseau peut être lu en SNMP par un collecteur. Mirador lit l'alimentation (secteur ou
+batterie), la charge et l'autonomie de la batterie, la température, la charge de l'onduleur, les watts, les tensions et les
+alarmes. Il ne fait que lire et ne peut ni couper ni redémarrer une prise.</p>
+<p>Cela marche avec les cartes APC et avec celles qui suivent la norme des onduleurs (UPS-MIB, RFC 1628), c'est-à-dire la
+plupart.</p>
+<ol>
+<li>Mettez le collecteur à jour. Un ancien collecteur refuse le préréglage « onduleur ».</li>
+<li>Sur la page du collecteur, ajoutez un relevé SNMP avec le préréglage « onduleur ».</li>
+<li>Donnez l'adresse de la carte et une communauté en lecture. Préférez SNMP v3 si la carte le permet.</li>
+</ol>
+<p>Si rien ne remonte, vérifiez que SNMP est activé sur la carte et qu'elle autorise l'adresse du collecteur.</p>
+<p>Les alertes et les courbes sont fournies. L'onduleur compte aussi pour les <a href="aide-equipements.html#coupure-courant">coupures de courant</a> et la
+<a href="aide-equipements.html#consommation">consommation</a>.</p>
+<p><a id="coupure-courant"></a></p>
+<h2 id="coupure-de-courant">Coupure de courant</h2>
+<p>Quand un onduleur passe sur batterie, vous recevez une seule alerte « Coupure de courant » pour tout le site. Les machines
+du même site qui se taisent y sont ajoutées, au lieu d'envoyer chacune leur message. Au retour du courant, un message vous
+dit lesquelles sont encore éteintes.</p>
+<h3 id="ce-quil-faut">Ce qu'il faut</h3>
+<ul>
+<li>Un onduleur relevé en SNMP, par sa carte réseau ou par le NAS Synology sur lequel il est branché.</li>
+<li>Le même <strong>site</strong> réglé sur les machines et sur l'onduleur ou le NAS (ou son collecteur). Sans site, rien n'est regroupé.</li>
+</ul>
+<p>Pour un autre onduleur, suivi par NUT par exemple :</p>
+<ol>
+<li>Créez une règle, comme <code>network_ups_tools_ups_status{flag=&quot;OB&quot;} == 1</code>.</li>
+<li>Ouvrez Alertes › Silences et maintenances › Dépendances.</li>
+<li>Ajoutez le nom de votre règle dans le champ « Règles qui veulent dire « onduleur sur batterie » ».</li>
+</ol>
+<h3 id="pendant-la-coupure">Pendant la coupure</h3>
+<p>Si les machines s'éteignent l'une après l'autre, vous recevez un message toutes les 15 minutes au plus.</p>
+<p>Si le NAS s'éteint parce que la batterie est vide, Mirador n'annonce pas le retour du courant. Il attend que l'onduleur
+réponde de nouveau, pendant 24 heures au plus.</p>
+<p>Les coupures passées sont dans Alertes › Coupures.</p>
+<p><a id="consommation"></a></p>
+<h2 id="consommation-électrique">Consommation électrique</h2>
+<p>La page <strong>Consommation</strong> vous dit combien vos équipements consomment et ce qu'ils vous coûtent. Elle montre les watts en ce
+moment, la moyenne sur 24 heures, les kWh et le coût par mois et par an, et une courbe sur 30 jours. Elle apparaît dans le menu
+dès qu'un appareil donne ses watts. Avant cela, ouvrez l'adresse <code>/energy</code>.</p>
+<p>Les watts peuvent venir de ces appareils :</p>
+<ul>
+<li>Un onduleur branché sur un NAS Synology relevé en SNMP.</li>
+<li>Un onduleur avec carte réseau, relevé en SNMP.</li>
+<li>La carte de gestion d'un serveur (iDRAC, iLO…).</li>
+<li>Un onduleur suivi par NUT, avec <code>nut_exporter</code> lu par le collecteur.</li>
+</ul>
+<h3 id="régler-la-page">Régler la page</h3>
+<p>Pour voir le coût, donnez le prix du kWh dans les réglages de la page.</p>
+<p>« puissance à donner » veut dire que l'onduleur ne donne que sa charge en %. Entrez sa puissance maximale en <strong>watts</strong>, pas en
+VA.</p>
+<h3 id="ne-pas-compter-deux-fois">Ne pas compter deux fois</h3>
+<p>Dès qu'un onduleur est présent, les cartes de gestion ne sont pas ajoutées au total : le serveur est sans doute branché
+derrière. Vous pouvez changer cela pour chaque appareil.</p>
+<p>Un onduleur vu à la fois par le NAS (en USB) et par sa carte réseau est compté deux fois. Mettez l'un des deux sur « non » dans
+les réglages.</p>
+<h3 id="à-savoir-1">À savoir</h3>
+<p>Un onduleur se trompe souvent de 5 à 10 %. Ne prenez pas ces chiffres pour ceux d'un compteur.</p>
+<p>Pour couper la page, ouvrez Réglages › Fonctions › « Consommation électrique ». Plus rien n'est alors calculé, et vos réglages
+sont gardés.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#contrôleur-unifi">Contrôleur UniFi</a>
+    <a href="#cartes-de-gestion-idrac-ilo-ipmi">Cartes de gestion (iDRAC, iLO, IPMI)</a>
+    <a href="#ajouter-une-carte" class="sous">Ajouter une carte</a>
+    <a href="#alertes" class="sous">Alertes</a>
+    <a href="#à-savoir" class="sous">À savoir</a>
+    <a href="#exporteurs-prometheus">Exporteurs Prometheus</a>
+    <a href="#onduleur-avec-carte-réseau">Onduleur avec carte réseau</a>
+    <a href="#coupure-de-courant">Coupure de courant</a>
+    <a href="#ce-quil-faut" class="sous">Ce qu'il faut</a>
+    <a href="#pendant-la-coupure" class="sous">Pendant la coupure</a>
+    <a href="#consommation-électrique">Consommation électrique</a>
+    <a href="#régler-la-page" class="sous">Régler la page</a>
+    <a href="#ne-pas-compter-deux-fois" class="sous">Ne pas compter deux fois</a>
+    <a href="#à-savoir-1" class="sous">À savoir</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

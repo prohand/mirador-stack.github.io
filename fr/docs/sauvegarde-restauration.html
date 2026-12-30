@@ -42,29 +42,38 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Pages de la documentation">
     <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html" aria-current="page">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html" aria-current="page">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#ce-qui-est-sauvegardé">Ce qui est sauvegardé</a>
-    <a href="#relecture-chaque-semaine">Relecture chaque semaine</a>
+    <a href="#relecture-de-larchive-locale">Relecture de l'archive locale</a>
     <a href="#relecture-des-copies-distantes">Relecture des copies distantes</a>
     <a href="#réglages">Réglages</a>
+    <a href="#copie-par-sftp" class="sous">Copie par SFTP</a>
+    <a href="#copie-sur-s3" class="sous">Copie sur S3</a>
+    <a href="#suivre-les-sauvegardes" class="sous">Suivre les sauvegardes</a>
+    <a href="#place-sur-le-disque" class="sous">Place sur le disque</a>
     <a href="#sauvegarder-maintenant">Sauvegarder maintenant</a>
-    <a href="#vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</a>
+    <a href="#vérifier-une-archive">Vérifier une archive</a>
     <a href="#restaurer">Restaurer</a>
-    <a href="#ce-que-la-ci-vérifie-à-chaque-envoi">Ce que la CI vérifie à chaque envoi</a></nav></details>
+    <a href="#le-test-automatique">Le test automatique</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="sauvegarde-et-restauration-de-mirador-server">Sauvegarde et restauration de mirador-server</h1>
-<p><code>MS</code> = <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>
-(voir <code>docs/administration-serveur.md</code>).</p>
+<p>Mirador se sauvegarde tout seul chaque nuit. Cette page explique ce que contient une archive, comment l'envoyer sur
+une autre machine, et comment repartir de zéro avec elle. Presque tout se règle dans « Réglages › Sauvegarde de
+Mirador » ; les commandes servent surtout le jour où l'interface n'est plus là.</p>
+<p>Dans les exemples, <code>MS</code> remplace <code>docker exec mirador-server /mirador-server -config /etc/mirador/server.conf</code>. Les
+autres commandes du serveur sont dans <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>.</p>
 <h2 id="ce-qui-est-sauvegardé">Ce qui est sauvegardé</h2>
 <table>
 <thead>
@@ -76,23 +85,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Configuration : base SQLite (machines, tokens hachés, réglages, audit…), binaires de l'agent publiés à la main (pas ceux de GitHub), fichier de démarrage (pour mémoire)</td>
-<td>toujours</td>
-<td>quelques Mo</td>
+<td>La configuration : base SQLite (machines, jetons hachés, réglages, audit…), programmes de l'agent publiés à la main, et fichier de démarrage pour mémoire</td>
+<td>Toujours</td>
+<td>Quelques Mo</td>
 </tr>
 <tr>
-<td>Métriques (instantané cohérent)</td>
-<td>option <code>metriques</code></td>
-<td>~1 à 1,5 Go pour 7 jours</td>
+<td>Les métriques, dans un instantané cohérent</td>
+<td>Avec l'option <code>metriques</code></td>
+<td>Environ 1 à 1,5 Go pour 7 jours</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td>option <code>logs</code></td>
-<td>~1 Go pour 30 jours</td>
+<td>Les logs</td>
+<td>Avec l'option <code>logs</code></td>
+<td>Environ 1 Go pour 30 jours</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Pas dans l'archive</strong>, volontairement (place, et données de passage) :</p>
+<p>Certaines données ne sont <strong>pas dans l'archive</strong>, parce qu'elles prennent de la place et ne servent qu'un temps. Leurs
+réglages (listes, clés, serveurs) sont dans la base, et donc bien sauvegardés.</p>
 <table>
 <thead>
 <tr>
@@ -105,7 +115,7 @@
 <tr>
 <td>Flux bloqués par les pare-feu, connexions SSH ratées</td>
 <td><code>flux.db</code>, <code>flux-sortants.db</code></td>
-<td>l'historique repart de zéro</td>
+<td>L'historique repart de zéro</td>
 </tr>
 <tr>
 <td>Alertes et bannissements CrowdSec</td>
@@ -115,50 +125,49 @@
 <tr>
 <td>Trace des mails, rapports DMARC</td>
 <td><code>mail-*.db</code></td>
-<td>l'historique repart de zéro</td>
+<td>L'historique repart de zéro</td>
 </tr>
 <tr>
-<td>Programmes d'agent venus de GitHub</td>
+<td>Programmes de l'agent venus de GitHub</td>
 <td><code>versions/</code></td>
-<td>« Reprendre sur GitHub » (voir plus bas)</td>
+<td>Un clic sur « Reprendre sur GitHub » les remet, voir <a href="#restaurer">Restaurer</a></td>
 </tr>
 </tbody>
 </table>
-<p>Les réglages de ces fonctions (listes, clés, serveurs) sont dans la base : eux sont sauvegardés.</p>
-<p>L'archive est <strong>chiffrée</strong> avec la clé des secrets du serveur
-(<code>/run/secrets/mirador_cle</code>). La clé n'est jamais dans l'archive.</p>
+<p>L'archive est <strong>chiffrée</strong> avec la clé des secrets du serveur (<code>/run/secrets/mirador_cle</code>). Cette clé n'est jamais
+dans l'archive.</p>
 <blockquote>
-<p><strong>Gardez une copie de la clé des secrets hors du VPS</strong> (gestionnaire de mots
-de passe, clé USB). Sans elle, aucune archive ne peut être restaurée, et les
-secrets de la base (SFTP, S3, plus tard les canaux de notification) sont
+<p><strong>Gardez une copie de la clé des secrets hors du VPS</strong>, dans un gestionnaire de mots de passe ou sur une clé USB. Sans
+elle, aucune archive ne peut être restaurée, et les secrets de la base (SFTP, S3, canaux de notification) sont
 illisibles.</p>
 </blockquote>
-<h2 id="relecture-chaque-semaine">Relecture chaque semaine</h2>
-<ul>
-<li>Une fois par semaine, juste après une sauvegarde, Mirador relit la dernière archive <strong>locale</strong> en entier :
-déchiffrement, empreinte de chaque fichier, contrôle de la base.</li>
-<li>Résultat dans <em>Sauvegardes</em>, bloc « État ». Archive abîmée : alerte critique « Sauvegarde de Mirador illisible ».</li>
-<li>L'archive suivante est relue aussitôt : si elle est bonne, l'alerte se ferme.</li>
-</ul>
-<p><a id="relecture-des-copies-distantes"></a></p>
+<p><a id="relecture-chaque-semaine"></a></p>
+<h2 id="relecture-de-larchive-locale">Relecture de l'archive locale</h2>
+<p>Une fois par semaine, juste après une sauvegarde, Mirador relit en entier la dernière archive <strong>locale</strong> pour
+s'assurer qu'elle est utilisable. Il la déchiffre, vérifie l'empreinte de chaque fichier et contrôle la base.</p>
+<p>Le résultat s'affiche dans « Réglages › Sauvegarde de Mirador », bloc « État ». Si l'archive est abîmée, vous recevez
+l'alerte critique « Sauvegarde de Mirador illisible ». L'archive suivante est alors relue dès qu'elle est faite, et
+l'alerte se ferme si elle est bonne.</p>
+<p></p>
 <h2 id="relecture-des-copies-distantes">Relecture des copies distantes</h2>
+<p>Une fois par mois et pour chaque destination (SFTP, S3), Mirador télécharge la dernière copie juste après une
+sauvegarde et la contrôle comme l'archive locale. Rien ne reste sur le serveur, sauf la base pendant le contrôle. Une
+relecture dure au plus une heure par destination. Comptez donc un téléchargement complet de l'archive par mois et par
+destination : certains hébergeurs S3 le facturent.</p>
+<p>Si la copie est abîmée, absente ou d'une autre taille, vous recevez l'alerte critique « Copie distante de Mirador
+illisible ». La copie suivante est relue aussitôt, et l'alerte se ferme si elle est bonne.</p>
+<p>Deux cas empêchent la relecture sans déclencher d'alerte :</p>
 <ul>
-<li>Une fois par mois et par destination (SFTP, S3), juste après une sauvegarde, Mirador télécharge la dernière copie et la
-contrôle comme l'archive locale. Rien n'est gardé sur le serveur, sauf la base le temps du contrôle.</li>
-<li>Trafic : un téléchargement de l'archive par mois et par destination (certains hébergeurs S3 le facturent).</li>
-<li>Copie abîmée, absente ou d'une autre taille : alerte critique « Copie distante de Mirador illisible ». La copie suivante
-est relue aussitôt : si elle est bonne, l'alerte se ferme.</li>
-<li><strong>Clé S3 qui ne peut qu'écrire</strong> (le réglage le plus sûr) : la copie ne peut pas être relue, sans alerte. La page le dit.
-Pour en contrôler une, la télécharger avec une autre clé, puis <code>verifier-sauvegarde</code>.</li>
-<li>Réseau coupé : nouvel essai le lendemain, trois fois, puis le mois suivant. Durée : une heure au plus par destination.</li>
+<li><strong>La clé S3 ne peut qu'écrire.</strong> C'est le réglage le plus sûr, et la page signale que la copie n'est pas relue. Pour
+en contrôler une de temps en temps, téléchargez-la avec une autre clé, puis lancez <code>verifier-sauvegarde</code>.</li>
+<li><strong>Le réseau est coupé.</strong> Mirador réessaie le lendemain, trois fois de suite, puis attend le mois suivant.</li>
 </ul>
 <h2 id="réglages">Réglages</h2>
-<p>Par défaut : une sauvegarde de la configuration chaque nuit à 02:43 (UTC), 14
-archives gardées dans le volume (<code>/var/lib/mirador/archives</code>). Une heure
-choisie dans l'interface est gardée dans le fuseau de l'interface : la
-sauvegarde part à la même heure l'été et l'hiver (champ <code>fuseau</code>).</p>
-<p>Pour changer (les secrets sont donnés en clair et chiffrés à l'enregistrement ;
-<code>&quot;***&quot;</code> garde le secret déjà enregistré) :</p>
+<p>Sans rien changer, vous avez une sauvegarde de la configuration chaque nuit à 02:43 (UTC), et les 14 dernières
+archives restent dans le volume, dans <code>/var/lib/mirador/archives</code>. Une heure choisie dans l'interface suit le fuseau
+de l'interface : la sauvegarde part à la même heure été comme hiver. Ce fuseau est noté dans le champ <code>fuseau</code>.</p>
+<p>Vous pouvez tout régler en ligne de commande. Donnez les secrets en clair, ils sont chiffrés à l'enregistrement.
+Écrivez <code>&quot;***&quot;</code> pour garder un secret déjà enregistré.</p>
 <pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf sauvegarde-reglages - &lt;&lt;'EOF'
 {
   &quot;actif&quot;: true,
@@ -176,16 +185,19 @@ sauvegarde part à la même heure l'été et l'hiver (champ <code>fuseau</code>)
 }
 EOF
 </code></pre>
+<h3 id="copie-par-sftp">Copie par SFTP</h3>
 <ul>
-<li><code>empreinte_hote</code> est <strong>obligatoire</strong> : sur le serveur SFTP,
-<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. Une autre empreinte =
-connexion refusée (faux serveur).</li>
-<li>La clé SSH : une clé dédiée, sans phrase de passe
-(<code>ssh-keygen -t ed25519 -N &quot;&quot; -f mirador-sauvegarde</code>), autorisée seulement sur
-le compte de sauvegarde.</li>
-<li>Mirador garde aussi <code>conserver</code> archives sur le serveur SFTP.</li>
+<li><code>empreinte_hote</code> est <strong>obligatoire</strong>. Pour l'obtenir, lancez sur le serveur SFTP
+<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. Si l'empreinte ne correspond pas, Mirador refuse la connexion :
+c'est ce qui le protège d'un faux serveur.</li>
+<li>Pour <code>cle_ssh</code>, créez une clé réservée à cet usage, sans phrase de passe
+(<code>ssh-keygen -t ed25519 -N &quot;&quot; -f mirador-sauvegarde</code>), et ne l'autorisez que sur le compte de sauvegarde.</li>
+<li>Le nombre d'archives gardées (<code>conserver</code>) vaut aussi pour le serveur SFTP.</li>
 </ul>
-<p>Pour S3 (Scaleway, OVH, AWS…), à la place de <code>sftp</code> ou en plus :</p>
+<p>Après l'envoi, Mirador compare la taille du fichier avec celle de l'archive locale avant de lui donner son nom
+définitif. Si elles diffèrent, l'envoi est compté en échec et le fichier provisoire est supprimé.</p>
+<h3 id="copie-sur-s3">Copie sur S3</h3>
+<p>Scaleway, OVH, AWS et les autres se règlent de la même façon, à la place de <code>sftp</code> ou en plus :</p>
 <pre><code class="language-json">&quot;s3&quot;: {
   &quot;adresse&quot;: &quot;https://s3.fr-par.scw.cloud&quot;,
   &quot;region&quot;: &quot;fr-par&quot;,
@@ -196,93 +208,84 @@ le compte de sauvegarde.</li>
   &quot;style_hote&quot;: false
 }
 </code></pre>
-<ul>
-<li>Mirador <strong>n'efface rien</strong> sur S3 : donnez-lui une clé qui peut seulement
-<strong>écrire</strong> (même un serveur compromis ne pourra pas détruire les
-sauvegardes), et réglez la durée de conservation par une <strong>règle de cycle de
-vie</strong> du compartiment (ex. expiration après 30 jours).</li>
-<li>Un envoi S3 est limité à 5 Gio : au-delà (métriques et logs inclus sur une
-longue période), utilisez SFTP.</li>
-</ul>
-<p>Voir les réglages (secrets masqués), l'historique et les archives :</p>
+<p>Mirador <strong>ne supprime rien</strong> sur S3. Donnez-lui une clé qui peut seulement <strong>écrire</strong> : même si le serveur est
+compromis, vos sauvegardes ne pourront pas être détruites. Pour limiter leur nombre, réglez une <strong>règle de cycle de
+vie</strong> sur le compartiment, par exemple une expiration après 30 jours.</p>
+<p>Un envoi S3 est limité à 5 Gio. Si votre archive dépasse cette taille, avec les métriques et les logs sur une longue
+période, utilisez SFTP.</p>
+<h3 id="suivre-les-sauvegardes">Suivre les sauvegardes</h3>
+<p>Cette commande montre les réglages (secrets masqués), l'historique et les archives :</p>
 <pre><code class="language-bash">MS sauvegardes
 </code></pre>
-<p>Une destination distante en échec fait échouer la sauvegarde (l'archive
-locale est gardée) : l'historique montre l'erreur, et l'alerte « sauvegarde
-en échec ou trop ancienne » (étape 4) préviendra.</p>
-<p>Depuis la 0.6.36 :</p>
-<ul>
-<li><strong>Place libre vérifiée avant de commencer</strong> : la sauvegarde est refusée
-(« place insuffisante… ») s'il reste moins que la dernière archive × 1,2
-plus 10 % du disque. L'alerte de sauvegarde en échec prévient.</li>
-<li><strong>Rétention avant l'archive</strong> : les plus vieilles archives sont retirées
-avant d'écrire la nouvelle (jamais la dernière), donc jamais plus de
-<code>conserver</code> archives sur le disque, même pendant la sauvegarde.</li>
-<li><strong>SFTP</strong> : la taille du fichier envoyé est comparée à l'archive locale
-avant de le renommer ; sinon l'envoi est en échec et le fichier provisoire
-est effacé.</li>
-<li><strong>Copies « avant migration »</strong> (<code>/var/lib/mirador/sauvegardes</code>) : seules
-les 3 plus récentes sont gardées.</li>
-</ul>
+<p>Si une copie distante échoue, toute la sauvegarde est notée en échec, mais l'archive locale est gardée. L'historique
+donne l'erreur, et une alerte vous prévient. Une autre alerte part quand la dernière sauvegarde réussie est trop
+ancienne.</p>
+<h3 id="place-sur-le-disque">Place sur le disque</h3>
+<p>Avant de commencer, Mirador vérifie la place libre. Il faut au moins 1,2 fois la taille de la dernière archive, plus
+10 % du disque. Sinon la sauvegarde est refusée avec le message « place insuffisante… », et l'alerte de sauvegarde en
+échec vous prévient.</p>
+<p>Les plus vieilles archives sont supprimées avant l'écriture de la nouvelle, sans jamais toucher à la dernière. Le
+disque ne contient donc jamais plus de <code>conserver</code> archives, même pendant une sauvegarde.</p>
+<p>Avant de faire évoluer sa base lors d'une mise à jour, le serveur en garde aussi une copie dans
+<code>/var/lib/mirador/sauvegardes</code>. Seules les 3 copies les plus récentes restent.</p>
 <h2 id="sauvegarder-maintenant">Sauvegarder maintenant</h2>
+<p>Lancez une sauvegarde à la main avant une intervention, par exemple. La seconde commande ajoute les métriques et les
+logs.</p>
 <pre><code class="language-bash">MS sauvegarder
 MS sauvegarder -metriques -logs
 </code></pre>
-<p>La sauvegarde est faite par le serveur en marche (copie cohérente, sans
-arrêt). Débit mesuré : ~280 Mo/s, soit quelques secondes même avec métriques
-et logs.</p>
-<p>Récupérer une archive locale sur le VPS (elle reste chiffrée) :</p>
+<p>C'est le serveur en marche qui fait la copie, sans s'arrêter. Même avec les métriques et les logs, cela prend quelques
+secondes.</p>
+<p>Pour sortir une archive du volume, copiez-la sur le VPS. Elle reste chiffrée.</p>
 <pre><code class="language-bash">docker cp mirador-server:/var/lib/mirador/archives/mirador-20261110-024300.sauvegarde .
 </code></pre>
-<h2 id="vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</h2>
+<p><a id="vérifier-une-archive-sans-rien-restaurer"></a></p>
+<h2 id="vérifier-une-archive">Vérifier une archive</h2>
+<p>Cette commande déchiffre toute l'archive et contrôle chaque empreinte, puis supprime sa copie de travail. Elle ne
+restaure rien.</p>
 <pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf verifier-sauvegarde - &lt; mirador-20261110-024300.sauvegarde
 </code></pre>
-<p>Déchiffre tout, contrôle chaque empreinte, puis efface la copie de travail.</p>
 <h2 id="restaurer">Restaurer</h2>
-<p>La restauration se fait <strong>toujours dans un volume vide</strong> : elle ne remplace
-jamais des données existantes.</p>
-<p>Sur une machine neuve (ou après la perte du VPS) :</p>
+<p>Une restauration se fait <strong>toujours dans un volume vide</strong>. Elle ne peut donc jamais remplacer des données existantes.</p>
+<p>Sur une machine neuve, ou après la perte du VPS :</p>
 <ol>
 <li>
-<p>Remettre <code>docker-compose.yml</code>, <code>config/server.conf</code> et <strong>la même clé des
-secrets</strong> (fichier du secret <code>mirador_cle</code>).</p>
+<p>Remettez <code>docker-compose.yml</code>, <code>config/server.conf</code> et <strong>la même clé des secrets</strong>, c'est-à-dire le fichier du
+secret <code>mirador_cle</code>.</p>
 </li>
 <li>
-<p>Copier l'archive sur la machine.</p>
+<p>Copiez l'archive sur la machine.</p>
 </li>
 <li>
-<p>Restaurer <strong>avant</strong> le premier démarrage (le volume est encore vide).
-L'archive passe par l'entrée standard (<code>-T</code>) : pas de dossier à monter ni
-de droits de fichier à régler :</p>
+<p>Restaurez <strong>avant</strong> le premier démarrage, tant que le volume est vide. Avec <code>-T</code>, l'archive passe par l'entrée
+standard : vous n'avez ni dossier à monter, ni droits à régler.</p>
 <pre><code class="language-bash">docker compose run --rm -T mirador-server restaurer - &lt; mirador-20261110-024300.sauvegarde
 </code></pre>
 </li>
 <li>
-<p>Démarrer :</p>
+<p>Démarrez :</p>
 <pre><code class="language-bash">docker compose up -d
 </code></pre>
 </li>
 </ol>
-<p>Sur la même machine (données abîmées) : arrêter (<code>docker compose down</code>),
-changer le nom du volume dans <code>docker-compose.yml</code> (ex. <code>mirador-donnees-2</code> :
-l'ancien est gardé tant que vous ne le supprimez pas), puis étapes 3 et 4.</p>
-<p>Après la restauration :</p>
+<p>Si vous restez sur la même machine parce que ses données sont abîmées, arrêtez le serveur avec <code>docker compose down</code>.
+Changez ensuite le nom du volume dans <code>docker-compose.yml</code>, par exemple <code>mirador-donnees-2</code>, puis reprenez aux étapes
+3 et 4. L'ancien volume reste là tant que vous ne le supprimez pas.</p>
+<p>Une archive faite par une version plus récente du serveur est refusée : mettez d'abord le serveur à jour.</p>
+<p>Une fois le serveur reparti :</p>
 <ul>
-<li>les agents continuent avec leur token (rien à refaire sur les machines) ;</li>
-<li><em>Mises à jour des agents</em> : une version « programme absent » vient de GitHub et
-n'était pas dans l'archive. « Reprendre sur GitHub » la remet (signature vérifiée).
-Les agents déjà installés n'en ont pas besoin pour marcher ;</li>
-<li>le fichier de démarrage d'origine est dans
-<code>/var/lib/mirador/restauration/server.conf</code>, pour comparaison ;</li>
-<li>une archive d'une version plus récente du serveur est refusée : mettre le
-serveur à jour d'abord.</li>
+<li>Les agents continuent avec leur jeton, vous n'avez rien à refaire sur les machines.</li>
+<li>Dans « Mises à jour des agents », une version marquée « programme absent » venait de GitHub et n'était pas dans
+l'archive. Cliquez sur « Reprendre sur GitHub » : Mirador la télécharge de nouveau et vérifie sa signature. Les
+agents déjà installés n'en ont pas besoin pour fonctionner.</li>
+<li>Le fichier de démarrage d'origine est dans <code>/var/lib/mirador/restauration/server.conf</code>, si vous voulez comparer.</li>
 </ul>
-<h2 id="ce-que-la-ci-vérifie-à-chaque-envoi">Ce que la CI vérifie à chaque envoi</h2>
-<p>Test <code>TestSauvegardeRestauration</code> : un serveur reçoit des données (machine,
-token, configuration, métriques, logs) ; sauvegarde à chaud par la commande ;
-arrêt ; vérification ; restauration sur une instance vide ; redémarrage ; le
-token marche, la configuration, les métriques et les logs sont retrouvés ; une
-autre clé et un dossier non vide sont refusés.</p>
+<p><a id="ce-que-la-ci-vérifie-à-chaque-envoi"></a></p>
+<h2 id="le-test-automatique">Le test automatique</h2>
+<p>À chaque modification du code de Mirador, le test <code>TestSauvegardeRestauration</code> rejoue une restauration complète. Il
+sauvegarde un serveur en marche avec la commande, l'arrête, vérifie l'archive, la restaure dans une instance vide et
+redémarre. Le jeton d'une machine doit encore marcher, et la configuration, les métriques et les logs doivent être là.
+Il vérifie aussi qu'une autre clé ou un dossier non vide sont refusés.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/sauvegarde-restauration.md">Source de cette page sur GitHub</a></p>
   </main>
@@ -290,13 +293,17 @@ autre clé et un dossier non vide sont refusés.</p>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
     <a href="#ce-qui-est-sauvegardé">Ce qui est sauvegardé</a>
-    <a href="#relecture-chaque-semaine">Relecture chaque semaine</a>
+    <a href="#relecture-de-larchive-locale">Relecture de l'archive locale</a>
     <a href="#relecture-des-copies-distantes">Relecture des copies distantes</a>
     <a href="#réglages">Réglages</a>
+    <a href="#copie-par-sftp" class="sous">Copie par SFTP</a>
+    <a href="#copie-sur-s3" class="sous">Copie sur S3</a>
+    <a href="#suivre-les-sauvegardes" class="sous">Suivre les sauvegardes</a>
+    <a href="#place-sur-le-disque" class="sous">Place sur le disque</a>
     <a href="#sauvegarder-maintenant">Sauvegarder maintenant</a>
-    <a href="#vérifier-une-archive-sans-rien-restaurer">Vérifier une archive (sans rien restaurer)</a>
+    <a href="#vérifier-une-archive">Vérifier une archive</a>
     <a href="#restaurer">Restaurer</a>
-    <a href="#ce-que-la-ci-vérifie-à-chaque-envoi">Ce que la CI vérifie à chaque envoi</a>
+    <a href="#le-test-automatique">Le test automatique</a>
   </nav>
 </div>
 <footer>

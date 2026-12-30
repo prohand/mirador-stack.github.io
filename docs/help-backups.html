@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups and recovery — Mirador</title>
+<meta name="description" content="This chapter explains where the backups Mirador shows come from, and how to tell whether a copy exists somewhere else. It also helps you prepare for shutting down one machine, or the whole site.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/help-backups.html">
+<meta property="og:title" content="Backups and recovery — Mirador">
+<meta property="og:description" content="This chapter explains where the backups Mirador shows come from, and how to tell whether a copy exists somewhere else. It also helps you prepare for shutting down one machine, or the whole site.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/help-backups.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-backups.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-sauvegardes.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="help-backups.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/aide-sauvegardes.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html" aria-current="page">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html" aria-current="page">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#off-site-copy">Off-site copy</a>
+    <a href="#proxmox-backup-server">Proxmox Backup Server</a>
+    <a href="#veeam-and-commvault">Veeam and Commvault</a>
+    <a href="#add-a-server" class="sous">Add a server</a>
+    <a href="#results-and-alerts" class="sous">Results and alerts</a>
+    <a href="#good-to-know" class="sous">Good to know</a>
+    <a href="#if-this-machine-goes-down">If this machine goes down</a>
+    <a href="#recovery-file">Recovery file</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="backups-and-recovery">Backups and recovery</h1>
+<p>This chapter explains where the backups Mirador shows come from, and how to tell whether a copy exists somewhere else. It
+also helps you prepare for shutting down one machine, or the whole site.</p>
+<p><a id="hors-site"></a></p>
+<h2 id="off-site-copy">Off-site copy</h2>
+<p>The Backups › <strong>Off-site</strong> tab tells you whether each VM or machine has a copy elsewhere, and how old it is. A machine turns
+orange if it has no off-site copy, or if that copy is older than 8 days.</p>
+<p>With Proxmox Backup Server, Mirador works this out on its own: a copy is off-site if the PBS server that keeps it is on
+another site than the machine. You set the site on each machine's page.</p>
+<p>For S3 storage, a network share, or restic and borg to another place, you have to say so yourself: choose “off-site” in the
+bottom table. While no location is off-site, nothing is counted. The page says so, with no badge.</p>
+<p>This check doesn't send an alert. The backup report has one line listing what has no recent copy outside.</p>
+<p>Mirador knows that a copy exists, but it can't tell whether it restores. Use the Restore tests tab for that.</p>
+<p><a id="pbs"></a></p>
+<h2 id="proxmox-backup-server">Proxmox Backup Server</h2>
+<p>Install the agent on your PBS server: there is no API or token to set up. Its page, System tab, then shows each datastore
+with its space, and each backup group (vm/100, ct/105, host/…), namespaces included. For each group you get the date of the
+last complete backup and the number of snapshots.</p>
+<p>The agent's root helper reads <code>/etc/proxmox-backup/datastore.cfg</code> and the datastore folders every 15 minutes. A group is
+named after the comment you gave it in PBS. Without a comment, it takes the name of the VM, if a Proxmox VE node of the
+fleet knows it.</p>
+<p>The <em>SauvegardePBSAncienne</em> alert is sent when a group has had no complete backup for 36 hours. If you back up once a week,
+raise this threshold in Rules. After 8 days the group is considered abandoned (a deleted VM, for example) and the alert
+stops.</p>
+<p>PBS tasks (garbage collection, verify, prune, sync) are on the Scheduled tasks page. “syncjob A → B” is a copy between two
+datastores of the same PBS, and “server/A ↔ B” is a copy with another PBS.</p>
+<p><a id="sauvegardes-api"></a><a id="collector-backup-servers-veeam-commvault"></a></p>
+<h2 id="veeam-and-commvault">Veeam and Commvault</h2>
+<p>A collector can read your Veeam or Commvault server through its REST API. It only reads: it never starts or stops a job, and
+never changes a setting.</p>
+<ul>
+<li><strong>Jobs</strong> show up on <strong>Backups</strong>, like those of Proxmox Backup Server. Each one shows its last result, start and end times,
+next run, failure message and repository. Follow them to be warned of a failure or a delay.</li>
+<li><strong>Repositories</strong> (Veeam) or storage pools (Commvault) are in the “Backup storage” block, with their size, their free space
+and whether they are online.</li>
+</ul>
+<h3 id="add-a-server">Add a server</h3>
+<ol>
+<li>Attach the server to the collector first, as a device.</li>
+<li>Create a read account on the backup server, with the role given below.</li>
+<li>Open the collector's page, Collection tab, <strong>Backup servers</strong> block, then “+ Read a backup server”.</li>
+<li>Enter the address and the account.</li>
+<li>Once the server has been read, click “Trust this certificate”. Without a fingerprint, the first certificate seen is kept.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Veeam Backup &amp; Replication</th>
+<th>Commvault</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>12 or later</td>
+<td></td>
+</tr>
+<tr>
+<td>Address</td>
+<td>The backup server's, port <strong>9419</strong> (added if missing)</td>
+<td>The web server's (Command Center), over <code>https</code></td>
+</tr>
+<tr>
+<td>Account role</td>
+<td><strong>“Veeam Backup Viewer”</strong> (Menu › Users and Roles)</td>
+<td><strong>“View”</strong> on the clients to follow</td>
+</tr>
+</tbody>
+</table>
+<p>With Commvault, Mirador tries <code>/commandcenter/api</code>, then <code>/webconsole/api</code>.</p>
+<p>To check a Veeam access from the collector's machine, run this command with your own address and account. It asks for the
+password, which doesn't stay in the history.</p>
+<pre><code class="language-bash">curl -sk -H 'x-api-version: 1.1-rev0' --data-urlencode grant_type=password --data-urlencode username=READER --data-urlencode &quot;password=$(read -rsp 'Password: ' p; echo &quot;$p&quot;)&quot; https://192.168.1.40:9419/api/oauth2/token | head -c 200
+</code></pre>
+<h3 id="results-and-alerts">Results and alerts</h3>
+<p>The two products don't treat a partial success the same way. A Veeam “Warning” counts as a success, and its message is kept.
+A Commvault “Completed w/ one or more errors” counts as a failure (code 2), because files are missing.</p>
+<p>On top of the alerts for the tasks you follow (failed or late), three alerts watch the server:</p>
+<table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>SauvegardeAPIIllisible</em></td>
+<td>The server couldn't be read for 30 min</td>
+</tr>
+<tr>
+<td><em>DepotSauvegardePlein</em></td>
+<td>A repository has less than 10% free space</td>
+</tr>
+<tr>
+<td><em>DepotSauvegardeHorsLigne</em></td>
+<td>A repository is offline</td>
+</tr>
+</tbody>
+</table>
+<h3 id="good-to-know">Good to know</h3>
+<ul>
+<li>The password is encrypted on the server and never shown again.</li>
+<li>The server is read every 5 minutes. You can set this from 2 to 60 minutes, with 10 servers at most.</li>
+<li>A collector with <code>MIRADOR_SONDES=non</code> reads no server.</li>
+</ul>
+<p>The series have the job <code>sauvegardes_api</code> and the label <code>logiciel</code>: <code>up</code>, <code>mirador_sauvapi_info</code>, <code>mirador_sauvapi_travaux</code>,
+<code>mirador_sauvapi_certificat_info</code>, <code>mirador_depot_octets</code>, <code>mirador_depot_en_ligne</code> and <code>mirador_tache_*</code>, the format shared
+by all tasks. On failure, <code>mirador_releve_erreur{motif}</code> gives the reason.</p>
+<p><a id="si-elle-s-arrete"></a></p>
+<h2 id="if-this-machine-goes-down">If this machine goes down</h2>
+<p>Before maintenance, this page tells you what will go down with the machine. Open it from the machine's page with the <strong>If it
+goes down</strong> button. Mirador only reads: it doesn't stop or control anything.</p>
+<p>You see:</p>
+<ul>
+<li>The machines and VMs that go down with it.</li>
+<li>The applications: “down” if a key element goes down, “degraded” otherwise.</li>
+<li>The containers and probes affected.</li>
+<li>The backup copies out of reach, and the backups due in the next 24 hours.</li>
+</ul>
+<p>Mirador relies on the VM hosts, the network map, the mounted shared folders (NFS, SMB) and the dependencies written in
+Silences. If a link is missing, add it in Silences › Dependencies.</p>
+<p>The page shows the worst case. Mirador can't know that there is a second cable, that a cluster will move the VMs or that a
+second DNS will take over.</p>
+<p><a id="dossier-de-reprise"></a></p>
+<h2 id="recovery-file">Recovery file</h2>
+<p>The day everything is off, Mirador is off too. This document then tells you in which order to switch things back on, with
+the addresses, the copies and your notes. Administrators find it in Machines › Inventory › <strong>Recovery</strong>.</p>
+<p>Download or print it, and keep it somewhere other than Mirador. The page shows the date of the last download, in orange
+after 90 days.</p>
+<blockquote>
+<p><strong>This is a sensitive paper</strong></p>
+<p>It holds the addresses and notes of every machine. Each download is written to the audit log.</p>
+</blockquote>
+<p>This is the order it suggests, and a machine never comes before what it needs:</p>
+<ol>
+<li>UPSes and network.</li>
+<li>Storage.</li>
+<li>VM hosts.</li>
+<li>DNS and directory.</li>
+<li>Databases.</li>
+<li>The rest.</li>
+</ol>
+<p>To change a machine's step, choose another one on its line. Your choice wins over what Mirador found.</p>
+<p>You can also write your own instructions, which are placed at the top: where the keys are, who to call. Don't put a password
+in them.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#off-site-copy">Off-site copy</a>
+    <a href="#proxmox-backup-server">Proxmox Backup Server</a>
+    <a href="#veeam-and-commvault">Veeam and Commvault</a>
+    <a href="#add-a-server" class="sous">Add a server</a>
+    <a href="#results-and-alerts" class="sous">Results and alerts</a>
+    <a href="#good-to-know" class="sous">Good to know</a>
+    <a href="#if-this-machine-goes-down">If this machine goes down</a>
+    <a href="#recovery-file">Recovery file</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

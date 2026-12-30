@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface and settings — Mirador</title>
+<meta name="description" content="This chapter explains how the interface behaves day to day, and what Mirador&#x27;s own settings do: security, data retention, signing key, status page.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/help-interface.html">
+<meta property="og:title" content="Interface and settings — Mirador">
+<meta property="og:description" content="This chapter explains how the interface behaves day to day, and what Mirador&#x27;s own settings do: security, data retention, signing key, status page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/help-interface.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-interface.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-interface.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="help-interface.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/aide-interface.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html" aria-current="page">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html" aria-current="page">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#left-menu">Left menu</a>
+    <a href="#pages-that-update-by-themselves">Pages that update by themselves</a>
+    <a href="#admin-mode">Admin mode</a>
+    <a href="#allowed-addresses">Allowed addresses</a>
+    <a href="#data-retention">Data retention</a>
+    <a href="#mirador-server-disk-full">Mirador server disk full</a>
+    <a href="#public-signing-key">Public signing key</a>
+    <a href="#panel-queries">Panel queries</a>
+    <a href="#public-status-page">Public status page</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="interface-and-settings">Interface and settings</h1>
+<p>This chapter explains how the interface behaves day to day, and what Mirador's own settings do: security, data
+retention, signing key, status page.</p>
+<h2 id="left-menu">Left menu</h2>
+<p>Four pages are always visible: Overview, Alerts, Logs and Cybersecurity. The others sit in four groups you can unfold:
+Infrastructure, Network, Analysis and Configuration.</p>
+<p>Click a group's name to open or close it; your browser remembers the choice. The group of the page you're looking at
+opens by itself. When a group is closed, its badge adds up the counters of its pages. Hover over it for the details.</p>
+<p>“Edit the menu” lets you change the order of the pages inside a group, or hide some of them. “Default” restores the
+original order.</p>
+<p><a id="pages-a-jour"></a></p>
+<h2 id="pages-that-update-by-themselves">Pages that update by themselves</h2>
+<p>You don't need to reload pages: whatever changes shows up within a few seconds. This goes for the Overview, Alerts,
+Machines, Probes, Containers, Events, Tunnels, Tasks and Backups pages and the wall display, and also for
+Applications, Certificates, Deadlines, Disks, Consumption, Outages and Domains.</p>
+<p>Detail pages keep up too. During an outage, you can leave the page of the alert or incident open: its status, chart
+and acknowledgement stay current. The same goes for the status, alerts and values of a machine, a probe, a container
+or an application.</p>
+<p>While you're typing, selecting text or have a box ticked, nothing moves: the update waits.</p>
+<p>On the Containers page, CPU and memory change every second. The “Live” button pauses the display. If you don't see it,
+the machine's agent is older than version 0.52.0.</p>
+<p>If nothing moves by itself, your proxy is probably holding responses back. The setting is often called “buffering”:
+turn it off for Mirador. In the meantime, the page still reloads regularly.</p>
+<p><a id="securite-mode-admin"></a><a id="security-admin-mode"></a></p>
+<h2 id="admin-mode">Admin mode</h2>
+<p>Admin mode saves you from typing the 2FA code for every sensitive action. Once you've given a correct code, Mirador
+doesn't ask again for the time you've set: 1 min to 1 h, 10 min by default. Set it to <code>0</code> to turn the mode off; the
+code is then asked for on every sensitive action.</p>
+<p>It also opens when you sign in, since you've just given your second factor. A banner at the top of the page shows when
+it ends, and “Leave” ends it right away.</p>
+<p>Some actions always ask for the code, even in admin mode:</p>
+<ul>
+<li>Anything to do with account security: passwords, 2FA, passkeys, users.</li>
+<li>“Close all others”, which closes your other sessions.</li>
+<li>Adding a known SSH address by hand.</li>
+</ul>
+<p><a id="securite-adresses"></a><a id="security-allowed-addresses"></a></p>
+<h2 id="allowed-addresses">Allowed addresses</h2>
+<p>This setting limits which addresses can open the interface. Leave it empty and every address gets in. Otherwise, enter
+addresses or prefixes separated by commas, for example <code>192.168.1.0/24, 2001:db8::/32</code>.</p>
+<p>After a change, a banner at the top of the page asks you to <strong>confirm it within 2 minutes</strong>. If you don't, the old
+list comes back, so a typo can't lock you out.</p>
+<p><a id="conservation-plafonds"></a></p>
+<h2 id="data-retention">Data retention</h2>
+<p>This is where you choose how long Mirador keeps each type of data. Write a duration as <code>7d</code>, <code>30d</code>, <code>720h</code> or <code>1y</code>. It
+applies to the whole fleet: you can't set a different one per group, per machine or per log type.</p>
+<p>When a size limit is reached, a background task deletes the oldest data, in whole blocks or files.</p>
+<p>The audit log and the alert history live in the database. They're purged once a day and have no size limit; expect a
+few MiB per year.</p>
+<p><strong>Database space.</strong> Deleting rows doesn't free the disk right away. The space is given back at night, at 4 am (in the
+backups' time zone), when a quarter of the database is empty. This happens once a week at most, and pages may wait a
+few seconds while it runs.</p>
+<p><strong>Mail.</strong> Administrators set how long the trace of messages is kept, server by server, from 1 to 30 days. It's the
+same setting as on the Mail page. Be careful when you lower it: the oldest traces are deleted within the hour and
+can't be brought back. That's why Mirador asks for a confirmation and the 2FA code. The “Default values” button leaves
+this setting alone.</p>
+<h2 id="mirador-server-disk-full">Mirador server disk full</h2>
+<p>Agents keep their measurements and send them again as soon as there's room. There's nothing to restart.</p>
+<p>Signing in, however, no longer works, because Mirador has to record the 2FA code that was used and has no room to
+write it. A page that's already open keeps working.</p>
+<ol>
+<li>Free some space on the machine: old Docker images, system logs.</li>
+<li>Then shorten the data retention in Settings.</li>
+</ol>
+<p><a id="cle-publique"></a><a id="updates-public-signing-key"></a></p>
+<h2 id="public-signing-key">Public signing key</h2>
+<p>Machines use this key to check the signature of agent updates. The <code>mirador-release cle</code> command, run on your
+workstation, shows the <strong>public</strong> key to paste here. The private key never leaves your workstation.</p>
+<p>When you install an agent, the script fetches the public key from the server and writes it to
+<code>/etc/mirador-agent/cles-publiques.txt</code>. That file belongs to root and the agent can't change it.</p>
+<p>So changing the key in the interface <strong>does nothing</strong> to machines that are already installed. For those, run the
+script again with <code>--cle-publique</code>. You can store two keys at most, the current one and the next one, which lets you
+move from one to the other.</p>
+<p><a id="panneau-requetes"></a><a id="dashboards-panel-queries"></a></p>
+<h2 id="panel-queries">Panel queries</h2>
+<p>A dashboard panel takes 12 queries at most. Empty lines are ignored, and each time you save, two free lines are added.</p>
+<ul>
+<li>In a query, you can use the <code>$__rate_interval</code> variable and the dashboard's filters, for example
+<code>instance=~&quot;$instance&quot;</code>.</li>
+<li>In a legend, write a label's name between braces: <code>{{instance}}</code>, <code>{{device}}</code>…</li>
+</ul>
+<p><a id="statut"></a></p>
+<h2 id="public-status-page">Public status page</h2>
+<p>This page shows your users whether your applications are working, without giving them an account. You set it up in
+Settings › Status page, where you choose its title and tick the applications to show.</p>
+<p>For each application, it shows:</p>
+<ul>
+<li>Its current state: “Operational”, “Degraded” or “Down”.</li>
+<li>Its uptime over 90 days, with one bar per day.</li>
+<li>The incidents of the last 14 days.</li>
+</ul>
+<p>It never shows machine names, IP addresses, alert messages or logs.</p>
+<p><strong>Access.</strong> The secret address <code>/status/&lt;jeton&gt;</code> is all it takes to read the page, even from an address that isn't on
+the allowed list. If it has been passed around too much, “New address” creates another one and the old one stops
+working. To turn the page off, untick “Enabled”.</p>
+<p><strong>How uptime is worked out.</strong> It comes from the history of “Application down” alerts. A degraded period counts as up,
+but the day shows in orange.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#left-menu">Left menu</a>
+    <a href="#pages-that-update-by-themselves">Pages that update by themselves</a>
+    <a href="#admin-mode">Admin mode</a>
+    <a href="#allowed-addresses">Allowed addresses</a>
+    <a href="#data-retention">Data retention</a>
+    <a href="#mirador-server-disk-full">Mirador server disk full</a>
+    <a href="#public-signing-key">Public signing key</a>
+    <a href="#panel-queries">Panel queries</a>
+    <a href="#public-status-page">Public status page</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La messagerie et les domaines — Mirador</title>
+<meta name="description" content="Ce chapitre explique comment suivre vos serveurs de messagerie mailcow et Stalwart, retrouver un mail, repérer une boîte piratée, et surveiller vos noms de domaine.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-messagerie-domaines.html">
+<meta property="og:title" content="La messagerie et les domaines — Mirador">
+<meta property="og:description" content="Ce chapitre explique comment suivre vos serveurs de messagerie mailcow et Stalwart, retrouver un mail, repérer une boîte piratée, et surveiller vos noms de domaine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-messagerie-domaines.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-mail-domains.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-messagerie-domaines.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/help-mail-domains.html" hreflang="en" lang="en">EN</a>
+        <a href="aide-messagerie-domaines.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html" aria-current="page">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html" aria-current="page">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
+    <a href="#brancher-un-serveur" class="sous">Brancher un serveur</a>
+    <a href="#retrouver-un-message" class="sous">Retrouver un message</a>
+    <a href="#lire-les-graphiques" class="sous">Lire les graphiques</a>
+    <a href="#voir-qui-essaie-dentrer" class="sous">Voir qui essaie d'entrer</a>
+    <a href="#bloquer-des-adresses" class="sous">Bloquer des adresses</a>
+    <a href="#réagir-à-une-boîte-piratée" class="sous">Réagir à une boîte piratée</a>
+    <a href="#agir-depuis-mirador" class="sous">Agir depuis Mirador</a>
+    <a href="#recevoir-les-rapports-dmarc-et-tls" class="sous">Recevoir les rapports DMARC et TLS</a>
+    <a href="#vérifier-que-vos-mails-sont-bien-reçus-ailleurs" class="sous">Vérifier que vos mails sont bien reçus ailleurs</a>
+    <a href="#les-alertes-de-la-messagerie" class="sous">Les alertes de la messagerie</a>
+    <a href="#ce-que-mirador-garde-de-vos-mails" class="sous">Ce que Mirador garde de vos mails</a>
+    <a href="#domaines">Domaines</a>
+    <a href="#lire-la-page" class="sous">Lire la page</a>
+    <a href="#doù-viennent-les-noms" class="sous">D'où viennent les noms</a>
+    <a href="#suivre-la-date-dexpiration" class="sous">Suivre la date d'expiration</a>
+    <a href="#réagir-si-un-domaine-est-peut-être-volé" class="sous">Réagir si un domaine est peut-être volé</a>
+    <a href="#vérifier-où-mènent-vos-sites" class="sous">Vérifier où mènent vos sites</a>
+    <a href="#surveiller-les-certificats" class="sous">Surveiller les certificats</a>
+    <a href="#régler--pas-de-réponse-du-dns--pour-dnssec" class="sous">Régler « pas de réponse du DNS » pour DNSSEC</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="la-messagerie-et-les-domaines">La messagerie et les domaines</h1>
+<p>Ce chapitre explique comment suivre vos serveurs de messagerie mailcow et Stalwart, retrouver un mail, repérer une boîte
+piratée, et surveiller vos noms de domaine.</p>
+<p><a id="mailcow"></a>
+<a id="messagerie"></a></p>
+<h2 id="messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</h2>
+<p>La page Messagerie montre ce que devient chaque mail, qui essaie de deviner les mots de passe de vos boîtes, et si vos
+mails ont des chances d'être refusés ailleurs. Mirador peut suivre cinq serveurs au plus. Au départ, il ne fait que lire.</p>
+<h3 id="brancher-un-serveur">Brancher un serveur</h3>
+<p><strong>mailcow.</strong> Dans mailcow, ouvrez Système › Configuration › Accès › API, bloc « Accès en lecture seule ».</p>
+<ol>
+<li>Écrivez l'adresse IP publique du serveur Mirador dans les IP autorisées.</li>
+<li>Activez l'accès.</li>
+<li>Copiez la clé dans Mirador.</li>
+</ol>
+<p><strong>Stalwart.</strong> La page de réglages donne deux commandes à copier : l'une pour la clé, l'autre pour recevoir ses événements.
+Votre serveur web doit laisser passer <code>/hook/</code> depuis Stalwart. Comme Stalwart ne garde pas d'historique, les messages
+n'arrivent qu'à partir de ce moment.</p>
+<p><strong>Un autre serveur.</strong> Allez dans Messagerie › Réglages › « Ajouter un autre serveur ». Vous choisissez ensuite le serveur
+en haut de la page.</p>
+<p>Si la clé est refusée, vérifiez que vous l'avez copiée en entier et que l'adresse du serveur Mirador est autorisée, en
+IPv4 et en IPv6 si le serveur a les deux.</p>
+<h3 id="retrouver-un-message">Retrouver un message</h3>
+<p>La liste se met à jour toute seule toutes les 15 secondes. Tant que la page est ouverte, un mail de mailcow y apparaît en
+30 secondes au plus. Le reste du temps, Mirador lit une fois par minute.</p>
+<p>Cliquez sur un message pour ouvrir ses quatre onglets :</p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Ce qu'il montre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Résumé</td>
+<td>Ce qui s'est passé, dans l'ordre</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td>Les lignes de log du message</td>
+</tr>
+<tr>
+<td>Antispam</td>
+<td>Chaque règle, ce qu'elle a compté et pourquoi</td>
+</tr>
+<tr>
+<td>Sécurité</td>
+<td>SPF, DKIM, DMARC, pays, listes noires, essais ratés depuis cette adresse</td>
+</tr>
+</tbody>
+</table>
+<p>« Interne » désigne un message d'une de vos boîtes à une autre. Si une règle de tri de la boîte s'en est mêlée, la page
+du message dit « transféré à », « jeté », « refusé » ou « réponse d'absence ». Mirador le lit dans les journaux de
+Dovecot, gardés 7 jours.</p>
+<p>« Suite inconnue » veut dire que le message est passé par l'antispam, puis plus rien depuis une heure. C'est le plus
+souvent un mail d'avant la première lecture : mailcow n'avait déjà plus ses lignes de journal.</p>
+<p>Avec mailcow, des messages en double ou sans sujet n'ont pas de Message-ID. Dans mailcow, écrivez
+<code>always_add_missing_headers = yes</code> dans <code>data/conf/postfix/extra.cf</code>, puis redémarrez Postfix.</p>
+<p>« Exporter (CSV) » donne les messages avec les filtres choisis, 10 000 au plus.</p>
+<h3 id="lire-les-graphiques">Lire les graphiques</h3>
+<p>Sur 24 heures, 7 ou 30 jours, les graphiques montrent les messages, les indésirables et refusés, les mots de passe
+refusés, le délai de livraison, la file d'attente, les boîtes les plus pleines et vos principaux correspondants. Les
+messages refusés avant l'analyse antispam n'y sont pas. Sous « Mots de passe refusés » figurent les cinq adresses les plus
+insistantes, avec un bouton « Bloquer ».</p>
+<p>Un drapeau apparaît devant chaque adresse si « Pays des adresses (GéoIP) » est allumé (Réglages › Fonctions).</p>
+<h3 id="voir-qui-essaie-dentrer">Voir qui essaie d'entrer</h3>
+<p>L'onglet Protection liste les mots de passe refusés et les dix boîtes les plus visées sur 7 jours, avec le nombre
+d'adresses IP qui essaient. Une seule adresse, c'est souvent un appareil resté avec l'ancien mot de passe. « N'existe
+pas » veut dire qu'il n'y a ni boîte ni alias à ce nom (mailcow) : un inconnu devine des noms.</p>
+<h3 id="bloquer-des-adresses">Bloquer des adresses</h3>
+<p>Dans l'onglet Protection, cochez les lignes, puis choisissez où bloquer.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>« Bloquer dans mailcow »</th>
+<th>« Bloquer dans Mirador »</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qui bloque</td>
+<td>Ce serveur de messagerie seulement (mailcow ou Stalwart)</td>
+<td>Tous vos pare-feu et VPS qui lisent la liste de blocage</td>
+</tr>
+<tr>
+<td>Durée</td>
+<td>Sans date de fin</td>
+<td>7 jours, puis 30 et 90 si l'adresse revient</td>
+</tr>
+<tr>
+<td>Ce qu'il faut</td>
+<td>Les actions allumées, avec une clé d'écriture</td>
+<td>La liste de blocage allumée (Flux bloqués › Liste de blocage)</td>
+</tr>
+<tr>
+<td>Pour débloquer</td>
+<td>Onglet Protection</td>
+<td>Flux bloqués › Liste de blocage</td>
+</tr>
+</tbody>
+</table>
+<p>Vos propres adresses n'ont pas de case : elles sont marquées « à vous ». Si l'une des adresses choisies est quand même à
+vous, rien n'est bloqué.</p>
+<p>« Réseau d'un utilisateur » signale qu'une boîte a déjà été ouverte avec succès depuis ce réseau (/24, ou /64 en IPv6).
+Mirador refuse alors de bloquer l'adresse partout. Pour apprendre ces réseaux, il lui faut une semaine de connexions
+avant le premier blocage. Un utilisateur jamais vu, en voyage par exemple, peut encore lui échapper : regardez
+l'hébergeur et les boîtes visées avant de bloquer.</p>
+<h3 id="réagir-à-une-boîte-piratée">Réagir à une boîte piratée</h3>
+<p>Mirador signale un <strong>mot de passe peut-être volé</strong> quand plusieurs essais ratés sont suivis d'une ouverture réussie depuis
+un réseau jamais vu. Demandez à la personne si c'était elle. Sinon, changez son mot de passe et vérifiez ses règles de
+transfert.</p>
+<p>Un transfert que la personne ne connaît pas est un autre signe. Pour mailcow, l'onglet Protection liste chaque règle de
+tri qui envoie les mails d'une boîte dehors. La première semaine, Mirador apprend sans alerter. Ensuite, il prévient à
+chaque adresse jamais vue. Une redirection faite par un alias de mailcow n'est pas une règle de tri et n'apparaît pas ici.</p>
+<p>« Couper l'envoi » (mailcow) ne bloque que le mot de passe principal de la boîte. Retirez aussi ses mots de passe
+d'application dans mailcow, car ils ont leurs propres droits.</p>
+<p>Sous chaque boîte mailcow, un point vert devant IMAP, POP3, SMTP ou Sieve veut dire que l'accès est ouvert. Un nom barré
+est fermé pour le mot de passe principal. « TLS exigé » veut dire qu'un échange sans chiffrement est refusé.</p>
+<h3 id="agir-depuis-mirador">Agir depuis Mirador</h3>
+<p>Les actions sont éteintes au départ. Allumez-les dans Messagerie › Réglages › Actions, avec une clé d'écriture, si vous
+voulez libérer un message, relancer la file d'attente, bloquer une adresse dans le serveur de messagerie ou couper
+l'envoi d'une boîte.</p>
+<p>La clé d'écriture de mailcow donne presque tous les droits : ne l'ajoutez que si vous en avez besoin. Mirador demande un
+code 2FA à chaque action et note tout dans l'audit.</p>
+<p>Dans la quarantaine, vous pouvez chercher, choisir un domaine et trier par score. « Tout cocher » ne prend que les lignes
+affichées.</p>
+<h3 id="recevoir-les-rapports-dmarc-et-tls">Recevoir les rapports DMARC et TLS</h3>
+<p>Google, Microsoft et d'autres peuvent vous dire chaque jour qui envoie des mails avec votre nom de domaine.</p>
+<ol>
+<li>Créez une boîte qui ne sert qu'à recevoir ces rapports.</li>
+<li>Écrivez son adresse dans le DNS de chaque domaine (<code>rua=mailto:…</code>).</li>
+<li>Dans Rapports, ouvrez « Lire une boîte mail » et branchez-la. Mirador l'ouvre en lecture seule.</li>
+</ol>
+<p>Une fois la boîte réglée, « À faire » donne, pour chaque domaine, la ligne DNS qui manque, avec votre adresse. Si la boîte
+est sur un autre domaine, il faut aussi une ligne d'accord dans le DNS de celui-ci (<code>DOMAINE._report._dmarc.…</code>), sinon
+rien n'arrive. Comptez un à deux jours avant le premier rapport. Vous pouvez aussi envoyer les fichiers à la main.</p>
+<p>Les réglages de cette boîte permettent de choisir la fréquence (de 15 min à 24 h), le nombre de messages par lecture, la
+lecture au démarrage, et quoi faire après : rien, marquer comme lus, ou supprimer. La suppression est définitive, demande
+le code 2FA et ne touche que les messages dont tous les rapports sont dans Mirador.</p>
+<p>« Ne plus compter » sert pour une liste de diffusion ou un transfert connus, que vous ne pouvez pas corriger. L'adresse
+reste visible à part, mais elle n'est pas autorisée pour autant : avec « quarantine » ou « reject », ses messages qui
+échouent sont toujours mis de côté ou refusés.</p>
+<h3 id="vérifier-que-vos-mails-sont-bien-reçus-ailleurs">Vérifier que vos mails sont bien reçus ailleurs</h3>
+<p>Dans l'onglet État, le bloc « Vu d'Internet » vérifie le nom inverse de vos adresses, et le certificat servi par les ports
+25, 465, 587 et 993. Mirador le relit une fois par jour. Pour le relire tout de suite, cliquez sur « Relire maintenant »
+dans la page Domaines.</p>
+<ul>
+<li><strong>Nom inverse (PTR) absent</strong> : réglez-le chez l'hébergeur de l'adresse, car il n'est pas dans votre DNS. Sans lui, Gmail
+et d'autres refusent vos mails, en IPv6 aussi.</li>
+<li><strong>Ancien certificat encore servi alors qu'il est renouvelé</strong> : relancez Postfix et Dovecot.</li>
+<li><strong>« Pas de réponse » sur le port 25</strong> : ce port est souvent fermé en sortie chez l'hébergeur de Mirador. Ce n'est pas une
+panne, et il n'y a pas d'alerte.</li>
+</ul>
+<p>« Adresses qui envoient vos mails » liste celles de vos adresses que les rapports DMARC ont vues. Leur nom inverse est
+vérifié aussi. Il faut donc recevoir des rapports DMARC.</p>
+<p>« Réglage automatique des logiciels » vérifie <code>autoconfig</code> et <code>autodiscover</code> pour chaque domaine, et donne la ligne DNS à
+copier. C'est facultatif. Le certificat du serveur doit aussi contenir ces noms.</p>
+<h3 id="les-alertes-de-la-messagerie">Les alertes de la messagerie</h3>
+<p>« Attaque sur la messagerie » se déclenche à partir de 50 mots de passe refusés en une heure, si c'est aussi au moins trois
+fois l'habitude. Vous en recevez une par jour au plus.</p>
+<p>Mirador prévient aussi pour :</p>
+<ul>
+<li>Des envois inhabituels, un mot de passe volé, un nouveau transfert vers l'extérieur.</li>
+<li>Des mails en attente, une boîte pleine, un serveur muet.</li>
+<li>Un DNS changé, des mails recalés par DMARC, un nom inverse absent, un certificat bientôt expiré.</li>
+</ul>
+<h3 id="ce-que-mirador-garde-de-vos-mails">Ce que Mirador garde de vos mails</h3>
+<p>Mirador ne garde jamais le contenu. Il garde les adresses, le sujet (mailcow, facultatif), la taille, le score et les
+réponses pendant 7 jours, ou jusqu'à 30 si vous le réglez ainsi. Les lignes de journal et le détail de l'antispam sont
+gardés 7 jours.</p>
+<h2 id="domaines">Domaines</h2>
+<p>La page Domaines vous prévient avant qu'un nom expire, quand son DNS change ou quand il risque d'être volé. Elle vérifie
+aussi les protections contre les faux mails. Ouvrez le menu › Réseau › Domaines.</p>
+<h3 id="lire-la-page">Lire la page</h3>
+<p>Sous les chiffres du haut, « À faire » range les points par domaine, du plus grave au moins grave. « Que faire » donne la
+ligne à écrire dans le DNS quand Mirador la connaît. Vérifiez-la avant de la copier. Pour cacher un point, ouvrez « ⋯ »
+puis « C'est voulu » : il disparaît ici et dans Cybersécurité. Pour le remettre, allez dans Cybersécurité, « points
+acceptés ».</p>
+<p>Viennent ensuite les domaines qui finissent dans les 12 prochains mois (« ↻ » : renouvelé tout seul), puis une ligne par
+nom, avec l'expiration, le bureau d'enregistrement, le certificat, les serveurs DNS et les mails.</p>
+<p>Cliquez sur un nom pour ouvrir sa fiche. Vous y trouvez le registre, les sites et sous-domaines (vers quelle adresse et
+quelle machine), les faux mails, le chiffrement, les autorités permises, les certificats, les changements et vos notes.
+« Modifier » permet d'y noter le prix, le renouvellement et qui s'en occupe.</p>
+<p>Les domaines sont relus chaque jour. « Relire maintenant » n'attend pas le lendemain. Pour les registres et les
+certificats, il faut au moins dix minutes entre deux lectures.</p>
+<h3 id="doù-viennent-les-noms">D'où viennent les noms</h3>
+<p>Mirador trouve les noms dans vos sondes et vos serveurs de messagerie. Ajoutez les autres dans la liste en bas de page.
+Pour emporter la liste et les notes sur un autre serveur, utilisez Réglages › Export / import, partie « Domaines ».</p>
+<h3 id="suivre-la-date-dexpiration">Suivre la date d'expiration</h3>
+<p>Mirador vous alerte 30 jours, puis 7 jours avant la fin d'un domaine. Certaines extensions (<code>.eu</code>, <code>.de</code>, <code>.io</code>, <code>.be</code>…)
+ne donnent pas la date. Écrivez-la dans les notes du domaine, champ « Expire le », pour avoir les mêmes alertes, et
+changez-la après chaque renouvellement.</p>
+<h3 id="réagir-si-un-domaine-est-peut-être-volé">Réagir si un domaine est peut-être volé</h3>
+<p>Ces deux alertes sont critiques :</p>
+<ul>
+<li><strong>Domaine peut-être transféré</strong> : le bureau d'enregistrement a changé, le verrou a été retiré, un transfert est en cours
+ou le domaine est suspendu. Pour les extensions de pays (<code>.fr</code>…), Mirador ne peut pas lire le verrou.</li>
+<li><strong>Serveurs DNS changés</strong> : quelqu'un a peut-être pris la main sur le domaine.</li>
+</ul>
+<p>Si ce n'est pas vous, connectez-vous chez le bureau d'enregistrement, puis :</p>
+<ol>
+<li>Refusez le transfert, s'il y en a un.</li>
+<li>Changez le mot de passe et activez la double authentification.</li>
+<li>Remettez les bons serveurs DNS et le verrou.</li>
+</ol>
+<h3 id="vérifier-où-mènent-vos-sites">Vérifier où mènent vos sites</h3>
+<p><strong>Adresse d'un site changée</strong> (avertissement) : un site mène à une adresse qui n'est à aucune de vos machines. Si c'est un
+nouvel hébergeur ou un CDN, choisissez « C'est voulu » dans Cybersécurité. Si l'adresse est à vous, ajoutez-la dans
+Cybersécurité › Vu d'Internet.</p>
+<p><strong>Sous-domaine qui mène à un nom disparu</strong> : retirez l'alias (CNAME) du DNS, car quelqu'un d'autre pourrait reprendre ce
+nom.</p>
+<h3 id="surveiller-les-certificats">Surveiller les certificats</h3>
+<p>« Certificats à vérifier » s'active dans Réglages › Fonctions (décoché au départ). Mirador lit alors les journaux publics
+par <code>api.certspotter.com</code>, qui reçoit le nom de vos domaines. Il vous prévient si une autorité jamais vue crée un
+certificat pour l'un d'eux. Il ne signale pas un certificat de votre autorité habituelle pour un nom déjà connu.</p>
+<p>L'enregistrement DNS <strong>CAA</strong> dit quelles autorités ont le droit de créer un certificat. Sans lui, toutes le peuvent.
+Mirador propose la ligne à ajouter d'après votre certificat actuel. Si vous utilisez plusieurs autorités, sous-domaines
+compris, mettez-les toutes : une autorité oubliée ne pourra plus renouveler.</p>
+<h3 id="régler--pas-de-réponse-du-dns--pour-dnssec">Régler « pas de réponse du DNS » pour DNSSEC</h3>
+<p>Le DNS du serveur refuse sans doute la question, ce que fait <code>systemd-resolved</code> tel qu'il est réglé sur Ubuntu. Mirador
+essaie alors le registre de l'extension, si le port 53 est ouvert en sortie. S'il est filtré, donnez à Mirador les DNS de
+votre hébergeur. Les adresses ci-dessous sont des exemples.</p>
+<ol>
+<li>Vérifiez qu'un conteneur peut joindre ces DNS :
+<code>docker run --rm --network RESEAU alpine nslookup example.org 192.0.2.1</code>.</li>
+<li>Dans le <code>docker-compose.yml</code> de Mirador, sous <code>mirador-server:</code>, ajoutez <code>dns: [192.0.2.1, 192.0.2.2]</code>.</li>
+<li>Lancez <code>docker compose up -d mirador-server</code>.</li>
+</ol>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#messagerie-mailcow-stalwart">Messagerie (mailcow, Stalwart)</a>
+    <a href="#brancher-un-serveur" class="sous">Brancher un serveur</a>
+    <a href="#retrouver-un-message" class="sous">Retrouver un message</a>
+    <a href="#lire-les-graphiques" class="sous">Lire les graphiques</a>
+    <a href="#voir-qui-essaie-dentrer" class="sous">Voir qui essaie d'entrer</a>
+    <a href="#bloquer-des-adresses" class="sous">Bloquer des adresses</a>
+    <a href="#réagir-à-une-boîte-piratée" class="sous">Réagir à une boîte piratée</a>
+    <a href="#agir-depuis-mirador" class="sous">Agir depuis Mirador</a>
+    <a href="#recevoir-les-rapports-dmarc-et-tls" class="sous">Recevoir les rapports DMARC et TLS</a>
+    <a href="#vérifier-que-vos-mails-sont-bien-reçus-ailleurs" class="sous">Vérifier que vos mails sont bien reçus ailleurs</a>
+    <a href="#les-alertes-de-la-messagerie" class="sous">Les alertes de la messagerie</a>
+    <a href="#ce-que-mirador-garde-de-vos-mails" class="sous">Ce que Mirador garde de vos mails</a>
+    <a href="#domaines">Domaines</a>
+    <a href="#lire-la-page" class="sous">Lire la page</a>
+    <a href="#doù-viennent-les-noms" class="sous">D'où viennent les noms</a>
+    <a href="#suivre-la-date-dexpiration" class="sous">Suivre la date d'expiration</a>
+    <a href="#réagir-si-un-domaine-est-peut-être-volé" class="sous">Réagir si un domaine est peut-être volé</a>
+    <a href="#vérifier-où-mènent-vos-sites" class="sous">Vérifier où mènent vos sites</a>
+    <a href="#surveiller-les-certificats" class="sous">Surveiller les certificats</a>
+    <a href="#régler--pas-de-réponse-du-dns--pour-dnssec" class="sous">Régler « pas de réponse du DNS » pour DNSSEC</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

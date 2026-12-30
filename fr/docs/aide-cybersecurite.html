@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cybersécurité — Mirador</title>
+<meta name="description" content="Ce chapitre explique comment Mirador repère ce qui est risqué sur vos machines, montre qui vous attaque et vous aide à réagir. Il couvre aussi le bilan de sécurité, le rapport du mois et le branchement de CrowdSec.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-cybersecurite.html">
+<meta property="og:title" content="La cybersécurité — Mirador">
+<meta property="og:description" content="Ce chapitre explique comment Mirador repère ce qui est risqué sur vos machines, montre qui vous attaque et vous aide à réagir. Il couvre aussi le bilan de sécurité, le rapport du mois et le branchement de CrowdSec.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-cybersecurite.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-cybersecurity.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-cybersecurite.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/help-cybersecurity.html" hreflang="en" lang="en">EN</a>
+        <a href="aide-cybersecurite.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html" aria-current="page">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html" aria-current="page">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#cybersécurité">Cybersécurité</a>
+    <a href="#traiter-les-points-signalés" class="sous">Traiter les points signalés</a>
+    <a href="#voir-qui-vous-attaque" class="sous">Voir qui vous attaque</a>
+    <a href="#lire-la-carte-des-attaques" class="sous">Lire la carte des attaques</a>
+    <a href="#bloquer-un-réseau-depuis-la-carte" class="sous">Bloquer un réseau depuis la carte</a>
+    <a href="#afficher-les-attaques-en-direct" class="sous">Afficher les attaques en direct</a>
+    <a href="#être-alerté-dune-attaque-ou-dune-connexion-suspecte" class="sous">Être alerté d'une attaque ou d'une connexion suspecte</a>
+    <a href="#repérer-les-attaques-web-et-les-adresses-malveillantes" class="sous">Repérer les attaques web et les adresses malveillantes</a>
+    <a href="#enquêter-sur-une-adresse-ou-une-machine" class="sous">Enquêter sur une adresse ou une machine</a>
+    <a href="#surveiller-les-comptes-et-les-clés-ssh" class="sous">Surveiller les comptes et les clés SSH</a>
+    <a href="#préparer-et-suivre-un-départ" class="sous">Préparer et suivre un départ</a>
+    <a href="#surveiller-les-transferts-de-mails" class="sous">Surveiller les transferts de mails</a>
+    <a href="#vérifier-les-machines-les-logiciels-et-les-conteneurs" class="sous">Vérifier les machines, les logiciels et les conteneurs</a>
+    <a href="#voir-ce-qui-est-ouvert-depuis-internet" class="sous">Voir ce qui est ouvert depuis Internet</a>
+    <a href="#lire-le-rapport-de-sécurité" class="sous">Lire le rapport de sécurité</a>
+    <a href="#cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</a>
+    <a href="#lire-le-bilan-de-sécurité" class="sous">Lire le bilan de sécurité</a>
+    <a href="#reconnaître-les-traces-de-piratage" class="sous">Reconnaître les traces de piratage</a>
+    <a href="#choisir-les-fichiers-surveillés" class="sous">Choisir les fichiers surveillés</a>
+    <a href="#comprendre--ressemble-à-" class="sous">Comprendre « Ressemble à »</a>
+    <a href="#rapport-du-mois">Rapport du mois</a>
+    <a href="#crowdsec">CrowdSec</a>
+    <a href="#brancher-crowdsec" class="sous">Brancher CrowdSec</a>
+    <a href="#bannir-et-débannir-une-adresse" class="sous">Bannir et débannir une adresse</a>
+    <a href="#chercher-dans-les-alertes-et-les-bannissements" class="sous">Chercher dans les alertes et les bannissements</a>
+    <a href="#supprimer-des-alertes" class="sous">Supprimer des alertes</a>
+    <a href="#vérifier-que-crowdsec-lit-bien-vos-logs" class="sous">Vérifier que CrowdSec lit bien vos logs</a>
+    <a href="#listes-blanches-et-listes-communautaires" class="sous">Listes blanches et listes communautaires</a>
+    <a href="#les-alertes-sur-crowdsec" class="sous">Les alertes sur CrowdSec</a>
+    <a href="#historique-et-arrêt" class="sous">Historique et arrêt</a>
+    <a href="#retirer-crowdsec-web-ui" class="sous">Retirer CrowdSec Web UI</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="la-cybersécurité">La cybersécurité</h1>
+<p>Ce chapitre explique comment Mirador repère ce qui est risqué sur vos machines, montre qui vous attaque et vous
+aide à réagir. Il couvre aussi le bilan de sécurité, le rapport du mois et le branchement de CrowdSec.</p>
+<h2 id="cybersécurité">Cybersécurité</h2>
+<p>La page Cybersécurité rassemble ce qui mérite votre attention côté sécurité, et dit quoi faire à chaque fois. Elle est
+dans le menu, pour les administrateurs seulement, avec huit onglets : À traiter, Machines, Accès, Personnes, Attaques,
+Vu d'Internet, Chronologie et Rapport du mois.</p>
+<h3 id="traiter-les-points-signalés">Traiter les points signalés</h3>
+<p>L'onglet « À traiter » liste les points du plus grave au moins grave. Vous pouvez filtrer par sujet, ou ranger par
+machine. Le nombre affiché dans le menu est celui des points graves, en rouge sur la page.</p>
+<p>Chaque point porte son âge, par exemple « depuis 12 j ». « Depuis plus de… » veut dire que le problème était déjà là
+quand Mirador a commencé à compter.</p>
+<p>Un point disparaît tout seul quand le problème est réglé. Il passe alors dans « Réglés depuis 30 jours », environ une
+heure et demie après. Une machine muette ne règle rien : ses points restent ouverts.</p>
+<p>Si un point ne vous concerne pas, ouvrez le bouton « ⋯ » de sa ligne :</p>
+<ul>
+<li>« C'est voulu » cache le point. Vous le retrouvez dans « points acceptés », en bas de la carte.</li>
+<li>« C'est voulu partout » cache le même point sur toutes les machines.</li>
+<li>« Redire dans 30 jours » cache le point, puis il revient tout seul. « Remettre » le fait revenir plus tôt.</li>
+</ul>
+<p>Pour en traiter plusieurs d'un coup, cochez-les, puis choisissez l'action en bas de l'écran.</p>
+<p>L'onglet Machines montre les mêmes informations machine par machine, la plus exposée d'abord. Un « – » veut dire qu'il
+n'y a rien, ou que ce n'est pas mesuré. Un clic sur la note ouvre <a href="aide-cybersecurite.html#traces-et-bilan">le bilan de sécurité</a>.</p>
+<h3 id="voir-qui-vous-attaque">Voir qui vous attaque</h3>
+<p>L'onglet Attaques liste les adresses les plus insistantes depuis hier : SSH, messagerie, connexions à Mirador, attaques
+web et paquets bloqués par vos pare-feu. En dessous de 5 mots de passe faux sur la messagerie ou sur Mirador, c'est
+sans doute une faute de frappe, et l'adresse n'est pas montrée.</p>
+<p>Cliquez sur un chiffre du tableau pour ouvrir la fiche de l'adresse sur la même période. Pour un blocage, elle dit quel
+pare-feu l'a arrêtée, sur quel port (ou quel protocole, comme ICMP) et par quelle règle. Les chiffres s'ouvrent aussi
+dans Flux bloqués, Messagerie, CrowdSec et les classements de Trafic web.</p>
+<p>Mirador garde les ports 7 jours, pour les 100 adresses les plus bloquées de chaque heure. Le reste est compté dans
+« protocole et port pas notés ».</p>
+<h3 id="lire-la-carte-des-attaques">Lire la carte des attaques</h3>
+<p>En haut de l'onglet Attaques, la carte montre un rond par pays, plus grand quand il y a plus d'adresses. L'Europe a son
+propre zoom. Vous choisissez entre deux cartes, depuis hier ou sur 7 jours : les adresses qui ont passé le pare-feu, et
+celles qu'il a arrêtées.</p>
+<p>Cliquez sur un pays pour voir les réseaux d'où ça vient et les machines visées. Le tableau du bas ne montre alors plus
+que ce pays.</p>
+<ul>
+<li><strong>▲ 5</strong> : il y a eu 5 adresses de plus hier qu'avant-hier.</li>
+<li><strong>Nouveau</strong> : rien n'était venu de ce pays les cinq jours d'avant.</li>
+</ul>
+<p>Ces deux repères n'apparaissent pas les premiers jours, faute de comparaison, ni sur la vue de 7 jours. Les jours sont
+comptés à l'heure universelle : en France, un jour va de 1 h à 1 h l'hiver, et de 2 h à 2 h l'été.</p>
+<p>Du côté des adresses arrêtées, « Ports les plus visés » compte des paquets et non des adresses. Un clic ouvre Flux
+bloqués sur ce port.</p>
+<h3 id="bloquer-un-réseau-depuis-la-carte">Bloquer un réseau depuis la carte</h3>
+<p>Il faut que la liste de blocage soit active.</p>
+<ol>
+<li>Cliquez sur un pays de la carte.</li>
+<li>Cliquez sur « Bloquer » à côté du réseau. Mirador montre les adresses de ce réseau qu'il a déjà vues.</li>
+<li>Cochez celles à bloquer, puis confirmez. Rien ne part sans votre clic.</li>
+</ol>
+<p>Le reste du réseau n'est pas bloqué. Dès le lendemain, le bloc « Réseaux bloqués : la suite », sous la carte, dit si ce
+réseau est revenu :</p>
+<table>
+<thead>
+<tr>
+<th>Résultat</th>
+<th>Ce que ça veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« Plus rien »</td>
+<td>Le blocage a servi.</td>
+</tr>
+<tr>
+<td>« Pas bloquées »</td>
+<td>D'autres adresses du même réseau essaient. Bloquez-les aussi.</td>
+</tr>
+<tr>
+<td>« Bloquées, passent encore »</td>
+<td>La machine citée ne lit sans doute pas la liste de blocage.</td>
+</tr>
+</tbody>
+</table>
+<p>Le suivi dure 30 jours. « Ne plus suivre » l'arrête, sans rien débloquer.</p>
+<h3 id="afficher-les-attaques-en-direct">Afficher les attaques en direct</h3>
+<p>Le bouton « En direct » ouvre une carte animée, à regarder au téléphone ou à laisser sur un écran mural. Les ronds sont
+les adresses passées depuis hier. Un trait bleu est une adresse arrêtée au pare-feu, un trait orange une adresse arrivée
+jusqu'à un service. La messagerie, CrowdSec et les sites web ont jusqu'à une minute de retard.</p>
+<p>Si des visiteurs voient l'écran, activez « Masquer les adresses ». La touche Échap permet de quitter. Il faut un compte
+administrateur, et à la fin de la session, l'écran demande de recharger la page.</p>
+<h3 id="être-alerté-dune-attaque-ou-dune-connexion-suspecte">Être alerté d'une attaque ou d'une connexion suspecte</h3>
+<p><strong>« Attaque sur SSH »</strong> (Linux et FreeBSD) se déclenche à partir de 100 connexions ratées en une heure sur une machine,
+si c'est aussi au moins trois fois la plus grosse heure de la semaine d'avant. Elle reste affichée 24 h, puis se ferme.
+Elle ne se déclenche pas les deux premiers jours, le temps de connaître l'habitude.</p>
+<p><strong>« Attaque lente sur SSH »</strong> repère les attaques réparties : au moins 100 adresses différentes en un jour sur une
+machine, avec peu d'essais chacune, et trois fois le plus gros jour de la semaine d'avant. Elle se ferme à la fin du
+lendemain. Bloquer les adresses ne suffit pas dans ce cas : passez SSH en clé seulement.</p>
+<p><strong>« Suite d'actions suspecte »</strong> signale une connexion SSH anormale suivie, dans l'heure, d'un changement sensible. Une
+connexion est anormale si l'adresse est nouvelle ou malveillante, si elle réussit après beaucoup d'essais, ou si l'heure
+est inhabituelle pour ce compte sur cette machine. Pour juger l'heure, Mirador attend 10 jours de connexions. Si c'était
+vous, cliquez sur « C'est moi » sur l'alerte.</p>
+<p>Sur Windows, Mirador suit les connexions ratées, les comptes verrouillés ou créés, le bureau à distance et la
+suppression du journal. Relancez une fois la commande d'installation de l'agent : elle lui donne le droit de lire le
+journal de sécurité.</p>
+<h3 id="repérer-les-attaques-web-et-les-adresses-malveillantes">Repérer les attaques web et les adresses malveillantes</h3>
+<p>Pour les <strong>attaques web</strong>, il faut activer « Trafic web » (Réglages › Fonctions) et avoir un agent à jour. Seul le chemin
+demandé est envoyé à Mirador, jamais les paramètres. La page de l'alerte montre les pages demandées et la réponse du
+site. « À regarder » veut dire qu'une page a répondu.</p>
+<p>Les <strong>adresses malveillantes connues</strong> s'activent dans Réglages › Fonctions. Le serveur télécharge alors des listes
+publiques une fois par jour. Il n'envoie aucune adresse. Autorisez-le à joindre :</p>
+<ul>
+<li><code>www.spamhaus.org</code></li>
+<li><code>feodotracker.abuse.ch</code></li>
+<li><code>lists.blocklist.de</code></li>
+<li><code>cinsscore.com</code></li>
+<li><code>rules.emergingthreats.net</code></li>
+</ul>
+<p>Pour être prévenu aussi quand une de vos machines se connecte à une adresse malveillante, il faut en plus un pare-feu
+qui journalise les sorties (page Flux bloqués).</p>
+<h3 id="enquêter-sur-une-adresse-ou-une-machine">Enquêter sur une adresse ou une machine</h3>
+<p>La <strong>page d'une adresse</strong> donne son pays, son hébergeur, ses blocages, ses connexions SSH et ses requêtes en erreur sur
+7 jours. Le bouton « Bloquer » y est aussi.</p>
+<p>La <strong>chronologie</strong> reprend dans l'ordre tout ce qui s'est passé sur une machine, ou pour une adresse, pendant 30 jours.
+Vous pouvez aussi l'ouvrir depuis une alerte de sécurité, la fiche d'une machine ou la page d'une adresse.</p>
+<p>Les <strong>connexions ratées à Mirador</strong> sont rangées par adresse, sur 7 jours. Le nom tapé n'est pas gardé.</p>
+<h3 id="surveiller-les-comptes-et-les-clés-ssh">Surveiller les comptes et les clés SSH</h3>
+<p>Dans l'onglet Accès, un tableau montre quelle <strong>clé SSH</strong> ouvre quelles machines. Donnez un nom à chaque clé pour la
+reconnaître. Il faut l'agent et son assistant root à jour. Mirador lit aussi les fichiers choisis par
+<code>AuthorizedKeysFile</code>. Si d'autres clés peuvent ouvrir une machine (programme, certificats SSH, <code>Match</code>), elle est citée
+sous le tableau.</p>
+<p>Si les clés d'une machine ne sont pas suivies, le service root n'a pas le droit de lire les dossiers personnels.
+Relancez la commande d'installation de l'agent sur cette machine.</p>
+<p>Mirador signale aussi :</p>
+<ul>
+<li><strong>Les changements de comptes et de droits.</strong> Ils sont lus dans les logs de la machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
+<code>sudo</code>), donc son journal doit être envoyé à Mirador.</li>
+<li><strong>Les règles sudo sans mot de passe</strong> (<code>NOPASSWD</code>). Seul le nom du compte est envoyé.</li>
+<li><strong>Les comptes oubliés</strong> : les administrateurs qui ne se sont pas connectés depuis 90 jours, les comptes de Mirador, et
+les boîtes mail encore ouvertes (mailcow seulement, car Stalwart ne donne pas la date).</li>
+<li><strong>Les comptes de Mirador sans 2FA</strong>, après une semaine. Tant que la 2FA n'est pas créée, quelqu'un qui a volé le mot de
+passe peut la créer à la place de la personne.</li>
+</ul>
+<p>Pour bloquer un compte oublié : <code>sudo usermod -L -e 1 COMPTE</code>. Pour le rouvrir : <code>sudo usermod -U -e &quot;&quot; COMPTE</code>.</p>
+<h3 id="préparer-et-suivre-un-départ">Préparer et suivre un départ</h3>
+<p>Dans l'onglet Personnes, rattachez à chacun ses comptes, ses clés, ses boîtes mail et son compte de Mirador. Le jour où
+la personne part, cliquez sur « Noter son départ ». Mirador montre tout ce qui reste ouvert, avec la commande pour le
+fermer, et garde un point grave jusqu'à ce que ce soit fait. Il ne ferme rien lui-même.</p>
+<p>Si vous connaissez la date à l'avance, notez son dernier jour à côté de « Noter son départ ». Un point et un message
+arrivent sept jours avant, puis un message le lendemain du départ, avec ce qui reste ouvert. Avant cette date, rien n'est
+signalé comme à fermer.</p>
+<p>Si la machine est muette ou l'assistant arrêté, l'accès reste « ouvert », avec la mention « pas revérifié ». Les boîtes
+mail sont relues chaque heure. Une boîte compte comme fermée si elle est désactivée, supprimée, ou si la
+connexion y est interdite (mailcow).</p>
+<p>Sur la fiche de la personne, « Ses mails » montre les copies envoyées dehors par une règle de tri (mailcow), et les
+autres adresses livrées dans sa boîte, à donner à quelqu'un d'autre.</p>
+<h3 id="surveiller-les-transferts-de-mails">Surveiller les transferts de mails</h3>
+<p>Avec mailcow, chaque boîte qui envoie des copies à l'extérieur donne un point. Il reste jusqu'à ce que vous choisissiez
+« C'est voulu », ou jusqu'à 30 jours après la dernière copie. Mirador signale aussi les alias qui livrent chez un autre
+hébergeur, marqués « dehors » dans Messagerie › Boîtes.</p>
+<h3 id="vérifier-les-machines-les-logiciels-et-les-conteneurs">Vérifier les machines, les logiciels et les conteneurs</h3>
+<ul>
+<li><strong>Sauvegardes</strong> : machines sans sauvegarde, en retard, ou avec une seule copie. Ce sont les données de la page
+Sauvegardes.</li>
+<li><strong>Windows</strong> : antivirus arrêté ou pas à jour, disque pas chiffré.</li>
+<li><strong>Tâches et services</strong> : ajouts dans cron, services systemd posés dans <code>/etc</code>, <code>rc.local</code> et <code>ld.so.preload</code>.
+L'installation d'un logiciel en ajoute parfois, donc l'alerte est pour information.</li>
+<li><strong>Fichiers sensibles</strong> : comptes, clés SSH autorisées, <code>sudoers</code>, SSH, PAM et
+<a href="aide-cybersecurite.html#traces-et-bilan">les dossiers que vous choisissez</a>. Le relevé se fait toutes les 15 minutes. Seule une empreinte est
+envoyée, jamais le contenu. Pour ne pas suivre ces fichiers sur une machine, écrivez <code>MIRADOR_SECURITE=non</code> dans
+<code>/etc/mirador-agent/agent.conf</code>.</li>
+<li><strong>Mots de passe dans les logs</strong> : quel programme en écrit, et de quel genre. L'agent masque le secret et ne fait que
+compter, donc Mirador ne le connaît jamais. Le point part deux jours après la dernière ligne.</li>
+<li><strong>mailcow pas à jour</strong> : pour information d'abord, à traiter dès deux mois de retard. Stalwart ne dit pas sa version.</li>
+<li><strong>Conteneurs avec trop de droits</strong> : mode privilégié, socket Docker, dossier de la machine en écriture. Il faut un
+agent à jour. Si le conteneur en a vraiment besoin, choisissez « C'est voulu ».</li>
+<li><strong>Ports de conteneurs</strong> : Docker les ouvre sans passer par ufw ni firewalld. Pour garder un port local, écrivez
+<code>127.0.0.1:5432:5432</code>.</li>
+<li><strong>Images Docker</strong> : à activer dans Réglages › Fonctions, « Images Docker plus récentes » (décoché au départ). Une fois
+par jour, Mirador demande au registre si l'étiquette a un contenu plus récent. Il ne compare pas les images d'un
+registre privé, celles construites chez vous, ni celles fixées par <code>@sha256</code>.</li>
+</ul>
+<h3 id="voir-ce-qui-est-ouvert-depuis-internet">Voir ce qui est ouvert depuis Internet</h3>
+<p>Dans l'onglet Vu d'Internet, écrivez vos adresses publiques. Le serveur essaie leurs ports une fois par jour, en TCP. Ne
+bloquez pas l'adresse du serveur Mirador sur ces pare-feu, sinon le résultat sera faux. « Aucune réponse » veut souvent
+dire que tout est fermé. Un second essai le confirme une heure après.</p>
+<p>Les mêmes adresses sont cherchées une fois par jour dans six <strong>listes noires</strong> du mail. Si une liste ne répond pas,
+c'est que le DNS du serveur est public ou partagé : il lui en faut un local.</p>
+<p>Pour vos sites, Mirador signale aussi :</p>
+<ul>
+<li><strong>HTTPS trop ancien</strong> : les sites suivis par vos sondes qui acceptent encore TLS 1.0 ou 1.1, testés une fois par jour.</li>
+<li><strong>HSTS absent</strong> : ajoutez <code>Strict-Transport-Security: max-age=31536000</code> une fois tout le site en HTTPS.</li>
+</ul>
+<p>Les protections contre les faux mails (SPF, DKIM, DMARC) sont sur la page <a href="aide-messagerie-domaines.html#domaines">Domaines</a>.</p>
+<h3 id="lire-le-rapport-de-sécurité">Lire le rapport de sécurité</h3>
+<p>L'onglet Rapport du mois compte les points réglés, ceux qui sont apparus, ceux ouverts depuis plus de 30 jours, et les
+chiffres du mois. En petit figure le mois d'avant ou, pour le mois en cours, les mêmes jours du mois d'avant. Le bouton
+« Imprimer » permet aussi d'en faire un PDF. Un mois fini ne change plus, et le rapport est gardé deux ans.</p>
+<p>« D'où viennent les attaques » donne les cinq premiers pays et réseaux. Une adresse y compte une fois par jour. La
+comparaison avec le mois d'avant apparaît quand les deux mois ont été comptés depuis le 1er.</p>
+<p>Un message part le 1er du mois avec les chiffres et le lien. Il se règle dans Réglages › Notifications, sous « Résumé de
+la semaine », et il est coché au départ. Cliquez sur « Envoyer maintenant » pour le voir tout de suite.</p>
+<p><a id="traces-et-bilan"></a></p>
+<h2 id="cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</h2>
+<p>Sur chaque machine Linux, Mirador vérifie les réglages de sécurité, cherche des traces de piratage et surveille les
+fichiers importants. Il faut l'agent à jour et son assistant root. Le relevé se fait toutes les 15 minutes, et Mirador ne
+change rien sur la machine.</p>
+<h3 id="lire-le-bilan-de-sécurité">Lire le bilan de sécurité</h3>
+<p>Ouvrez Cybersécurité › Machines, puis cliquez sur la note. Chaque machine a une note sur 100, calculée sur 38 contrôles
+au plus : SSH, comptes, mises à jour, pare-feu, droits des fichiers, Docker, partages, noyau. Un contrôle qui n'a pas de
+sens sur la machine (pas de Samba, conteneur LXC…) ne compte pas.</p>
+<p>Tant qu'il reste un point <strong>grave</strong>, la note ne dépasse pas 59.</p>
+<p>« C'est voulu » retire un contrôle du calcul, et « Voulu partout » le retire pour toutes les machines. Pour le remettre,
+allez dans « À traiter », puis « points acceptés ».</p>
+<p>La note sert à savoir par quelle machine commencer. Même à 100, une machine peut être piratée.</p>
+<h3 id="reconnaître-les-traces-de-piratage">Reconnaître les traces de piratage</h3>
+<p>Ces traces apparaissent dans « À traiter », avec une alerte :</p>
+<ul>
+<li>Un programme lancé depuis <code>/tmp</code>, <code>/var/tmp</code> ou <code>/dev/shm</code>, ou qui n'existe qu'en mémoire.</li>
+<li>Un programme en marche dont le fichier a été supprimé. C'est souvent une simple mise à jour : redémarrez le service.</li>
+<li>Un autre compte avec les droits de root, ou une bibliothèque forcée dans tous les programmes (<code>/etc/ld.so.preload</code>).</li>
+<li>Un nouveau fichier qui donne les droits de root (SUID). <code>/home</code>, <code>/opt</code>, <code>/srv</code> et les dossiers du même genre ne sont
+relus que toutes les 6 heures. Avec plus de 300 000 fichiers, ou un disque trop lent, la recherche n'est pas faite, et
+« À traiter » le dit.</li>
+</ul>
+<p>Cette recherche a ses limites. Un programme qui ne vit que quelques secondes entre deux relevés n'est pas vu, et un
+pirate déjà root peut mentir à l'agent.</p>
+<p><strong>Si ce n'est pas vous</strong>, n'éteignez pas la machine tout de suite :</p>
+<ol>
+<li>Coupez son réseau.</li>
+<li>Notez ce qui tourne, avec <code>ps auxf</code> et <code>ss -tnp</code>.</li>
+<li>Repartez d'une sauvegarde saine.</li>
+<li>Changez les mots de passe et les clés.</li>
+</ol>
+<h3 id="choisir-les-fichiers-surveillés">Choisir les fichiers surveillés</h3>
+<p>Mirador suit d'office les comptes (<code>/etc/passwd</code>, <code>group</code>, <code>shadow</code>), sudo, SSH, PAM, cron, les services et les fichiers
+de démarrage des sessions. Vous recevez une alerte quand un fichier est ajouté, modifié ou supprimé. Au-delà de 10
+fichiers d'un coup dans un dossier, une seule alerte donne le nombre.</p>
+<p>Pour en suivre d'autres, ouvrez la fiche de la machine › Réglages › Surveillance. Vous pouvez choisir 20 fichiers ou
+dossiers, sous <code>/etc</code>, <code>/opt</code>, <code>/srv</code>, <code>/usr/local</code>, <code>/var/lib</code> ou <code>/var/www</code>. La limite est de 200 fichiers par dossier
+et de 400 par machine. Un dossier plus gros est laissé de côté, et la fiche le dit.</p>
+<p>Les partages réseau ne sont pas lus. Un lien n'est pas suivi, mais Mirador vous prévient s'il est ajouté ou s'il mène
+ailleurs.</p>
+<p>Le contenu ne quitte jamais la machine, seulement une empreinte et le nom du fichier. Pour qu'une machine refuse les
+choix faits dans l'interface, écrivez <code>MIRADOR_FICHIERS_DISTANTS=non</code> dans <code>/etc/mirador-agent/agent.conf</code>.</p>
+<h3 id="comprendre--ressemble-à-">Comprendre « Ressemble à »</h3>
+<p>Les alertes, les notifications et la chronologie disent à quelle étape d'une attaque un événement ressemble : entrée,
+installation durable, vol de mots de passe… Le numéro est celui du classement public MITRE ATT&amp;CK®. Cela ne prouve rien :
+une clé SSH que vous avez ajoutée vous-même y ressemble aussi.</p>
+<p></p>
+<h2 id="rapport-du-mois">Rapport du mois</h2>
+<p>Ce rapport résume le mois de tout le parc sur une page, à lire, à imprimer ou à garder en PDF. Ouvrez Alertes ›
+Historique › <strong>Rapport du mois</strong>.</p>
+<p>Vous y trouvez la disponibilité, les coupures, les alertes, les tâches et sauvegardes en échec, les disques, les mises à
+jour, la connexion Internet et les échéances des 3 mois suivants. Tous les comptes peuvent le lire, c'est pourquoi les
+départs de personnes n'y figurent pas.</p>
+<p>Le mois en cours est calculé quand vous ouvrez la page. Un mois fini est écrit une seule fois, le 1er du mois suivant,
+et ne change plus. Mirador garde 24 mois. Le tout premier rapport porte sur le mois précédant l'installation, si ses
+mesures sont encore là.</p>
+<p>Mirador n'envoie aucun message pour ce rapport.</p>
+<p></p>
+<h2 id="crowdsec">CrowdSec</h2>
+<p>Si vous utilisez CrowdSec, Mirador affiche ses alertes et ses bannissements, et vous laisse bannir ou débannir une
+adresse. La page remplace CrowdSec Web UI : vue d'ensemble, bannissements, détail des alertes, listes blanches et
+exports CSV. Une fois le branchement fait, elle est dans le menu › Réseau › CrowdSec, pour les administrateurs.</p>
+<p>Les données sont relues toutes les 15 s tant que la page est ouverte, et chaque minute le reste du temps. Vous retrouvez
+CrowdSec sur la page d'une adresse IP, dans Cybersécurité (Attaques et Chronologie), dans Flux bloqués et dans la page
+« Santé de Mirador ».</p>
+<h3 id="brancher-crowdsec">Brancher CrowdSec</h3>
+<p>Sur le serveur CrowdSec, créez un compte pour Mirador avec un long mot de passe à vous :</p>
+<pre><code class="language-bash">cscli machines add mirador --password 'VOTRE-MOT-DE-PASSE' -f /dev/null
+</code></pre>
+<p>Gardez bien <code>-f /dev/null</code> : sans lui, la commande écrase les identifiants du CrowdSec local. Si CrowdSec est dans un
+conteneur, mettez <code>docker exec crowdsec</code> devant la même commande. Une clé de bouncer ne suffit pas, car elle ne lit pas
+les alertes.</p>
+<p>Ouvrez ensuite Réglages › Fonctions, ou Intégrations, et écrivez l'adresse de l'API locale de CrowdSec (port 8080
+d'habitude) :</p>
+<ul>
+<li><strong>Même machine, avec Docker</strong> : mettez les deux conteneurs sur un même réseau Docker, écrivez <code>http://crowdsec:8080</code> et
+cochez « Réseau privé ».</li>
+<li><strong>Autre machine</strong> : passez par le réseau local ou un VPN et cochez la même case, ou utilisez https.</li>
+</ul>
+<p>N'ouvrez pas cette API sur Internet.</p>
+<p>Pour en suivre d'autres, allez dans l'onglet Réglages de la page › « Suivre un autre CrowdSec ». Vous pouvez en brancher
+dix au plus, et choisir en haut de la page « Tous » ou un seul. Si l'un tombe en panne, les autres continuent.</p>
+<h3 id="bannir-et-débannir-une-adresse">Bannir et débannir une adresse</h3>
+<p>Vous pouvez bannir une adresse, un /24 ou un /64, dans tous les CrowdSec ou dans un seul. Choisissez une durée dans la
+liste, ou « autre… » pour écrire la vôtre, d'une minute à un an : <code>12h</code>, <code>3j</code>, <code>2 semaines</code>. Le code 2FA est demandé.
+Vous pouvez aussi le faire depuis la page d'une adresse IP.</p>
+<p>« Demander un captcha » remplace le bannissement, si votre bouncer sait en montrer un.</p>
+<p>Mirador refuse de bannir vos machines, votre adresse, les adresses « jamais bloquées » et celles des listes blanches de
+CrowdSec.</p>
+<p>Pour débannir, cochez une ou plusieurs adresses. Si l'une recommence, CrowdSec la bannit de nouveau. Pour l'éviter,
+ajoutez-la à une liste blanche.</p>
+<h3 id="chercher-dans-les-alertes-et-les-bannissements">Chercher dans les alertes et les bannissements</h3>
+<table>
+<thead>
+<tr>
+<th>Ce que vous tapez</th>
+<th>Ce que Mirador cherche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssh lyon</code></td>
+<td>Les deux mots</td>
+</tr>
+<tr>
+<td><code>pays:FR</code></td>
+<td>Un pays</td>
+</tr>
+<tr>
+<td><code>scenario=crowdsecurity/ssh-bf</code></td>
+<td>Exactement cette valeur</td>
+</tr>
+<tr>
+<td><code>-machine:mail</code> ou <code>SAUF mail</code></td>
+<td>Tout sauf ce qui correspond</td>
+</tr>
+<tr>
+<td><code>pays:(FR OU DE)</code></td>
+<td>L'une ou l'autre valeur</td>
+</tr>
+<tr>
+<td><code>ip:203.0.113.0/24</code></td>
+<td>Les adresses d'un réseau</td>
+</tr>
+<tr>
+<td><code>date&gt;=2026-12-24</code></td>
+<td>À partir de cette date</td>
+</tr>
+<tr>
+<td><code>evenements&gt;50</code></td>
+<td>Plus de 50 événements</td>
+</tr>
+</tbody>
+</table>
+<p>La liste des champs est sous « Comment chercher ».</p>
+<p>Le bouton « ★ Recherches » garde vos recherches, 30 au plus. Chaque utilisateur a les siennes. Si vous reprenez un nom
+déjà pris, la nouvelle remplace l'ancienne.</p>
+<h3 id="supprimer-des-alertes">Supprimer des alertes</h3>
+<p>Cochez les alertes dans « Une par une », ou utilisez le bouton de la page de l'alerte. Elles sont supprimées aussi dans
+CrowdSec, sans retour possible. Mirador refuse tant que l'adresse est bannie.</p>
+<p>CrowdSec n'accepte la suppression que depuis ses adresses de confiance. Ajoutez celle du serveur Mirador dans son
+<code>config.yaml</code>, puis redémarrez CrowdSec :</p>
+<pre><code class="language-yaml">api:
+  server:
+    trusted_ips:
+      - 127.0.0.1
+      - ::1
+      - ADRESSE-DU-SERVEUR-MIRADOR
+</code></pre>
+<h3 id="vérifier-que-crowdsec-lit-bien-vos-logs">Vérifier que CrowdSec lit bien vos logs</h3>
+<p>L'onglet Mesures montre ce que CrowdSec lit, comprend et transmet :</p>
+<ul>
+<li>« rien compris » : ce log est lu pour rien, il manque sans doute une collection.</li>
+<li>« plus rien lu » : le fichier a été déplacé, ou le service est arrêté.</li>
+</ul>
+<p>CrowdSec ne montre ces mesures qu'à sa propre machine. Pour les ouvrir au réseau privé, et jamais à Internet, modifiez
+<code>config.yaml</code> :</p>
+<pre><code class="language-yaml">prometheus:
+  enabled: true
+  level: full
+  listen_addr: ADRESSE-PRIVÉE-DE-CETTE-MACHINE
+  listen_port: 6060
+</code></pre>
+<p>Écrivez ensuite, dans l'onglet Réglages de la page, une adresse par ligne (<code>http://10.0.0.5:6060/metrics</code>). Il en faut
+une pour chaque machine qui lit des logs, 20 au plus en tout.</p>
+<h3 id="listes-blanches-et-listes-communautaires">Listes blanches et listes communautaires</h3>
+<p>Mirador affiche les listes blanches, sans pouvoir les changer. Pour y ajouter une adresse, lancez sur le serveur
+CrowdSec : <code>cscli allowlists add NOM ADRESSE</code>.</p>
+<p>Les listes communautaires ne sont pas montrées. Elles bloquent bien, mais elles comptent des dizaines de milliers
+d'adresses.</p>
+<h3 id="les-alertes-sur-crowdsec">Les alertes sur CrowdSec</h3>
+<table>
+<thead>
+<tr>
+<th>Alerte</th>
+<th>Quand elle se déclenche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>CrowdsecIllisible</em></td>
+<td>CrowdSec ne répond pas depuis 15 min.</td>
+</tr>
+<tr>
+<td><em>CrowdsecSansAlerte</em></td>
+<td>Plus rien depuis un jour, alors qu'il y a d'habitude au moins dix alertes.</td>
+</tr>
+<tr>
+<td><em>CrowdsecPic</em></td>
+<td>Plus de 30 alertes en une heure, et cinq fois la moyenne.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="historique-et-arrêt">Historique et arrêt</h3>
+<p>Mirador garde les alertes 90 jours, et leur détail 30 jours, dans <code>crowdsec.db</code>. Ce fichier n'est pas dans les
+sauvegardes : après une restauration, Mirador relit ce que CrowdSec a encore.</p>
+<p>Pour ne plus suivre CrowdSec, cliquez sur « Désactiver CrowdSec » dans l'onglet Réglages de la page, ou passez par
+Réglages › Fonctions. Mirador ne lit plus rien, n'envoie plus d'alerte, et la page quitte le menu. La connexion et
+l'historique sont gardés, et CrowdSec lui-même continue de tourner. Pour le réactiver, allez dans Réglages › Fonctions.</p>
+<h3 id="retirer-crowdsec-web-ui">Retirer CrowdSec Web UI</h3>
+<p>Quand la page de Mirador vous convient, arrêtez le conteneur de CrowdSec Web UI, puis supprimez son compte. Son nom est
+dans <code>cscli machines list</code> :</p>
+<pre><code class="language-bash">cscli machines delete NOM-DU-COMPTE
+</code></pre>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#cybersécurité">Cybersécurité</a>
+    <a href="#traiter-les-points-signalés" class="sous">Traiter les points signalés</a>
+    <a href="#voir-qui-vous-attaque" class="sous">Voir qui vous attaque</a>
+    <a href="#lire-la-carte-des-attaques" class="sous">Lire la carte des attaques</a>
+    <a href="#bloquer-un-réseau-depuis-la-carte" class="sous">Bloquer un réseau depuis la carte</a>
+    <a href="#afficher-les-attaques-en-direct" class="sous">Afficher les attaques en direct</a>
+    <a href="#être-alerté-dune-attaque-ou-dune-connexion-suspecte" class="sous">Être alerté d'une attaque ou d'une connexion suspecte</a>
+    <a href="#repérer-les-attaques-web-et-les-adresses-malveillantes" class="sous">Repérer les attaques web et les adresses malveillantes</a>
+    <a href="#enquêter-sur-une-adresse-ou-une-machine" class="sous">Enquêter sur une adresse ou une machine</a>
+    <a href="#surveiller-les-comptes-et-les-clés-ssh" class="sous">Surveiller les comptes et les clés SSH</a>
+    <a href="#préparer-et-suivre-un-départ" class="sous">Préparer et suivre un départ</a>
+    <a href="#surveiller-les-transferts-de-mails" class="sous">Surveiller les transferts de mails</a>
+    <a href="#vérifier-les-machines-les-logiciels-et-les-conteneurs" class="sous">Vérifier les machines, les logiciels et les conteneurs</a>
+    <a href="#voir-ce-qui-est-ouvert-depuis-internet" class="sous">Voir ce qui est ouvert depuis Internet</a>
+    <a href="#lire-le-rapport-de-sécurité" class="sous">Lire le rapport de sécurité</a>
+    <a href="#cybersécurité--bilan-traces-de-piratage-fichiers-surveillés">Cybersécurité : bilan, traces de piratage, fichiers surveillés</a>
+    <a href="#lire-le-bilan-de-sécurité" class="sous">Lire le bilan de sécurité</a>
+    <a href="#reconnaître-les-traces-de-piratage" class="sous">Reconnaître les traces de piratage</a>
+    <a href="#choisir-les-fichiers-surveillés" class="sous">Choisir les fichiers surveillés</a>
+    <a href="#comprendre--ressemble-à-" class="sous">Comprendre « Ressemble à »</a>
+    <a href="#rapport-du-mois">Rapport du mois</a>
+    <a href="#crowdsec">CrowdSec</a>
+    <a href="#brancher-crowdsec" class="sous">Brancher CrowdSec</a>
+    <a href="#bannir-et-débannir-une-adresse" class="sous">Bannir et débannir une adresse</a>
+    <a href="#chercher-dans-les-alertes-et-les-bannissements" class="sous">Chercher dans les alertes et les bannissements</a>
+    <a href="#supprimer-des-alertes" class="sous">Supprimer des alertes</a>
+    <a href="#vérifier-que-crowdsec-lit-bien-vos-logs" class="sous">Vérifier que CrowdSec lit bien vos logs</a>
+    <a href="#listes-blanches-et-listes-communautaires" class="sous">Listes blanches et listes communautaires</a>
+    <a href="#les-alertes-sur-crowdsec" class="sous">Les alertes sur CrowdSec</a>
+    <a href="#historique-et-arrêt" class="sous">Historique et arrêt</a>
+    <a href="#retirer-crowdsec-web-ui" class="sous">Retirer CrowdSec Web UI</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

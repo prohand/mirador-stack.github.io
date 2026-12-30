@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les machines — Mirador</title>
+<meta name="description" content="Ce chapitre suit la vie d&#x27;une machine dans Mirador : installer l&#x27;agent, l&#x27;accepter, savoir ce qu&#x27;il relève, puis lire ses pages (disques, inventaire, changements, échéances).">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-machines.html">
+<meta property="og:title" content="Les machines — Mirador">
+<meta property="og:description" content="Ce chapitre suit la vie d&#x27;une machine dans Mirador : installer l&#x27;agent, l&#x27;accepter, savoir ce qu&#x27;il relève, puis lire ses pages (disques, inventaire, changements, échéances).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-machines.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-machines.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-machines.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/help-machines.html" hreflang="en" lang="en">EN</a>
+        <a href="aide-machines.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html" aria-current="page">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html" aria-current="page">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#installer-un-agent">Installer un agent</a>
+    <a href="#machines-en-attente-dapprobation">Machines en attente d'approbation</a>
+    <a href="#machines-à-regarder">Machines à regarder</a>
+    <a href="#ce-qui-est-relevé-sur-une-machine">Ce qui est relevé sur une machine</a>
+    <a href="#ce-qui-remplit-les-disques">Ce qui remplit les disques</a>
+    <a href="#disques">Disques</a>
+    <a href="#comparer-deux-machines">Comparer deux machines</a>
+    <a href="#inventaire">Inventaire</a>
+    <a href="#notes-dune-machine">Notes d'une machine</a>
+    <a href="#certificats-surveillés-sur-une-machine">Certificats surveillés sur une machine</a>
+    <a href="#mise-à-lheure-des-machines-ntp">Mise à l'heure des machines (NTP)</a>
+    <a href="#failles-corrigées-par-les-mises-à-jour-cve">Failles corrigées par les mises à jour (CVE)</a>
+    <a href="#changements">Changements</a>
+    <a href="#inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</a>
+    <a href="#carnet-dinterventions">Carnet d'interventions</a>
+    <a href="#échéances">Échéances</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="les-machines">Les machines</h1>
+<p>Ce chapitre suit la vie d'une machine dans Mirador : installer l'agent, l'accepter, savoir ce qu'il relève, puis lire
+ses pages (disques, inventaire, changements, échéances).</p>
+<p><a id="installation-agent"></a></p>
+<h2 id="installer-un-agent">Installer un agent</h2>
+<p>La page Machines › Ajouter une machine vous donne une commande à coller sur la machine. Le script reconnaît le
+processeur (amd64 ou arm64), télécharge l'agent depuis votre serveur et vérifie son empreinte.</p>
+<p>Il passe par l'adresse d'<strong>ingestion</strong>, celle qui est réservée aux agents, et non par l'adresse de l'interface. Elle
+se règle dans Réglages › Interface. Si un nginx protège cette adresse, la machine doit y être autorisée.</p>
+<p>Le jeton de la commande ne sert qu'une fois et finit par expirer. Il passe par la variable <code>MIRADOR_JETON</code>, donc il
+n'apparaît pas dans la liste des processus. Gardez aussi l'espace au début de la ligne : il évite que la commande
+reste dans l'historique de bash.</p>
+<table>
+<thead>
+<tr>
+<th>Votre cas</th>
+<th>Ce qu'il faut faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La machine n'a pas curl</td>
+<td>Téléchargez le script avec <code>wget -O mirador-agent-install.sh …</code></td>
+</tr>
+<tr>
+<td>La machine n'a pas accès au serveur pour télécharger</td>
+<td>Copiez le binaire dessus, puis ajoutez <code>--binaire FICHIER</code></td>
+</tr>
+<tr>
+<td>Vous voulez des mises à jour automatiques</td>
+<td>Ajoutez <code>--auto-update</code> ; ce choix est gardé sur la machine</td>
+</tr>
+<tr>
+<td>Vous préférez mettre à jour vous-même</td>
+<td>Relancez le script pour changer de version</td>
+</tr>
+</tbody>
+</table>
+<p>Les mesures et les logs se règlent ensuite pour une machine, un groupe ou tout le parc, dans Machines › Agents ›
+Configuration des agents. Cherchez « Métriques de la machine », « Logs du journal » et « Logs Docker ».</p>
+<p><a id="machines-en-attente"></a></p>
+<h2 id="machines-en-attente-dapprobation">Machines en attente d'approbation</h2>
+<p>Une nouvelle machine ne peut rien envoyer tant que vous ne l'avez pas approuvée. Les demandes sont en haut de la page
+Machines, une par ligne, de la plus ancienne à la plus récente. Au-delà de 5, un lien « Voir les N autres » affiche le
+reste.</p>
+<p>Avant de cliquer sur « Approuver », corrigez au besoin le nom, le site, le type et le groupe directement sur la ligne.
+Approuver donne un jeton à la machine : mieux vaut donc regarder les demandes une par une. S'il y en a plusieurs et
+que vous les reconnaissez toutes, un bouton en bas de la liste les approuve d'un coup. Chacune garde alors le site, le
+type et le groupe qu'elle a déjà.</p>
+<p>Deux pastilles orange peuvent attirer votre attention. Ce sont de simples indices : rien n'est bloqué.</p>
+<ul>
+<li><strong>« Nom à changer ? »</strong> : la machine s'est présentée avec un nom trop courant (<code>debian</code>, <code>ubuntu</code>, <code>localhost</code>,
+<code>raspberrypi</code>, <code>pve</code>, <code>vps-…</code>, <code>ip-…</code>…). Une alerte « debian ne répond plus » ne vous dirait pas de quelle machine
+il s'agit, et un second <code>debian</code> serait refusé.</li>
+<li><strong>« Adresse inconnue »</strong> : aucune machine approuvée n'a été vue sur ce réseau (même /24 en IPv4, même /64 en IPv6).
+C'est normal chez un nouvel hébergeur. Si vous n'attendiez pas de machine, refusez-la : le jeton a peut-être fuité.
+La toute première machine n'est jamais signalée.</li>
+</ul>
+<p><a id="machines--les-problèmes"></a></p>
+<h2 id="machines-à-regarder">Machines à regarder</h2>
+<p>Une machine est « à regarder » quand elle est muette, qu'elle a une alerte en cours, que son disque est bientôt plein
+ou que la mise à jour de son agent a échoué. Vous retrouvez le même nombre dans la case « À regarder », dans le filtre
+« Problèmes » et à côté de chaque site. La raison est écrite sur la machine ; si c'est une alerte, un clic l'ouvre.</p>
+<p>Deux autres compteurs ne signalent pas une panne :</p>
+<ul>
+<li><strong>« À mettre à jour »</strong> : des paquets de sécurité sont à installer. Ces machines sont comptées à part.</li>
+<li><strong>« À valider »</strong> : l'agent a trouvé quelque chose de nouveau à surveiller. C'est le chiffre orange du menu.</li>
+</ul>
+<p><a id="collecte-machine"></a><a id="machine--ce-qui-est-relevé"></a></p>
+<h2 id="ce-qui-est-relevé-sur-une-machine">Ce qui est relevé sur une machine</h2>
+<p>Vous choisissez ce que l'agent envoie. « Système » comprend toujours le processeur et la mémoire. Les disques virtuels
+(loop, ram, dm-…), les interfaces internes (docker, veth, lo…) et les montages système n'apparaissent pas dans la
+liste ; ces exclusions se règlent dans Machines › Agents › Configuration des agents.</p>
+<p>« Retirer » arrête l'envoi d'une mesure, et donc les alertes qui en dépendent. L'historique déjà reçu reste.</p>
+<p>L'agent applique vos choix à sa prochaine demande, dans les 5 min. Il reçoit seulement une liste de réglages, jamais
+une commande à exécuter. Chaque changement est inscrit dans le journal d'audit.</p>
+<p><strong>Intervalle de collecte.</strong> Il va de 10 s à 1 min, 30 s par défaut. Un intervalle plus long fausserait les courbes et
+les alertes : un ancien réglage au-delà de 1 min est ramené à 1 min. L'alerte « Agent muet » attend que deux relevés
+manquent, et au moins 1 min, avant de partir.</p>
+<p><a id="place-disque"></a></p>
+<h2 id="ce-qui-remplit-les-disques">Ce qui remplit les disques</h2>
+<p>Quand un disque se remplit, Mirador vous montre les dossiers et les fichiers qui prennent la place. C'est dans
+l'onglet Système de la page d'une machine ; depuis une alerte de disque plein, le bouton « Ce qui remplit le disque »
+y mène directement. Cela ne marche que sous Linux.</p>
+<p>L'agent lit les disques une fois par nuit, entre 2 h et 5 h (heure de la machine). Si un disque prend d'un coup au
+moins 1 Go et 5 % de sa taille, il est relu sans attendre la nuit, toutes les 2 h au plus. Une lecture arrêtée en
+route n'est retentée que la nuit suivante. La première fois, comptez environ une demi-heure après la mise à jour de
+l'agent. La colonne « Depuis hier » se remplit le lendemain.</p>
+<p>Vous voyez les dossiers et les fichiers d'au moins 100 Mo qui pèsent au moins 1 % de la place prise, sur cinq niveaux
+de dossiers au plus. Les partages réseau et les disques en mémoire ne sont pas lus.</p>
+<p><strong>Vie privée.</strong> Aucun contenu n'est lu. Dans <code>/home</code>, la liste s'arrête un niveau sous le dossier de chaque personne
+et ne donne aucun nom de fichier. Ailleurs, un fichier n'est nommé que s'il est technique : log, archive, base, disque
+de VM…</p>
+<p><strong>De la place prise sans qu'on la retrouve.</strong> Il s'agit souvent d'un log supprimé qu'un programme garde ouvert.
+<code>sudo lsof +L1</code> vous donne son nom ; la place revient quand ce programme redémarre.</p>
+<p><strong>Couper cette lecture.</strong> Écrivez <code>MIRADOR_PLACE_DISQUE=non</code> dans <code>/etc/mirador-agent/agent.conf</code>.</p>
+<p></p>
+<h2 id="disques">Disques</h2>
+<p>La page Machines › Inventaire › Disques réunit tous les disques du parc, les plus abîmés en tête. Elle vous aide à en
+changer un avant qu'il lâche. Gardez quand même des sauvegardes : un disque peut tomber en panne sans aucun signe.</p>
+<p>Les valeurs viennent de SMART. Sur une machine physique, c'est l'assistant root de l'agent qui les lit, avec
+<code>smartmontools</code>. Celles des NAS Synology arrivent par SNMP.</p>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Ce que Mirador a vu</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« À remplacer »</td>
+<td>Des secteurs illisibles, des secteurs remplacés en hausse sur 28 jours, ou une réserve de SSD presque finie</td>
+<td>Changer le disque</td>
+</tr>
+<tr>
+<td>« À surveiller »</td>
+<td>Quelques secteurs remplacés mais stables, un disque chaud, ou des erreurs de câble en hausse</td>
+<td>Garder un œil dessus ; pour des erreurs de câble, changer d'abord le câble</td>
+</tr>
+</tbody>
+</table>
+<p>En cas de doute, lancez <code>smartctl -t long</code> sur la machine : ce test dure plusieurs heures et ne présente pas de
+danger. <code>smartctl -a</code> montre ensuite le résultat. Mirador ne lance pas ces commandes lui-même.</p>
+<p>Le modèle « Physique » vous alerte en cas de secteurs illisibles, de nouvelles erreurs non corrigées, ou quand la
+réserve d'un disque NVMe passe sous 20 % (seuil réglable).</p>
+<ul>
+<li><strong>Disque en veille</strong> : Mirador ne le réveille pas pour le lire. La page montre ses dernières valeurs connues pendant
+7 jours.</li>
+<li><strong>Disque derrière une carte RAID</strong> : la carte cache souvent les disques. Regardez alors la page de la carte de
+gestion (iDRAC, iLO…).</li>
+</ul>
+<p><a id="comparer"></a></p>
+<h2 id="comparer-deux-machines">Comparer deux machines</h2>
+<p>Servez-vous de cette page quand deux machines devraient être identiques et que l'une va moins bien que l'autre. Ouvrez
+Machines › Inventaire › Comparer, ou cliquez sur « Comparer » depuis la page d'une machine. Les deux doivent avoir un
+agent.</p>
+<p>Mirador compare le système, le noyau, le matériel, l'agent, les mises à jour, les services lancés au démarrage, les
+conteneurs et leur image. Les administrateurs voient en plus les ports ouverts à tout le réseau et les réglages de
+l'agent. L'usage des 7 derniers jours est affiché à côté, mais n'est jamais compté comme une différence.</p>
+<p>Deux choses ne sont pas comparées :</p>
+<ul>
+<li>La liste de tous les paquets installés, parce que l'agent ne l'envoie pas.</li>
+<li>Les réglages qui peuvent contenir un secret : sondes des modèles, collecteur, masquage des logs.</li>
+</ul>
+<p><a id="machine--inventaire"></a></p>
+<h2 id="inventaire">Inventaire</h2>
+<p>La page Machines › Inventaire liste le matériel et le système de tout le parc. Vous pouvez y chercher un modèle, un
+système, un BIOS ou un serveur de temps, voir la <a href="aide-machines.html#heure">mise à l'heure</a> de chaque machine, et tout exporter en CSV.</p>
+<p>L'agent lit ces informations une fois par heure, sans lancer de programme. Il trouve le fabricant, le modèle, le type
+de châssis, la carte mère et le BIOS dans <code>/sys/class/dmi</code>, le système dans <code>/etc/os-release</code> et le processeur dans
+<code>/proc/cpuinfo</code>. Sous Windows, tout vient du registre. Il faut un agent 0.19 ou plus récent, 0.40 sous Windows.</p>
+<p>Le numéro de série n'est pas relevé. Les valeurs vides ou de remplissage (« To Be Filled By O.E.M. ») sont retirées.
+Une VM affiche ce que son hyperviseur annonce : « QEMU », « VMware »…</p>
+<p><strong>Garantie et fin de support.</strong> Elles sont sur la fiche de la machine, dans l'onglet Système. Mirador trouve la fin de
+support d'après le système (Debian, Ubuntu, Red Hat et dérivés, Proxmox, Windows…). Si vous saisissez une date, c'est
+elle qui compte. La garantie se saisit toujours à la main. Pour tout couper, allez dans Réglages › Fonctions.</p>
+<p><a id="notes-machine"></a><a id="machine--notes"></a></p>
+<h2 id="notes-dune-machine">Notes d'une machine</h2>
+<p>Notez ici ce qu'il est bon de savoir le jour d'une panne : le rôle de la machine, son emplacement, qui appeler, où
+trouver la clé du local. Les notes s'affichent au-dessus des onglets de la machine et sur la page de ses alertes.</p>
+<p>Les administrateurs les écrivent, en texte libre de 4 000 caractères au plus. Tant qu'il n'y en a pas, le champ se
+trouve dans l'onglet Réglages. Le journal d'audit retient qui les a changées, pas ce qui a été écrit.</p>
+<p><strong>N'y mettez pas de mot de passe.</strong> Tous les comptes qui voient la machine lisent ses notes, et elles sont copiées
+dans les sauvegardes et dans l'export de la configuration.</p>
+<p><a id="certificats-agent"></a><a id="machine--certificats-surveillés"></a></p>
+<h2 id="certificats-surveillés-sur-une-machine">Certificats surveillés sur une machine</h2>
+<p>L'agent surveille la date de fin des certificats rangés dans les fichiers de la machine. Il cherche toujours à ces
+endroits :</p>
+<ul>
+<li><code>/etc/letsencrypt/live/*/cert.pem</code></li>
+<li><code>/etc/ssl/local/*.crt</code> et <code>/etc/ssl/local/*.pem</code></li>
+<li><code>/etc/pve/local/pveproxy-ssl.pem</code></li>
+<li><code>/etc/proxmox-backup/proxy.pem</code></li>
+</ul>
+<p>Vous pouvez ajouter jusqu'à 20 chemins. Chacun doit :</p>
+<ul>
+<li>Se trouver sous <code>/etc</code>, <code>/opt</code>, <code>/srv</code>, <code>/var/lib</code> ou <code>/usr/local</code>.</li>
+<li>Finir par <code>.pem</code>, <code>.crt</code>, <code>.cer</code> ou <code>.cert</code>.</li>
+<li>Contenir 3 jokers <code>*</code> au plus.</li>
+<li>Ne jamais désigner une clé privée.</li>
+</ul>
+<p>L'assistant root les lit à son prochain passage, dans les 15 min. Une machine peut refuser les chemins ajoutés depuis
+l'interface : écrivez <code>MIRADOR_CERTIFICATS_DISTANTS=non</code> dans son fichier local.</p>
+<p><a id="heure"></a></p>
+<h2 id="mise-à-lheure-des-machines-ntp">Mise à l'heure des machines (NTP)</h2>
+<p>Mirador vérifie que chaque machine se met bien à l'heure. Regardez la colonne « Heure (NTP) » de la page Machines ›
+Inventaire, qui a son filtre, ou l'onglet Système de la fiche d'une machine.</p>
+<p>Vous y voyez le serveur de temps utilisé, le service (chrony, systemd-timesyncd, ntpd ou celui de Windows) et l'écart,
+à partir d'une seconde.</p>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Ce que ça veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« arrêtée »</td>
+<td>Le système ne se met plus à l'heure</td>
+</tr>
+<tr>
+<td>« décalée »</td>
+<td>L'écart avec Mirador dépasse une minute</td>
+</tr>
+<tr>
+<td>« pas lue »</td>
+<td>L'agent est trop ancien, ou il n'y a rien à lire</td>
+</tr>
+</tbody>
+</table>
+<p>Si l'état est connu mais que le serveur de temps manque, chrony ou ntpd refuse les questions venues de la machine
+elle-même (<code>cmdport 0</code>, ou <code>restrict</code> sans <code>127.0.0.1</code>).</p>
+<p>L'alerte <em>HeureNonSynchronisee</em> part quand le système ne se met plus à l'heure, avant que l'heure soit fausse : Linux
+le signale environ 9 h après la dernière mise à l'heure. Si vous la recevez :</p>
+<ol>
+<li>Lancez <code>timedatectl</code> sur la machine.</li>
+<li>Vérifiez le service de temps : chrony, systemd-timesyncd ou ntpd.</li>
+<li>Vérifiez que le port UDP 123 est ouvert en sortie.</li>
+</ol>
+<p>Sous Windows, l'état vient des réglages et du journal du service de temps, relus chaque heure. Les conteneurs, FreeBSD
+et les Linux sans systemd ne sont pas concernés ; un conteneur a l'heure de son hôte.</p>
+<p><a id="failles-cve"></a><a id="mises-à-jour--failles-corrigées-cve"></a></p>
+<h2 id="failles-corrigées-par-les-mises-à-jour-cve">Failles corrigées par les mises à jour (CVE)</h2>
+<p>Mirador peut vous dire quelles failles corrige chaque mise à jour de sécurité en attente, et si elles sont graves. La
+liste est dans le bloc Paquets de la machine, avec un lien vers la fiche Debian ou Ubuntu de chaque CVE. Seuls Debian
+et Ubuntu sont couverts. Installer la mise à jour reste à votre charge.</p>
+<p>C'est <strong>désactivé par défaut</strong>, car le serveur doit interroger un service extérieur. Pour l'activer, cochez « Failles
+corrigées par les mises à jour (CVE) » dans Réglages › Fonctions. Le serveur envoie alors à <code>api.osv.dev</code> le nom et la
+version des paquets à mettre à jour, ainsi que la distribution. Il n'envoie jamais le nom ni l'adresse d'une machine.
+Si vous décochez la case, tout ce qui a été lu est supprimé.</p>
+<p>Le serveur doit pouvoir joindre <code>https://api.osv.dev</code> et <code>https://www.cisa.gov</code> en sortie. La première liste arrive
+dans l'heure, puis chaque mise à jour est vérifiée une fois par jour. Le noyau Linux corrige souvent des centaines de
+failles : sa gravité se complète sur plusieurs heures.</p>
+<p>La gravité est la priorité donnée par Ubuntu, à défaut la note CVSS 3, à défaut l'urgence donnée par Debian. Si rien
+n'est encore évalué, vous lisez « gravité inconnue ».</p>
+<p><strong>Failles déjà exploitées.</strong> Commencez par celles-là. Elles figurent dans la liste publique de la CISA, qui recense
+les failles réellement utilisées par des attaquants. Mirador télécharge cette liste une fois par jour sans rien
+envoyer, et l'alerte « FailleExploiteeACorriger » vous prévient.</p>
+<p></p>
+<h2 id="changements">Changements</h2>
+<p>Le bloc Changements de la page d'une machine liste ce qui a changé sur les 7 derniers jours :</p>
+<ul>
+<li>Les paquets installés ou mis à jour, que l'agent lit dans <code>/var/log/dpkg.log</code>.</li>
+<li>Les redémarrages et les changements de noyau.</li>
+<li>La version de l'agent.</li>
+<li>Les conteneurs recréés ou redémarrés à la main.</li>
+<li>Les réglages faits dans Mirador pour cette machine.</li>
+</ul>
+<p>Les 5 plus récents sont affichés, les autres sont repliés. Les changements identiques du même jour sont regroupés
+(×N), et un détail long, comme une liste de paquets, se déplie d'un clic. Le bloc est ouvert d'office s'il y a eu un
+changement depuis 24 h.</p>
+<p>Vous retrouvez ces changements à deux autres endroits :</p>
+<ul>
+<li><strong>Sur les courbes</strong> de la machine et des tableaux de bord, en traits pointillés. Survolez un trait pour lire son
+nom ; il commence par celui de la machine quand la courbe en montre plusieurs (« web1 — Paquets : … »).</li>
+<li><strong>Sur la page d'une alerte</strong>, dans le bloc « Changements avant l'alerte », qui couvre les 24 h avant son début. Ils
+sont aussi en pointillés sur sa courbe.</li>
+</ul>
+<p><a id="habitudes"></a></p>
+<h2 id="inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</h2>
+<p>Une sauvegarde qui charge le disque chaque nuit est normale la nuit, mais pas l'après-midi. Mirador apprend donc ce
+qui est habituel à chaque heure de la journée pour le processeur, la mémoire, le réseau et le disque de chaque
+machine, d'après les 14 derniers jours. Il lui faut environ 5 jours d'historique pour commencer.</p>
+<p>Sur les courbes CPU et Mémoire d'une seule machine, la zone grise montre ce qui est habituel à cette heure-ci.</p>
+<p>Deux alertes, de gravité « info », s'en servent :</p>
+<ul>
+<li><em>Inhabituel</em> : la moyenne des 15 dernières minutes reste bien au-dessus de l'habitude pendant 30 min. L'écart doit
+être d'au moins 20 points de CPU, 15 points de mémoire, 20 Mbit/s de réseau ou 20 Mo/s de disque.</li>
+<li><em>InhabituelBas</em> : le trafic réseau reste sous le quart de son niveau habituel. Seules les machines habituellement
+actives sont suivies.</li>
+</ul>
+<p>Leur délai et leur gravité se changent dans Configuration › Règles, où vous pouvez aussi les couper.</p>
+<p><a id="carnet"></a></p>
+<h2 id="carnet-dinterventions">Carnet d'interventions</h2>
+<p>Le carnet sert à noter ce que Mirador ne peut pas voir seul : un disque changé, un câble déplacé, un réglage du
+pare-feu. Il est sur la page d'une machine, dans Activité › Carnet d'interventions.</p>
+<p>Chaque ligne apparaît ensuite en pointillés sur les courbes de la machine, et dans « Changements avant l'alerte » si
+elle date des 24 h précédentes. La date proposée est celle du moment ; vous pouvez en mettre une passée, et la mention
+« noté plus tard » s'ajoute.</p>
+<p>Les administrateurs écrivent et retirent les lignes. Tous les comptes qui voient la machine peuvent les lire : n'y
+mettez pas de mot de passe.</p>
+<p>Une ligne fait 500 caractères au plus, et une machine peut en avoir 2 000. Elles sont gardées jusqu'à la suppression
+de la machine. Elles font partie de la sauvegarde du serveur, mais pas de l'export de la configuration.</p>
+<p><a id="echeances"></a></p>
+<h2 id="échéances">Échéances</h2>
+<p>La page Machines › Inventaire › Échéances réunit tout ce qui a une date de fin, de la plus proche à la plus
+lointaine : certificats (vus par les sondes HTTPS ou lus par l'agent), domaines, fins de support, garanties, versions
+de bases de données et départs prévus.</p>
+<p>Une ligne est rouge à moins de 7 jours ou une fois la date passée, orange à moins de 30 jours. Pour un certificat,
+l'orange n'arrive qu'à 14 jours, parce que beaucoup se renouvellent tout seuls.</p>
+<ul>
+<li><strong>Garantie</strong> : écrivez-la sur la page de la machine. Elle disparaît de la liste 30 jours après sa fin.</li>
+<li><strong>Départs</strong> : ils se règlent dans Cybersécurité › Personnes, et seuls les administrateurs les voient ici.</li>
+<li><strong>« renouvelé tout seul »</strong> : c'est ce que vous avez noté sur la page du domaine.</li>
+<li><strong>Date fausse</strong> : corrigez-la sur sa page d'origine, en suivant le lien de la ligne.</li>
+</ul>
+<h3 id="contrats-licences-abonnements">Contrats, licences, abonnements</h3>
+<p>Les administrateurs peuvent ajouter leurs propres dates, en bas de la page Échéances, avec « Ajouter un contrat, une
+licence, un abonnement ».</p>
+<p>Pour chacune, choisissez quand être prévenu : de 7 à 90 jours avant (30 par défaut), ou jamais. L'alerte est un
+avertissement, de la règle <code>EcheanceProche</code>, et passe par vos notifications habituelles. Si vous cochez « se
+renouvelle tout seul », elle part quand même, pour que vous puissiez résilier à temps.</p>
+<p>Une fois le contrat renouvelé, cliquez sur « + 1 an » : la date passe au même jour de l'année suivante et l'alerte se
+ferme. Sans renouvellement, l'alerte s'arrête 7 jours après la date, et la ligne reste en rouge sur la page.</p>
+<p><strong>N'y écrivez ni mot de passe ni clé de licence</strong> : tous les comptes qui voient la page lisent ces lignes.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#installer-un-agent">Installer un agent</a>
+    <a href="#machines-en-attente-dapprobation">Machines en attente d'approbation</a>
+    <a href="#machines-à-regarder">Machines à regarder</a>
+    <a href="#ce-qui-est-relevé-sur-une-machine">Ce qui est relevé sur une machine</a>
+    <a href="#ce-qui-remplit-les-disques">Ce qui remplit les disques</a>
+    <a href="#disques">Disques</a>
+    <a href="#comparer-deux-machines">Comparer deux machines</a>
+    <a href="#inventaire">Inventaire</a>
+    <a href="#notes-dune-machine">Notes d'une machine</a>
+    <a href="#certificats-surveillés-sur-une-machine">Certificats surveillés sur une machine</a>
+    <a href="#mise-à-lheure-des-machines-ntp">Mise à l'heure des machines (NTP)</a>
+    <a href="#failles-corrigées-par-les-mises-à-jour-cve">Failles corrigées par les mises à jour (CVE)</a>
+    <a href="#changements">Changements</a>
+    <a href="#inhabituel-pour-cette-heure-ci">Inhabituel pour cette heure-ci</a>
+    <a href="#carnet-dinterventions">Carnet d'interventions</a>
+    <a href="#échéances">Échéances</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

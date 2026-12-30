@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chercher dans les logs — Mirador</title>
+<meta name="description" content="Les logs de toutes vos machines et de vos conteneurs sont au même endroit. Retrouvez une erreur sans ouvrir dix terminaux.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/chercher-dans-les-logs.html">
+<meta property="og:title" content="Chercher dans les logs — Mirador">
+<meta property="og:description" content="Les logs de toutes vos machines et de vos conteneurs sont au même endroit. Retrouvez une erreur sans ouvrir dix terminaux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/chercher-dans-les-logs.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/search-logs.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/chercher-dans-les-logs.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/search-logs.html" hreflang="en" lang="en">EN</a>
+        <a href="chercher-dans-les-logs.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html" aria-current="page">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html" aria-current="page">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#trouver-les-bonnes-lignes">Trouver les bonnes lignes</a>
+    <a href="#partir-dune-alerte">Partir d'une alerte</a>
+    <a href="#être-prévenu-la-prochaine-fois">Être prévenu la prochaine fois</a></nav></details>
+  <main id="contenu" class="prose">
+<h1>Chercher dans les logs</h1>
+<p class="chapeau">Les logs de toutes vos machines et de vos conteneurs sont au même endroit. Retrouvez une erreur sans ouvrir dix terminaux.</p>
+<dl class="fiche"><div><dt>Dans Mirador</dt><dd>Logs</dd></div><div><dt>Il vous faut</dt><dd>Au moins un agent installé</dd></div></dl>
+<h2 class="etape" id="trouver-les-bonnes-lignes"><span class="no">1</span> Trouver les bonnes lignes</h2>
+<p>Ouvrez Logs et tapez un mot. Mirador cherche des mots entiers. Pour une phrase exacte, mettez-la entre guillemets : <code>&quot;connection refused&quot;</code>.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-logs-nuit.webp"><img src="../../assets/img/fr/guide-logs.webp" alt="Page Logs, recherche du mot « error » sur 6 heures" width="1000" height="760" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:35.6%;top:16.1%">1</span><span class="repere" style="left:67.9%;top:22.4%">2</span><span class="repere" style="left:29.1%;top:56.6%">3</span><span class="repere" style="left:88.2%;top:1.5%">4</span></div></div><figcaption><ol class="legende"><li><span>Un ou plusieurs mots. Le champ à côté retire ce qui vous gêne.</span></li><li><span>Garder seulement les erreurs, ou les avertissements avec.</span></li><li><span>Les messages presque identiques, comptés ensemble. Très utile quand un programme répète la même erreur mille fois.</span></li><li><span>Être prévenu la prochaine fois que ces lignes arrivent.</span></li></ol></figcaption></figure>
+<p>Sur le graphique, glissez la souris pour zoomer sur le moment qui vous intéresse. La liste suit.</p>
+<h2 class="etape" id="partir-dune-alerte"><span class="no">2</span> Partir d'une alerte</h2>
+<p>Vous avez reçu une alerte et vous voulez savoir ce qui se passait à ce moment-là ? Ouvrez la fiche de l'alerte ou celle de la machine : les logs de la même période y sont déjà, à côté des courbes.</p>
+<h2 class="etape" id="être-prévenu-la-prochaine-fois"><span class="no">3</span> Être prévenu la prochaine fois</h2>
+<p>Quand une recherche vous montre un vrai problème, transformez-la en alerte. Cliquez sur « Alerter », puis « Alerter sur cette recherche ».</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-log-alert-nuit.webp"><img src="../../assets/img/fr/guide-log-alert.webp" alt="Une alerte à partir de la recherche" width="1000" height="251" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:36.5%;top:64.1%">1</span><span class="repere" style="left:65.1%;top:64.1%">2</span></div></div><figcaption><ol class="legende"><li><span>Combien de lignes il faut pour déclencher l'alerte, et en combien de temps. Chaque machine a son propre compte.</span></li><li><span>La gravité. Elle décide aussi de la façon dont vous êtes prévenu.</span></li></ol></figcaption></figure>
+<p>L'alerte compte les lignes qui arrivent à partir de maintenant. Les anciennes ne la déclenchent pas.</p>
+<blockquote>
+<p><strong>Une recherche que vous refaites souvent ?</strong></p>
+<p>Enregistrez-la avec « ★ Recherches ». Vous y trouverez aussi quelques recherches toutes prêtes, comme les erreurs système des dernières 24 heures.</p>
+</blockquote>
+
+<h2 class="et-apres">Et après ?</h2>
+<div class="suite"><a href="recevoir-les-alertes.html"><strong>Recevoir les alertes</strong><span>Choisir où elles arrivent</span></a><a href="aide-alertes.html"><strong>L'aide des alertes</strong><span>Les réglages en détail</span></a></div>
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack.github.io/blob/main/guides/fr/chercher-dans-les-logs.md">Modifier ce guide sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#trouver-les-bonnes-lignes">Trouver les bonnes lignes</a>
+    <a href="#partir-dune-alerte">Partir d'une alerte</a>
+    <a href="#être-prévenu-la-prochaine-fois">Être prévenu la prochaine fois</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

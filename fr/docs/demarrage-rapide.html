@@ -42,13 +42,15 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Pages de la documentation">
     <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html" aria-current="page">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html" aria-current="page">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
@@ -63,121 +65,124 @@
     <a href="#8-mises-à-jour-et-sauvegardes">8. Mises à jour et sauvegardes</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="démarrage-rapide">Démarrage rapide</h1>
-<p>mirador-server seul, avec <strong>HTTPS intégré</strong> (Let's Encrypt). Environ 10
-minutes. Fichiers : <code>deploy/demarrage-rapide/</code>.</p>
-<p>Autres installations :</p>
+<p>Cette page installe le serveur Mirador avec Docker, sans rien devant lui : il s'occupe lui-même du <strong>HTTPS</strong>, avec un
+certificat Let's Encrypt. Comptez une dizaine de minutes. Les fichiers sont dans <code>deploy/demarrage-rapide/</code>.</p>
+<p>Pour une autre situation :</p>
 <ul>
-<li>derrière Caddy, Traefik, nginx ou Pangolin : <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a> ;</li>
-<li>votre propre version et votre clé de signature : <a href="distribution.html">Version officielle ou votre propre version</a> ;</li>
-<li>réseau local seulement, sans nom public : votre certificat (PKI
-d'entreprise) ou une autorité ACME interne, voir <a href="#6-r%C3%A9seau-local-seulement-ou-pki-dentreprise">§ 6</a>.</li>
+<li>Vous avez déjà Caddy, Traefik, nginx ou Pangolin : <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>.</li>
+<li>Vous voulez construire votre propre version et la signer avec votre clé : <a href="distribution.html">Version officielle ou votre propre version</a>.</li>
+<li>Le serveur reste sur le réseau local, sans nom public : voyez la
+<a href="#6-r%C3%A9seau-local-seulement-ou-pki-dentreprise">partie 6</a>.</li>
 </ul>
 <h2 id="1-ce-quil-faut">1. Ce qu'il faut</h2>
 <ul>
-<li>Une machine Linux avec Docker et Docker Compose (x86-64 ou arm64).</li>
-<li>Un nom DNS qui pointe dessus, ex. <code>mirador.example.org</code>.</li>
-<li>Ports ouverts depuis les machines et depuis votre poste :
-<ul>
-<li><strong>443</strong> : interface web, et vérification du certificat par Let's Encrypt ;</li>
-<li><strong>9440</strong> : agents.</li>
-</ul>
-</li>
-<li>Mémoire : 300 Mo jusqu'à ~50 machines ; au-delà, voir le README (Limites).</li>
+<li>Une machine Linux avec Docker et Docker Compose, en x86-64 ou en arm64.</li>
+<li>Un nom DNS qui pointe sur cette machine, par exemple <code>mirador.example.org</code>.</li>
+<li>Deux ports joignables depuis vos machines et depuis votre poste : le <strong>443</strong> pour l'interface web, et le <strong>9440</strong>
+pour les agents. Let's Encrypt passe aussi par le 443 pour vérifier le certificat.</li>
+<li>300 Mo de mémoire jusqu'à 50 machines environ. Au-delà, le README donne les tailles conseillées dans sa partie
+« Limites ».</li>
 </ul>
 <h2 id="2-fichiers">2. Fichiers</h2>
+<p>Récupérez le dépôt, puis ouvrez les deux fichiers à adapter.</p>
 <pre><code class="language-bash">git clone https://github.com/prohand/mirador-stack.git
 cd mirador-stack/deploy/demarrage-rapide
 cp .env.exemple .env
 nano .env
 nano server.conf
 </code></pre>
-<p>Dans <code>.env</code> :</p>
+<p>Dans <code>.env</code>, réglez deux valeurs :</p>
 <ul>
-<li><code>MIRADOR_IMAGE</code> : l'image du serveur avec une <strong>version figée</strong>, ex.
-<code>ghcr.io/prohand/mirador-server:1.2.3</code> (voir la page Releases) ;</li>
-<li><code>TZ</code> : votre fuseau, ex. <code>Europe/Paris</code>.</li>
+<li><code>MIRADOR_IMAGE</code> est l'image du serveur. Indiquez une <strong>version figée</strong>, par exemple
+<code>ghcr.io/prohand/mirador-server:1.2.3</code>. La page Releases du dépôt donne la dernière.</li>
+<li><code>TZ</code> est votre fuseau horaire, par exemple <code>Europe/Paris</code>.</li>
 </ul>
-<p>Dans <code>server.conf</code> : <code>MIRADOR_TLS_AUTO=</code> votre nom DNS.</p>
+<p>Dans <code>server.conf</code>, écrivez votre nom DNS après <code>MIRADOR_TLS_AUTO=</code>.</p>
 <h2 id="3-clé-secrète">3. Clé secrète</h2>
+<p>Cette clé chiffre les secrets enregistrés dans Mirador et les sauvegardes. Le serveur ne tourne pas en root, il
+utilise le compte 65532 : c'est pourquoi les deux fichiers doivent lui appartenir.</p>
 <pre><code class="language-bash">mkdir -p secrets &amp;&amp; openssl rand -base64 32 &gt; secrets/mirador_cle
 sudo chown 65532:65532 secrets/mirador_cle server.conf
 sudo chmod 0400 secrets/mirador_cle server.conf
 </code></pre>
-<p>Le serveur tourne en utilisateur 65532 (pas root) : il doit pouvoir lire
-les deux fichiers.</p>
 <blockquote>
-<p><strong>Copiez tout de suite <code>secrets/mirador_cle</code> en lieu sûr</strong> (gestionnaire
-de mots de passe). Elle chiffre les secrets enregistrés et les
-sauvegardes : sans elle, aucune sauvegarde ne se restaure.</p>
+<p><strong>Copiez tout de suite <code>secrets/mirador_cle</code> en lieu sûr</strong>, par exemple dans votre gestionnaire de mots de passe.
+Sans cette clé, aucune sauvegarde ne peut être restaurée.</p>
 </blockquote>
 <h2 id="4-démarrage">4. Démarrage</h2>
+<p>Au premier démarrage, le serveur va chercher son certificat. Cela prend quelques secondes.</p>
 <pre><code class="language-bash">docker compose up -d
 sleep 30 &amp;&amp; docker compose ps
 </code></pre>
-<p>Attendu : <code>healthy</code>. Le premier démarrage obtient le certificat (quelques
-secondes). Sinon :</p>
+<p>Vous devez lire <code>healthy</code> dans la colonne d'état. Sinon, regardez le journal :</p>
 <pre><code class="language-bash">docker compose logs --tail 30 mirador-server
 </code></pre>
-<ul>
-<li><code>certificat TLS automatique indisponible</code> : le nom DNS ne pointe pas ici,
-ou le port 443 n'est pas joignable depuis Internet.</li>
-<li><code>permission denied</code> sur <code>server.conf</code> ou <code>mirador_cle</code> : refaire l'étape 3.</li>
-</ul>
+<p>Les deux causes les plus courantes :</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>certificat TLS automatique indisponible</code></td>
+<td>Le nom DNS ne pointe pas sur cette machine, ou le port 443 n'est pas joignable depuis Internet.</td>
+</tr>
+<tr>
+<td><code>permission denied</code> sur <code>server.conf</code> ou <code>mirador_cle</code></td>
+<td>Le serveur ne peut pas lire le fichier : refaites l'étape 3.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-premier-compte-et-assistant">5. Premier compte et assistant</h2>
+<p>Le serveur a écrit dans son journal un jeton qui permet de créer le premier compte.</p>
 <pre><code class="language-bash">docker logs mirador-server 2&gt;&amp;1 | grep mirador_premier_
 </code></pre>
-<p>Ouvrir <code>https://mirador.example.org/first-admin</code>, coller le jeton, choisir
-un nom et un mot de passe (12 caractères au moins), puis régler la 2FA avec
-une application (Aegis, FreeOTP, 1Password…).</p>
-<p>L'<strong>assistant de premier démarrage</strong> s'ouvre :</p>
+<p>Ouvrez <code>https://mirador.example.org/first-admin</code> et collez le jeton. Choisissez un nom et un mot de passe d'au moins
+12 caractères, puis réglez la double authentification (2FA) avec une application comme Aegis, FreeOTP ou 1Password.</p>
+<p>Un <strong>assistant</strong> s'ouvre ensuite. Il vous demande, dans l'ordre :</p>
 <ol>
-<li>langue et fuseau ;</li>
-<li>adresses : l'interface (<code>https://mirador.example.org</code>) et les agents
-(<code>https://mirador.example.org:9440</code>) ;</li>
-<li>ce que vous utilisez (Docker, SNMP, UniFi, bande passante, adresses
-IP…) : le reste est masqué des menus, et peut être réaffiché
-(<em>Réglages › Fonctions</em>) ;</li>
-<li>alertes prêtes à l'emploi (conseillé) ;</li>
-<li>la suite : ajouter une machine, ou régler les notifications.</li>
+<li>La langue et le fuseau horaire.</li>
+<li>Les adresses de l'interface (<code>https://mirador.example.org</code>) et des agents (<code>https://mirador.example.org:9440</code>).</li>
+<li>Ce que vous utilisez : Docker, SNMP, UniFi, bande passante, adresses IP… Le reste disparaît des menus, et vous
+pourrez le remettre dans « Réglages › Fonctions ».</li>
+<li>Si vous voulez les alertes prêtes à l'emploi. C'est conseillé.</li>
+<li>Ce que vous faites ensuite : ajouter une machine, ou régler les notifications.</li>
 </ol>
-<p>Les alertes démarrent en <strong>mode ombre</strong> : elles sont calculées et listées,
-rien n'est envoyé. À couper une fois un canal de notification vérifié
-(<em>Réglages › Notifications</em>).</p>
+<p>Au départ, les alertes sont en <strong>mode ombre</strong> : Mirador les calcule et les affiche, mais n'envoie aucun message. Quand
+un canal de notification fonctionne, activez l'envoi dans « Réglages › Notifications ».</p>
 <h2 id="6-réseau-local-seulement-ou-pki-dentreprise">6. Réseau local seulement, ou PKI d'entreprise</h2>
-<p>Les agents n'acceptent que du HTTPS avec un certificat de confiance
-(magasin du système).</p>
+<p>Les agents ne parlent au serveur qu'en HTTPS, et seulement si la machine fait confiance au certificat, c'est-à-dire si
+l'autorité qui l'a signé est dans le magasin du système. Sans nom public, vous avez deux solutions :</p>
 <ul>
-<li><strong>Autorité ACME interne</strong> (step-ca, Smallstep…) : garder
-<code>MIRADOR_TLS_AUTO</code> et ajouter <code>MIRADOR_TLS_AUTO_ACME=https://…/directory</code>.</li>
-<li><strong>Fichiers de certificat</strong> : retirer <code>MIRADOR_TLS_AUTO</code>, régler
-<code>MIRADOR_TLS_CERTIFICAT</code> et <code>MIRADOR_TLS_CLE</code>, et monter les fichiers en
-lecture seule dans <code>docker-compose.yml</code> (lisibles par l'utilisateur 65532).</li>
-<li><strong>Anciens Windows</strong> (Server 2016/2019, Windows 10) : le serveur n'accepte
-que TLS 1.3 ; cocher Sécurité › Accès › Accepter TLS 1.2 dans l'interface
-(ou <code>MIRADOR_TLS_12=oui</code> dans <code>server.conf</code>) pour accepter aussi TLS 1.2
-(suites sûres seulement), voir <a href="windows.html">Agent Windows</a>.</li>
-<li>Autorité interne : installer son certificat sur chaque machine avant
-l'agent (<code>/usr/local/share/ca-certificates/</code> puis
-<code>update-ca-certificates</code> sur Debian / Ubuntu).</li>
+<li><strong>Une autorité ACME interne</strong> (step-ca, Smallstep…). Gardez <code>MIRADOR_TLS_AUTO</code> et ajoutez
+<code>MIRADOR_TLS_AUTO_ACME=https://…/directory</code>.</li>
+<li><strong>Vos propres fichiers de certificat.</strong> Retirez <code>MIRADOR_TLS_AUTO</code>, réglez <code>MIRADOR_TLS_CERTIFICAT</code> et
+<code>MIRADOR_TLS_CLE</code>, puis montez les deux fichiers en lecture seule dans <code>docker-compose.yml</code>. Le compte 65532 doit
+pouvoir les lire.</li>
 </ul>
+<p>Si votre autorité est interne, installez son certificat sur chaque machine avant d'y mettre l'agent. Sur Debian et
+Ubuntu, copiez-le dans <code>/usr/local/share/ca-certificates/</code>, puis lancez <code>update-ca-certificates</code>.</p>
+<p>Par défaut, le serveur n'accepte que TLS 1.3. Les <strong>Windows plus anciens</strong> (Server 2016 et 2019, Windows 10)
+n'arrivent alors pas à télécharger l'agent. Pour eux, cochez « Accepter TLS 1.2 » dans « Sécurité › Accès », ou
+écrivez <code>MIRADOR_TLS_12=oui</code> dans <code>server.conf</code>. Seules les suites sûres de TLS 1.2 sont alors acceptées. La page
+<a href="windows.html">Agent Windows</a> en dit plus.</p>
 <h2 id="7-ajouter-des-machines">7. Ajouter des machines</h2>
-<p><em>Machines › Ajouter une machine</em> : la page donne deux lignes à coller en
-root sur la machine. L'agent se télécharge depuis le serveur, vérifie son
-empreinte, puis demande à être approuvé : <em>Machines › À approuver</em>
-(bouton <strong>Approuver</strong>).</p>
-<p>Beaucoup de machines (jeton de déploiement, MSI par GPO ou Intune, Ansible) :
-<a href="agents.html#installation-en-masse">Installer les agents</a>.</p>
+<p>Dans « Machines › Ajouter une machine », Mirador vous donne deux lignes à coller en root sur la machine. L'agent se
+télécharge depuis votre serveur, le script vérifie son empreinte, puis la machine demande à entrer. Il vous reste à
+cliquer sur « Approuver » dans « Machines › À approuver ».</p>
+<p>Pour installer beaucoup de machines d'un coup, avec un jeton de déploiement, un MSI par GPO ou Intune, ou Ansible,
+voyez <a href="agents.html#installation-en-masse">Installer les agents</a>.</p>
 <h2 id="8-mises-à-jour-et-sauvegardes">8. Mises à jour et sauvegardes</h2>
-<ul>
-<li>Serveur : changer la version dans <code>.env</code>, puis <code>docker compose up -d</code>. Ou
-depuis l'interface, avec le petit service <code>mirador-maj-serveur</code> sur l'hôte
-(<em>Réglages › Mise à jour du serveur</em>, voir
-<a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>).</li>
-<li>Agents : <em>Mises à jour des agents</em> dans l'interface (versions signées).</li>
-<li>Sauvegardes : quotidiennes, chiffrées, dans le volume des données. Les
-copier hors de la machine (<em>Réglages › Sauvegarde de Mirador</em> ;
-<a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>).</li>
-</ul>
+<p><strong>Le serveur</strong> se met à jour en changeant la version dans <code>.env</code>, puis avec <code>docker compose up -d</code>. Vous pouvez aussi
+le faire depuis l'interface, dans « Réglages › Mise à jour du serveur », si vous installez sur l'hôte le petit service
+<code>mirador-maj-serveur</code>. Son installation est décrite dans <a href="administration-serveur.html">Administration de mirador-server en ligne de commande</a>.</p>
+<p><strong>Les agents</strong> se mettent à jour depuis la page « Mises à jour des agents », avec des versions signées.</p>
+<p><strong>Les sauvegardes</strong> se font seules, chaque jour. Elles sont chiffrées, mais restent dans le volume des données. Réglez
+une copie vers un autre endroit dans « Réglages › Sauvegarde de Mirador ». La suite est dans
+<a href="sauvegarde-restauration.html">Sauvegarde et restauration de mirador-server</a>.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/demarrage-rapide.md">Source de cette page sur GitHub</a></p>
   </main>

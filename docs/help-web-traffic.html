@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web traffic — Mirador</title>
+<meta name="description" content="This chapter shows how to follow what your web servers receive: how many requests, how many errors, how fast, and from whom. You&#x27;ll also find how to block an address and how to complete an access log.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/help-web-traffic.html">
+<meta property="og:title" content="Web traffic — Mirador">
+<meta property="og:description" content="This chapter shows how to follow what your web servers receive: how many requests, how many errors, how fast, and from whom. You&#x27;ll also find how to block an address and how to complete an access log.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/help-web-traffic.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-web-traffic.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-trafic-web.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="help-web-traffic.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/aide-trafic-web.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html" aria-current="page">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html" aria-current="page">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#web-traffic-access-logs">Web traffic: access logs</a>
+    <a href="#where-to-find-what" class="sous">Where to find what</a>
+    <a href="#spot-what-changes" class="sous">Spot what changes</a>
+    <a href="#read-the-charts" class="sous">Read the charts</a>
+    <a href="#understand-response-times" class="sous">Understand response times</a>
+    <a href="#see-every-request-live" class="sous">See every request live</a>
+    <a href="#keep-5xx-errors-for-24-h" class="sous">Keep 5xx errors for 24 h</a>
+    <a href="#block-an-address" class="sous">Block an address</a>
+    <a href="#manage-the-blocklist" class="sous">Manage the blocklist</a>
+    <a href="#avoid-blocking-someone-by-mistake" class="sous">Avoid blocking someone by mistake</a>
+    <a href="#follow-the-vpss-that-read-the-list" class="sous">Follow the VPSs that read the list</a>
+    <a href="#read-the-blocklist-figures" class="sous">Read the blocklist figures</a>
+    <a href="#complete-a-log" class="sous">Complete a log</a>
+    <a href="#mailcows-nginx" class="sous">mailcow's nginx</a>
+    <a href="#custom-format" class="sous">Custom format</a>
+    <a href="#metrics-pages-fallback" class="sous">Metrics pages (fallback)</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="web-traffic">Web traffic</h1>
+<p>This chapter shows how to follow what your web servers receive: how many requests, how many errors, how fast, and
+from whom. You'll also find how to block an address and how to complete an access log.</p>
+<p><a id="trafic-web"></a></p>
+<h2 id="web-traffic-access-logs">Web traffic: access logs</h2>
+<p>The agent reads the access logs of the machine's web servers: nginx, Apache, Traefik, Caddy, HAProxy and Nginx Proxy
+Manager. It finds them on the host or in container output. Every minute, for each site, it counts requests by status
+family, response times and volumes. Raw lines never leave the machine.</p>
+<p>The feature is off to begin with. Turn it on in <strong>Settings › Features</strong>, then let the agent read the logs:</p>
+<ul>
+<li><strong>Files on the host</strong>: run the agent's install script again with <code>--trafic-web</code>. It opens read access to the web
+servers' folders only.</li>
+<li><strong>Containers</strong>: nothing to do if the log goes to standard output.</li>
+</ul>
+<h3 id="where-to-find-what">Where to find what</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What you'll find there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web traffic › Traffic</strong></td>
+<td>Figures, charts, sites, rankings and the live view. The world map shows requests by country (with GeoIP); a click opens that country's requests, and in live mode it moves every second. An orange line appears when a source needs fixing</td>
+</tr>
+<tr>
+<td><strong>Web traffic › HTTP requests</strong></td>
+<td>Every request, one by one, live, with filters, a pause and a CSV export</td>
+</tr>
+<tr>
+<td><strong>Web traffic › Sources</strong></td>
+<td>Every log found, those to fix on top, the “To fix” cards, the machines (to exclude some) and the metrics pages</td>
+</tr>
+<tr>
+<td><strong>Settings › Web traffic</strong></td>
+<td>Client paths and addresses, what is kept, deleting the data</td>
+</tr>
+<tr>
+<td><strong>Machine › Web traffic tab</strong></td>
+<td>The machine's last hour: figures, sites and sources, if it has any</td>
+</tr>
+</tbody>
+</table>
+<p><a id="needs-attention-and-comparison-with-the-day-before"></a></p>
+<h3 id="spot-what-changes">Spot what changes</h3>
+<p>Each figure is compared with a similar period: the same time yesterday for 15 min and 1 h, the 24 h before, or the 7
+days before. Nothing is shown if the site was unknown or had almost no visits.</p>
+<p>“Needs attention” lists the sites worth a look:</p>
+<ul>
+<li>A site that no longer receives anything, although its log is still being read.</li>
+<li>More than 5% of 5xx errors.</li>
+<li>Three times more, or three times fewer, requests.</li>
+<li>Slow responses.</li>
+</ul>
+<p>These aren't alerts: no message is sent.</p>
+<p>An administrator can click “Hide” to hide a line, for that site and that reason. It helps with a site that keeps its
+connections open and looks slow. A silent site or unusual traffic stays hidden for 14 days. Errors or slowness stay
+hidden until you click “Put back”, under “Hidden”. The alerts don't change.</p>
+<h3 id="read-the-charts">Read the charts</h3>
+<ul>
+<li>Hover (or tap) to read the values.</li>
+<li>Drag to zoom, double-click to go back. Over 24 h or 7 days, zooming in shows more points. The page link keeps the
+zoom.</li>
+<li>Click a code (2xx, 5xx…) to hide it and see the others larger.</li>
+<li>Full screen is at the top right. The week before and the PNG and CSV exports are under “⋯”.</li>
+</ul>
+<p>Over 15 min and 1 h, the figures, charts and sites reload every minute.</p>
+<h3 id="understand-response-times">Understand response times</h3>
+<p>The coloured area runs from the median to the p95, and the value written is the highest. Next to the time you'll see
+the number of requests per minute: a p95 worked out from three requests isn't worth much.</p>
+<ul>
+<li><strong>A value of “&gt; 30 s”</strong>: the response took longer than the largest range measured. You'll see “&gt; 2.5 s” until the
+agent is updated.</li>
+<li><strong>Grey area, or a dotted line if it's short</strong>: there were no requests, or their log doesn't give the duration. The
+chart says which, and a sentence below it names the machines concerned.</li>
+<li><strong>Gap in the chart</strong>: nothing was collected at that time.</li>
+</ul>
+<p>Some durations aren't counted, because they're long by nature: those of WebSockets, of Mirador agents waiting for
+their configuration (40 s), and of Mirador pages that update by themselves.</p>
+<p><a id="seeing-every-request-live"></a></p>
+<h3 id="see-every-request-live">See every request live</h3>
+<p>The <strong>HTTP requests</strong> tab shows requests one by one, newest at the top. The last 1,000 stay on screen. The live view
+stops by itself after 15 min, or 30 s after you leave the page, and nothing is kept.</p>
+<p><strong>Filter.</strong> You can choose:</p>
+<ul>
+<li>The machine, the site and the method.</li>
+<li>The codes (2xx…, or “Errors” for 4xx and 5xx).</li>
+<li>Part of the path.</li>
+<li>The client, by its exact address or by the start of it ending with “.” (<code>203.0.113.</code>).</li>
+<li>The software: browsers, bots or tools.</li>
+<li>A minimum duration, with “Slower than (ms)”.</li>
+<li>The country, if GeoIP is on: a two-letter code (<code>FR</code>), or a click on a flag.</li>
+</ul>
+<p>Clicking a value in the table adds it to the filters, and the ✕ on a chip removes it. The page doesn't reload: lines
+already on screen that match the filter stay. On a phone, the bar is folded under the <strong>Filters (n)</strong> button.</p>
+<p>The filter goes to the agents, which send every matching request, up to 200 per second and per machine. On a very
+busy site with no filter, you only see a sample; an orange message says so.</p>
+<p><strong>Keep or clear the screen.</strong> “Pause” freezes the display, and requests received in the meantime appear when you
+resume. “Clear screen” removes the lines, “Export (CSV)” saves them.</p>
+<p><strong>Sensitive data.</strong> Paths are shown without their parameters, and identifiers are replaced with “…”. Addresses
+follow the choice made in <strong>Settings › Web traffic</strong>.</p>
+<p><strong>Create an alert.</strong> This button opens a rule already filled in with the machine, the site, the codes and the
+slowness. Set the threshold, test, then save. The other way round, a web alert (errors, slowness, scan) has a button
+that opens this page already filtered.</p>
+<h3 id="keep-5xx-errors-for-24-h">Keep 5xx errors for 24 h</h3>
+<p>To look back at a past error, tick “Keep 5xx errors for 24 h” in <strong>Settings › Web traffic</strong>. The box is unticked by
+default. 5xx responses are then kept one by one for 24 h, 5,000 per machine at most. You'll find them under “5xx
+errors (24 h)”, with the same filters. Unticking the box deletes them straight away.</p>
+<h3 id="block-an-address">Block an address</h3>
+<p>On the <strong>HTTP requests</strong> page, filter on one full address. “Block” then gives you two ways to do it:</p>
+<ul>
+<li>Commands for nftables and iptables, to copy and run yourself. Mirador doesn't touch any firewall.</li>
+<li><strong>Add to the blocklist</strong>, if the list is published. You can remove the address later in <strong>Blocked flows ›
+Blocklist</strong>.</li>
+</ul>
+<p>To find out whether an address is already blocked, type it in “Is this address blocked?”, on the blocklist page.
+You'll see whether it is, by which range and until when.</p>
+<h3 id="manage-the-blocklist">Manage the blocklist</h3>
+<p>The <strong>Blocked flows › Blocklist</strong> page holds the addresses your firewalls and VPSs should refuse. Mirador suggests
+the persistent addresses, and an administrator ticks the ones to block. The hosting provider is written next to each
+one.</p>
+<p><strong>What gets suggested:</strong></p>
+<ul>
+<li>Addresses your firewalls block often.</li>
+<li>Those that often fail to log in over SSH: 20 times, adjustable.</li>
+<li>Those with 20 or more refused mail passwords. You can change that number in the settings, or set 0 to ignore them.
+They always need confirming.</li>
+<li>A range, as soon as 3 persistent addresses are in the same network: the <code>/24</code> for IPv4, the <code>/64</code> for IPv6.
+Blocking a range also blocks the neighbours, so it always needs confirming. It's never suggested if it holds a
+protected address.</li>
+</ul>
+<p><strong>The duration</strong> is up to you: 1, 7 or 30 days, always, or auto. In auto, the block lasts 7 days, then 30 and 90 if
+the address comes back.</p>
+<p><strong>“Publish without confirmation”</strong> blocks the addresses without asking you. It's not recommended: a source address
+can be made up.</p>
+<h3 id="avoid-blocking-someone-by-mistake">Avoid blocking someone by mistake</h3>
+<p>The address a machine uses to talk to the server is never blocked. One that a machine only claims to have still
+needs confirming, and is shown with the machine's name.</p>
+<p>A user's network is protected too. Mirador recognises a network from which a mailbox was opened successfully in the
+last 30 days, or from which someone uses Mirador (open session, device kept signed in). Such an address is never
+published on its own. If it already is, a message above “Published addresses” says so, with a “Remove” button. To
+block it by hand, you have to tick “Block even a user's network”.</p>
+<p>If you use HetrixTools for monitoring, tick “Never block HetrixTools probes” in the list settings. Their addresses
+are read again every day, over outbound HTTPS to hetrixtools.com.</p>
+<h3 id="follow-the-vpss-that-read-the-list">Follow the VPSs that read the list</h3>
+<p>A script installed on each VPS reads the list again every 15 min, on the agents' address (<strong>Settings › Interface</strong>,
+ingestion address). You don't have to open anything on the interface.</p>
+<p>If Mirador doesn't answer, the script makes five attempts in about two minutes, then the <code>mirador-blocage</code> service
+reports a failure. The previous list stays in place.</p>
+<p>“Who reads the list” gives the last read and the number of packets blocked by each VPS. An alert goes out when a
+usual reader stops reading. “old script” tells you to update it on that VPS.</p>
+<h3 id="read-the-blocklist-figures">Read the blocklist figures</h3>
+<ul>
+<li><strong>Packets blocked by the list</strong>: those your VPSs dropped because the address is in the list. OPNsense reads the
+list but doesn't give this figure.</li>
+<li><strong>Firewall blocks</strong>: all the blocks made by your firewalls, for the addresses and ranges to confirm. The
+Cybersecurity page uses the same name (tile, Attacks, Monthly report). Packets dropped by the list on your VPSs
+aren't counted there.</li>
+<li><strong>Bar under each number</strong>: its share compared with the most blocked one in the list.</li>
+<li><strong>Map</strong>: a numbered circle per country, for the most active ones, with Europe enlarged in a corner. Clicking a
+circle filters the page.</li>
+</ul>
+<p><a id="completing-a-log"></a></p>
+<h3 id="complete-a-log">Complete a log</h3>
+<p>A log may lack the duration of requests or the name of the site. On the <strong>Sources</strong> page, each source concerned has
+its “To fix” card, opened by the “Fix ↓” link in the table. It says what's missing and gives the lines to copy.</p>
+<p>Here are the recommended settings. Mirador recognises them with nothing more to set up.</p>
+<ul>
+<li>
+<p><strong>nginx</strong>, inside <code>http { }</code>:</p>
+<pre><code class="language-nginx">log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+access_log /var/log/nginx/access.log mirador;
+</code></pre>
+</li>
+<li>
+<p><strong>Apache</strong>:</p>
+<pre><code class="language-apache">LogFormat &quot;%h %l %u %t \&quot;%r\&quot; %&gt;s %O \&quot;%{Referer}i\&quot; \&quot;%{User-Agent}i\&quot; %D %v&quot; mirador
+CustomLog ${APACHE_LOG_DIR}/access.log mirador
+</code></pre>
+</li>
+<li>
+<p><strong>Traefik</strong>, in the static configuration:</p>
+<pre><code class="language-yaml">accessLog:
+  format: json
+  fields:
+    headers:
+      names:
+        User-Agent: keep
+</code></pre>
+</li>
+<li>
+<p><strong>Caddy</strong>, in the site block: <code>log { output stdout format json }</code>.</p>
+</li>
+<li>
+<p><strong>HAProxy</strong>, in the <code>frontend</code>: <code>option httplog</code>, and <code>http-request capture req.hdr(Host) len 64</code> for the site
+name.</p>
+</li>
+</ul>
+<h3 id="mailcows-nginx">mailcow's nginx</h3>
+<p>mailcow sets its log in each site. An extra <code>site.*.custom</code> file would therefore count every request twice. You have
+to change its two templates, on the mailcow machine:</p>
+<pre><code class="language-bash">cd /opt/mailcow-dockerized/data/conf/nginx/templates
+grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+FIN
+sed -i -E 's#access_log +/var/log/nginx/access.log( +main)?;#access_log /var/log/nginx/access.log mirador;#' nginx.conf.j2 sites-default.conf.j2
+cd /opt/mailcow-dockerized &amp;&amp; docker compose restart nginx-mailcow
+docker compose exec nginx-mailcow nginx -t
+</code></pre>
+<p>Then clear the custom format in Mirador, if you had entered one: this format is recognised out of the box.</p>
+<p>mailcow's internal servers (ports 8081, 9081, 9082) are covered. If they still have no duration after an older
+setup, run these commands again.</p>
+<p><strong>Keep this setting after a mailcow update.</strong> <code>update.sh</code> keeps your changes, unless mailcow changed the same lines.
+For that case, mailcow runs <code>post_update_hook.sh</code> at the end of every update, if the file exists.</p>
+<p>First check whether it's already there:</p>
+<pre><code class="language-bash">ls -l /opt/mailcow-dockerized/post_update_hook.sh
+</code></pre>
+<p>If it isn't, run the command below. If it is, the command would replace it: add the same lines to it by hand instead.</p>
+<pre><code class="language-bash">cat &gt; /opt/mailcow-dockerized/post_update_hook.sh &lt;&lt;'HOOK'
+#!/bin/bash
+# Puts the request duration back in nginx's log (for mirador).
+cd &quot;$(dirname &quot;$0&quot;)/data/conf/nginx/templates&quot; || exit 0
+avant=$(cat nginx.conf.j2 sites-default.conf.j2 | sha256sum)
+grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+FIN
+# Format missing: change nothing, otherwise nginx would no longer start.
+grep -q 'log_format mirador' nginx.conf.j2 || exit 0
+sed -i -E 's#access_log +/var/log/nginx/access.log( +main)?;#access_log /var/log/nginx/access.log mirador;#' nginx.conf.j2 sites-default.conf.j2
+apres=$(cat nginx.conf.j2 sites-default.conf.j2 | sha256sum)
+[ &quot;$avant&quot; = &quot;$apres&quot; ] || { cd ../../../.. &amp;&amp; docker compose restart nginx-mailcow; }
+HOOK
+</code></pre>
+<p>Try it with <code>bash /opt/mailcow-dockerized/post_update_hook.sh</code>. Nothing is shown if the setting is already in place.
+The script only restarts nginx if it changed something, and touches nothing if mailcow changed its templates too
+much.</p>
+<p><strong>Undo it.</strong> In the mailcow folder, run <code>git checkout data/conf/nginx/templates</code>, then restart <code>nginx-mailcow</code>. Be
+careful, this also discards your other changes in that folder. If mailcow has been updated in the meantime, it has
+committed your changes: use <code>git checkout origin/master -- data/conf/nginx/templates</code> instead. Also delete
+<code>post_update_hook.sh</code> if it's only used for this.</p>
+<h3 id="custom-format">Custom format</h3>
+<p>If your nginx or Apache log has a format of your own, tell Mirador how to read it. This doesn't change the web
+server's configuration.</p>
+<ol>
+<li>On the <strong>Sources</strong> page, open the source's “To fix” card (administrators only).</li>
+<li>In “Or enter its format”, paste your <code>log_format</code> or <code>LogFormat</code> line, whole or just the quoted part.</li>
+<li>Save. The format is checked straight away, then sent to the agent, which tries it before the ones it recognises
+by itself.</li>
+</ol>
+<p>Only the status code is required (<code>$status</code>, <code>%&gt;s</code>). When they're present, Mirador also uses the address, the site
+name (<code>$host</code>, <code>%v</code>), the request, the duration (<code>$request_time</code>, <code>%D</code>, <code>%T</code>), the volumes and the software.</p>
+<p>A format is rejected if two fields are stuck together with no separator, if it has more than 40 fields or more than
+1,000 characters. It only serves to split the line: it can't contain a regular expression or a command.</p>
+<h3 id="metrics-pages-fallback">Metrics pages (fallback)</h3>
+<p>When none of a server's logs can be read, the agent can read its metrics page. You lose the hourly rankings and the
+live requests, because these pages give neither paths nor addresses.</p>
+<p>Declare it in the <strong>Metrics pages</strong> card of the Sources page: pick the machine, the server and the address.</p>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>To enable</th>
+<th>Typical address</th>
+<th>What is counted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traefik</td>
+<td><code>--metrics.prometheus=true</code>, <code>--metrics.prometheus.addRoutersLabels=true</code></td>
+<td><code>http://127.0.0.1:8080/metrics</code></td>
+<td>Codes, durations and volumes, per router</td>
+</tr>
+<tr>
+<td>Caddy</td>
+<td>Admin endpoint (port 2019), <code>metrics { per_host }</code></td>
+<td><code>http://127.0.0.1:2019/metrics</code></td>
+<td>Codes, durations and volumes, per host (or per server)</td>
+</tr>
+<tr>
+<td>nginx</td>
+<td><code>stub_status</code> in a <code>location</code></td>
+<td><code>http://127.0.0.1/nginx_status</code></td>
+<td>Total requests only</td>
+</tr>
+</tbody>
+</table>
+<p>The address must be an IP address, the machine's own (<code>127.0.0.1</code>) or one on the LAN, over <code>http</code>, with no host name
+and no redirect. Anything else is rejected.</p>
+<p>The page is read every 30 s, and only when no log of the same server is read. Its state is shown next to it: read,
+not read because the log is, unreachable… The series that come from it carry the label <code>origine=&quot;metriques&quot;</code>.</p>
+<p>To check from the machine that the page responds:</p>
+<pre><code class="language-sh">curl -s http://127.0.0.1:8080/metrics | grep -c '^traefik_router_requests_total'
+curl -s http://127.0.0.1:2019/metrics | grep -c '^caddy_http_request_duration_seconds_count'
+curl -s http://127.0.0.1/nginx_status
+</code></pre>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#web-traffic-access-logs">Web traffic: access logs</a>
+    <a href="#where-to-find-what" class="sous">Where to find what</a>
+    <a href="#spot-what-changes" class="sous">Spot what changes</a>
+    <a href="#read-the-charts" class="sous">Read the charts</a>
+    <a href="#understand-response-times" class="sous">Understand response times</a>
+    <a href="#see-every-request-live" class="sous">See every request live</a>
+    <a href="#keep-5xx-errors-for-24-h" class="sous">Keep 5xx errors for 24 h</a>
+    <a href="#block-an-address" class="sous">Block an address</a>
+    <a href="#manage-the-blocklist" class="sous">Manage the blocklist</a>
+    <a href="#avoid-blocking-someone-by-mistake" class="sous">Avoid blocking someone by mistake</a>
+    <a href="#follow-the-vpss-that-read-the-list" class="sous">Follow the VPSs that read the list</a>
+    <a href="#read-the-blocklist-figures" class="sous">Read the blocklist figures</a>
+    <a href="#complete-a-log" class="sous">Complete a log</a>
+    <a href="#mailcows-nginx" class="sous">mailcow's nginx</a>
+    <a href="#custom-format" class="sous">Custom format</a>
+    <a href="#metrics-pages-fallback" class="sous">Metrics pages (fallback)</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

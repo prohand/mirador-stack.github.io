@@ -34,6 +34,10 @@ PAIRES = [
     ("recevoir-les-alertes", "get-alerts"),
     ("voir-les-attaques", "see-attacks"),
     ("suivre-les-sauvegardes", "watch-backups"),
+    ("surveiller-un-site", "watch-a-site"),
+    ("chercher-dans-les-logs", "search-logs"),
+    ("tenir-a-jour", "keep-up-to-date"),
+    ("brancher-crowdsec", "connect-crowdsec"),
 ]
 MOTS = {"fr": {"copier": "Copier", "copie": "Copié", "suite": "Et après ?"},
         "en": {"copier": "Copy", "copie": "Copied", "suite": "What next?"}}

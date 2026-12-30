@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices without an agent, and power — Mirador</title>
+<meta name="description" content="Some devices can&#x27;t run an agent: a Wi-Fi controller, a server&#x27;s management card, a UPS. This chapter explains how to have a collector read them, and how Mirador follows power cuts and power consumption.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/help-devices-power.html">
+<meta property="og:title" content="Devices without an agent, and power — Mirador">
+<meta property="og:description" content="Some devices can&#x27;t run an agent: a Wi-Fi controller, a server&#x27;s management card, a UPS. This chapter explains how to have a collector read them, and how Mirador follows power cuts and power consumption.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/help-devices-power.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-devices-power.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-equipements.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="help-devices-power.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/aide-equipements.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html" aria-current="page">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html" aria-current="page">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#unifi-controller">UniFi controller</a>
+    <a href="#management-cards-idrac-ilo-ipmi">Management cards (iDRAC, iLO, IPMI)</a>
+    <a href="#add-a-card" class="sous">Add a card</a>
+    <a href="#alerts" class="sous">Alerts</a>
+    <a href="#good-to-know" class="sous">Good to know</a>
+    <a href="#prometheus-exporters">Prometheus exporters</a>
+    <a href="#ups-with-a-network-card">UPS with a network card</a>
+    <a href="#power-cut">Power cut</a>
+    <a href="#what-you-need" class="sous">What you need</a>
+    <a href="#during-the-power-cut" class="sous">During the power cut</a>
+    <a href="#power-consumption">Power consumption</a>
+    <a href="#set-up-the-page" class="sous">Set up the page</a>
+    <a href="#avoid-counting-twice" class="sous">Avoid counting twice</a>
+    <a href="#good-to-know-1" class="sous">Good to know</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="devices-without-an-agent-and-power">Devices without an agent, and power</h1>
+<p>Some devices can't run an agent: a Wi-Fi controller, a server's management card, a UPS. This chapter explains how to have a
+collector read them, and how Mirador follows power cuts and power consumption.</p>
+<p><a id="unifi"></a><a id="collector-unifi-controller"></a></p>
+<h2 id="unifi-controller">UniFi controller</h2>
+<p>A collector can read your UniFi controller: its access points, its switches and its wired and Wi-Fi clients.</p>
+<p>Create a <strong>read-only</strong> local account for this: in UniFi › Admins, add an account with the “View Only” role and local access
+only. On UniFi OS, an API key also works.</p>
+<p>If the controller's certificate is self-signed, enter its fingerprint. Run this command from the collector:</p>
+<pre><code class="language-bash">openssl s_client -connect IP:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -fingerprint -sha256
+</code></pre>
+<p>You can paste the result as it is, the “:” are removed for you.</p>
+<p>The password and the API key are encrypted on the server and never shown again.</p>
+<p><a id="bmc"></a><a id="collector-management-cards-idrac-ilo-ipmi"></a></p>
+<h2 id="management-cards-idrac-ilo-ipmi">Management cards (iDRAC, iLO, IPMI)</h2>
+<p>A server's management card knows the state of its hardware, even when the operating system no longer answers. A collector
+can read the overall health (system, processors, memory), the power state, temperatures, fans, power supplies and the power
+draw in watts. It all appears on the device's page, in the “Hardware” block.</p>
+<p>Mirador only reads. It never powers the server on or off, and doesn't open its console.</p>
+<h3 id="add-a-card">Add a card</h3>
+<ol>
+<li>Create a <strong>read-only</strong> account on the card: “Read Only” role on iDRAC, only the “Login” privilege on iLO, “User”
+privilege for IPMI.</li>
+<li>Open the collector's page, Collection tab, <strong>Management cards</strong> block, then “+ Read a management card”.</li>
+<li>Choose the protocol from the table below, then enter the address and the account.</li>
+<li>With Redfish, once the card has been read, click “Trust this certificate”. Any other certificate is refused from then on.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>For which cards</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Redfish</strong> (HTTPS)</td>
+<td>iDRAC 8 and 9, iDRAC 7 with firmware 2.40 or later; iLO 5, 6 and 7, iLO 4 with firmware 2.30 or later; Supermicro X10 and later; Lenovo XClarity; OpenBMC</td>
+<td><code>192.168.1.50</code> or <code>https://192.168.1.50:8443</code></td>
+</tr>
+<tr>
+<td><strong>IPMI 2.0</strong> (UDP 623)</td>
+<td>Older cards</td>
+<td>The IP address only, no name</td>
+</tr>
+</tbody>
+</table>
+<p>A card's certificate is often self-signed. Until you trust it, or enter its fingerprint yourself, it isn't checked.</p>
+<p>For IPMI, turn on “IPMI over LAN” on the card. The password is limited to 20 characters.</p>
+<h3 id="alerts">Alerts</h3>
+<table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Severity</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>BmcSanteDegradee</em></td>
+<td>Warning</td>
+<td>The card has reported degraded health for 10 min</td>
+</tr>
+<tr>
+<td><em>BmcSanteCritique</em></td>
+<td>Critical</td>
+<td>The card has reported critical health for 5 min</td>
+</tr>
+<tr>
+<td><em>BmcCapteurEnPanne</em></td>
+<td>Critical</td>
+<td>A sensor has been faulty for 5 min</td>
+</tr>
+<tr>
+<td><em>BmcInjoignable</em></td>
+<td>Warning</td>
+<td>The card couldn't be read for 15 min</td>
+</tr>
+</tbody>
+</table>
+<h3 id="good-to-know">Good to know</h3>
+<ul>
+<li>The password is encrypted on the server and never shown again. If you change the address, the protocol or the user, you
+have to type it again.</li>
+<li>The card is read every 2 minutes. You can set this from 1 to 15 minutes, with 20 cards at most.</li>
+<li>A collector with <code>MIRADOR_SONDES=non</code> reads no card.</li>
+</ul>
+<p>The series are <code>up</code>, <code>mirador_bmc_info</code>, <code>mirador_bmc_allume</code>, <code>mirador_bmc_sante{partie}</code>,
+<code>mirador_bmc_capteur_sante{type,capteur}</code>, <code>mirador_bmc_temperature_celsius</code>, <code>mirador_bmc_ventilateur</code>,
+<code>mirador_bmc_puissance_watts</code> and <code>mirador_bmc_certificat_info</code>. On failure, <code>mirador_releve_erreur{motif}</code> gives the
+reason.</p>
+<p><a id="collector-prometheus-exporters"></a></p>
+<h2 id="prometheus-exporters">Prometheus exporters</h2>
+<p>If an application or a device on your network already has a Prometheus exporter, a collector can read it. Attach the device
+to the collector first. Then open the collector's page, Collection tab, <strong>Prometheus exporters</strong> block, and “+ Read an
+exporter”.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td>The machine the series are stored under</td>
+</tr>
+<tr>
+<td>Name (job)</td>
+<td>For example <code>node</code>, <code>nut</code> or <code>app</code></td>
+</tr>
+<tr>
+<td>Address</td>
+<td>A LAN address, with <code>http://</code> or <code>https://</code> and the path (often <code>/metrics</code>). No redirect, no proxy</td>
+</tr>
+<tr>
+<td>Interval</td>
+<td>From 15 s to 10 min, 1 min by default</td>
+</tr>
+<tr>
+<td>Keep</td>
+<td>A regular expression on the series name, to keep only part of them</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Sent as <code>Authorization: Bearer</code>, over https only. It is encrypted on the server and never shown again</td>
+</tr>
+<tr>
+<td>Fingerprint</td>
+<td>For a self-signed certificate, with the same command as for <a href="help-devices-power.html#unifi">UniFi</a></td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>node_(cpu|memory|filesystem)_.*</code> in “Keep” only lets through the CPU, memory and file system series of
+<code>node_exporter</code>.</p>
+<p>These job names are reserved: <code>snmp</code>, <code>unifi</code>, <code>leazone</code>, <code>sondes</code>, <code>certificats</code>, <code>netflow</code>, <code>syslog</code>, <code>mirador-agent</code> and
+<code>mirador-collector</code>.</p>
+<p>A collector reads 20 exporters at most. For each one it keeps 2,000 series and cuts the rest, with at most 8 labels per
+series and a page of 8 MiB.</p>
+<p>The exporter's own <code>up</code> and <code>mirador_…</code> series are ignored. Its <code>instance</code>, <code>job</code>, <code>site</code>… labels become <code>exported_…</code>.</p>
+<p>Mirador adds its own series: <code>up</code> (1 if the exporter was read, 0 if it failed), <code>mirador_exporteur_series</code>,
+<code>mirador_exporteur_series_coupees</code> and <code>mirador_exporteur_duree_secondes</code>. On failure, <code>mirador_releve_erreur{motif}</code> gives
+the reason.</p>
+<p>As with probes, a collector with <code>MIRADOR_SONDES=non</code> in its local file reads no exporter.</p>
+<p><a id="onduleur-reseau"></a></p>
+<h2 id="ups-with-a-network-card">UPS with a network card</h2>
+<p>A UPS that has its own network card can be read over SNMP by a collector. Mirador reads the power source (mains or battery),
+the battery charge and runtime, the temperature, the load, the watts, the voltages and the alarms. It only reads, and can't
+switch off or restart an outlet.</p>
+<p>This works with APC cards and with those that follow the UPS standard (UPS-MIB, RFC 1628), which is most of them.</p>
+<ol>
+<li>Update the collector. An old one refuses the “onduleur” (UPS) preset.</li>
+<li>On the collector's page, add an SNMP collection with the “onduleur” preset.</li>
+<li>Enter the card's address and a read-only community. Use SNMP v3 if the card supports it.</li>
+</ol>
+<p>If nothing shows up, check that SNMP is turned on in the card and that it allows the collector's address.</p>
+<p>Alerts and charts are provided. The UPS also counts towards <a href="help-devices-power.html#coupure-courant">power cuts</a> and
+<a href="help-devices-power.html#consommation">power consumption</a>.</p>
+<p><a id="coupure-courant"></a></p>
+<h2 id="power-cut">Power cut</h2>
+<p>When a UPS switches to battery, you get a single “Power cut” alert for the whole site. Machines of the same site that go
+silent are added to it, instead of sending one message each. When power is back, one message tells you which ones are still
+off.</p>
+<h3 id="what-you-need">What you need</h3>
+<ul>
+<li>A UPS read over SNMP, through its network card or through the Synology NAS it is plugged into.</li>
+<li>The same <strong>site</strong> set on the machines and on the UPS or the NAS (or its collector). Without a site, nothing is grouped.</li>
+</ul>
+<p>For another UPS, for example one monitored by NUT:</p>
+<ol>
+<li>Create a rule, such as <code>network_ups_tools_ups_status{flag=&quot;OB&quot;} == 1</code>.</li>
+<li>Open Alerts › Silences and maintenance › Dependencies.</li>
+<li>Add the name of your rule to the “Rules that mean “UPS on battery”” field.</li>
+</ol>
+<h3 id="during-the-power-cut">During the power cut</h3>
+<p>If machines go off one after the other, you get one message every 15 minutes at most.</p>
+<p>If the NAS goes off because the battery is empty, Mirador doesn't announce that power is back. It waits for the UPS to
+answer again, for 24 hours at most.</p>
+<p>Past power cuts are in Alerts › Outages.</p>
+<p><a id="consommation"></a></p>
+<h2 id="power-consumption">Power consumption</h2>
+<p>The <strong>Consumption</strong> page tells you how much power your devices use and what they cost you. It shows the watts right now, the
+24-hour average, the kWh and cost per month and per year, and a 30-day chart. It appears in the menu as soon as a device
+reports its watts. Until then, open <code>/energy</code>.</p>
+<p>The watts can come from these devices:</p>
+<ul>
+<li>A UPS plugged into a Synology NAS that is read over SNMP.</li>
+<li>A UPS with a network card, read over SNMP.</li>
+<li>A server's management card (iDRAC, iLO…).</li>
+<li>A UPS monitored by NUT, with <code>nut_exporter</code> read by the collector.</li>
+</ul>
+<h3 id="set-up-the-page">Set up the page</h3>
+<p>To see the cost, enter the price per kWh in the page's settings.</p>
+<p>“power to be given” means that the UPS only reports its load in %. Enter its maximum power in <strong>watts</strong>, not VA.</p>
+<h3 id="avoid-counting-twice">Avoid counting twice</h3>
+<p>Once there is a UPS, management cards aren't added to the total, because the server is probably plugged in behind it. You
+can change this for each device.</p>
+<p>A UPS seen both by the NAS (over USB) and through its network card is counted twice. Set one of the two to “no” in the
+settings.</p>
+<h3 id="good-to-know-1">Good to know</h3>
+<p>A UPS is often off by 5 to 10%. Don't take these figures for those of a meter.</p>
+<p>To turn the page off, open Settings › Features › “Power consumption”. Nothing is computed any more, and your settings are
+kept.</p>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#unifi-controller">UniFi controller</a>
+    <a href="#management-cards-idrac-ilo-ipmi">Management cards (iDRAC, iLO, IPMI)</a>
+    <a href="#add-a-card" class="sous">Add a card</a>
+    <a href="#alerts" class="sous">Alerts</a>
+    <a href="#good-to-know" class="sous">Good to know</a>
+    <a href="#prometheus-exporters">Prometheus exporters</a>
+    <a href="#ups-with-a-network-card">UPS with a network card</a>
+    <a href="#power-cut">Power cut</a>
+    <a href="#what-you-need" class="sous">What you need</a>
+    <a href="#during-the-power-cut" class="sous">During the power cut</a>
+    <a href="#power-consumption">Power consumption</a>
+    <a href="#set-up-the-page" class="sous">Set up the page</a>
+    <a href="#avoid-counting-twice" class="sous">Avoid counting twice</a>
+    <a href="#good-to-know-1" class="sous">Good to know</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

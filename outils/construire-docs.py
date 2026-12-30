@@ -76,9 +76,9 @@ PAGES = [
 # est un guide (son nom français), ou une page de PAGES avec son titre de menu.
 MENU = [
     ("Démarrer", "Getting started", ["installer", "ajouter-une-machine", "recevoir-les-alertes"]),
-    ("Au quotidien", "Day to day", ["voir-les-attaques", "suivre-les-sauvegardes",
-                                    ("interface-web.md", "Le tour de l'interface", "Tour of the interface"),
-                                    ("aide.md", "L'aide, page par page", "Help, page by page")]),
+    ("Au quotidien", "Day to day", ["voir-les-attaques", "suivre-les-sauvegardes", "surveiller-un-site", "chercher-dans-les-logs",
+                                    "tenir-a-jour", "brancher-crowdsec"]),
+    ("L'aide par sujet", "Help by subject", [("interface-web.md", "Le tour de l'interface", "Tour of the interface"), "SUJETS"]),
     ("Les agents", "Agents", [("agents.md", "Tous les cas d'installation", "Every way to install"),
                               ("windows.md", "Sous Windows", "On Windows"),
                               ("freebsd.md", "Sous FreeBSD", "On FreeBSD")]),
@@ -88,6 +88,23 @@ MENU = [
                                                 ("proxy-inverse.md", "Derrière un proxy inverse", "Behind a reverse proxy")]),
     ("Le projet", "The project", [("distribution.md", "Version officielle ou la vôtre", "Official build or your own"),
                                   ("traduction.md", "Traduire l'interface", "Translating the interface")]),
+]
+
+# L'aide (aide.md) est une très longue page dans le dépôt : le site en fait une
+# page par chapitre (titre « ## »), dans l'ordre du fichier. Pour chacun : la fin
+# du nom de fichier et le titre de menu, en français puis en anglais. aide.html
+# reste, comme index : les anciens liens « aide.html#… » y retrouvent leur sujet.
+SUJETS = [
+    (("interface", "L'interface et les réglages"), ("interface", "Interface and settings")),
+    (("machines", "Les machines"), ("machines", "Machines")),
+    (("alertes", "Les alertes"), ("alerts", "Alerts")),
+    (("cybersecurite", "La cybersécurité"), ("cybersecurity", "Cybersecurity")),
+    (("messagerie-domaines", "Messagerie et domaines"), ("mail-domains", "Mail and domains")),
+    (("vm-conteneurs-bases", "VM, conteneurs, bases"), ("vms-containers-databases", "VMs, containers, databases")),
+    (("sauvegardes", "Les sauvegardes"), ("backups", "Backups")),
+    (("reseau-sondes", "Réseau et sondes"), ("network-probes", "Network and probes")),
+    (("equipements", "Équipements et courant"), ("devices-power", "Devices and power")),
+    (("trafic-web", "Le trafic web"), ("web-traffic", "Web traffic")),
 ]
 
 # Les trois guides montrés en image à l'entrée de la documentation.
@@ -108,7 +125,8 @@ TEXTES = {
         "question": "Que voulez-vous faire ?", "utiles": "Trois guides en images", "guide": "Modifier ce guide sur GitHub",
         "source": "Source de cette page sur GitHub", "menu": "Pages de la documentation",
         "saut": "Aller au contenu", "fonctions": "Présentation", "depot": "Ces pages dans le dépôt GitHub",
-        "sommaire": "Sur cette page",
+        "sommaire": "Sur cette page", "sujets": "L'aide par sujet",
+        "sujets_intro": "Tout ce que l'interface explique en une ligne est détaillé ici, rangé par sujet.",
     },
     "en": {
         "titre": "Documentation", "accueil": "Home", "autre": "Français", "autre_code": "fr",
@@ -116,7 +134,8 @@ TEXTES = {
         "question": "What do you want to do?", "utiles": "Three illustrated guides", "guide": "Edit this guide on GitHub",
         "source": "Source of this page on GitHub", "menu": "Documentation pages",
         "saut": "Skip to content", "fonctions": "Overview", "depot": "These pages in the GitHub repository",
-        "sommaire": "On this page",
+        "sommaire": "On this page", "sujets": "Help by subject",
+        "sujets_intro": "Everything the interface explains in one line is detailed here, arranged by subject.",
     },
 }
 
@@ -149,6 +168,8 @@ def finir(corps):
         elif not dans_code and m:
             m = re.sub(r"(?<![\w./@:_-])mirador(?![\w_/@-]|\.\w)", "Mirador", m)
             un = r"SPEC(?:\.md)? § ?[\d.]*\d(?:(?:, | et | and | à | to |/)(?:§ ?)?[\d.]*\d)*"
+            # Espaces insécables : un guillemet ou un « : » ne part pas seul à la ligne.
+            m = re.sub(r"« ", "«\u00a0", re.sub(r" (?=[»:;?!](?:\W|$))", "\u00a0", m))
             m = re.sub(rf"\s*\((?:voir |see )?{un}\)", "", m)
             m = re.sub(rf"\((?:voir |see )?{un}\s*[,;:]\s*", "(", m)
             m = re.sub(rf"\s*[,;:.]?\s*(?:voir |see )?{un}(?=\))", "", m)
@@ -204,14 +225,19 @@ def titres_des_liens(corps, titres, sortie):
     return re.sub(r'<a href="([^"]+)">([^<]+)</a>', remplacer, corps)
 
 
+SOUS = ' class="sous"'
+
+
 def sommaire(corps, langue):
     """Liens vers les titres h2 de la page (à partir de quatre) : à droite sur
-    grand écran, dans un bloc replié sinon."""
-    titres = re.findall(r'<h2(?: class="etape")? id="([^"]+)">(.*?)</h2>', corps, re.S)
+    grand écran, dans un bloc replié sinon. Peu de h2 : les h3 aussi, en retrait."""
+    titres = [(i, x, n) for n, i, x in re.findall(r'<h([23])(?: class="etape")? id="([^"]+)">(.*?)</h\1>', corps, re.S)]
+    if sum(n == "2" for _, _, n in titres) > 8 or 'class="etape"' in corps:
+        titres = [t for t in titres if t[2] == "2"]
     if len(titres) < (2 if 'class="etape"' in corps else 4):
         return "", ""
     nom = TEXTES[langue]["sommaire"]
-    liens = "\n    ".join(f'<a href="#{i}">{re.sub("<[^>]+>", "", re.sub('<span class="no">.*?</span> ', "", x))}</a>' for i, x in titres)
+    liens = "\n    ".join(f'<a href="#{i}"{SOUS if n == "3" else ""}>{re.sub("<[^>]+>", "", re.sub('<span class="no">.*?</span> ', "", x))}</a>' for i, x, n in titres)
     return (f'<nav class="sommaire" aria-label="{nom}">\n    <p class="doc-titre-page">{nom}</p>\n    {liens}\n  </nav>',
             f'<details class="sommaire-repli"><summary>{nom}</summary><nav aria-label="{nom}">{liens}</nav></details>')
 
@@ -262,6 +288,31 @@ def gabarit(langue, titre, description, menu, corps, autre_lien, racine, source,
 </body>
 </html>
 """
+
+
+def chapitres(texte, langue):
+    """aide.md découpée : [(fichier html, titre de menu, titre, Markdown du chapitre)].
+    Les titres remontent d'un cran : « ## » devient le titre de la page."""
+    rang = 0 if langue == "fr" else 1
+    morceaux, bloc = [], False
+    for ligne in texte.split("\n"):
+        if ligne.startswith("```"):
+            bloc = not bloc
+        if not bloc and ligne.startswith("## "):
+            morceaux.append([])
+        if morceaux:
+            morceaux[-1].append(ligne[1:] if not bloc and re.match(r"#{2,6} ", ligne) else ligne)
+    if len(morceaux) != len(SUJETS):
+        raise SystemExit(f"aide ({langue}) : {len(morceaux)} chapitres dans le fichier, {len(SUJETS)} dans SUJETS")
+    base = "aide" if langue == "fr" else "help"
+    return [(f"{base}-{SUJETS[i][rang][0]}.html", SUJETS[i][rang][1], m[0][2:].strip(), "\n".join(m)) for i, m in enumerate(morceaux)]
+
+
+def ancres_doubles(corps):
+    """Une ancre posée à la main devant un titre qui porte déjà le même
+    identifiant est retirée : deux fois le même id sur une page est une erreur."""
+    ids = set(re.findall(r'<h\d[^>]* id="([^"]+)"', corps))
+    return re.sub(r'<a id="([^"]+)"></a>', lambda m: "" if m.group(1) in ids else m.group(0), corps)
 
 
 def texte_nu(corps):
@@ -316,11 +367,29 @@ def main():
         publiees["docs/" + en] = ("en", nom_html(en))
         jumelle[fr], jumelle[en] = en, fr
 
+    # L'aide, un fichier par sujet, et où se trouve maintenant chaque ancre.
+    aide, ou_est = {}, {}
+    aides = {"fr": "aide.md", "en": "en/help.md"}
+
     textes = {}
     for fr, en, _, _ in PAGES:
         for p in (fr, en):
             with open(os.path.join(depot, "docs", p), encoding="utf-8") as f:
                 textes[p] = f.read()
+
+    for langue, p in aides.items():
+        aide[langue], ou_est[p] = chapitres(textes[p], langue), {}
+        for fichier, _, _, texte in aide[langue]:
+            for x in re.findall(r'(?<![\w-])id="([^"]+)"', md.render(texte)):
+                ou_est[p].setdefault(x, fichier)
+
+    def vers_sujet(corps):
+        """aide.html#sondes → aide-reseau-sondes.html#sondes, dans les deux langues."""
+        def remplacer(m):
+            p = aides["fr" if m.group(2) == "aide" else "en"]
+            fichier = ou_est[p].get(html.unescape(m.group(3)))
+            return f'href="{m.group(1)}{fichier}#{m.group(3)}"' if fichier else m.group(0)
+        return re.sub(r'href="([^"]*?)(aide|help)\.html#([^"]+)"', remplacer, corps)
 
     # Fichier html → titre, pour les liens dont le texte est un nom de fichier.
     titres_html = {posixpath.join(dossier_sortie(publiees["docs/" + p][0]), nom_html(p)): premier_titre(t)
@@ -344,7 +413,9 @@ def main():
         for g in MENU:
             lignes = []
             for x in g[2]:
-                if isinstance(x, str):
+                if x == "SUJETS":
+                    lignes += [(f, court) for f, court, _, _ in aide[langue]]
+                elif isinstance(x, str):
                     lignes.append((nom_guide[x] + ".html", guides.lire(langue, nom_guide[x])["menu"]))
                 else:
                     lignes.append((nom_html(en_de[x[0]]), x[1 + rang]))
@@ -362,17 +433,60 @@ def main():
         for paire in guides.PAIRES:
             nom, autre_nom = paire[rang], paire[1 - rang]
             g = guides.lire(langue, nom)
-            corps = guides.corps(langue, nom, racine, md)
+            corps = vers_sujet(guides.corps(langue, nom, racine, md))
             source = f'<a href="{DEPOT_SITE}/blob/main/guides/{langue}/{nom}.md">{TEXTES[langue]["guide"]}</a>'
             page = gabarit(langue, g["titre"], g["resume"], menu(nom + ".html"), corps, f"{autre_dossier}/{autre_nom}.html", racine, source, nom + ".html")
             with open(os.path.join(sortie, nom + ".html"), "w", encoding="utf-8") as f:
                 f.write(page)
             index += fiches(g["titre"], nom + ".html", corps, 2)
 
+        # L'aide : une page par sujet.
+        source = f'<a href="{DEPOT}/blob/main/docs/{aides[langue]}">{TEXTES[langue]["source"]}</a>'
+        jumeaux = aide[TEXTES[langue]["autre_code"]]
+        for (fichier, _, titre, texte), autre_page in zip(aide[langue], jumeaux):
+            corps = ancres_doubles(vers_sujet(titres_des_liens(reecrire_liens(md.render(texte), aides[langue], publiees, langue), titres_html, dossier_sortie(langue))))
+            corps = re.sub(r'href="#([^"]+)"(?! class="header-anchor")', lambda m: f'href="{ou_est[aides[langue]].get(html.unescape(m.group(1)), fichier)}#{m.group(1)}"', corps)
+            resume = texte_nu(finir(re.search(r"<p>(.*?)</p>", corps, re.S).group(1)))
+            page = gabarit(langue, titre, resume, menu(fichier), corps, f"{autre_dossier}/{autre_page[0]}", racine, source, fichier)
+            index += fiches(titre, fichier, corps, 1)
+            with open(os.path.join(sortie, fichier), "w", encoding="utf-8") as f:
+                f.write(page)
+        # Son index, à l'ancienne adresse. Chaque ligne porte les anciennes ancres.
+        lignes, deja = "", set()
+
+        def nouvelles(ancres):
+            """Celles qu'aucun sujet d'avant n'a prises : un id par page."""
+            sortie = [x for x in dict.fromkeys(ancres) if x not in deja]
+            deja.update(sortie)
+            return sortie
+
+        for fichier, _, titre, texte in aide[langue]:
+            tete = ""
+            corps, ancres, liens = md.render(texte), [], ""
+            for m in re.finditer(r'<a id="([^"]+)"></a>|<h([1-4])[^>]*? id="([^"]+)"[^>]*>(.*?)</h\2>', corps, re.S):
+                ancres.append(m.group(1) or m.group(3))
+                if m.group(2) == "2":
+                    reperes = "".join(f'<span id="{x}"></span>' for x in nouvelles(ancres))
+                    liens += f'<li>{reperes}<a href="{fichier}#{ancres[0]}">{texte_nu(m.group(4)).rstrip("#").strip()}</a></li>'
+                    ancres = []
+                elif m.group(2) == "1":
+                    tete, ancres = "".join(f'<span id="{x}"></span>' for x in nouvelles(ancres)), []
+                elif m.group(2) in ("3", "4"):
+                    liens = liens[:-5] + "".join(f'<span id="{x}"></span>' for x in nouvelles(ancres)) + "</li>"
+                    ancres = []
+            lignes += f'<h2 class="sujet">{tete}<a href="{fichier}">{html.escape(titre)}</a></h2>\n<ul class="sujets">{liens}</ul>\n'
+        t = TEXTES[langue]
+        page = gabarit(langue, t["sujets"], t["sujets_intro"], menu(nom_html(aides[langue])), f'<h1>{t["sujets"]}</h1>\n<p>{t["sujets_intro"]}</p>\n{lignes}',
+                       f"{autre_dossier}/{nom_html(jumelle[aides[langue]])}", racine, source, nom_html(aides[langue]))
+        with open(os.path.join(sortie, nom_html(aides[langue])), "w", encoding="utf-8") as f:
+            f.write(page)
+
         for p in pages:
+            if p in aides.values():
+                continue
             corps = md.render(textes[p])
             corps = reecrire_liens(corps, p, publiees, langue)
-            corps = titres_des_liens(corps, titres_html, dossier_sortie(langue))
+            corps = ancres_doubles(vers_sujet(titres_des_liens(corps, titres_html, dossier_sortie(langue))))
             autre = f"{autre_dossier}/{nom_html(jumelle[p])}"
             source = f'<a href="{DEPOT}/blob/main/docs/{p}">{TEXTES[langue]["source"]}</a>'
             page = gabarit(langue, premier_titre(textes[p]), description[p], menu(nom_html(p)), corps, autre, racine, source, nom_html(p))
@@ -399,7 +513,7 @@ def main():
         if versions is not None:
             autre = f"{autre_dossier}/{NOUVEAUTES[TEXTES[langue]['autre_code']][0]}"
             source = f'<a href="{DEPOT}/releases">{nouveautes.TEXTES[langue]["toutes"]}</a>'
-            corps = nouveautes.corps(versions, langue, textes_pr)
+            corps = vers_sujet(nouveautes.corps(versions, langue, textes_pr))
             index += fiches(titre_nouv, fichier_nouv, corps, 0.3, seulement=("3",))
             page = gabarit(langue, titre_nouv, description_nouv, menu(fichier_nouv), corps,
                            autre, racine, source, fichier_nouv, nouveautes=True)

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le trafic web — Mirador</title>
+<meta name="description" content="Ce chapitre explique comment suivre ce que reçoivent vos serveurs web : combien de requêtes, combien d&#x27;erreurs, en combien de temps, et de la part de qui. Vous y trouverez aussi comment bloquer une adresse et comment compléter un journal d&#x27;accès.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-trafic-web.html">
+<meta property="og:title" content="Le trafic web — Mirador">
+<meta property="og:description" content="Ce chapitre explique comment suivre ce que reçoivent vos serveurs web : combien de requêtes, combien d&#x27;erreurs, en combien de temps, et de la part de qui. Vous y trouverez aussi comment bloquer une adresse et comment compléter un journal d&#x27;accès.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-trafic-web.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help-web-traffic.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide-trafic-web.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/help-web-traffic.html" hreflang="en" lang="en">EN</a>
+        <a href="aide-trafic-web.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html" aria-current="page">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html" aria-current="page">Le trafic web</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#trafic-web--journaux-daccès">Trafic web : journaux d'accès</a>
+    <a href="#où-trouver-quoi" class="sous">Où trouver quoi</a>
+    <a href="#repérer-ce-qui-change" class="sous">Repérer ce qui change</a>
+    <a href="#lire-les-courbes" class="sous">Lire les courbes</a>
+    <a href="#comprendre-les-temps-de-réponse" class="sous">Comprendre les temps de réponse</a>
+    <a href="#voir-chaque-requête-en-direct" class="sous">Voir chaque requête en direct</a>
+    <a href="#garder-les-erreurs-5xx-pendant-24-h" class="sous">Garder les erreurs 5xx pendant 24 h</a>
+    <a href="#bloquer-une-adresse" class="sous">Bloquer une adresse</a>
+    <a href="#gérer-la-liste-de-blocage" class="sous">Gérer la liste de blocage</a>
+    <a href="#éviter-de-bloquer-quelquun-par-erreur" class="sous">Éviter de bloquer quelqu'un par erreur</a>
+    <a href="#suivre-les-vps-qui-lisent-la-liste" class="sous">Suivre les VPS qui lisent la liste</a>
+    <a href="#lire-les-chiffres-de-la-liste" class="sous">Lire les chiffres de la liste</a>
+    <a href="#compléter-un-journal" class="sous">Compléter un journal</a>
+    <a href="#le-nginx-de-mailcow" class="sous">Le nginx de mailcow</a>
+    <a href="#format-personnalisé" class="sous">Format personnalisé</a>
+    <a href="#pages-de-métriques-repli" class="sous">Pages de métriques (repli)</a></nav></details>
+  <main id="contenu" class="prose">
+<h1 id="le-trafic-web">Le trafic web</h1>
+<p>Ce chapitre explique comment suivre ce que reçoivent vos serveurs web : combien de requêtes, combien d'erreurs, en
+combien de temps, et de la part de qui. Vous y trouverez aussi comment bloquer une adresse et comment compléter un
+journal d'accès.</p>
+<p><a id="trafic-web"></a></p>
+<h2 id="trafic-web--journaux-daccès">Trafic web : journaux d'accès</h2>
+<p>L'agent lit les journaux d'accès des serveurs web de la machine : nginx, Apache, Traefik, Caddy, HAProxy et Nginx
+Proxy Manager. Il les trouve sur l'hôte ou dans la sortie des conteneurs. Chaque minute, il compte par site les
+requêtes par famille de codes, les temps de réponse et les volumes. Les lignes brutes ne quittent jamais la machine.</p>
+<p>La fonction est éteinte au départ. Activez-la dans <strong>Réglages › Fonctions</strong>, puis donnez à l'agent le droit de
+lire :</p>
+<ul>
+<li><strong>Fichiers sur l'hôte</strong> : relancez le script d'installation de l'agent avec <code>--trafic-web</code>. Il n'ouvre la lecture
+que sur les dossiers des serveurs web.</li>
+<li><strong>Conteneurs</strong> : rien à faire si le journal va vers la sortie standard.</li>
+</ul>
+<h3 id="où-trouver-quoi">Où trouver quoi</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Ce que vous y trouvez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trafic web › Trafic</strong></td>
+<td>Les chiffres, les courbes, les sites, les classements et le direct. La carte du monde montre les requêtes par pays (avec la GeoIP) ; un clic ouvre celles du pays, et en direct elle bouge chaque seconde. Une ligne orange apparaît si une source est à corriger</td>
+</tr>
+<tr>
+<td><strong>Trafic web › Requêtes HTTP</strong></td>
+<td>Chaque requête, une à une, en direct, avec des filtres, une pause et un export CSV</td>
+</tr>
+<tr>
+<td><strong>Trafic web › Sources</strong></td>
+<td>Tous les journaux trouvés, ceux à corriger en haut, les cartes « À corriger », les machines (pour en exclure) et les pages de métriques</td>
+</tr>
+<tr>
+<td><strong>Réglages › Trafic web</strong></td>
+<td>Les chemins et adresses des clients, ce qui est gardé, la suppression des données</td>
+</tr>
+<tr>
+<td><strong>Machine › onglet Trafic web</strong></td>
+<td>La dernière heure de la machine : chiffres, sites, sources, si elle en a</td>
+</tr>
+</tbody>
+</table>
+<p><a id="à-regarder-et-comparaison-avec-la-veille"></a></p>
+<h3 id="repérer-ce-qui-change">Repérer ce qui change</h3>
+<p>Chaque chiffre est comparé à une période semblable : la même heure hier pour 15 min et 1 h, les 24 h d'avant, ou les
+7 jours d'avant. Rien n'est écrit si le site était inconnu ou presque sans visite.</p>
+<p>« À regarder » liste les sites qui méritent un coup d'œil :</p>
+<ul>
+<li>Un site qui ne reçoit plus rien, alors que son journal est toujours lu.</li>
+<li>Plus de 5 % d'erreurs 5xx.</li>
+<li>Trois fois plus ou trois fois moins de requêtes.</li>
+<li>Des réponses lentes.</li>
+</ul>
+<p>Ce ne sont pas des alertes : aucun message n'est envoyé.</p>
+<p>Un administrateur peut cliquer sur « Masquer » pour cacher une ligne, pour ce site et cette raison. C'est utile pour
+un site qui garde ses connexions ouvertes et paraît lent. Un site muet ou un trafic inhabituel reste caché 14 jours.
+Des erreurs ou de la lenteur restent cachées jusqu'à ce que vous cliquiez sur « Remettre », dans « Masqués ». Les
+alertes ne changent pas.</p>
+<h3 id="lire-les-courbes">Lire les courbes</h3>
+<ul>
+<li>Passez la souris (ou touchez) pour lire les valeurs.</li>
+<li>Glissez pour zoomer, double-cliquez pour revenir. Sur 24 h ou 7 jours, un zoom montre plus de points. Le lien de
+la page garde le zoom.</li>
+<li>Cliquez sur un code (2xx, 5xx…) pour le masquer et voir les autres en grand.</li>
+<li>Le plein écran est en haut à droite. La semaine d'avant et les exports PNG et CSV sont dans « ⋯ ».</li>
+</ul>
+<p>Sur 15 min et 1 h, les chiffres, les courbes et les sites se rechargent chaque minute.</p>
+<h3 id="comprendre-les-temps-de-réponse">Comprendre les temps de réponse</h3>
+<p>La surface colorée va de la médiane au p95, et la valeur écrite est la plus haute. À côté de l'heure, vous lisez le
+nombre de requêtes par minute : un p95 calculé sur trois requêtes ne vaut pas grand-chose.</p>
+<ul>
+<li><strong>Valeur « &gt; 30 s »</strong> : la réponse est plus longue que la plus grande tranche mesurée. Vous lisez « &gt; 2,5 s » tant
+que l'agent n'est pas à jour.</li>
+<li><strong>Zone grise, ou pointillé si c'est court</strong> : il n'y a eu aucune requête, ou leur journal ne donne pas la durée.
+C'est écrit dessus, et une phrase sous la courbe nomme les machines concernées.</li>
+<li><strong>Trou dans la courbe</strong> : rien n'a été relevé à ce moment-là.</li>
+</ul>
+<p>Certaines durées ne sont pas comptées, car elles sont longues par nature : celle des WebSocket, celle des agents
+Mirador qui attendent leur configuration (40 s) et celle des pages de Mirador qui se mettent à jour toutes seules.</p>
+<h3 id="voir-chaque-requête-en-direct">Voir chaque requête en direct</h3>
+<p>L'onglet <strong>Requêtes HTTP</strong> montre les requêtes une à une, la plus récente en haut. Les 1 000 dernières restent à
+l'écran. Le direct s'arrête tout seul après 15 min, ou 30 s après avoir quitté la page, et rien n'est gardé.</p>
+<p><strong>Filtrer.</strong> Vous pouvez choisir :</p>
+<ul>
+<li>La machine, le site et la méthode.</li>
+<li>Les codes (2xx…, ou « Erreurs » pour 4xx et 5xx).</li>
+<li>Une partie du chemin.</li>
+<li>Le client, par son adresse exacte ou par son début finissant par « . » (<code>203.0.113.</code>).</li>
+<li>Le logiciel : navigateurs, robots ou outils.</li>
+<li>Une durée minimale, avec « Plus lent que (ms) ».</li>
+<li>Le pays, si la GeoIP est active : un code en deux lettres (<code>FR</code>), ou un clic sur un drapeau.</li>
+</ul>
+<p>Cliquer sur une valeur du tableau l'ajoute aux filtres, et le ✕ d'une puce la retire. La page n'est pas rechargée :
+les lignes déjà à l'écran qui passent le filtre restent. Sur téléphone, la barre est repliée sous le bouton
+<strong>Filtres (n)</strong>.</p>
+<p>Le filtre part aux agents, qui envoient toutes les requêtes correspondantes, dans la limite de 200 par seconde et
+par machine. Sur un site très chargé et sans filtre, vous ne voyez qu'un échantillon ; un message orange le dit.</p>
+<p><strong>Garder ou vider l'écran.</strong> « Pause » fige l'affichage, et les requêtes reçues entre-temps apparaissent à la
+reprise. « Vider l'écran » efface les lignes, « Exporter (CSV) » les enregistre.</p>
+<p><strong>Données sensibles.</strong> Les chemins sont montrés sans leurs paramètres et les identifiants sont remplacés par « … ».
+Les adresses suivent le choix fait dans <strong>Réglages › Trafic web</strong>.</p>
+<p><strong>Créer une alerte.</strong> Ce bouton ouvre une règle déjà remplie avec la machine, le site, les codes et la lenteur.
+Réglez le seuil, testez, puis enregistrez. Dans l'autre sens, une alerte web (erreurs, lenteur, balayage) a un
+bouton qui ouvre cette page déjà filtrée.</p>
+<h3 id="garder-les-erreurs-5xx-pendant-24-h">Garder les erreurs 5xx pendant 24 h</h3>
+<p>Pour retrouver une erreur passée, cochez « Garder les erreurs 5xx 24 h » dans <strong>Réglages › Trafic web</strong>. La case est
+décochée par défaut. Les réponses 5xx sont alors gardées une par une pendant 24 h, 5 000 par machine au plus. Vous
+les retrouvez dans « Erreurs 5xx (24 h) », avec les mêmes filtres. Décocher la case les supprime tout de suite.</p>
+<h3 id="bloquer-une-adresse">Bloquer une adresse</h3>
+<p>Sur la page <strong>Requêtes HTTP</strong>, filtrez sur une adresse entière. « Bloquer » vous propose alors deux moyens :</p>
+<ul>
+<li>Des commandes nftables et iptables, à copier et à lancer vous-même. Mirador ne touche à aucun pare-feu.</li>
+<li><strong>Ajouter à la liste de blocage</strong>, si la liste est publiée. Vous retirez l'adresse plus tard dans <strong>Flux bloqués ›
+Liste de blocage</strong>.</li>
+</ul>
+<p>Pour savoir si une adresse est déjà bloquée, tapez-la dans « Cette adresse est-elle bloquée ? », sur la page de la
+liste. Vous voyez si elle l'est, par quelle plage et jusqu'à quand.</p>
+<h3 id="gérer-la-liste-de-blocage">Gérer la liste de blocage</h3>
+<p>La page <strong>Flux bloqués › Liste de blocage</strong> réunit les adresses que vos pare-feu et vos VPS doivent refuser. Mirador
+propose les adresses insistantes, et un administrateur coche celles à bloquer. L'hébergeur est écrit à côté de
+chacune.</p>
+<p><strong>Ce qui est proposé :</strong></p>
+<ul>
+<li>Les adresses souvent bloquées par vos pare-feu.</li>
+<li>Celles qui ratent souvent la connexion SSH : 20 fois, réglable.</li>
+<li>Celles qui ont 20 mots de passe de messagerie refusés ou plus. Ce nombre se change dans les réglages, 0 pour ne
+pas en tenir compte. Elles sont toujours à confirmer.</li>
+<li>Une plage, dès que 3 adresses insistantes sont dans le même réseau : le <code>/24</code> en IPv4, le <code>/64</code> en IPv6. Bloquer
+une plage bloque aussi les voisins, donc elle est toujours à confirmer. Elle n'est jamais proposée si elle
+contient une adresse protégée.</li>
+</ul>
+<p><strong>La durée</strong> se choisit : 1, 7 ou 30 jours, toujours, ou auto. En auto, le blocage dure 7 jours, puis 30 et 90 si
+l'adresse revient.</p>
+<p><strong>« Publier sans confirmation »</strong> bloque les adresses toutes seules. C'est déconseillé : une adresse source peut
+être inventée.</p>
+<h3 id="éviter-de-bloquer-quelquun-par-erreur">Éviter de bloquer quelqu'un par erreur</h3>
+<p>L'adresse d'où une machine parle au serveur n'est jamais bloquée. Celle qu'une machine dit seulement avoir reste à
+confirmer, avec le nom de la machine.</p>
+<p>Le réseau d'un utilisateur est protégé lui aussi. Mirador reconnaît un réseau d'où une boîte a été ouverte avec
+succès dans les 30 derniers jours, ou d'où quelqu'un se sert de Mirador (session ouverte, appareil resté connecté).
+Une telle adresse n'est jamais publiée toute seule. Si elle l'est déjà, un message le dit en haut de « Adresses
+publiées », avec un bouton « Retirer ». Pour la bloquer à la main, il faut cocher « Bloquer même le réseau d'un
+utilisateur ».</p>
+<p>Si vous utilisez HetrixTools pour votre supervision, cochez « Ne jamais bloquer les sondes HetrixTools » dans les
+réglages de la liste. Leurs adresses sont relues chaque jour, par une sortie HTTPS vers hetrixtools.com.</p>
+<h3 id="suivre-les-vps-qui-lisent-la-liste">Suivre les VPS qui lisent la liste</h3>
+<p>Un script installé sur chaque VPS relit la liste toutes les 15 min, sur l'adresse des agents (<strong>Réglages ›
+Interface</strong>, adresse d'ingestion). Vous n'avez rien à ouvrir sur l'interface.</p>
+<p>Si Mirador ne répond pas, le script fait cinq essais en deux minutes environ, puis le service <code>mirador-blocage</code> se
+met en échec. L'ancienne liste reste en place.</p>
+<p>« Qui lit la liste » donne la dernière lecture et le nombre de paquets bloqués par chaque VPS. Une alerte part quand
+un lecteur habituel ne lit plus. La mention « ancien script » vous dit de le mettre à jour sur ce VPS.</p>
+<h3 id="lire-les-chiffres-de-la-liste">Lire les chiffres de la liste</h3>
+<ul>
+<li><strong>Paquets bloqués grâce à la liste</strong> : ceux que vos VPS ont jetés parce que l'adresse est dans la liste. OPNsense
+lit la liste mais ne donne pas ce chiffre.</li>
+<li><strong>Blocages des pare-feu</strong> : tous les blocages de vos pare-feu, pour les adresses et les plages à confirmer. La
+page Cybersécurité utilise le même nom (tuile, Attaques, Rapport du mois). Les paquets jetés par la liste sur vos
+VPS n'y sont pas comptés.</li>
+<li><strong>Barre sous chaque nombre</strong> : la part par rapport au plus bloqué de la liste.</li>
+<li><strong>Carte</strong> : un rond chiffré par pays, pour les plus actifs, avec l'Europe agrandie dans un coin. Un clic sur un
+rond filtre la page.</li>
+</ul>
+<h3 id="compléter-un-journal">Compléter un journal</h3>
+<p>Un journal peut ne pas donner la durée des requêtes ou le nom du site. Sur la page <strong>Sources</strong>, chaque source
+concernée a sa carte « À corriger », que le lien « Corriger ↓ » du tableau ouvre. Elle dit ce qui manque et donne
+les lignes à copier.</p>
+<p>Voici les réglages conseillés. Mirador les reconnaît sans rien régler de plus.</p>
+<ul>
+<li>
+<p><strong>nginx</strong>, dans <code>http { }</code> :</p>
+<pre><code class="language-nginx">log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+access_log /var/log/nginx/access.log mirador;
+</code></pre>
+</li>
+<li>
+<p><strong>Apache</strong> :</p>
+<pre><code class="language-apache">LogFormat &quot;%h %l %u %t \&quot;%r\&quot; %&gt;s %O \&quot;%{Referer}i\&quot; \&quot;%{User-Agent}i\&quot; %D %v&quot; mirador
+CustomLog ${APACHE_LOG_DIR}/access.log mirador
+</code></pre>
+</li>
+<li>
+<p><strong>Traefik</strong>, dans la configuration statique :</p>
+<pre><code class="language-yaml">accessLog:
+  format: json
+  fields:
+    headers:
+      names:
+        User-Agent: keep
+</code></pre>
+</li>
+<li>
+<p><strong>Caddy</strong>, dans le bloc du site : <code>log { output stdout format json }</code>.</p>
+</li>
+<li>
+<p><strong>HAProxy</strong>, dans le <code>frontend</code> : <code>option httplog</code>, et <code>http-request capture req.hdr(Host) len 64</code> pour le nom du
+site.</p>
+</li>
+</ul>
+<p><a id="nginx-de-mailcow"></a></p>
+<h3 id="le-nginx-de-mailcow">Le nginx de mailcow</h3>
+<p>mailcow règle son journal dans chaque site. Un fichier <code>site.*.custom</code> en plus compterait donc chaque requête deux
+fois. Il faut changer ses deux modèles, sur la machine de mailcow :</p>
+<pre><code class="language-bash">cd /opt/mailcow-dockerized/data/conf/nginx/templates
+grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+FIN
+sed -i -E 's#access_log +/var/log/nginx/access.log( +main)?;#access_log /var/log/nginx/access.log mirador;#' nginx.conf.j2 sites-default.conf.j2
+cd /opt/mailcow-dockerized &amp;&amp; docker compose restart nginx-mailcow
+docker compose exec nginx-mailcow nginx -t
+</code></pre>
+<p>Videz ensuite le format personnalisé dans Mirador, si vous en aviez saisi un : ce format est reconnu d'office.</p>
+<p>Les serveurs internes de mailcow (ports 8081, 9081, 9082) sont compris. S'ils restent sans durée après un réglage
+plus ancien, relancez ces commandes.</p>
+<p><strong>Garder ce réglage après une mise à jour de mailcow.</strong> <code>update.sh</code> garde vos changements, sauf si mailcow a modifié
+les mêmes lignes. Pour ce cas, mailcow lance <code>post_update_hook.sh</code> à la fin de chaque mise à jour, si ce fichier
+existe.</p>
+<p>Regardez d'abord s'il existe déjà :</p>
+<pre><code class="language-bash">ls -l /opt/mailcow-dockerized/post_update_hook.sh
+</code></pre>
+<p>S'il n'existe pas, lancez la commande ci-dessous. S'il existe, elle le remplacerait : ajoutez-y plutôt les mêmes lignes
+à la main.</p>
+<pre><code class="language-bash">cat &gt; /opt/mailcow-dockerized/post_update_hook.sh &lt;&lt;'HOOK'
+#!/bin/bash
+# Remet la durée des requêtes dans le journal de nginx (pour mirador).
+cd &quot;$(dirname &quot;$0&quot;)/data/conf/nginx/templates&quot; || exit 0
+avant=$(cat nginx.conf.j2 sites-default.conf.j2 | sha256sum)
+grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+FIN
+# Format absent : ne rien changer, sinon nginx ne démarrerait plus.
+grep -q 'log_format mirador' nginx.conf.j2 || exit 0
+sed -i -E 's#access_log +/var/log/nginx/access.log( +main)?;#access_log /var/log/nginx/access.log mirador;#' nginx.conf.j2 sites-default.conf.j2
+apres=$(cat nginx.conf.j2 sites-default.conf.j2 | sha256sum)
+[ &quot;$avant&quot; = &quot;$apres&quot; ] || { cd ../../../.. &amp;&amp; docker compose restart nginx-mailcow; }
+HOOK
+</code></pre>
+<p>Essayez-le avec <code>bash /opt/mailcow-dockerized/post_update_hook.sh</code>. Rien ne s'affiche si le réglage est déjà en
+place. Le script ne redémarre nginx que s'il a changé quelque chose, et ne touche à rien si mailcow a trop changé
+ses modèles.</p>
+<p><strong>Revenir en arrière.</strong> Dans le dossier de mailcow, lancez <code>git checkout data/conf/nginx/templates</code>, puis redémarrez
+<code>nginx-mailcow</code>. Attention, cela supprime aussi vos autres changements dans ce dossier. Si mailcow a été mis à jour
+entre-temps, il a enregistré vos changements : utilisez alors
+<code>git checkout origin/master -- data/conf/nginx/templates</code>. Supprimez aussi <code>post_update_hook.sh</code>, s'il ne sert qu'à
+cela.</p>
+<h3 id="format-personnalisé">Format personnalisé</h3>
+<p>Si votre journal nginx ou Apache a un format à vous, dites à Mirador comment le lire. Cela ne change pas la
+configuration du serveur web.</p>
+<ol>
+<li>Sur la page <strong>Sources</strong>, ouvrez la carte « À corriger » de la source (administrateurs seulement).</li>
+<li>Dans « Ou saisir son format », collez votre ligne <code>log_format</code> ou <code>LogFormat</code>, entière ou réduite à la partie
+entre guillemets.</li>
+<li>Enregistrez. Le format est vérifié tout de suite, puis envoyé à l'agent, qui l'essaie avant ceux qu'il reconnaît
+d'office.</li>
+</ol>
+<p>Seul le code de réponse est obligatoire (<code>$status</code>, <code>%&gt;s</code>). Mirador prend aussi, s'ils y sont, l'adresse, le nom du
+site (<code>$host</code>, <code>%v</code>), la requête, la durée (<code>$request_time</code>, <code>%D</code>, <code>%T</code>), les volumes et le logiciel.</p>
+<p>Un format est refusé si deux champs sont collés sans séparateur, s'il a plus de 40 champs ou plus de 1 000
+caractères. Il ne sert qu'à découper la ligne : il ne peut contenir ni expression régulière ni commande.</p>
+<h3 id="pages-de-métriques-repli">Pages de métriques (repli)</h3>
+<p>Quand aucun journal d'un serveur n'est lisible, l'agent peut lire sa page de métriques. Vous perdez les classements
+horaires et les requêtes une à une, car ces pages ne donnent ni chemins ni adresses.</p>
+<p>Déclarez-la dans la carte <strong>Pages de métriques</strong> de la page Sources : choisissez la machine, le serveur et
+l'adresse.</p>
+<table>
+<thead>
+<tr>
+<th>Serveur</th>
+<th>À activer</th>
+<th>Adresse type</th>
+<th>Ce qui est compté</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traefik</td>
+<td><code>--metrics.prometheus=true</code>, <code>--metrics.prometheus.addRoutersLabels=true</code></td>
+<td><code>http://127.0.0.1:8080/metrics</code></td>
+<td>Codes, durées et volumes, par routeur</td>
+</tr>
+<tr>
+<td>Caddy</td>
+<td>Page d'administration (port 2019), <code>metrics { per_host }</code></td>
+<td><code>http://127.0.0.1:2019/metrics</code></td>
+<td>Codes, durées et volumes, par hôte (ou par serveur)</td>
+</tr>
+<tr>
+<td>nginx</td>
+<td><code>stub_status</code> dans un <code>location</code></td>
+<td><code>http://127.0.0.1/nginx_status</code></td>
+<td>Le total des requêtes seulement</td>
+</tr>
+</tbody>
+</table>
+<p>L'adresse doit être une adresse IP, celle de la machine (<code>127.0.0.1</code>) ou une du LAN, en <code>http</code>, sans nom ni
+redirection. Tout le reste est refusé.</p>
+<p>La page est lue toutes les 30 s, et seulement si aucun journal du même serveur n'est lu. L'état est montré à côté :
+lue, pas lue parce que le journal l'est, injoignable… Les séries qui en viennent portent l'étiquette
+<code>origine=&quot;metriques&quot;</code>.</p>
+<p>Pour vérifier depuis la machine que la page répond :</p>
+<pre><code class="language-sh">curl -s http://127.0.0.1:8080/metrics | grep -c '^traefik_router_requests_total'
+curl -s http://127.0.0.1:2019/metrics | grep -c '^caddy_http_request_duration_seconds_count'
+curl -s http://127.0.0.1/nginx_status
+</code></pre>
+
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/aide.md">Source de cette page sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#trafic-web--journaux-daccès">Trafic web : journaux d'accès</a>
+    <a href="#où-trouver-quoi" class="sous">Où trouver quoi</a>
+    <a href="#repérer-ce-qui-change" class="sous">Repérer ce qui change</a>
+    <a href="#lire-les-courbes" class="sous">Lire les courbes</a>
+    <a href="#comprendre-les-temps-de-réponse" class="sous">Comprendre les temps de réponse</a>
+    <a href="#voir-chaque-requête-en-direct" class="sous">Voir chaque requête en direct</a>
+    <a href="#garder-les-erreurs-5xx-pendant-24-h" class="sous">Garder les erreurs 5xx pendant 24 h</a>
+    <a href="#bloquer-une-adresse" class="sous">Bloquer une adresse</a>
+    <a href="#gérer-la-liste-de-blocage" class="sous">Gérer la liste de blocage</a>
+    <a href="#éviter-de-bloquer-quelquun-par-erreur" class="sous">Éviter de bloquer quelqu'un par erreur</a>
+    <a href="#suivre-les-vps-qui-lisent-la-liste" class="sous">Suivre les VPS qui lisent la liste</a>
+    <a href="#lire-les-chiffres-de-la-liste" class="sous">Lire les chiffres de la liste</a>
+    <a href="#compléter-un-journal" class="sous">Compléter un journal</a>
+    <a href="#le-nginx-de-mailcow" class="sous">Le nginx de mailcow</a>
+    <a href="#format-personnalisé" class="sous">Format personnalisé</a>
+    <a href="#pages-de-métriques-repli" class="sous">Pages de métriques (repli)</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

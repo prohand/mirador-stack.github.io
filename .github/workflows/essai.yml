@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Essai du site avant sa mise en ligne : toutes les pages dans Firefox, dans
+# WebKit (le moteur de Safari) et dans Chromium. Environ trois minutes.
+name: Essai
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: essai-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  navigateurs:
+    name: Navigateurs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        navigateur: [firefox, webkit, chromium]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Installer le navigateur
+        env:
+          NAVIGATEUR: ${{ matrix.navigateur }}
+        run: |
+          set -eu
+          cd .github/navigateurs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps "$NAVIGATEUR"
+      - name: Essayer toutes les pages
+        env:
+          NAVIGATEUR: ${{ matrix.navigateur }}
+        run: node .github/navigateurs/essai.js "$NAVIGATEUR"

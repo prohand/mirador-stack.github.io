@@ -42,45 +42,47 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
     <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html" aria-current="page">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
-    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="watch-a-site.html">Watch a site</a><a href="search-logs.html">Search the logs</a><a href="keep-up-to-date.html">Keep everything up to date</a><a href="connect-crowdsec.html">Connect CrowdSec</a></div>
+    <div class="doc-groupe"><h2>Help by subject</h2><a href="web-interface.html">Tour of the interface</a><a href="help-interface.html">Interface and settings</a><a href="help-machines.html">Machines</a><a href="help-alerts.html">Alerts</a><a href="help-cybersecurity.html">Cybersecurity</a><a href="help-mail-domains.html">Mail and domains</a><a href="help-vms-containers-databases.html">VMs, containers, databases</a><a href="help-backups.html">Backups</a><a href="help-network-probes.html">Network and probes</a><a href="help-devices-power.html">Devices and power</a><a href="help-web-traffic.html">Web traffic</a></div>
     <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html" aria-current="page">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#who-chooses-the-language">Who chooses the language</a>
-    <a href="#principle">Principle</a>
+    <a href="#how-it-works">How it works</a>
     <a href="#writing-a-text">Writing a text</a>
     <a href="#what-is-not-translated">What is not translated</a>
     <a href="#checks">Checks</a>
     <a href="#good-to-know">Good to know</a>
-    <a href="#glossary-to-keep-the-same-words-everywhere">Glossary (to keep the same words everywhere)</a></nav></details>
+    <a href="#glossary">Glossary</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="translation-french--english">Translation (French / English)</h1>
-<p>Interface in French and in English (request of 8 Dec).</p>
+<p>Mirador's interface comes in French and in English. This page is for people who change the code or the texts: it
+explains how to write a text that can be translated, how to check it, and which words to use.</p>
 <h2 id="who-chooses-the-language">Who chooses the language</h2>
+<p>There are two separate settings, one for the screen and one for the messages Mirador sends.</p>
 <ul>
-<li><strong>Interface</strong>: each account, in &quot;My account › Language&quot;. By default,
-the browser's language (English if the browser prefers English to
-French), otherwise French. The login page has an
-&quot;English / Français&quot; link (kept in a <code>mirador_langue</code> cookie).</li>
-<li><strong>Sent messages</strong> (Telegram, e-mails, ntfy…), weekly summary and public
-status page: a separate setting, &quot;Settings › Interface › Message
-language&quot; (French by default).</li>
-<li>The <strong>server logs</strong> stay in French: CrowdSec reads
-&quot;console : échec de connexion&quot;.</li>
+<li><strong>The interface</strong>: everyone picks their own language in “My account › Language”. By default, Mirador uses the
+browser's language: English if the browser prefers it to French, French otherwise. The login page also has an
+“English / Français” link, and remembers the choice in a <code>mirador_langue</code> cookie.</li>
+<li><strong>The messages it sends</strong> (Telegram, email, ntfy…), the weekly summary and the public status page follow “Settings ›
+Interface › Message language”. This is French by default.</li>
 </ul>
-<h2 id="principle">Principle</h2>
-<p>The French text stays written as it is in the templates and the code: it
-is used as the <strong>key</strong>. The English catalog is in
-<code>internal/i18n/en/*.json</code> (<code>{&quot;texte français&quot;: &quot;English text&quot;}</code>). A text
-without a translation stays in French (never an empty page).</p>
+<p>The <strong>server log</strong> always stays in French, because CrowdSec looks for the phrase “console : échec de connexion” in it.</p>
+<p><a id="principle"></a></p>
+<h2 id="how-it-works">How it works</h2>
+<p>The French text is written as it is in the templates and in the code, and it is the <strong>key</strong> used to find its
+translation. The English catalog is in <code>internal/i18n/en/*.json</code>, in the form <code>{&quot;texte français&quot;: &quot;English text&quot;}</code>. A
+text that has no translation is shown in French, so a page is never empty.</p>
 <h2 id="writing-a-text">Writing a text</h2>
+<p>How you write it depends on where it is:</p>
 <table>
 <thead>
 <tr>
@@ -95,15 +97,15 @@ without a translation stays in French (never an empty page).</p>
 </tr>
 <tr>
 <td>Template, with values</td>
-<td><code>{{tf &quot;%d machine(s) muette(s)&quot; .N}}</code> (agreement handled automatically)</td>
+<td><code>{{tf &quot;%d machine(s) muette(s)&quot; .N}}</code>, the plural is handled for you</td>
 </tr>
 <tr>
-<td>Template, agreement only</td>
-<td><code>{{.N}} {{accord .N &quot;alerte(s)&quot;}}</code> (the key <code>&quot;alerte(s)&quot;</code> is in the catalog)</td>
+<td>Template, plural only</td>
+<td><code>{{.N}} {{accord .N &quot;alerte(s)&quot;}}</code>, with the key <code>&quot;alerte(s)&quot;</code> in the catalog</td>
 </tr>
 <tr>
 <td>Template, text coming from the code</td>
-<td><code>{{t .Titre}}</code> (translated if the sentence is in the catalog)</td>
+<td><code>{{t .Titre}}</code>, translated if the sentence is in the catalog</td>
 </tr>
 <tr>
 <td>Template, attribute</td>
@@ -114,64 +116,64 @@ without a translation stays in French (never an empty page).</p>
 <td><code>q.T(&quot;texte&quot;)</code>, <code>q.Tf(&quot;%d règle(s)&quot;, n)</code></td>
 </tr>
 <tr>
-<td>Feedback / error message</td>
-<td>nothing to do: <code>c.retour</code>, <code>c.flash</code> and errors go through <code>i18n.Message</code>; the sentence (or its pattern with <code>%d</code>, <code>%s</code>, <code>%q</code>) only needs to be in the catalog</td>
+<td>Feedback or error message</td>
+<td>Nothing to do in the code: <code>c.retour</code>, <code>c.flash</code> and errors go through <code>i18n.Message</code>. The sentence, or its pattern with <code>%d</code>, <code>%s</code>, <code>%q</code>, only needs to be in the catalog</td>
 </tr>
 <tr>
 <td>Go code without a request</td>
-<td><code>i18n.T(l, &quot;texte&quot;)</code>, <code>i18n.Tf(l, …)</code> with the language passed as a parameter</td>
+<td><code>i18n.T(l, &quot;texte&quot;)</code>, <code>i18n.Tf(l, …)</code>, with the language passed as a parameter</td>
 </tr>
 <tr>
 <td>Formatted value</td>
-<td><code>q.V(depuis(ms))</code> in Go; in templates, <code>depuisMs</code>, <code>duree</code>, <code>taille</code>, <code>nombre</code>… already write the English way</td>
+<td><code>q.V(depuis(ms))</code> in Go. In templates, <code>depuisMs</code>, <code>duree</code>, <code>taille</code>, <code>nombre</code>… already write the English way</td>
 </tr>
 <tr>
 <td>Script (<code>statique/*.js</code>)</td>
-<td><code>T(&quot;texte&quot;)</code>, translation in <code>internal/i18n/en/js.json</code></td>
+<td><code>T(&quot;texte&quot;)</code>, with the translation in <code>internal/i18n/en/js.json</code></td>
 </tr>
 </tbody>
 </table>
-<p>Agreement: <code>(s)</code>, <code>(es)</code>, <code>(x)</code> in the French key as in the English
-translation (<code>&quot;%d adresse(s)&quot;</code> → <code>&quot;%d address(es)&quot;</code>). In English, the
-plural starts at 0 (&quot;0 machines&quot;).</p>
-<p>A pattern with several values can change their order in English:
-<code>&quot;%s : %d adresse(s) sur %s&quot;</code> → <code>&quot;%[3]s: %[2]d address(es) of %[1]s&quot;</code>.</p>
+<p>For plurals, write <code>(s)</code>, <code>(es)</code> or <code>(x)</code> in the French key and in the translation: <code>&quot;%d adresse(s)&quot;</code> →
+<code>&quot;%d address(es)&quot;</code>. In English, zero is plural (&quot;0 machines&quot;).</p>
+<p>When a pattern has several values, English can put them in a different order: <code>&quot;%s : %d adresse(s) sur %s&quot;</code> →
+<code>&quot;%[3]s: %[2]d address(es) of %[1]s&quot;</code>.</p>
 <h2 id="what-is-not-translated">What is not translated</h2>
-<p>Names of machines, rules written by the user, notes, log lines, metric
-and label names, audit codes (<code>reglages_ipam</code>), names of form fields and
-URL parameters, CSS classes, values in the database, server log messages
-(<code>slog</code>).</p>
+<p>Anything that comes from users or machines stays as it is: machine names, rules and notes written by the user, log
+lines, metric and label names.</p>
+<p>The same goes for what only the code uses: audit codes (<code>reglages_ipam</code>), names of form fields and URL parameters, CSS
+classes, values in the database, server log messages (<code>slog</code>).</p>
 <h2 id="checks">Checks</h2>
-<p><code>go test ./internal/server/console/ -run 'TestGabaritsSansTexteNonTraduit|TestClesTraduites'</code>:</p>
+<p>Run these tests after you change a text:
+<code>go test ./internal/server/console/ -run 'TestGabaritsSansTexteNonTraduit|TestClesTraduites'</code>. They check three
+things:</p>
 <ul>
-<li>no visible text in a template without <code>{{t}}</code>;</li>
-<li>each key used (templates, <code>q.T</code>, <code>i18n.T</code>, feedback messages, errors,
-<code>T()</code> in scripts) has its translation;</li>
-<li>the same sentence translated in two different ways is refused.</li>
+<li>No visible text in a template is written without <code>{{t}}</code>.</li>
+<li>Every key in use has its translation, wherever it comes from: templates, <code>q.T</code>, <code>i18n.T</code>, feedback messages, errors,
+or <code>T()</code> in scripts.</li>
+<li>The same sentence isn't translated in two different ways.</li>
 </ul>
-<p>A Go line whose text is never shown (internal error) can carry the
-comment <code>// i18n:non</code>.</p>
-<p>Diagnostic of the whole site in English (demo data, list of fragments
-that look like French):
-<code>I18N_RESTE=1 go test -run TestResteDuFrancais -v ./internal/server/console/</code>.</p>
+<p>If a line of Go contains a text that is never shown, such as an internal error, add the comment <code>// i18n:non</code> to it.</p>
+<p>To look for leftover French across the whole site, run
+<code>I18N_RESTE=1 go test -run TestResteDuFrancais -v ./internal/server/console/</code>. This test displays the pages in English
+with demo data, and lists the fragments that look like French.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-<li>A French word can have only <strong>one</strong> translation (&quot;Tableau&quot; =
-&quot;Table&quot;; the dashboard in the search menu has its own key in
-<code>mirador.js</code>). For two meanings, write two different French sentences.</li>
-<li><code>{{t}}</code>, <code>{{tf}}</code>, <code>{{accord}}</code> return a text ready for the page (only
-<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code> escaped): the apostrophe stays as it is, as before.
-A template function that expects a string and receives <code>(t &quot;…&quot;)</code> must
-go through <code>texteBrut</code>.</li>
-<li><code>{{t &quot;texte fixe&quot;}}</code> is replaced by its translation when the templates
-are read (<code>preTraduire</code>): same output, less memory.</li>
-<li><code>{{message .X}}</code> / <code>{{valeur .X}}</code>: like <code>t</code> / formatting, but return a
-plain string (nothing changes in French).</li>
-<li>A sentence with values is translated by pattern (<code>&quot;%s : %d&quot;</code>): the
-pattern with the most fixed text wins. Avoid patterns that are too
-vague (<code>&quot;%s %s&quot;</code>).</li>
+<li>A given French text can have only <strong>one</strong> translation. “Tableau” becomes “Table”, for example. If a word has two
+meanings, write two different French sentences. The dashboard entry in the search menu has its own key for this
+reason, in <code>statique/js/06-go-to.js</code>.</li>
+<li><code>{{t}}</code>, <code>{{tf}}</code> and <code>{{accord}}</code> return a text that is ready for the page. Only <code>&amp;</code>, <code>&lt;</code> and <code>&gt;</code> are escaped, and
+the apostrophe stays as it is. So a template function that expects a string and receives <code>(t &quot;…&quot;)</code> must go through
+<code>texteBrut</code>.</li>
+<li><code>{{t &quot;texte fixe&quot;}}</code> is replaced by its translation as soon as the templates are read, by <code>preTraduire</code>. The output
+is the same and it uses less memory.</li>
+<li><code>{{message .X}}</code> and <code>{{valeur .X}}</code> work like <code>t</code> and like formatting, but return a plain string. They change
+nothing in French.</li>
+<li>A sentence with values is translated through its pattern (<code>&quot;%s : %d&quot;</code>). If several patterns match, the one with the
+most fixed text wins. So avoid patterns that are too vague, such as <code>&quot;%s %s&quot;</code>.</li>
 </ul>
-<h2 id="glossary-to-keep-the-same-words-everywhere">Glossary (to keep the same words everywhere)</h2>
+<p><a id="glossary-to-keep-the-same-words-everywhere"></a></p>
+<h2 id="glossary">Glossary</h2>
+<p>Use these words everywhere, so that one thing always has the same name.</p>
 <table>
 <thead>
 <tr>
@@ -181,64 +183,64 @@ vague (<code>&quot;%s %s&quot;</code>).</li>
 </thead>
 <tbody>
 <tr>
-<td>parc</td>
-<td>fleet</td>
+<td>Parc</td>
+<td>Fleet</td>
 </tr>
 <tr>
-<td>machine</td>
-<td>machine</td>
+<td>Machine</td>
+<td>Machine</td>
 </tr>
 <tr>
-<td>agent / collecteur</td>
-<td>agent / collector</td>
+<td>Agent / collecteur</td>
+<td>Agent / collector</td>
 </tr>
 <tr>
-<td>sonde</td>
-<td>probe</td>
+<td>Sonde</td>
+<td>Probe</td>
 </tr>
 <tr>
-<td>alerte / règle</td>
-<td>alert / rule</td>
+<td>Alerte / règle</td>
+<td>Alert / rule</td>
 </tr>
 <tr>
-<td>gravité : critique, avertissement, info</td>
-<td>severity: critical, warning, info</td>
+<td>Gravité : critique, avertissement, info</td>
+<td>Severity: critical, warning, info</td>
 </tr>
 <tr>
-<td>silence / sourdine</td>
-<td>silence / mute</td>
+<td>Silence / sourdine</td>
+<td>Silence / mute</td>
 </tr>
 <tr>
-<td>maintenance</td>
-<td>maintenance</td>
+<td>Maintenance</td>
+<td>Maintenance</td>
 </tr>
 <tr>
-<td>acquitter</td>
-<td>acknowledge</td>
+<td>Acquitter</td>
+<td>Acknowledge</td>
 </tr>
 <tr>
-<td>à regarder</td>
-<td>needs attention</td>
+<td>À regarder</td>
+<td>Needs attention</td>
 </tr>
 <tr>
-<td>tableau (de bord) / panneau</td>
-<td>dashboard / panel</td>
+<td>Tableau (de bord) / panneau</td>
+<td>Dashboard / panel</td>
 </tr>
 <tr>
-<td>modèle</td>
-<td>template</td>
+<td>Modèle</td>
+<td>Template</td>
 </tr>
 <tr>
-<td>élément</td>
-<td>item</td>
+<td>Élément</td>
+<td>Item</td>
 </tr>
 <tr>
-<td>tâche planifiée</td>
-<td>scheduled task</td>
+<td>Tâche planifiée</td>
+<td>Scheduled task</td>
 </tr>
 <tr>
-<td>réglages</td>
-<td>settings</td>
+<td>Réglages</td>
+<td>Settings</td>
 </tr>
 <tr>
 <td>Mon compte</td>
@@ -253,88 +255,88 @@ vague (<code>&quot;%s %s&quot;</code>).</li>
 <td>Mirador health</td>
 </tr>
 <tr>
-<td>journal d'audit</td>
-<td>audit log</td>
+<td>Journal d'audit</td>
+<td>Audit log</td>
 </tr>
 <tr>
-<td>sauvegarde</td>
-<td>backup</td>
+<td>Sauvegarde</td>
+<td>Backup</td>
 </tr>
 <tr>
-<td>conservation (des données)</td>
-<td>(data) retention</td>
+<td>Conservation (des données)</td>
+<td>(Data) retention</td>
 </tr>
 <tr>
-<td>mise à jour</td>
-<td>update</td>
+<td>Mise à jour</td>
+<td>Update</td>
 </tr>
 <tr>
-<td>flux bloqués</td>
-<td>blocked flows</td>
+<td>Flux bloqués</td>
+<td>Blocked flows</td>
 </tr>
 <tr>
-<td>bande passante</td>
-<td>bandwidth</td>
+<td>Bande passante</td>
+<td>Bandwidth</td>
 </tr>
 <tr>
-<td>coupure</td>
-<td>outage</td>
+<td>Coupure</td>
+<td>Outage</td>
 </tr>
 <tr>
-<td>disponibilité</td>
-<td>uptime</td>
+<td>Disponibilité</td>
+<td>Uptime</td>
 </tr>
 <tr>
-<td>envoi (d'un message)</td>
-<td>delivery</td>
+<td>Envoi (d'un message)</td>
+<td>Delivery</td>
 </tr>
 <tr>
-<td>en attente (d'approbation)</td>
-<td>pending (approval)</td>
+<td>En attente (d'approbation)</td>
+<td>Pending (approval)</td>
 </tr>
 <tr>
-<td>approuver</td>
-<td>approve</td>
+<td>Approuver</td>
+<td>Approve</td>
 </tr>
 <tr>
-<td>jeton</td>
-<td>token</td>
+<td>Jeton</td>
+<td>Token</td>
 </tr>
 <tr>
-<td>mode administration</td>
-<td>admin mode</td>
+<td>Mode administration</td>
+<td>Admin mode</td>
 </tr>
 <tr>
-<td>mode ombre</td>
-<td>shadow mode</td>
+<td>Mode ombre</td>
+<td>Shadow mode</td>
 </tr>
 <tr>
-<td>écran mural</td>
-<td>wall display</td>
+<td>Écran mural</td>
+<td>Wall display</td>
 </tr>
 <tr>
-<td>site / groupe / étiquette</td>
-<td>site / group / label</td>
+<td>Site / groupe / étiquette</td>
+<td>Site / group / label</td>
 </tr>
 <tr>
-<td>sous-réseau</td>
-<td>subnet</td>
+<td>Sous-réseau</td>
+<td>Subnet</td>
 </tr>
 <tr>
-<td>codes de secours</td>
-<td>recovery codes</td>
+<td>Codes de secours</td>
+<td>Recovery codes</td>
 </tr>
 <tr>
-<td>double authentification (2FA)</td>
-<td>two-factor authentication (2FA)</td>
+<td>Double authentification (2FA)</td>
+<td>Two-factor authentication (2FA)</td>
 </tr>
 <tr>
-<td>muette (machine)</td>
-<td>silent</td>
+<td>Muette (machine)</td>
+<td>Silent</td>
 </tr>
 <tr>
-<td>en ligne / hors ligne</td>
-<td>online / offline</td>
+<td>En ligne / hors ligne</td>
+<td>Online / offline</td>
 </tr>
 <tr>
 <td>Enregistrer / Annuler / Supprimer / Modifier / Ajouter</td>
@@ -342,8 +344,8 @@ vague (<code>&quot;%s %s&quot;</code>).</li>
 </tr>
 </tbody>
 </table>
-<p>English style: short sentences, capital letter on the first word only
-(&quot;Scheduled tasks&quot;), no space before &quot;:&quot;, straight quotes &quot; &quot;.</p>
+<p>In English, keep sentences short. Capitalize only the first word (&quot;Scheduled tasks&quot;), put no space before &quot;:&quot;, and use
+straight quotes &quot; &quot;.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/translation.md">Source of this page on GitHub</a></p>
   </main>
@@ -351,12 +353,12 @@ vague (<code>&quot;%s %s&quot;</code>).</li>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
     <a href="#who-chooses-the-language">Who chooses the language</a>
-    <a href="#principle">Principle</a>
+    <a href="#how-it-works">How it works</a>
     <a href="#writing-a-text">Writing a text</a>
     <a href="#what-is-not-translated">What is not translated</a>
     <a href="#checks">Checks</a>
     <a href="#good-to-know">Good to know</a>
-    <a href="#glossary-to-keep-the-same-words-everywhere">Glossary (to keep the same words everywhere)</a>
+    <a href="#glossary">Glossary</a>
   </nav>
 </div>
 <footer>

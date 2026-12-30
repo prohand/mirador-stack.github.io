@@ -42,95 +42,123 @@
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Pages de la documentation">
     <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html" aria-current="page">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
   </nav>
   <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
-    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="surveiller-un-site.html">Surveiller un site</a><a href="chercher-dans-les-logs.html">Chercher dans les logs</a><a href="tenir-a-jour.html">Tenir tout à jour</a><a href="brancher-crowdsec.html">Brancher CrowdSec</a></div>
+    <div class="doc-groupe"><h2>L'aide par sujet</h2><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide-interface.html">L&#x27;interface et les réglages</a><a href="aide-machines.html">Les machines</a><a href="aide-alertes.html">Les alertes</a><a href="aide-cybersecurite.html">La cybersécurité</a><a href="aide-messagerie-domaines.html">Messagerie et domaines</a><a href="aide-vm-conteneurs-bases.html">VM, conteneurs, bases</a><a href="aide-sauvegardes.html">Les sauvegardes</a><a href="aide-reseau-sondes.html">Réseau et sondes</a><a href="aide-equipements.html">Équipements et courant</a><a href="aide-trafic-web.html">Le trafic web</a></div>
     <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html" aria-current="page">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#systèmes-pris-en-charge">Systèmes pris en charge</a>
-    <a href="#installation-une-commande">Installation (une commande)</a>
-    <a href="#beaucoup-de-postes--paquet-msi">Beaucoup de postes : paquet MSI</a>
+    <a href="#installer-lagent">Installer l'agent</a>
+    <a href="#installer-sur-beaucoup-de-postes">Installer sur beaucoup de postes</a>
     <a href="#ce-qui-est-relevé">Ce qui est relevé</a>
     <a href="#modèle-de-surveillance">Modèle de surveillance</a>
     <a href="#fichiers">Fichiers</a>
-    <a href="#commandes-utiles-powershell-en-administrateur">Commandes utiles (PowerShell en administrateur)</a>
-    <a href="#mise-à-jour-désinstallation">Mise à jour, désinstallation</a>
+    <a href="#commandes-utiles">Commandes utiles</a>
+    <a href="#mettre-à-jour-ou-désinstaller">Mettre à jour ou désinstaller</a>
     <a href="#sécurité">Sécurité</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="agent-windows">Agent Windows</h1>
-<p><code>mirador-agent</code> tourne aussi sous Windows, comme service. Mêmes règles que
-sous Linux : il <strong>n'ouvre aucun port</strong>, <strong>n'exécute aucun ordre</strong> reçu du
-serveur, et envoie seulement en HTTPS.</p>
+<p>Sous Windows, <code>mirador-agent</code> tourne comme un service. Il suit les mêmes règles que sous Linux : il <strong>n'ouvre aucun
+port</strong>, <strong>n'exécute aucun ordre</strong> reçu du serveur et n'envoie ses données qu'en HTTPS.</p>
 <h2 id="systèmes-pris-en-charge">Systèmes pris en charge</h2>
 <ul>
-<li>Windows Server 2016, 2019, 2022, 2025 ; Windows 10 et 11.</li>
-<li>64 bits seulement : amd64 (x64) ou arm64.</li>
-<li>Un seul groupe de processeurs (64 processeurs logiques au plus).</li>
+<li>Windows Server 2016, 2019, 2022 et 2025, Windows 10 et 11.</li>
+<li>64 bits seulement : amd64 (x64) ou arm64.</li>
+<li>Un seul groupe de processeurs, donc 64 processeurs logiques au plus.</li>
 </ul>
-<h2 id="installation-une-commande">Installation (une commande)</h2>
-<p>Dans Mirador : <em>Machines › Ajouter › Machine Linux, Windows ou FreeBSD</em>, créer la
-commande d'installation, puis sur la machine Windows, dans <strong>PowerShell en
-administrateur</strong>, coller la commande Windows affichée. Elle ressemble à :</p>
+<p><a id="installation-une-commande"></a></p>
+<h2 id="installer-lagent">Installer l'agent</h2>
+<p>Mirador prépare une commande, que vous collez dans PowerShell.</p>
+<ol>
+<li>Dans Mirador, ouvrez <em>Machines › Ajouter une machine</em>, gardez « Machine Linux, Windows ou FreeBSD » et créez la
+commande d'installation.</li>
+<li>Sur la machine, ouvrez <strong>PowerShell en administrateur</strong> et collez la commande Windows affichée.</li>
+<li>Approuvez la machine dans <em>Machines › À approuver</em>.</li>
+</ol>
+<p>La commande ressemble à ceci :</p>
 <pre><code class="language-powershell">$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing https://mirador.example.org:9440/api/agent/v1/install/windows -OutFile mirador-agent-install.ps1
 $env:MIRADOR_JETON='mirador_enrol_…'; powershell -ExecutionPolicy Bypass -File .\mirador-agent-install.ps1 -Serveur https://mirador.example.org:9440
 </code></pre>
-<p>Puis approuver la machine dans <em>Machines › À approuver</em>.</p>
-<p>Le script :</p>
+<p>Voici ce que fait le script :</p>
 <ol>
-<li>télécharge <code>mirador-agent.exe</code> depuis votre serveur (le jeton à usage
-unique part dans un en-tête, jamais dans l'adresse) et vérifie son
-empreinte SHA-256 ;</li>
-<li>le copie dans <code>C:\Program Files\mirador-agent\</code> (modifiable par les
-administrateurs seulement) ;</li>
-<li>crée le service <code>mirador-agent</code> : démarrage automatique (différé),
-relancé après un échec, sous le <strong>compte virtuel</strong>
-<code>NT SERVICE\mirador-agent</code> (aucun mot de passe, aucun droit
-d'administrateur) ;</li>
-<li>écrit <code>C:\ProgramData\mirador-agent\agent.conf</code> (lecture seule pour le
-service) et le jeton dans <code>C:\ProgramData\mirador-agent\donnees\</code>
-(service et administrateurs seulement) ;</li>
-<li>vérifie la configuration et démarre le service.</li>
+<li>Il télécharge <code>mirador-agent.exe</code> depuis votre serveur et vérifie son empreinte SHA-256. Le jeton à usage unique part
+dans un en-tête, jamais dans l'adresse.</li>
+<li>Il copie le programme dans <code>C:\Program Files\mirador-agent\</code>, que seuls les administrateurs peuvent modifier.</li>
+<li>Il crée le service <code>mirador-agent</code>, avec un démarrage automatique différé et une relance après un échec. Le service
+tourne sous le <strong>compte virtuel</strong> <code>NT SERVICE\mirador-agent</code>, sans mot de passe ni droit d'administrateur.</li>
+<li>Il écrit la configuration dans <code>C:\ProgramData\mirador-agent\agent.conf</code>, que le service peut seulement lire. Le jeton
+va dans <code>C:\ProgramData\mirador-agent\donnees\</code>, réservé au service et aux administrateurs.</li>
+<li>Il vérifie la configuration et démarre le service.</li>
 </ol>
-<p>Options : <code>-Nom</code> (nom de la machine, par défaut le nom de l'ordinateur en
-minuscules), <code>-Site</code>, <code>-Environnement</code>, <code>-SansLogs</code>, <code>-SansMetriques</code>,
-<code>-Binaire FICHIER</code> (installer un fichier déjà téléchargé), <code>-Sha256 EMPREINTE</code> (refuser un binaire d'une autre empreinte). Relancer le script
-garde les choix en place (<code>-AvecLogs</code>, <code>-AvecMetriques</code> pour revenir en
-arrière) et les réglages ajoutés à la main dans <code>agent.conf</code>.</p>
-<p><a id="tls12"></a></p>
-<h3 id="anciens-windows-et-tls-13">Anciens Windows et TLS 1.3</h3>
-<p>Quand mirador-server gère lui-même le HTTPS, il n'accepte <strong>que TLS 1.3</strong>
-par défaut. PowerShell sous Windows Server 2016/2019 et Windows 10 ne sait
-pas faire de TLS 1.3 : le téléchargement échoue. Solutions :</p>
+<p>Le script accepte ces options :</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Nom</code></td>
+<td>Donne un nom à la machine. Par défaut, c'est le nom de l'ordinateur, en minuscules.</td>
+</tr>
+<tr>
+<td><code>-Site</code>, <code>-Environnement</code></td>
+<td>Propose un site et un type.</td>
+</tr>
+<tr>
+<td><code>-SansLogs</code>, <code>-SansMetriques</code></td>
+<td>N'envoie pas les journaux, ou pas les métriques.</td>
+</tr>
+<tr>
+<td><code>-AvecLogs</code>, <code>-AvecMetriques</code></td>
+<td>Revient sur l'un de ces deux choix.</td>
+</tr>
+<tr>
+<td><code>-Binaire FICHIER</code></td>
+<td>Installe un fichier que vous avez déjà téléchargé.</td>
+</tr>
+<tr>
+<td><code>-Sha256 EMPREINTE</code></td>
+<td>Refuse un binaire qui a une autre empreinte.</td>
+</tr>
+</tbody>
+</table>
+<p>Quand vous relancez le script, il garde les choix en place et les réglages ajoutés à la main dans <code>agent.conf</code>.</p>
+<p><a id="tls12"></a>
+<a id="anciens-windows-et-tls-13"></a></p>
+<h3 id="le-téléchargement-échoue-sur-un-ancien-windows">Le téléchargement échoue sur un ancien Windows</h3>
+<p>Quand mirador-server gère lui-même le HTTPS, il n'accepte par défaut <strong>que TLS 1.3</strong>. Or PowerShell ne sait pas le
+parler sous Windows Server 2016, Windows Server 2019 et Windows 10 : le téléchargement échoue. L'agent, lui, parle
+toujours TLS 1.3 et n'est pas concerné.</p>
+<p>Vous avez trois solutions :</p>
 <ul>
-<li><strong>le plus simple</strong> : cocher <strong>Sécurité › Accès › Accepter TLS 1.2</strong> dans
-l'interface (appliqué tout de suite, sans redémarrage), ou ajouter
-<code>MIRADOR_TLS_12=oui</code> dans <code>server.conf</code> et redémarrer le serveur (la case
-est alors cochée et grisée) : TLS 1.2 est alors accepté aussi, avec des suites
-sûres seulement (échange de clé ECDHE, AES-GCM ou ChaCha20) ; TLS 1.3
-reste préféré pour tout client qui le connaît. Vaut pour les deux écoutes
-(agents et interface) ;</li>
-<li>ou placer Mirador derrière un proxy inverse qui accepte aussi TLS 1.2
-(voir <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>) ;</li>
-<li>ou télécharger <code>mirador-agent-X.Y.Z-windows-amd64.exe</code> et <code>SHA256SUMS</code>
-depuis la page des versions (Releases) du projet, et lancer le script
-avec <code>-Binaire .\mirador-agent-X.Y.Z-windows-amd64.exe -Sha256 &lt;empreinte de SHA256SUMS&gt;</code>.</li>
+<li><strong>Accepter TLS 1.2 sur le serveur</strong>, c'est le plus simple. Dans <em>Réglages › Sécurité</em>, bloc « Accès », cochez
+« Accepter TLS 1.2 (anciens Windows) » : c'est appliqué tout de suite, sans redémarrage. Vous pouvez aussi ajouter
+<code>MIRADOR_TLS_12=oui</code> dans <code>server.conf</code> et redémarrer le serveur ; la case est alors cochée et grisée. Le réglage vaut
+pour les deux écoutes, agents et interface. Seules des suites sûres sont acceptées (échange de clé ECDHE, AES-GCM ou
+ChaCha20), et tout client qui connaît TLS 1.3 continue de l'utiliser.</li>
+<li><strong>Placer Mirador derrière un proxy inverse</strong> qui accepte aussi TLS 1.2 (voir <a href="proxy-inverse.html">mirador-server derrière un proxy inverse</a>).</li>
+<li><strong>Télécharger l'agent vous-même</strong>. Prenez <code>mirador-agent-X.Y.Z-windows-amd64.exe</code> et <code>SHA256SUMS</code> sur la page des
+versions (Releases) du projet, puis lancez le script avec
+<code>-Binaire .\mirador-agent-X.Y.Z-windows-amd64.exe -Sha256 &lt;empreinte de SHA256SUMS&gt;</code>.</li>
 </ul>
-<p>L'agent lui-même (écrit en Go) parle toujours TLS 1.3 : seul le
-téléchargement par PowerShell est concerné.</p>
-<h2 id="beaucoup-de-postes--paquet-msi">Beaucoup de postes : paquet MSI</h2>
-<p>Pour une GPO, Intune ou <code>msiexec /qn</code> : paquet MSI et <strong>jeton de
-déploiement</strong> (un jeton pour N machines), voir
-<a href="agents.html#windows--paquet-msi">Installer les agents</a>. Le MSI fait le même travail
-que le script (service, droits, configuration) ; amd64 seulement.</p>
+<p><a id="beaucoup-de-postes--paquet-msi"></a></p>
+<h2 id="installer-sur-beaucoup-de-postes">Installer sur beaucoup de postes</h2>
+<p>Pour une GPO, Intune ou <code>msiexec /qn</code>, utilisez le paquet MSI avec un <strong>jeton de déploiement</strong>, qui sert à plusieurs
+machines. La marche à suivre est dans <a href="agents.html#windows--paquet-msi">Installer les agents</a>. Le MSI fait le même travail que le
+script (service, droits, configuration), en amd64 seulement.</p>
 <h2 id="ce-qui-est-relevé">Ce qui est relevé</h2>
-<p>Mêmes noms de métriques que sous Linux : tableaux de bord et règles servent
-aux deux.</p>
+<p>Les métriques portent les mêmes noms que sous Linux, pour que les tableaux de bord et les règles servent aux deux.</p>
 <table>
 <thead>
 <tr>
@@ -141,51 +169,51 @@ aux deux.</p>
 <tbody>
 <tr>
 <td><code>node_cpu_seconds_total{cpu, mode}</code> (idle, user, system, irq, softirq = DPC)</td>
-<td>temps des processeurs</td>
+<td>Temps des processeurs</td>
 </tr>
 <tr>
 <td><code>node_boot_time_seconds</code>, <code>node_time_seconds</code></td>
-<td>durée de marche, horloge</td>
+<td>Durée de marche et horloge</td>
 </tr>
 <tr>
 <td><code>node_memory_MemTotal_bytes</code>, <code>node_memory_MemAvailable_bytes</code></td>
-<td>état de la mémoire</td>
+<td>État de la mémoire</td>
 </tr>
 <tr>
 <td><code>windows_memory_commit_bytes</code>, <code>windows_memory_commit_limit_bytes</code></td>
-<td>mémoire engagée (RAM + fichier d'échange)</td>
+<td>Mémoire engagée (RAM et fichier d'échange)</td>
 </tr>
 <tr>
 <td><code>node_filesystem_size/free/avail_bytes</code>, <code>node_filesystem_readonly</code> (<code>mountpoint=&quot;C:&quot;</code>)</td>
-<td>volumes fixes</td>
+<td>Volumes fixes</td>
 </tr>
 <tr>
 <td><code>node_disk_*</code> (lectures, écritures, octets, temps)</td>
-<td>compteurs des volumes</td>
+<td>Compteurs des volumes</td>
 </tr>
 <tr>
 <td><code>node_network_*</code> (octets, paquets, erreurs, pertes, état, vitesse)</td>
-<td>cartes réseau (filtres et boucle locale ignorés)</td>
+<td>Cartes réseau, sans les filtres ni la boucle locale</td>
 </tr>
 <tr>
 <td><code>node_uname_info{sysname=&quot;Windows&quot;, release, version}</code></td>
-<td>version (ex. <em>Windows Server 2022 Standard 21H2 (20348.2849)</em>)</td>
+<td>Version, par exemple <em>Windows Server 2022 Standard 21H2 (20348.2849)</em></td>
 </tr>
 <tr>
 <td><code>windows_service_running{name, start_mode}</code></td>
-<td>1 en marche, 0 arrêté, pour chaque service</td>
+<td>État de chaque service : 1 en marche, 0 arrêté</td>
 </tr>
 <tr>
 <td><code>mirador_windows_antivirus_ok</code>, <code>mirador_windows_antivirus_signatures_timestamp_seconds</code></td>
-<td>centre de sécurité (service Defender sur un serveur), date des signatures</td>
+<td>Centre de sécurité (service Defender sur un serveur) et date des signatures</td>
 </tr>
 <tr>
 <td><code>mirador_heure_synchronisee</code>, <code>mirador_heure_source_info{serveur, service}</code></td>
-<td>mise à l'heure et serveur de temps, chaque heure</td>
+<td>Mise à l'heure et serveur de temps, chaque heure</td>
 </tr>
 <tr>
 <td><code>node_dmi_info</code>, <code>node_cpu_info</code></td>
-<td>fabricant, modèle, BIOS, processeur : registre, chaque heure</td>
+<td>Fabricant, modèle, BIOS et processeur, lus dans le registre chaque heure</td>
 </tr>
 <tr>
 <td><code>mirador_windows_disque_chiffre</code></td>
@@ -193,26 +221,29 @@ aux deux.</p>
 </tr>
 </tbody>
 </table>
-<p>Pas (encore) sous Windows : charge (load), swap, températures, SMART,
-pare-feu, certificats, Docker, processus, ports ouverts, Proxmox, IPAM,
-relevé en direct, mises à jour automatiques.</p>
-<p><strong>Logs</strong> : journaux d'événements <em>Système</em> et <em>Application</em> (niveaux
-critique, erreur, avertissement, information), envoyés comme les lignes de
-journald : <code>unit</code> = source de l'événement, <code>ident</code> = nom du journal,
-<code>level</code> = crit/err/warning/info, message précédé du numéro d'événement
-(<code>[7036] …</code>). Le journal <em>Sécurité</em> n'est pas lu.</p>
+<p>L'agent suit aussi les sauvegardes de Windows Server Backup et de Veeam Agent, d'après leur journal d'événements. Sur un
+hôte Hyper-V, il relève les VM si vous ajoutez son compte au groupe local « Administrateurs Hyper-V ».</p>
+<p>Certaines mesures de l'agent Linux n'existent pas encore sous Windows : charge (load), swap, températures, SMART,
+pare-feu, certificats, Docker, processus, ports ouverts, Proxmox, IPAM, relevé en direct et mises à jour automatiques.</p>
+<p><strong>Pour les journaux</strong>, l'agent lit les journaux d'événements <em>Système</em> et <em>Application</em>, aux niveaux critique, erreur,
+avertissement et information. Il les envoie sous la même forme que les lignes de journald :</p>
+<ul>
+<li><code>unit</code> est la source de l'événement.</li>
+<li><code>ident</code> est le nom du journal.</li>
+<li><code>level</code> vaut crit, err, warning ou info.</li>
+<li>Le message commence par le numéro de l'événement (<code>[7036] …</code>).</li>
+</ul>
+<p>Le journal <em>Sécurité</em> n'est pas envoyé en entier. L'agent n'y prend que quelques événements utiles à la cybersécurité :
+connexions ratées, connexions par le bureau à distance, comptes créés, supprimés ou verrouillés, mots de passe changés,
+ajouts à un groupe et journal effacé.</p>
 <h2 id="modèle-de-surveillance">Modèle de surveillance</h2>
-<p>Le modèle <strong>Windows</strong> s'applique aux machines qui envoient
-<code>node_uname_info{sysname=&quot;Windows&quot;}</code>. Règles (seuils réglables par machine
-ou par groupe) : CPU, mémoire disponible, mémoire engagée, espace disque,
-disque plein sous 4 jours, service automatique arrêté, erreurs réseau,
-redémarrage, trafic entrant.</p>
-<p>« Service automatique arrêté » ignore les services qui s'arrêtent d'eux-mêmes
-(mises à jour, <code>sppsvc</code>, <code>RemoteRegistry</code>, <code>BITS</code>…) ; les services différés
-ou à déclencheur ne sont pas contrôlés.</p>
-<p>Checks des autres modèles possibles sous Windows : HTTP(S), port TCP et DNS.
-Processus, ping, fichier et dossier ne sont pas envoyés à l'agent (la page
-des seuils de la machine le dit).</p>
+<p>Le modèle <strong>Windows</strong> s'applique tout seul aux machines qui envoient <code>node_uname_info{sysname=&quot;Windows&quot;}</code>. Il surveille le
+CPU, la mémoire disponible, la mémoire engagée, l'espace disque, un disque plein sous 4 jours, les services automatiques
+arrêtés, les erreurs réseau, les redémarrages et le trafic entrant. Les seuils se règlent par machine ou par groupe.</p>
+<p>La règle des services automatiques ignore ceux qui s'arrêtent d'eux-mêmes (mises à jour, <code>sppsvc</code>, <code>RemoteRegistry</code>,
+<code>BITS</code>…). Les services différés ou lancés par un déclencheur ne sont pas contrôlés.</p>
+<p>Avec d'autres modèles, seuls les checks HTTP(S), port TCP et DNS marchent sous Windows. Les checks de processus, de ping,
+de fichier et de dossier ne sont pas envoyés à l'agent, et la page des seuils de la machine le signale.</p>
 <h2 id="fichiers">Fichiers</h2>
 <table>
 <thead>
@@ -225,49 +256,44 @@ des seuils de la machine le dit).</p>
 <tbody>
 <tr>
 <td><code>C:\Program Files\mirador-agent\mirador-agent.exe</code></td>
-<td>agent</td>
-<td>administrateurs en écriture, tous en lecture</td>
+<td>L'agent</td>
+<td>Écriture pour les administrateurs, lecture pour tous</td>
 </tr>
 <tr>
 <td><code>C:\ProgramData\mirador-agent\agent.conf</code></td>
-<td>configuration</td>
-<td>SYSTEM + administrateurs total, service lecture</td>
+<td>La configuration</td>
+<td>Tout pour SYSTEM et les administrateurs, lecture pour le service</td>
 </tr>
 <tr>
 <td><code>C:\ProgramData\mirador-agent\donnees\</code></td>
-<td>token, état, tampon, <code>agent.log</code></td>
-<td>SYSTEM + administrateurs total, service modification</td>
+<td>Le jeton, l'état, le tampon et <code>agent.log</code></td>
+<td>Tout pour SYSTEM et les administrateurs, modification pour le service</td>
 </tr>
 </tbody>
 </table>
-<p><code>agent.log</code> (4 Mio, puis <code>agent.log.1</code>) contient les messages de l'agent.</p>
-<h2 id="commandes-utiles-powershell-en-administrateur">Commandes utiles (PowerShell en administrateur)</h2>
+<p><code>agent.log</code> contient les messages de l'agent. À 4 Mio, il devient <code>agent.log.1</code> et un nouveau fichier commence.</p>
+<p><a id="commandes-utiles-powershell-en-administrateur"></a></p>
+<h2 id="commandes-utiles">Commandes utiles</h2>
+<p>À lancer dans PowerShell, ouvert en administrateur :</p>
 <pre><code class="language-powershell">Get-Service mirador-agent                                   # état
 Restart-Service mirador-agent
 Get-Content C:\ProgramData\mirador-agent\donnees\agent.log -Tail 30
 &amp; 'C:\Program Files\mirador-agent\mirador-agent.exe' -une-fois -config C:\ProgramData\mirador-agent\agent.conf   # ce qui serait envoyé
 &amp; 'C:\Program Files\mirador-agent\mirador-agent.exe' -diagnostic -config C:\ProgramData\mirador-agent\agent.conf  # liaison avec le serveur
 </code></pre>
-<h2 id="mise-à-jour-désinstallation">Mise à jour, désinstallation</h2>
-<ul>
-<li><strong>Mise à jour</strong> : relancer la commande d'installation (plus besoin de
-jeton une fois la machine enrôlée : le script utilise le token de la
-machine). Pas de mise à jour automatique sous Windows pour l'instant.</li>
-<li><strong>Désinstallation</strong> : <code>.\mirador-agent-install.ps1 -Desinstaller</code>
-(ajouter <code>-Purger</code> pour effacer aussi configuration, token et état), puis
-retirer la machine dans l'interface.</li>
-</ul>
+<p><a id="mise-à-jour-désinstallation"></a></p>
+<h2 id="mettre-à-jour-ou-désinstaller">Mettre à jour ou désinstaller</h2>
+<p><strong>Pour mettre à jour</strong>, relancez la commande d'installation. Vous n'avez pas besoin d'un nouveau jeton d'enrôlement : le
+script utilise celui de la machine. L'agent Windows ne se met pas encore à jour tout seul.</p>
+<p><strong>Pour désinstaller</strong>, lancez <code>.\mirador-agent-install.ps1 -Desinstaller</code>, puis supprimez la machine dans l'interface.
+Ajoutez <code>-Purger</code> pour supprimer aussi la configuration, le jeton et l'état.</p>
 <h2 id="sécurité">Sécurité</h2>
-<ul>
-<li>Le binaire Windows <strong>n'est pas signé</strong> (pas de vérification Ed25519 dans
-PowerShell 5.1, pas de certificat Authenticode). Le script le compare à
-l'empreinte envoyée par votre serveur dans la même connexion HTTPS, et à
-<code>-Sha256</code> s'il est donné. Contrôle le plus sûr : <code>-Binaire</code> + <code>-Sha256</code>
-avec le <code>SHA256SUMS</code> officiel.</li>
-<li>Le compte du service n'a aucun droit d'administrateur ; il lit les
-journaux d'événements grâce aux droits par défaut des journaux <em>Système</em>
-et <em>Application</em>.</li>
-</ul>
+<p>Le binaire Windows <strong>n'est pas signé</strong> : il n'a pas de certificat Authenticode, et PowerShell 5.1 ne sait pas vérifier une
+signature Ed25519. Le script compare le fichier à l'empreinte envoyée par votre serveur dans la même connexion HTTPS, et à
+<code>-Sha256</code> si vous l'avez donné. Le contrôle le plus sûr consiste à utiliser <code>-Binaire</code> et <code>-Sha256</code> avec le <code>SHA256SUMS</code>
+officiel.</p>
+<p>Le compte du service n'a aucun droit d'administrateur. Il lit les journaux <em>Système</em> et <em>Application</em> grâce à leurs
+droits par défaut. Pour le journal <em>Sécurité</em>, l'installation l'ajoute au groupe « Lecteurs des journaux d'événements ».</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/windows.md">Source de cette page sur GitHub</a></p>
   </main>
@@ -275,13 +301,13 @@ et <em>Application</em>.</li>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
     <a href="#systèmes-pris-en-charge">Systèmes pris en charge</a>
-    <a href="#installation-une-commande">Installation (une commande)</a>
-    <a href="#beaucoup-de-postes--paquet-msi">Beaucoup de postes : paquet MSI</a>
+    <a href="#installer-lagent">Installer l'agent</a>
+    <a href="#installer-sur-beaucoup-de-postes">Installer sur beaucoup de postes</a>
     <a href="#ce-qui-est-relevé">Ce qui est relevé</a>
     <a href="#modèle-de-surveillance">Modèle de surveillance</a>
     <a href="#fichiers">Fichiers</a>
-    <a href="#commandes-utiles-powershell-en-administrateur">Commandes utiles (PowerShell en administrateur)</a>
-    <a href="#mise-à-jour-désinstallation">Mise à jour, désinstallation</a>
+    <a href="#commandes-utiles">Commandes utiles</a>
+    <a href="#mettre-à-jour-ou-désinstaller">Mettre à jour ou désinstaller</a>
     <a href="#sécurité">Sécurité</a>
   </nav>
 </div>

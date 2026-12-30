@@ -43,6 +43,33 @@ const VUES = {
     reperes: [[['main small', 'À regarder', 'Needs attention'], 'd'], ['main a.btn-erreur', 'd'], [['main a', 'nas-backup', 'nas-backup'], 'd']] },
   'guide-coverage': { url: '/backups#couverture', de: ['main a, main button', 'Couverture', 'Coverage'], haut: 420,
     reperes: [[['main a, main button', 'Couverture', 'Coverage'], 'h'], [['main summary, main button', 'Que faire ▾', 'What to do ▾'], 'g']] },
+  'guide-probe-add': { url: '/probes?quoi=http', de: 'main h1', a: ['main button', 'Ajouter la sonde', 'Add the probe'], marge: 6, bas: 16,
+    champs: { cible: 'https://www.example.org/', contenu: ['Bienvenue', 'Welcome'] },
+    reperes: [[['main .choix-ajout a', 'Page web', 'Web page'], 'h'], ['main input[name=cible]', 'c'], ['main input[name=contenu]', 'c'], [['main button', 'Ajouter la sonde', 'Add the probe'], 'd']] },
+  'guide-probes': { url: '/probes', de: 'main h1', haut: 640,
+    reperes: [[['main th button, main th', 'Dispo 24 h', 'Uptime 24 h'], 'g'], ['main tbody tr:first-child button', 'b'], [['main a', '+ Ajouter une sonde', '+ Add a probe'], 'g']] },
+  'guide-logs': { url: '/logs?q=error&periode=6h', de: 'main h1', haut: 760,
+    reperes: [['main input[name=q]', 'c'], ['main a[href*="level=err%2B"]:not(summary ~ * a)', 'd'], [['main a, main button', 'Messages regroupés', 'Grouped messages'], 'd'], [['main summary, main button', 'Alerter ▾', 'Alert ▾'], 'h']] },
+  'guide-log-alert': { url: '/logs/alerts?requete=q%3Derror', de: ['main h2', 'Nouvelle alerte', 'New alert'], a: ['main button', 'Enregistrer', 'Save'], bas: 24,
+    champs: { nom: ['Erreurs en série', 'Errors in a row'] },
+    reperes: [['main input[name=seuil]', 'c'], ['main select[name=gravite]', 'd']] },
+  'guide-packages': { url: '/system-updates', de: 'main h1', haut: 640,
+    reperes: [[['main a', 'Par machine', 'Per machine'], 'g'], [['main a', 'Relevé en échec', 'Report failed'], 'd'], [['main a, main summary, main button', 'Voir les paquets ▾', 'Show packages ▾'], 'g']] },
+  'guide-server-update': { url: '/settings/server', de: ['main small, main dt', 'Version installée', 'Installed version'], a: ['main a', 'Mises à jour des agents', 'Agent updates'], bas: 10,
+    remplacer: [['dev', '0.55.0']],
+    reperes: [['main input[name=code]', 'c'], [['main button', 'Mettre à jour', 'Update'], 'd'], [['main a', 'Mises à jour des agents', 'Agent updates'], 'd']] },
+  'guide-agents-update': { url: '/updates', de: ['main h2', 'Déployer la version', 'Deploy version'], a: ['main button', 'Déployer 0', 'Deploy 0'], bas: 30, remplacer: [['0.49.0', '0.55.1'], ['v0.6.3', 'v0.55.1']],
+    avant: () => { const e = [...document.querySelectorAll('main p, main small')].find(x => /403/.test(x.textContent)); if (e) e.remove(); document.querySelectorAll('main input[placeholder]').forEach(i => { i.placeholder = i.placeholder.replace('v0.6.3', 'v0.55.1'); }); },
+    reperes: [[['main button', 'Importer', 'Import'], 'd'], [['main button', 'Essayer', 'Test'], 'd'], [['main button', 'Déployer 0', 'Deploy 0'], 'd']] },
+  'guide-crowdsec-setup': { url: '/crowdsec?vue=reglages', de: ['main summary', 'Suivre un autre CrowdSec', 'Follow another CrowdSec'], a: ['main button', 'Tester et enregistrer', 'Test and save'], bas: 24, larg: 900,
+    avant: () => { document.querySelectorAll('main details:has(input[name=adresse])').forEach((d, i, l) => { if (i < l.length - 1) d.remove(); else d.open = true; }); },
+    champs: { adresse: 'http://crowdsec:8080', mdp: 'exemple-de-mot-de-passe', nom: ['maison', 'home'], prive: true },
+    reperes: [['main input[name=adresse]', 'c'], ['main input[name=mdp]', 'c'], [['main button', 'Tester et enregistrer', 'Test and save'], 'd']] },
+  'guide-crowdsec': { url: '/crowdsec', de: 'main h1', haut: 1130, larg: 1200,
+    reperes: [['main .cs-ecart:last-child', 'd'], [['main h2', 'À regarder', 'Needs attention'], 'd']] },
+  'guide-crowdsec-ban': { url: '/crowdsec?vue=bannissements', de: ['main h1', 'CrowdSec', 'CrowdSec'], haut: 720, larg: 1200,
+    avant: () => { document.querySelector('main details:has(select[name=duree])').open = true; }, champs: { ip: '203.0.113.7' },
+    reperes: [['main input[name=ip]', 'c'], [['main button', 'Appliquer dans CrowdSec', 'Apply in CrowdSec'], 'd']] },
 };
 
 // Dans la page : trouve l'élément visible demandé et renvoie sa place.
@@ -72,6 +99,11 @@ async function une(nav, langue, nom, mode, reperes) {
   await p.addStyleTag({ content: '.bandeau.admin,.etat-ombre{display:none!important}*{caret-color:transparent!important}' });
   await p.waitForTimeout(1500);
   if (v.avant) await p.evaluate(v.avant);
+  // Champs remplis pour l'image : le dernier du même nom, visible (rien n'est envoyé).
+  for (const [champ, x] of Object.entries(v.champs || {})) await p.evaluate(([champ, x]) => {
+    const e = [...document.querySelectorAll(`main [name="${champ}"]`)].filter(i => i.offsetParent).pop();
+    if (x === true) e.checked = true; else e.value = x;
+  }, [champ, Array.isArray(x) ? x[rang] : x]);
   for (const [a, b] of v.remplacer || []) await p.evaluate(([a, b]) => {
     document.querySelectorAll('input').forEach(i => { i.value = i.value.replace(a, b); });
     const w = document.createTreeWalker(document.body, 4);
