@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Detailed interface help — mirador-stack</title>
+<title>Detailed interface help — Mirador</title>
 <meta name="description" content="The detailed help behind each “Learn more” link of the interface.">
 <link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/help.html">
-<meta property="og:title" content="Detailed interface help — mirador-stack">
+<meta property="og:title" content="Detailed interface help — Mirador">
 <meta property="og:description" content="The detailed help behind each “Learn more” link of the interface.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/help.html">
@@ -15,8 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/help.html">
 <link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/aide.html">
@@ -26,53 +26,39 @@
 <a class="saut" href="#contenu">Skip to content</a>
 <header class="entete">
   <div class="conteneur">
-    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a class="toujours" href="../docs/" aria-current="page">Docs</a><a class="toujours" href="../docs/whats-new.html">What's new</a></nav>
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="help.html" hreflang="en" lang="en" aria-current="true">EN</a>
         <a href="../fr/docs/aide.html" hreflang="fr" lang="fr">FR</a>
       </div>
       <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a href="../docs/" aria-current="page">Docs</a><a class="toujours" href="../docs/whats-new.html">What's new</a></nav></details>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
     </div>
   </div>
 </header>
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
-    <a class="doc-menu-titre" href="./">Documentation</a>
-    <a href="quickstart.html">Quick start</a>
-    <a href="agents.html">Installing agents</a>
-    <a href="windows.html">Windows agent</a>
-    <a href="freebsd.html">FreeBSD agent</a>
-    <a href="web-interface.html">mirador-server web interface</a>
-    <a href="help.html" aria-current="page">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server from the command line</a>
-    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
-    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
-    <a href="distribution.html">Official build or your own build</a>
-    <a href="translation.html">Translation (French / English)</a>
-    <a href="whats-new.html">What's new</a>
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html" aria-current="page">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
-  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><a href="quickstart.html">Quick start</a>
-    <a href="agents.html">Installing agents</a>
-    <a href="windows.html">Windows agent</a>
-    <a href="freebsd.html">FreeBSD agent</a>
-    <a href="web-interface.html">mirador-server web interface</a>
-    <a href="help.html" aria-current="page">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server from the command line</a>
-    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
-    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
-    <a href="distribution.html">Official build or your own build</a>
-    <a href="translation.html">Translation (French / English)</a>
-    <a href="whats-new.html">What's new</a></nav></details>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html" aria-current="page">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#security-admin-mode">Security: admin mode</a>
     <a href="#security-allowed-addresses">Security: allowed addresses</a>
     <a href="#left-menu">Left menu</a>
     <a href="#data-retention">Data retention</a>
     <a href="#what-fills-the-disks">What fills the disks</a>
-    <a href="#mirador-server-disk-full">mirador server disk full</a>
+    <a href="#mirador-server-disk-full">Mirador server disk full</a>
     <a href="#install-an-agent">Install an agent</a>
     <a href="#machines-problems">Machines: problems</a>
     <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
@@ -137,7 +123,7 @@
     <a href="#web-traffic-access-logs">Web traffic: access logs</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="detailed-interface-help">Detailed interface help</h1>
-<p>The help texts in the interface fit on one line (SPEC § 26). The details
+<p>The help texts in the interface fit on one line. The details
 are here: each &quot;Learn more ›&quot; link in the interface points to a section of
 this page.</p>
 <p><a id="securite-mode-admin"></a></p>
@@ -181,7 +167,7 @@ background task).</li>
 no size limit (a few MiB per year).</li>
 <li>Only one duration per data type: a duration per group, per machine or
 per log type is not possible with the current storage engines (one
-retention per database, SPEC § 18.6).</li>
+retention per database).</li>
 <li><strong>Databases</strong>: the space of deleted rows is given back to the disk at night, at 4 am (time zone of the backups), when a quarter of the
 database is empty. Once a week at most; pages may wait a few seconds.</li>
 <li><strong>Mail</strong> (administrators): the trace of messages is kept 1 to 30 days, server by server. It is the same setting as on
@@ -204,10 +190,10 @@ technical (log, archive, database, VM disk…). No content is read.</li>
 <li><strong>Turn off</strong>: <code>MIRADOR_PLACE_DISQUE=non</code> in <code>/etc/mirador-agent/agent.conf</code>.</li>
 </ul>
 <p><a id="installation-agent"></a></p>
-<h2 id="mirador-server-disk-full">mirador server disk full</h2>
+<h2 id="mirador-server-disk-full">Mirador server disk full</h2>
 <ul>
 <li>Agents keep their measurements and send them again as soon as there is room. Nothing to restart.</li>
-<li>Signing in is refused: mirador must record the 2FA code that was used. A page that is already open still works.</li>
+<li>Signing in is refused: Mirador must record the 2FA code that was used. A page that is already open still works.</li>
 <li>Free some space on the machine (old Docker images, system logs), then shorten the data retention in Settings.</li>
 </ul>
 <h2 id="install-an-agent">Install an agent</h2>
@@ -354,10 +340,10 @@ only: the update still has to be installed.</li>
 <li><strong>One or more servers</strong> (five at most): Mail › Settings › &quot;Add another server&quot;. Choose the server at the top of
 the page.</li>
 <li><strong>mailcow</strong>: System › Configuration › Access › API, &quot;Read-Only Access&quot; block. Enter the public IP address of the
-mirador server in the allowed IPs, activate, copy the key into mirador.</li>
+Mirador server in the allowed IPs, activate, copy the key into Mirador.</li>
 <li><strong>Stalwart</strong>: two commands to copy from the settings page, one for the key, the other to receive its events.
 Your web server must let <code>/hook/</code> through from Stalwart. It keeps no history: messages show up from then on.</li>
-<li><strong>Key refused</strong>: is the key copied correctly? Is the mirador server's address allowed (IPv4 and IPv6 if the
+<li><strong>Key refused</strong>: is the key copied correctly? Is the Mirador server's address allowed (IPv4 and IPv6 if the
 server has both)?</li>
 <li><strong>Duplicate messages or no subject (mailcow)</strong>: they have no Message-ID. In mailcow,
 <code>always_add_missing_headers = yes</code> in <code>data/conf/postfix/extra.cf</code>, then restart Postfix.</li>
@@ -366,7 +352,7 @@ why), Security (SPF, DKIM, DMARC, country, blocklists, failed passwords from thi
 <li><strong>&quot;Outcome unknown&quot;</strong>: went through the antispam, then nothing for an hour. Usually a message older than the first
 read: mailcow no longer had its log lines.</li>
 <li><strong>The list updates by itself</strong> every 15 seconds. A mailcow message shows up within 30 seconds while the page is
-open; mirador reads once a minute the rest of the time.</li>
+open; Mirador reads once a minute the rest of the time.</li>
 <li><strong>Kept</strong>: addresses, subject (mailcow, optional), size, score, replies; 7 days, 30 at most. Log lines and
 antispam detail: 7 days.
 Never the content.</li>
@@ -391,7 +377,7 @@ and 993. Read once a day. Right away: Domains page, &quot;Read again now&quot;.<
 <li><strong>Reverse name (PTR)</strong>: set at the hosting provider of the address, not in your DNS. Without it, Gmail and others refuse
 your emails. For IPv6 too.</li>
 <li><strong>Certificate already renewed, but the old one is still served</strong>: restart Postfix and Dovecot.</li>
-<li><strong>&quot;No answer&quot; on port 25</strong>: often closed for outgoing traffic at mirador's hosting provider. Not a failure, no alert.</li>
+<li><strong>&quot;No answer&quot; on port 25</strong>: often closed for outgoing traffic at Mirador's hosting provider. Not a failure, no alert.</li>
 <li><strong>Sorting rules</strong>: on the page of a message, &quot;forwarded to&quot;, &quot;discarded&quot;, &quot;refused&quot;, &quot;out-of-office reply&quot;. Read from the
 Dovecot logs, kept for 7 days. A forwarding the person does not know about: the mailbox may be hacked.</li>
 <li><strong>Charts</strong>: messages, junk and rejected, rejected passwords, delivery time, queue, fullest mailboxes, main correspondents.
@@ -404,14 +390,14 @@ address.</li>
 <li><strong>Country</strong>: flag before the address, if &quot;Country of addresses (GeoIP)&quot; is on (Settings › Features).</li>
 <li><strong>Most targeted mailboxes</strong> (Protection): the first ten over 7 days, with the number of IP addresses. &quot;Does not exist&quot;: neither a
 mailbox nor an alias (mailcow), the stranger guesses names. A single IP address: often a device still using the old password.</li>
-<li><strong>&quot;Block in mirador&quot;</strong> (Protection, &quot;Rejected passwords&quot;): puts the ticked addresses in the block list, read by your firewalls and
+<li><strong>&quot;Block in Mirador&quot;</strong> (Protection, &quot;Rejected passwords&quot;): puts the ticked addresses in the block list, read by your firewalls and
 VPSes. 7 days, then 30 and 90 if they come back. The mailcow write key is not needed, but the list must be turned on (Blocked
 flows › Block list). To unblock: same page.</li>
-<li><strong>&quot;A user's network&quot;</strong>: a mailbox has already been opened from this network (/24, or /64 in IPv6). mirador then refuses to block the
+<li><strong>&quot;A user's network&quot;</strong>: a mailbox has already been opened from this network (/24, or /64 in IPv6). Mirador then refuses to block the
 address everywhere. A week of sign-ins must have been seen before the first block. A user never seen before, travelling for
 example, is still possible: look at the hosting provider and the targeted mailboxes before blocking.</li>
 <li><strong>Forwarding to the outside</strong> (Protection, mailcow): each filter rule that sends the emails of a mailbox outside. First
-week: mirador learns, without alerts. Then it warns for each address never seen before. A redirection made by a mailcow
+week: Mirador learns, without alerts. Then it warns for each address never seen before. A redirection made by a mailcow
 alias is not a filter rule: it does not appear here.</li>
 <li><strong>Addresses that send your emails</strong> (Status): yours, as seen in the DMARC reports. Their reverse name is checked too.
 DMARC reports are needed.</li>
@@ -420,7 +406,7 @@ Optional. The server certificate must also contain these names.</li>
 <li><strong>Quarantine</strong>: search, domain and sort by score. &quot;Select all&quot; only takes the lines shown.</li>
 <li><strong>Settings of this mailbox</strong>: how often (15 min to 24 h), messages per read, reading at start, and what to do next:
 nothing, mark as read, or delete. Deleting is permanent (2FA code) and only touches messages whose reports are all
-in mirador.</li>
+in Mirador.</li>
 <li><strong>&quot;Internal&quot;</strong>: from one of your mailboxes to another.</li>
 <li><strong>Export (CSV)</strong>: the messages with the chosen filters, 10,000 at most.</li>
 <li><strong>Alert &quot;Attack on the mail server&quot;</strong>: 50 rejected passwords or more in one hour, and three times the usual. One a day at most.</li>
@@ -437,7 +423,7 @@ within a few seconds. Nothing to reload.</li>
 Deadlines, Disks, Power usage, Outages and Domains.</li>
 <li>While you type, select text or tick a box, nothing moves: the update waits.</li>
 <li><strong>Containers</strong>: CPU and memory every second. &quot;Live&quot; button: pause. No button? The machine's agent is older than 0.52.0.</li>
-<li><strong>Nothing moves by itself?</strong> Your proxy probably holds responses back (a setting often called &quot;buffering&quot;): turn it off for mirador. The page
+<li><strong>Nothing moves by itself?</strong> Your proxy probably holds responses back (a setting often called &quot;buffering&quot;): turn it off for Mirador. The page
 still reloads regularly.</li>
 </ul>
 <p><a id="tunnels"></a></p>
@@ -449,12 +435,12 @@ sent, the page leaves the menu.</li>
 at most, one line per site: open, down, Newt version, traffic.</li>
 <li><strong>Self-hosted Pangolin</strong>: in <code>config.yml</code>, <code>flags: enable_integration_api: true</code>, then an https address to port 3003
 (Traefik example in the Pangolin documentation, &quot;Integration API&quot;). This address only needs to be open to the public
-IP address of the mirador server.</li>
-<li><strong>Key</strong>: in the organisation, &quot;API Keys&quot;, with only the &quot;List Sites&quot; permission. mirador uses no other.</li>
+IP address of the Mirador server.</li>
+<li><strong>Key</strong>: in the organisation, &quot;API Keys&quot;, with only the &quot;List Sites&quot; permission. Mirador uses no other.</li>
 <li><strong>Address to enter</strong>: the API one (<code>https://api.example.org</code>), not the dashboard one.</li>
 <li><strong>Alerts</strong>: <em>TunnelCoupe</em> (5 min, critical) and <em>PangolinIllisible</em> (15 min). A site that never connected, or is
 waiting for approval, raises no alert.</li>
-<li><strong>Is mirador itself behind this Pangolin?</strong> If the whole server goes down, mirador still warns you (it goes out without
+<li><strong>Is Mirador itself behind this Pangolin?</strong> If the whole server goes down, Mirador still warns you (it goes out without
 it), but its page can no longer be reached from outside.</li>
 </ul>
 <p><a id="crowdsec"></a></p>
@@ -507,13 +493,13 @@ the address is banned. CrowdSec only accepts this from its trusted addresses, in
 <ul>
 <li><strong>Allowlists</strong>: read only. To change them, on the CrowdSec server: <code>cscli allowlists add NAME ADDRESS</code>.</li>
 <li><strong>Not shown</strong>: the community lists. They do block, but they are tens of thousands of addresses.</li>
-<li><strong>Elsewhere in mirador</strong>: page of an IP address, Cybersecurity (Attacks, Timeline), Blocked flows, mirador health.</li>
+<li><strong>Elsewhere in Mirador</strong>: page of an IP address, Cybersecurity (Attacks, Timeline), Blocked flows, Mirador health.</li>
 <li><strong>Alerts</strong>: <em>CrowdsecIllisible</em> (15 min without an answer), <em>CrowdsecSansAlerte</em> (nothing for a day, although there are usually
 ten), <em>CrowdsecPic</em> (more than 30 alerts in one hour and five times the average).</li>
 <li><strong>Disable</strong>: Settings tab of the page › &quot;Disable CrowdSec&quot;, or Settings › Features. Nothing is read any more, the page leaves the menu, no alert is
 sent. Connection and history are kept. CrowdSec itself keeps running. To bring it back: Settings › Features.</li>
-<li><strong>Kept</strong>: 90 days (details: 30 days) in <code>crowdsec.db</code>, not in the backups: mirador reads again what CrowdSec still has.</li>
-<li><strong>Removing CrowdSec Web UI</strong>: once the mirador page suits you, stop its container, then delete its account. Its name is in
+<li><strong>Kept</strong>: 90 days (details: 30 days) in <code>crowdsec.db</code>, not in the backups: Mirador reads again what CrowdSec still has.</li>
+<li><strong>Removing CrowdSec Web UI</strong>: once the Mirador page suits you, stop its container, then delete its account. Its name is in
 <code>cscli machines list</code>:</li>
 </ul>
 <pre><code class="language-bash">cscli machines delete ACCOUNT-NAME
@@ -521,7 +507,7 @@ sent. Connection and history are kept. CrowdSec itself keeps running. To bring i
 <h2 id="domains">Domains</h2>
 <ul>
 <li><strong>Page</strong>: menu › Network › Domains. Figures at the top, then &quot;To do&quot;, grouped by domain, most serious first. &quot;What to do&quot;
-gives the record to write in the DNS when mirador knows it (check it before copying). Then the domains ending in the next
+gives the record to write in the DNS when Mirador knows it (check it before copying). Then the domains ending in the next
 12 months (&quot;↻&quot;: renews by itself), and one line per name: expiry, registrar, certificate, DNS servers, email.</li>
 <li><strong>Domain page</strong>: click on a name. Registry, websites and subdomains (which address and which machine), forged email,
 encryption, allowed authorities, certificates, changes, and your notes (price, renewal, who looks after it; &quot;Edit&quot; to change them).</li>
@@ -548,7 +534,7 @@ Not reported: a certificate from your usual authority for a name already known.<
 to add is suggested from your current certificate. If several authorities are used (subdomains included), list them all:
 a forgotten authority will no longer be able to renew.</li>
 <li><strong>DNSSEC &quot;no answer from the DNS&quot;</strong>: the server's DNS most likely refuses the question (<code>systemd-resolved</code>, set this way on
-Ubuntu). mirador then tries the registry of the extension, if outgoing port 53 is open. If it is filtered, give mirador
+Ubuntu). Mirador then tries the registry of the extension, if outgoing port 53 is open. If it is filtered, give Mirador
 your hosting provider's DNS servers, in its <code>docker-compose.yml</code>, under <code>mirador-server:</code>:
 <code>dns: [192.0.2.1, 192.0.2.2]</code> (example addresses), then <code>docker compose up -d mirador-server</code>. First check that a
 container can reach them: <code>docker run --rm --network NETWORK alpine nslookup example.org 192.0.2.1</code>.</li>
@@ -557,10 +543,10 @@ container can reach them: <code>docker run --rm --network NETWORK alpine nslooku
 <ul>
 <li><strong>Page</strong>: menu › Cybersecurity (administrators), in eight tabs. &quot;To handle&quot;: most serious
 first, with what to do; filter by topic, or arranged by machine.</li>
-<li><strong>Age</strong>: &quot;for 12 d&quot; on each item. &quot;For more than…&quot;: already there when mirador started counting.</li>
+<li><strong>Age</strong>: &quot;for 12 d&quot; on each item. &quot;For more than…&quot;: already there when Mirador started counting.</li>
 <li><strong>Settled in the last 30 days</strong>: what has been gone for an hour and a half. A silent machine settles nothing.</li>
-<li><strong>Attacks</strong>: the most persistent addresses since yesterday: SSH, mail, logins to mirador, web attacks, blocked packets.
-Fewer than 5 wrong passwords (mail and mirador): a typo, not shown.</li>
+<li><strong>Attacks</strong>: the most persistent addresses since yesterday: SSH, mail, logins to Mirador, web attacks, blocked packets.
+Fewer than 5 wrong passwords (mail and Mirador): a typo, not shown.</li>
 <li><strong>A number in the table can be opened</strong>: the page of the address, over the same period. For blocked packets: which firewall, which port
 (or protocol, such as ICMP), which rule. Ports are kept for 7 days, for the 100 most blocked addresses of each hour; the rest is counted in &quot;protocol and port not recorded&quot;.
 Same in Blocked flows, Mail, CrowdSec and the Web traffic rankings.</li>
@@ -585,8 +571,8 @@ administrator account is needed; when the session ends, the screen asks to reloa
 <li><strong>SSH keys</strong> (Access tab): which key opens which machines. Give it a name to recognise it. The agent and its root
 helper must be up to date. Files set by <code>AuthorizedKeysFile</code> are read too. A machine where other keys may open
 (program, SSH certificates, <code>Match</code>) is listed under the table.</li>
-<li><strong>People</strong>: attach accounts, keys, mailboxes and mirador account to each person. &quot;Record their departure&quot;: everything still open,
-the command to close it, and a serious item until it is done. mirador closes nothing itself. Silent machine or stopped
+<li><strong>People</strong>: attach accounts, keys, mailboxes and Mirador account to each person. &quot;Record their departure&quot;: everything still open,
+the command to close it, and a serious item until it is done. Mirador closes nothing itself. Silent machine or stopped
 helper: the access stays &quot;open, not rechecked&quot;. Mailbox: read again every hour; closed if disabled, not allowed to log
 in (mailcow) or deleted.</li>
 <li><strong>Planned departure</strong>: enter the last day next to &quot;Record their departure&quot;. An item and a message seven days before, then
@@ -595,25 +581,25 @@ a message the day after with what is still open. Nothing is reported as to be cl
 their mailbox, to give to someone else.</li>
 <li><strong>Mail forwards</strong> (mailcow): one item per mailbox that sends copies outside, until &quot;This is intended&quot;, or 30 days after the
 last copy. Aliases that deliver to another provider are reported too (&quot;outside&quot; in Mail › Mailboxes).</li>
-<li><strong>mirador account without 2FA</strong>: reported after a week. Whoever has the password first creates it instead of the person.</li>
+<li><strong>Mirador account without 2FA</strong>: reported after a week. Whoever has the password first creates it instead of the person.</li>
 <li><strong>mailcow not up to date</strong>: for information, to handle from two months behind. Stalwart does not give its version.</li>
 <li><strong>Monthly report</strong>: items fixed, new, open for more than 30 days, figures of the month. &quot;Print&quot; button (or PDF). A
 finished month no longer changes; kept two years. In small: the month before (current month: the same days).
 A message is sent on the 1st, with the figures and the link: Settings › Notifications, under &quot;Weekly summary&quot; (on). &quot;Send now&quot; to see it straight away.
 &quot;Where attacks come from&quot;: the top five countries and networks. An address counts once a day. Compared with the month before
 when both months were counted from the 1st.</li>
-<li><strong>Passwords in the logs</strong>: which program writes them, and of what kind. mirador never knows the secret: the agent masks
+<li><strong>Passwords in the logs</strong>: which program writes them, and of what kind. Mirador never knows the secret: the agent masks
 it and counts. The item goes away two days after the last line.</li>
 <li><strong>Backups</strong>: machines with no backup, late, or with a single copy. Same data as the Backups page.</li>
 <li><strong>Windows</strong>: antivirus off or out of date, disk not encrypted.</li>
-<li><strong>Docker images</strong>: Settings › Features › &quot;Newer Docker images&quot; (off). Once a day mirador asks the registry whether the
+<li><strong>Docker images</strong>: Settings › Features › &quot;Newer Docker images&quot; (off). Once a day Mirador asks the registry whether the
 tag has newer content. Not compared: images from a private registry, built by you, or pinned with <code>@sha256</code>.</li>
 <li><strong>&quot;This is intended&quot;</strong> (&quot;⋯&quot; button of the line): hides an item; it stays under &quot;accepted items&quot; at the bottom of the card.
 Several at once: tick them, then choose at the bottom of the screen.
 &quot;This is intended everywhere&quot;: the same item on all machines.</li>
 <li><strong>&quot;Remind in 30 days&quot;</strong>: hides the item, then it comes back by itself. &quot;Put back&quot; to see it earlier.</li>
 <li><strong>Seen from the Internet</strong>: enter your public addresses; the server tries their ports once a day
-(TCP). Do not block the address of the mirador server on these firewalls.
+(TCP). Do not block the address of the Mirador server on these firewalls.
 &quot;No answer&quot;: often, everything is closed. A second try, one hour later, confirms it.</li>
 <li><strong>Tasks and services</strong>: cron, systemd services placed in <code>/etc</code>, <code>rc.local</code>, <code>ld.so.preload</code>.
 Installed software sometimes adds one: alert for information.</li>
@@ -621,13 +607,13 @@ Installed software sometimes adds one: alert for information.</li>
 <li><strong>Outdated HTTPS</strong>: sites of your probes that still accept TLS 1.0 or 1.1, tested once a day.</li>
 <li><strong>Forgotten accounts</strong>: administrator accounts with no login for 90 days. To lock one:
 <code>sudo usermod -L -e 1 ACCOUNT</code>; to undo: <code>sudo usermod -U -e &quot;&quot; ACCOUNT</code>.
-Also: mirador accounts, and open mailboxes (mailcow only, Stalwart does not give the date).</li>
+Also: Mirador accounts, and open mailboxes (mailcow only, Stalwart does not give the date).</li>
 <li><strong>Blacklists</strong>: your public addresses are looked up once a day in six email lists. A list &quot;that does
 not answer&quot;: the server's DNS is public or shared, a local one is needed.</li>
 <li><strong>Fake emails (SPF, DKIM, DMARC)</strong>: <a href="#domains">Domains</a> page.</li>
 <li><strong>HSTS</strong>: add <code>Strict-Transport-Security: max-age=31536000</code> once the whole site uses HTTPS.</li>
 <li><strong>Accounts and privileges</strong>: read from the logs of the machine (<code>useradd</code>, <code>usermod</code>, <code>passwd</code>,
-<code>sudo</code>). The journal must be sent to mirador.</li>
+<code>sudo</code>). The journal must be sent to Mirador.</li>
 <li><strong>Sensitive files</strong>: accounts, authorized SSH keys, <code>sudoers</code>, SSH, PAM, and <a href="#traces-et-bilan">your own folders</a>. Only a
 fingerprint is sent, never the content. Read every 15 min.</li>
 <li><strong>SSH keys not watched</strong>: run the agent's install command again on the machine (the root
@@ -640,7 +626,7 @@ service was not allowed to read home directories).</li>
 Needs an up-to-date agent. A container that needs them: &quot;This is intended&quot;.</li>
 <li><strong>Container ports</strong>: Docker opens them without going through ufw or firewalld. To keep a port
 local: <code>127.0.0.1:5432:5432</code>.</li>
-<li><strong>Failed logins to mirador</strong>: by address, 7 days. The typed name is not kept.</li>
+<li><strong>Failed logins to Mirador</strong>: by address, 7 days. The typed name is not kept.</li>
 <li><strong>Page of an address</strong>: country, hosting provider, blocks, SSH logins and failed requests over
 7 days, &quot;Block&quot; button.</li>
 <li><strong>Timeline</strong>: everything that happened on a machine or for an address, 30 days. Also from a
@@ -662,7 +648,7 @@ agent's install command again once: it adds the right to read the security log.<
 </ul>
 <p><a id="traces-et-bilan"></a></p>
 <h2 id="cybersecurity-check-up-signs-of-a-break-in-watched-files">Cybersecurity: check-up, signs of a break-in, watched files</h2>
-<p>For Linux machines with an up-to-date agent and its root helper. Read every 15 minutes. mirador changes nothing on the machine.</p>
+<p>For Linux machines with an up-to-date agent and its root helper. Read every 15 minutes. Mirador changes nothing on the machine.</p>
 <p><strong>Security check-up</strong> (Cybersecurity › Machines, then the score)</p>
 <ul>
 <li>One score out of 100 per machine: SSH, accounts, updates, firewall, file permissions, Docker, shares, kernel. Up to 38 checks.</li>
@@ -788,8 +774,8 @@ than 5 min late.</li>
 90% when Redis is not allowed to remove keys, failed write, replica cut off. Not monitored yet: kept apart, folded. It is
 often a plain cache.</li>
 <li><strong>Database export</strong>: a backup made for the database itself (<code>pg_dump</code>, <code>mysqldump</code>, <code>mongodump</code>…), recognised among those
-mirador already follows. &quot;None known&quot; is not an alert: the machine's copy is still a backup. In Docker, &quot;Make an export
-every night&quot; gives the script. mirador exports nothing itself.</li>
+Mirador already follows. &quot;None known&quot; is not an alert: the machine's copy is still a backup. In Docker, &quot;Make an export
+every night&quot; gives the script. Mirador exports nothing itself.</li>
 <li><strong>&quot;unreachable&quot;</strong>: the exporter answers, not the database. <strong>&quot;no more readings&quot;</strong>: the exporter, the collector
 or the agent no longer answers.</li>
 <li><strong>PostgreSQL replica</strong>: if the primary stops while nothing was pending, the replica says &quot;up to date&quot;. &quot;Database
@@ -833,7 +819,7 @@ changed for each device.</li>
 <li><strong>To do once</strong>: run the agent's install script again on the machine (the page gives the command). It updates the agent and
 opens three more reads on the Docker relay, which stays read-only. Settings and key are kept.</li>
 <li><strong>Reading</strong>: once an hour. After a clean-up, wait for the next reading.</li>
-<li><strong>mirador deletes nothing</strong>: it gives commands to copy, with every name written out.</li>
+<li><strong>Mirador deletes nothing</strong>: it gives commands to copy, with every name written out.</li>
 <li><strong>Images</strong>: harmless if they come from a registry, Docker downloads them again. An image built locally would have to be rebuilt.</li>
 <li><strong>Volumes</strong>: they hold data. Deleting is permanent: look inside and back up first.</li>
 <li><strong>Volume sizes</strong>: not read, Docker would have to go through all their files. A command to copy gives them.</li>
@@ -850,7 +836,7 @@ opens three more reads on the Docker relay, which stays read-only. Settings and 
 <li><strong>In orange</strong>: no off-site copy, or one older than 8 days.</li>
 <li><strong>Nothing is counted</strong> while no location is off-site: the page says so, with no badge.</li>
 <li><strong>Backup report</strong>: one line with what has no recent copy outside. No alert.</li>
-<li><strong>Limit</strong>: mirador knows a copy exists, not that it restores. See the Tests tab.</li>
+<li><strong>Limit</strong>: Mirador knows a copy exists, not that it restores. See the Tests tab.</li>
 </ul>
 <p><a id="disques"></a></p>
 <h2 id="disks">Disks</h2>
@@ -859,7 +845,7 @@ opens three more reads on the Docker relay, which stays read-only. Settings and 
 <li><strong>Source</strong>: the agent's root helper (SMART, with <code>smartmontools</code>) on physical machines; Synology NAS read over SNMP.</li>
 <li><strong>&quot;To replace&quot;</strong>: sectors the disk can no longer read, replaced sectors rising over 28 days, or an SSD spare almost used up.</li>
 <li><strong>&quot;To watch&quot;</strong>: a few replaced sectors but stable, a hot disk, or rising cable errors (change the cable first).</li>
-<li><strong>Commands</strong>: <code>smartctl -t long</code> starts a test lasting several hours, harmless; <code>smartctl -a</code> shows the result. mirador does not run them.</li>
+<li><strong>Commands</strong>: <code>smartctl -t long</code> starts a test lasting several hours, harmless; <code>smartctl -a</code> shows the result. Mirador does not run them.</li>
 <li><strong>Alerts</strong> (&quot;Physical&quot; template): unreadable sectors, new uncorrected errors, NVMe spare below 20% (adjustable).</li>
 <li><strong>Sleeping disk</strong>: it is not woken up to be read. The page shows its last known values, for 7 days.</li>
 <li><strong>Behind a RAID card</strong>: the card often hides the disks. Look at the management card's page instead (iDRAC, iLO…).</li>
@@ -873,7 +859,7 @@ opens three more reads on the Docker relay, which stays read-only. Settings and 
 <li><strong>Sources</strong>: Proxmox (agent and root helper on the node), ESXi, Hyper-V, libvirt.</li>
 <li><strong>A VM's memory</strong>: read by the agent installed inside. Without an agent it is not judged: the host also counts the cache, so the figure would be too high.</li>
 <li><strong>&quot;Too early&quot;</strong>: 7 days of measurements at today's size are needed. After a change of size, the count starts again. Better: wait 30 days.</li>
-<li><strong>Commands</strong>: to copy, for Proxmox only. A VM needs a full stop then a start. mirador changes nothing.</li>
+<li><strong>Commands</strong>: to copy, for Proxmox only. A VM needs a full stop then a start. Mirador changes nothing.</li>
 <li><strong>Before shrinking</strong>: think of rare jobs (year-end closing, big update).</li>
 <li><strong>Calculation</strong>: kept for one hour.</li>
 </ul>
@@ -916,16 +902,16 @@ opens three more reads on the Docker relay, which stays read-only. Settings and 
 <li><strong>Applications</strong>: &quot;down&quot; if a key element goes down, &quot;degraded&quot; otherwise.</li>
 <li><strong>Limits</strong>: a second cable, a cluster that moves VMs or a second DNS are not known. The page therefore shows the worst case.</li>
 <li><strong>A link is missing</strong>: write it in Silences › Dependencies.</li>
-<li>Nothing is stopped or controlled: mirador only reads.</li>
+<li>Nothing is stopped or controlled: Mirador only reads.</li>
 </ul>
 <p><a id="dossier-de-reprise"></a></p>
 <h2 id="recovery-file">Recovery file</h2>
 <ul>
 <li><strong>Where</strong>: Machines › Inventory › <strong>Recovery</strong> (administrators).</li>
-<li><strong>What it is for</strong>: everything is off, mirador too. This paper says in which order to switch things back on, with addresses, copies and your notes.</li>
-<li><strong>What to do</strong>: download or print it, and keep it elsewhere. mirador shows the date of the last download, in orange after 90 days.</li>
+<li><strong>What it is for</strong>: everything is off, Mirador too. This paper says in which order to switch things back on, with addresses, copies and your notes.</li>
+<li><strong>What to do</strong>: download or print it, and keep it elsewhere. Mirador shows the date of the last download, in orange after 90 days.</li>
 <li><strong>Order</strong>: UPS and network, storage, VM hosts, DNS and directory, databases, the rest. A machine never comes before what it needs.</li>
-<li><strong>Change the step of a machine</strong>: the choice on its line. It wins over what mirador found.</li>
+<li><strong>Change the step of a machine</strong>: the choice on its line. It wins over what Mirador found.</li>
 <li><strong>Instructions</strong>: your text, written at the top (where the keys are, who to call). No password.</li>
 <li><strong>Sensitive paper</strong>: it holds the addresses and notes of every machine. Each download is written in the audit.</li>
 </ul>
@@ -980,7 +966,7 @@ value is back past the threshold by this margin (avoids flapping alerts).</li>
 <ul>
 <li><strong>Add it</strong>: collector page, SNMP reading, &quot;onduleur&quot; preset; address of the card and read-only community (v3 when possible).</li>
 <li><strong>Works with</strong> cards that follow the UPS standard (UPS-MIB, RFC 1628, most of them) and APC cards.</li>
-<li><strong>Read</strong>: mains or battery, battery charge and runtime, temperature, load, watts, voltages, alarms. Read-only: mirador cannot switch
+<li><strong>Read</strong>: mains or battery, battery charge and runtime, temperature, load, watts, voltages, alarms. Read-only: Mirador cannot switch
 off or restart an outlet.</li>
 <li><strong>Nothing shows up?</strong> Turn SNMP on in the card and allow the collector's address.</li>
 <li><strong>Alerts and charts</strong> provided; the UPS also counts in &quot;Consumption&quot; and &quot;Power cut&quot;.</li>
@@ -994,7 +980,7 @@ instead of sending one message each. One message when power is back, with those 
 <li><strong>Needed</strong>: a UPS read over SNMP (its network card, or the Synology NAS it is plugged into), and the same <strong>site</strong> set on the UPS
 or the NAS (or its collector) and on the
 machines. Without a site, nothing is gathered.</li>
-<li><strong>NAS off, empty battery</strong>: mirador does not say &quot;power is back&quot;. It waits until the UPS answers again, 24 h at most.</li>
+<li><strong>NAS off, empty battery</strong>: Mirador does not say &quot;power is back&quot;. It waits until the UPS answers again, 24 h at most.</li>
 <li><strong>Machines going off one after the other</strong>: one message every 15 min at most.</li>
 <li><strong>Another UPS</strong> (NUT…): create the rule, for example <code>network_ups_tools_ups_status{flag=&quot;OB&quot;} == 1</code>, then add its name in
 Alerts › Mutes and maintenance › Dependencies, &quot;Rules that mean &quot;UPS on battery&quot;&quot;.</li>
@@ -1036,7 +1022,7 @@ notifications do not count for the failover.</li>
 <li><strong>Each person subscribes their devices</strong> in &quot;My account&quot; ›
 Notifications on this device (2FA code or admin mode). Ten devices at
 most per account.</li>
-<li><strong>iPhone, iPad</strong>: first add mirador to the home screen (Share › Add to
+<li><strong>iPhone, iPad</strong>: first add Mirador to the home screen (Share › Add to
 Home Screen), then turn it on from the app (iOS 16.4 or newer).</li>
 <li><strong>Which way the message goes</strong>: through the browser's push service
 (Google, Apple, Mozilla, Microsoft). It is encrypted for the device:
@@ -1066,7 +1052,7 @@ lost if a recipient is misconfigured or unreachable.</li>
 <code>-100…</code> or <code>@channel</code>, the bot must be added to it), same e-mail server
 (other addresses), same ntfy server (another topic).</li>
 <li><strong>The message</strong> only contains the alerts of the site's or group's
-machines. A message from mirador itself (channel down…) is not sent
+machines. A message from Mirador itself (channel down…) is not sent
 there.</li>
 <li><strong>&quot;Test&quot;</strong> sends a test message to the recipient.</li>
 <li><strong>Sent messages history</strong>: &quot;telegram → site:lyon&quot;. No failover or queue
@@ -1089,7 +1075,7 @@ webhook JSON; on the first line (bold on Telegram) elsewhere.</li>
 <li><strong>Preview</strong>: shows the sample message without saving anything.
 &quot;Save and send a test&quot; sends the sample alerts on the chosen channel.</li>
 <li><strong>On error</strong>: an unreadable template is refused when saving; if it
-still fails when sending, the message goes out with mirador's
+still fails when sending, the message goes out with Mirador's
 formatting (no alert lost).
 <a id="statut"></a></li>
 </ul>
@@ -1111,7 +1097,7 @@ the old one unusable. Unticking &quot;Enabled&quot; turns the page off.</li>
 <h2 id="work-log">Work log</h2>
 <ul>
 <li><strong>Where</strong>: a machine's page › Activity › <strong>Work log</strong>.</li>
-<li><strong>What to note</strong>: what mirador cannot see by itself: disk replaced, cable moved, firewall setting.</li>
+<li><strong>What to note</strong>: what Mirador cannot see by itself: disk replaced, cable moved, firewall setting.</li>
 <li><strong>Where it shows</strong>: as dotted lines on the machine's charts, and in &quot;Changes before the alert&quot; (24 h before).</li>
 <li><strong>Date</strong>: now by default, or a past date (&quot;noted later&quot; is then written).</li>
 <li><strong>Who</strong>: administrators write and remove. Every account that sees the machine can read: no password in it.</li>
@@ -1121,7 +1107,7 @@ the old one unusable. Unticking &quot;Enabled&quot; turns the page off.</li>
 <p><a id="changements"></a></p>
 <h2 id="changes">Changes</h2>
 <ul>
-<li><strong>What it is</strong>: a block on a machine's page (SPEC § 47): what has
+<li><strong>What it is</strong>: a block on a machine's page: what has
 changed over 7 days:
 <ul>
 <li>packages installed or updated (read from <code>/var/log/dpkg.log</code> by the
@@ -1129,7 +1115,7 @@ agent);</li>
 <li>reboots and kernel;</li>
 <li>agent version;</li>
 <li>containers recreated or restarted by hand;</li>
-<li>settings made in mirador for the machine.</li>
+<li>settings made in Mirador for the machine.</li>
 </ul>
 </li>
 <li><strong>Display</strong>: the 5 most recent; the others folded (&quot;N older&quot;).
@@ -1145,9 +1131,9 @@ started) and dotted lines on its graph.</li>
 <p><a id="habitudes"></a></p>
 <h2 id="unusual-for-this-time-of-day">Unusual for this time of day</h2>
 <ul>
-<li><strong>What it is</strong>: mirador learns what is usual at each hour of the day
+<li><strong>What it is</strong>: Mirador learns what is usual at each hour of the day
 for the CPU, memory, network and disk of each machine, from the last
-14 days (SPEC § 190). A backup that loads the disk every night is normal
+14 days. A backup that loads the disk every night is normal
 at night, not in the afternoon.</li>
 <li><strong>CPU and Memory graphs</strong> (one machine): grey area = usual for this
 time of day.</li>
@@ -1167,7 +1153,7 @@ range for 30 min (at least +20 points of CPU, +15 points of memory,
 <h2 id="network-map">Network map</h2>
 <ul>
 <li><strong>What it is</strong>: the <em>Network map</em> page, drawn automatically from what
-mirador already knows (SPEC § 214). Can be turned off in
+Mirador already knows. Can be turned off in
 Settings › Features: unchecked, nothing is computed or read.</li>
 <li><strong>Logical</strong>: IPAM subnets and their addresses. A subnet without a
 name shows its prefix (give it a name in the IPAM). Machines' internal
@@ -1253,8 +1239,7 @@ exported&quot;).</li>
 <p><a id="sondes"></a></p>
 <h2 id="probes">Probes</h2>
 <ul>
-<li><strong>What it is</strong>: a regular test of a service, as a user would do it
-(SPEC § 48):
+<li><strong>What it is</strong>: a regular test of a service, as a user would do it:
 <ul>
 <li><em>HTTP(S)</em>: does the page answer with the right code (200 to 399 by
 default), and does it contain the expected text;</li>
@@ -1267,7 +1252,7 @@ address).</li>
 <li><strong>Run from</strong>:
 <ul>
 <li>a <em>collector</em>: LAN services (Home Assistant, NAS, internet box…);</li>
-<li>the <em>mirador server</em>: view from outside (Nextcloud, public site…).
+<li>the <em>Mirador server</em>: view from outside (Nextcloud, public site…).
 Local and private addresses refused.</li>
 </ul>
 </li>
@@ -1315,7 +1300,7 @@ machine) or the probe's page. The new name follows in the applications
 and labels; the metrics history starts again under the new name.</li>
 <li><strong>Old collector</strong>: it does not know probes; they are removed from its
 configuration until it is updated.</li>
-<li><strong>From a machine's page</strong> (<em>Probes</em> block, SPEC § 60):
+<li><strong>From a machine's page</strong> (<em>Probes</em> block):
 <ul>
 <li><em>Turn on ping</em>: run from the collector of the machine's site, chosen
 by default; if the machine has no site, choose the site (the
@@ -1369,7 +1354,7 @@ Collector 0.19 or later.</li>
 <li><strong>What it is</strong>: once a day, the collectors look for open services on
 the LAN (SSH, web, DNS, Proxmox VE and Backup Server, Synology, Home
 Assistant, printers…) and the Probes page offers to turn them into
-probes in one click (SPEC § 197).</li>
+probes in one click.</li>
 <li><strong>Turn on</strong>: Settings › IPAM › &quot;Service discovery&quot; (off by default;
 IPAM itself does not need to be on).</li>
 <li><strong>Gently</strong>:
@@ -1419,7 +1404,7 @@ copies the address of the real one is not told apart.</li>
 <p><strong>Shown</strong>: in sync or not, time server in use, service (chrony, systemd-timesyncd, ntpd, Windows), offset from one second up.</p>
 </li>
 <li>
-<p><strong>&quot;stopped&quot;</strong>: the system no longer synchronises its clock. <strong>&quot;off&quot;</strong>: more than a minute away from mirador. <strong>&quot;not read&quot;</strong>: agent too old, or nothing to read.</p>
+<p><strong>&quot;stopped&quot;</strong>: the system no longer synchronises its clock. <strong>&quot;off&quot;</strong>: more than a minute away from Mirador. <strong>&quot;not read&quot;</strong>: agent too old, or nothing to read.</p>
 </li>
 <li>
 <p><strong>No server shown</strong>: chrony or ntpd refuses questions from the machine itself (<code>cmdport 0</code>, <code>restrict</code> without <code>127.0.0.1</code>). The state is still read.</p>
@@ -1444,7 +1429,7 @@ Linux says so about 9 h after the last synchronisation.</p>
 <li><strong>What it is</strong>: on the PBS machine page (System tab), each datastore
 with its space, and each backup group (vm/100, ct/105, host/…,
 namespaces included) with the date of its last complete backup and
-its number of snapshots (SPEC § 198).</li>
+its number of snapshots.</li>
 <li><strong>How</strong>: the agent installed on the PBS; its root helper reads
 <code>/etc/proxmox-backup/datastore.cfg</code> and the datastore folders every
 15 min. No API, no token, nothing to set up.</li>
@@ -1460,7 +1445,7 @@ same PBS; “server/A ↔ B”: with another PBS.</li>
 <p><a id="bmc"></a></p>
 <h2 id="collector-management-cards-idrac-ilo-ipmi">Collector: management cards (iDRAC, iLO, IPMI)</h2>
 <p>Collector page › Collection tab › <strong>Management cards</strong> › “+ Read a
-management card” (SPEC § 199).</p>
+management card”.</p>
 <ul>
 <li><strong>What is read</strong>: overall health (system, processors, memory), power
 state, temperatures, fans, power supplies, power draw in watts. Shown
@@ -1503,7 +1488,7 @@ read for 15 min).</li>
 <p><a id="vsphere"></a></p>
 <h2 id="collector-vmware-hosts-esxi-vcenter">Collector: VMware hosts (ESXi, vCenter)</h2>
 <p>Collector page › Collection tab › <strong>VMware hosts</strong> › « + Read a VMware
-host » (SPEC § 214.8). The host must first be a device attached to the
+host ». The host must first be a device attached to the
 collector (« Collected devices » block).</p>
 <ul>
 <li>
@@ -1562,7 +1547,7 @@ endlessly and slows the VM down.</p>
 <p><a id="sauvegardes-api"></a></p>
 <h2 id="collector-backup-servers-veeam-commvault">Collector: backup servers (Veeam, Commvault)</h2>
 <p>Collector page › Collection tab › <strong>Backup servers</strong> › “+ Read a backup
-server” (SPEC § 257). The server must first be a device attached to the
+server”. The server must first be a device attached to the
 collector.</p>
 <ul>
 <li><strong>What is read</strong>, through the REST API, <strong>read-only</strong>: each job (last
@@ -1574,7 +1559,7 @@ action.</li>
 <li><strong>Veeam Backup &amp; Replication</strong> (version 12 or later): backup server
 address, port <strong>9419</strong> (added if missing). Account: <strong>“Veeam Backup
 Viewer”</strong> role.</li>
-<li><strong>Commvault</strong>: web server (Command Center) address, <code>https</code>. mirador
+<li><strong>Commvault</strong>: web server (Command Center) address, <code>https</code>. Mirador
 tries <code>/commandcenter/api</code>, then <code>/webconsole/api</code>. Account: <strong>“View”</strong>
 role on the clients to follow.</li>
 <li><strong>Results</strong>: Veeam “Warning” counts as success (message kept); Commvault
@@ -1592,7 +1577,7 @@ role on the clients to follow.</li>
 <p><a id="hyperv"></a></p>
 <h2 id="windows-agent-hyper-v-virtual-machines">Windows agent: Hyper-V virtual machines</h2>
 <p>On a Windows host with the Hyper-V role, the agent reads the VMs from
-WMI (SPEC § 214.8): state, processors, startup memory, processor used,
+WMI: state, processors, startup memory, processor used,
 guest operating system, integration services (heartbeat),
 <strong>checkpoints</strong> (count and date of the oldest). VMs appear in
 <strong>Network map › Hosting</strong>. Reads only: the agent never calls a WMI
@@ -1626,7 +1611,7 @@ must appear.</li>
 <p><a id="hyperviseurs-linux"></a></p>
 <h2 id="linux-agent-libvirtkvm-incus-lxd-nspawn-podman">Linux agent: libvirt/KVM, Incus, LXD, nspawn, Podman</h2>
 <p>The Linux agent finds the VMs and containers of these hypervisors on its
-own (SPEC § 214.10). They appear in <strong>Network map › Hosting</strong>, like the
+own. They appear in <strong>Network map › Hosting</strong>, like the
 Proxmox ones. Nothing to set, no right to give.</p>
 <ul>
 <li><strong>Running</strong>: read by the agent in the kernel cgroups, every minute:
@@ -1663,7 +1648,7 @@ sudo head -c 2000 /run/mirador-agent/root.json
 <code>nspawn</code>), <code>mirador_conteneurs_moteur_info{moteur,version}</code>.</p>
 <p><a id="trafic-web"></a></p>
 <h2 id="web-traffic-access-logs">Web traffic: access logs</h2>
-<p>Opt-in module (<strong>Settings › Features</strong>, SPEC § 219). When
+<p>Opt-in module (<strong>Settings › Features</strong>). When
 enabled, the agent reads the access logs of the machine's web servers
 (nginx, Apache, Traefik, Caddy, HAProxy, Nginx Proxy Manager), on the host
 or in container output. Every minute and per site it counts requests by
@@ -1718,8 +1703,8 @@ others larger. Zooming in 24 h or 7 days shows more points. The page link keeps 
 (or dotted line, if short): no request at that time, or requests without duration (it says which): their log does not give it. A
 sentence under the chart names the machines. Gap: nothing was collected. Coloured area: between the median and the p95; the
 value written is the highest. Next to the time: requests per minute (a p95 over three requests is not worth much). The duration of
-WebSockets is not counted, nor that of mirador agents waiting for their configuration (40 s, on purpose), nor that
-of mirador pages that update by themselves.</li>
+WebSockets is not counted, nor that of Mirador agents waiting for their configuration (40 s, on purpose), nor that
+of Mirador pages that update by themselves.</li>
 </ul>
 <h3 id="seeing-every-request-live">Seeing every request live</h3>
 <p><strong>HTTP requests</strong> tab: requests come in one by one, newest at the top
@@ -1744,10 +1729,10 @@ stay. On a phone, the bar is folded: <strong>Filters (n)</strong> button.</li>
 <li><strong>Country</strong> (when GeoIP is on): two-letter code (<code>FR</code>), or click a
 flag.</li>
 <li><strong>Block</strong> (client filter = one full address): nftables and iptables
-commands to copy and run yourself (mirador touches no firewall), or
+commands to copy and run yourself (Mirador touches no firewall), or
 <strong>Add to the blocklist</strong> when the list is published (Blocked
 flows › Blocklist, where it can be removed).</li>
-<li><strong>Blocklist</strong> (Blocked flows › Blocklist): mirador suggests the persistent
+<li><strong>Blocklist</strong> (Blocked flows › Blocklist): Mirador suggests the persistent
 addresses, an administrator ticks the ones to block. <strong>Publish
 without confirmation</strong> blocks them on its own: not recommended, a source
 address can be made up. The address a machine uses to talk to the server
@@ -1758,7 +1743,7 @@ confirmed, with the name of the machine.
 is always to be confirmed, and never suggested when it holds a protected
 address.
 <strong>Mail</strong>: an address with 20 rejected passwords or more is suggested too (number set in the settings, 0: no). Always to be confirmed.
-<strong>A user's network</strong>: a mailbox was opened from there in the last 30 days, or someone uses mirador from there (open session, device kept
+<strong>A user's network</strong>: a mailbox was opened from there in the last 30 days, or someone uses Mirador from there (open session, device kept
 signed in). Never published on its own; already published: said above &quot;Published addresses&quot;, with &quot;Remove&quot;; blocking by hand requires
 ticking &quot;Block even a user's network&quot;.
 <strong>Duration</strong>: 1, 7,
@@ -1769,7 +1754,7 @@ of the page; bar under each number: share of the most blocked one in the list.
 <strong>Packets blocked by the list</strong>: those your VPSs dropped because the address is in the list. OPNsense reads the list but does not give
 this figure. <strong>Firewall blocks</strong> (addresses and ranges to confirm): all the blocks of your firewalls. Same name in
 Cybersecurity (tile, Attacks, Monthly report). Packets dropped by the list on your VPSs are not counted there.
-<strong>VPS script</strong>: reads the list again every 15 min. When mirador does not answer: five tries in about two minutes, then the
+<strong>VPS script</strong>: reads the list again every 15 min. When Mirador does not answer: five tries in about two minutes, then the
 <code>mirador-blocage</code> service reports a failure. The previous list stays in place. <strong>Who reads the
 list</strong>: last read and packets blocked by each VPS; an alert is sent when a
 usual reader stops reading. <strong>Is this
@@ -1831,7 +1816,7 @@ docker compose exec nginx-mailcow nginx -t
 After a mailcow update, your changes have been committed: use <code>git checkout origin/master -- data/conf/nginx/templates</code> instead. Also
 delete <code>post_update_hook.sh</code> if it is only used for this.</li>
 <li>Already done before 28 December: run these commands again. mailcow's internal servers (ports 8081, 9081, 9082) still had no duration.</li>
-<li>Then clear the custom format in mirador: this format is recognised out of the box.</li>
+<li>Then clear the custom format in Mirador: this format is recognised out of the box.</li>
 </ul>
 <p><strong>Keeping this setting after a mailcow update.</strong> <code>update.sh</code> keeps your changes, unless mailcow changed the same lines. For that case,
 mailcow runs <code>post_update_hook.sh</code> at the end of every update, if this file exists. First check whether it already exists: the next
@@ -1858,7 +1843,7 @@ HOOK
 <li>It restarts nginx only if it changed something, and touches nothing if mailcow changed its templates too much.</li>
 </ul>
 <h3 id="custom-format">Custom format</h3>
-<p>This field tells mirador how to read the log: it does not change the web server's configuration.</p>
+<p>This field tells Mirador how to read the log: it does not change the web server's configuration.</p>
 <p>An nginx or Apache log with a home-made format: paste its <code>log_format</code>
 or <code>LogFormat</code> line (whole, or the quoted part) into “Or enter its format”, in the
 source's “To fix” card (Sources page, administrators). The format is checked straight away, then sent
@@ -1930,7 +1915,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#left-menu">Left menu</a>
     <a href="#data-retention">Data retention</a>
     <a href="#what-fills-the-disks">What fills the disks</a>
-    <a href="#mirador-server-disk-full">mirador server disk full</a>
+    <a href="#mirador-server-disk-full">Mirador server disk full</a>
     <a href="#install-an-agent">Install an agent</a>
     <a href="#machines-problems">Machines: problems</a>
     <a href="#machines-waiting-for-approval">Machines waiting for approval</a>
@@ -1999,41 +1984,25 @@ curl -s http://127.0.0.1/nginx_status
   <div class="conteneur">
     <div class="pied">
       <div>
-        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-        <p>Lightweight, self-hosted monitoring for Linux, Windows and FreeBSD. Free software.</p>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
       </div>
-      <div>
-        <h2>Product</h2>
-        <ul>
-          <li><a href="../#features">Features</a></li>
-          <li><a href="../#agents">Agents</a></li>
-          <li><a href="../#security">Security</a></li>
-          <li><a href="../#sizing">Sizing</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Documentation</h2>
-        <ul>
-          <li><a href="../docs/quickstart.html">Quick start</a></li>
-          <li><a href="../docs/agents.html">Installing agents</a></li>
-          <li><a href="../docs/web-interface.html">Web interface</a></li>
-          <li><a href="../docs/backup-restore.html">Backup and restore</a></li>
-        </ul>
-      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
       <div>
         <h2>Project</h2>
         <ul>
           <li><a href="../docs/whats-new.html">What's new</a></li>
           <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
           <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
-          <li><a href="https://github.com/prohand/mirador-stack/issues">Issues</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
           <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
         </ul>
       </div>
     </div>
-    <div class="mentions"><span>© mirador-stack · Free software under the GNU GPL v3 or later.</span></div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
   </div>
 </footer>
-<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})});document.querySelectorAll('.menu-tel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

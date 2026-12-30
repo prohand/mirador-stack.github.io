@@ -9,6 +9,9 @@ d'après les versions GitHub (outils/nouveautes.py) : lues sur l'API publique,
 ou dans FICHIER.json (réponse de l'API déjà téléchargée). GitHub injoignable :
 la page existante est gardée.
 
+Écrit aussi les guides illustrés (guides/, outils/guides.py), l'entrée de la
+documentation et l'index de la recherche (assets/recherche-<langue>.json).
+
 Écrit docs/*.html (anglais) et fr/docs/*.html (français). Seules les pages
 pour les utilisateurs sont publiées (pas le cahier des charges, ni les guides
 de migration propres à une installation). Les liens vers une page publiée
@@ -19,6 +22,7 @@ GitHub) : pip install markdown-it-py mdit-py-plugins
 """
 import argparse
 import html
+import json
 import os
 import posixpath
 import re
@@ -26,8 +30,9 @@ import re
 from markdown_it import MarkdownIt
 from mdit_py_plugins.anchors import anchors_plugin
 
+import guides
 import nouveautes
-from commun import DEPOT, URL, entete, jumelles, partage, pied
+from commun import DEPOT, URL, entete, jumelles, partage, pied, recherche
 
 # Pages publiées, dans l'ordre du menu : (français, anglais), chemins dans
 # docs/, puis la description de l'index dans chaque langue.
@@ -67,23 +72,48 @@ PAGES = [
      "French and English interface: how the texts are translated."),
 ]
 
+# Le menu, rangé par besoin : (titre français, titre anglais, lignes). Une ligne
+# est un guide (son nom français), ou une page de PAGES avec son titre de menu.
+MENU = [
+    ("Démarrer", "Getting started", ["installer", "ajouter-une-machine", "recevoir-les-alertes"]),
+    ("Au quotidien", "Day to day", ["voir-les-attaques", "suivre-les-sauvegardes",
+                                    ("interface-web.md", "Le tour de l'interface", "Tour of the interface"),
+                                    ("aide.md", "L'aide, page par page", "Help, page by page")]),
+    ("Les agents", "Agents", [("agents.md", "Tous les cas d'installation", "Every way to install"),
+                              ("windows.md", "Sous Windows", "On Windows"),
+                              ("freebsd.md", "Sous FreeBSD", "On FreeBSD")]),
+    ("Administrer Mirador", "Running Mirador", [("demarrage-rapide.md", "L'installation en détail", "Installation in detail"),
+                                                ("administration-serveur.md", "Les commandes du serveur", "Server commands"),
+                                                ("sauvegarde-restauration.md", "Sauvegarder et restaurer", "Back up and restore"),
+                                                ("proxy-inverse.md", "Derrière un proxy inverse", "Behind a reverse proxy")]),
+    ("Le projet", "The project", [("distribution.md", "Version officielle ou la vôtre", "Official build or your own"),
+                                  ("traduction.md", "Traduire l'interface", "Translating the interface")]),
+]
+
+# Les trois guides montrés en image à l'entrée de la documentation.
+VITRINE = [("ajouter-une-machine", "guide-add-machine"), ("voir-les-attaques", "guide-attack-map"), ("suivre-les-sauvegardes", "guide-backups")]
+
 # Page « Nouveautés » (hors docs/ du dépôt) : nom du fichier et description.
 NOUVEAUTES = {
     "fr": ("nouveautes.html", "Ce qui change à chaque version publiée."),
     "en": ("whats-new.html", "What changes in each published release."),
 }
 
+DEPOT_SITE = "https://github.com/prohand/mirador-stack.github.io"
+
 TEXTES = {
     "fr": {
         "titre": "Documentation", "accueil": "Accueil", "autre": "English", "autre_code": "en",
-        "intro": "Installer, utiliser et administrer mirador-stack. Ces pages sont aussi dans le dépôt, dossier docs/.",
+        "intro": "Installer Mirador, s'en servir tous les jours et l'administrer : les guides illustrés et toute la documentation.",
+        "question": "Que voulez-vous faire ?", "utiles": "Trois guides en images", "guide": "Modifier ce guide sur GitHub",
         "source": "Source de cette page sur GitHub", "menu": "Pages de la documentation",
         "saut": "Aller au contenu", "fonctions": "Présentation", "depot": "Ces pages dans le dépôt GitHub",
         "sommaire": "Sur cette page",
     },
     "en": {
         "titre": "Documentation", "accueil": "Home", "autre": "Français", "autre_code": "fr",
-        "intro": "Install, use and run mirador-stack. These pages are also in the repository, under docs/.",
+        "intro": "Install Mirador, use it every day and run it: the illustrated guides and the whole documentation.",
+        "question": "What do you want to do?", "utiles": "Three illustrated guides", "guide": "Edit this guide on GitHub",
         "source": "Source of this page on GitHub", "menu": "Documentation pages",
         "saut": "Skip to content", "fonctions": "Overview", "depot": "These pages in the GitHub repository",
         "sommaire": "On this page",
@@ -104,6 +134,26 @@ def moteur():
     md.enable(["table", "strikethrough"])
     md.use(anchors_plugin, min_level=1, max_level=4, slug_func=ancre, permalinkSymbol="#")
     return md
+
+
+def finir(corps):
+    """Dernières retouches, dans le texte seulement (jamais dans le code ni dans
+    les adresses) : « Mirador » prend sa majuscule, les renvois au cahier des
+    charges (« SPEC § 12 ») disparaissent, ils ne servent qu'au projet."""
+    dans_code, sortie = 0, []
+    for m in re.split(r"(<[^>]+>)", corps):
+        if m.startswith("<"):
+            balise = re.match(r"<(/?)(code|pre|script|style)\b", m)
+            if balise:
+                dans_code += -1 if balise.group(1) else 1
+        elif not dans_code and m:
+            m = re.sub(r"(?<![\w./@:_-])mirador(?![\w_/@-]|\.\w)", "Mirador", m)
+            un = r"SPEC(?:\.md)? § ?[\d.]*\d(?:(?:, | et | and | à | to |/)(?:§ ?)?[\d.]*\d)*"
+            m = re.sub(rf"\s*\((?:voir |see )?{un}\)", "", m)
+            m = re.sub(rf"\((?:voir |see )?{un}\s*[,;:]\s*", "(", m)
+            m = re.sub(rf"\s*[,;:.]?\s*(?:voir |see )?{un}(?=\))", "", m)
+        sortie.append(m)
+    return "".join(sortie)
 
 
 def nom_html(chemin_doc):
@@ -157,41 +207,27 @@ def titres_des_liens(corps, titres, sortie):
 def sommaire(corps, langue):
     """Liens vers les titres h2 de la page (à partir de quatre) : à droite sur
     grand écran, dans un bloc replié sinon."""
-    titres = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', corps, re.S)
-    if len(titres) < 4:
+    titres = re.findall(r'<h2(?: class="etape")? id="([^"]+)">(.*?)</h2>', corps, re.S)
+    if len(titres) < (2 if 'class="etape"' in corps else 4):
         return "", ""
     nom = TEXTES[langue]["sommaire"]
-    liens = "\n    ".join(f'<a href="#{i}">{re.sub("<[^>]+>", "", x)}</a>' for i, x in titres)
+    liens = "\n    ".join(f'<a href="#{i}">{re.sub("<[^>]+>", "", re.sub('<span class="no">.*?</span> ', "", x))}</a>' for i, x in titres)
     return (f'<nav class="sommaire" aria-label="{nom}">\n    <p class="doc-titre-page">{nom}</p>\n    {liens}\n  </nav>',
             f'<details class="sommaire-repli"><summary>{nom}</summary><nav aria-label="{nom}">{liens}</nav></details>')
 
 
-def gabarit(langue, titre, description, menu, corps, autre_lien, racine, source, ici="./", nouveautes=False):
+def gabarit(langue, titre, description, menu, corps, autre_lien, racine, source, ici="./", nouveautes=False, entree=False):
     t = TEXTES[langue]
+    corps = finir(corps)
     a_droite, replie = sommaire(corps, langue)
     chemin = posixpath.normpath(posixpath.join(dossier_sortie(langue), ici)) + ("/" if ici == "./" else "")
     autre = posixpath.normpath(posixpath.join(dossier_sortie(langue), autre_lien)) + ("/" if autre_lien.endswith("/") else "")
     lien_en, lien_fr = (ici, autre_lien) if langue == "en" else (autre_lien, ici)
-    return f"""<!DOCTYPE html>
-<html lang="{langue}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(titre)} — mirador-stack</title>
-<meta name="description" content="{html.escape(description, quote=True)}">
-{partage(langue, titre + " — mirador-stack", description, chemin)}
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
-{jumelles(chemin, autre) if langue == "en" else jumelles(autre, chemin)}
-<link rel="stylesheet" href="{racine}assets/style.css">
-</head>
-<body class="page-doc">
-<a class="saut" href="#contenu">{t['saut']}</a>
-{entete(langue, racine, lien_en, lien_fr, doc=True, nouveautes=nouveautes)}
-<div class="conteneur doc">
+    if entree:
+        milieu = f'<main id="contenu">\n{corps}\n</main>'
+    else:
+        milieu = f"""<div class="conteneur doc">
   <nav class="doc-menu" aria-label="{t['menu']}">
-    <a class="doc-menu-titre" href="./">{t['titre']}</a>
     {menu}
   </nav>
   <details class="doc-menu-tel"><summary>{t['menu']}</summary><nav aria-label="{t['menu']}">{menu}</nav></details>
@@ -203,11 +239,45 @@ def gabarit(langue, titre, description, menu, corps, autre_lien, racine, source,
   </main>
   </div>
   {a_droite}
-</div>
+</div>"""
+    return f"""<!DOCTYPE html>
+<html lang="{langue}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(titre)} — Mirador</title>
+<meta name="description" content="{html.escape(description, quote=True)}">
+{partage(langue, titre + " — Mirador", description, chemin)}
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{racine}assets/icon.svg" type="image/svg+xml">
+{jumelles(chemin, autre) if langue == "en" else jumelles(autre, chemin)}
+<link rel="stylesheet" href="{racine}assets/style.css">
+</head>
+<body class="page-doc{' page-entree' if entree else ''}">
+<a class="saut" href="#contenu">{t['saut']}</a>
+{entete(langue, racine, lien_en, lien_fr, doc=True, nouveautes=nouveautes, chercher=not entree)}
+{milieu}
 {pied(langue, racine)}
 </body>
 </html>
 """
+
+
+def texte_nu(corps):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corps))).strip()
+
+
+def fiches(titre, fichier, corps, poids, seulement=("2", "3")):
+    """Index de la recherche : [page, titre, adresse, début du texte, poids] pour la
+    page et pour chacun de ses titres. Poids : les guides passent devant."""
+    corps = re.sub(r'<div class="terminal.*?</div>\s*</div>|<button.*?</button>|<span class="no">.*?</span>|<a class="numero-pr".*?</a>|<br><a href="[^"]*/releases/.*?</a>', " ", finir(corps), flags=re.S)
+    morceaux = re.split(rf'<h([{"".join(seulement)}])[^>]*? id="([^"]+)"[^>]*>(.*?)</h\1>', corps, flags=re.S)
+    debut = re.sub(r"<h1.*?</h1>", "", morceaux[0], flags=re.S)
+    sortie = [[titre, titre, fichier, texte_nu(debut)[:700], poids]]
+    for i in range(1, len(morceaux), 4):
+        sortie.append([titre, texte_nu(morceaux[i + 2]), f"{fichier}#{morceaux[i + 1]}", texte_nu(morceaux[i + 3])[:700], poids])
+    return sortie
 
 
 def plan_du_site(site):
@@ -231,7 +301,11 @@ def main():
     a = arguments.parse_args()
     depot = a.depot
     versions = nouveautes.lire(a.versions)
+    # Dernière version publiée, écrite dans les guides à la place de {version}.
+    # GitHub injoignable : la dernière connue de nouveautes.json.
     textes_pr = nouveautes.textes_pr()
+    connues = [v["tag_name"] for v in versions or [] if not v.get("draft") and not v.get("prerelease")] or list(nouveautes.VERSIONS)
+    guides.VERSION = max(connues, key=nouveautes.numero).lstrip("v")
     site = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     md = moteur()
 
@@ -261,15 +335,39 @@ def main():
 
         fichier_nouv, description_nouv = NOUVEAUTES[langue]
         titre_nouv = nouveautes.TEXTES[langue]["titre"]
+        index = []
+
+        # Le menu : une liste de groupes (titre, [(fichier, titre court)]).
+        nom_guide = {f: g[rang] for g in guides.PAIRES for f in (g[0],)}
+        en_de = {p[0]: p[rang] for p in PAGES}
+        groupes = []
+        for g in MENU:
+            lignes = []
+            for x in g[2]:
+                if isinstance(x, str):
+                    lignes.append((nom_guide[x] + ".html", guides.lire(langue, nom_guide[x])["menu"]))
+                else:
+                    lignes.append((nom_html(en_de[x[0]]), x[1 + rang]))
+            groupes.append((g[rang], lignes))
+        groupes[-1][1].append((fichier_nouv, titre_nouv))
 
         def menu(courante):
-            lignes = []
-            for p in pages:
-                classe = ' aria-current="page"' if p == courante else ""
-                lignes.append(f'<a href="{nom_html(p)}"{classe}>{html.escape(premier_titre(textes[p]))}</a>')
-            classe = ' aria-current="page"' if courante == fichier_nouv else ""
-            lignes.append(f'<a href="{fichier_nouv}"{classe}>{titre_nouv}</a>')
-            return "\n    ".join(lignes)
+            sortie = []
+            for nom, lignes in groupes:
+                liens = "".join(f'<a href="{f}"{" aria-current=" + chr(34) + "page" + chr(34) if f == courante else ""}>{html.escape(x)}</a>' for f, x in lignes)
+                sortie.append(f'<div class="doc-groupe"><h2>{nom}</h2>{liens}</div>')
+            return "\n    ".join(sortie)
+
+        # Guides illustrés.
+        for paire in guides.PAIRES:
+            nom, autre_nom = paire[rang], paire[1 - rang]
+            g = guides.lire(langue, nom)
+            corps = guides.corps(langue, nom, racine, md)
+            source = f'<a href="{DEPOT_SITE}/blob/main/guides/{langue}/{nom}.md">{TEXTES[langue]["guide"]}</a>'
+            page = gabarit(langue, g["titre"], g["resume"], menu(nom + ".html"), corps, f"{autre_dossier}/{autre_nom}.html", racine, source, nom + ".html")
+            with open(os.path.join(sortie, nom + ".html"), "w", encoding="utf-8") as f:
+                f.write(page)
+            index += fiches(g["titre"], nom + ".html", corps, 2)
 
         for p in pages:
             corps = md.render(textes[p])
@@ -277,34 +375,40 @@ def main():
             corps = titres_des_liens(corps, titres_html, dossier_sortie(langue))
             autre = f"{autre_dossier}/{nom_html(jumelle[p])}"
             source = f'<a href="{DEPOT}/blob/main/docs/{p}">{TEXTES[langue]["source"]}</a>'
-            page = gabarit(langue, premier_titre(textes[p]), description[p], menu(p), corps, autre, racine, source, nom_html(p))
+            page = gabarit(langue, premier_titre(textes[p]), description[p], menu(nom_html(p)), corps, autre, racine, source, nom_html(p))
+            index += fiches(premier_titre(textes[p]), nom_html(p), corps, 1)
             with open(os.path.join(sortie, nom_html(p)), "w", encoding="utf-8") as f:
                 f.write(page)
 
-        # Index : titre et premier paragraphe de chaque page.
-        cartes = "\n".join(
-            f'<a class="doc-carte" href="{nom_html(p)}"><strong>{html.escape(premier_titre(textes[p]))}</strong>'
-            f'<span>{html.escape(description[p])}</span></a>'
-            for p in pages
-        ) + (f'\n<a class="doc-carte" href="{fichier_nouv}"><strong>{titre_nouv}</strong>'
-             f'<span>{description_nouv}</span></a>')
-        corps = (f'<h1>{TEXTES[langue]["titre"]}</h1>\n<p class="doux">{TEXTES[langue]["intro"]}</p>\n'
-                 f'<div class="doc-cartes">\n{cartes}\n</div>')
-        source = f'<a href="{DEPOT}/tree/main/docs{"/en" if langue == "en" else ""}">{TEXTES[langue]["depot"]}</a>'
-        page = gabarit(langue, TEXTES[langue]["titre"], TEXTES[langue]["intro"], menu(None), corps, f"{autre_dossier}/", racine, source)
+        # Entrée de la documentation : la recherche, trois guides en image, puis tout le menu.
+        t = TEXTES[langue]
+        cartes = ""
+        for nom, image in VITRINE:
+            g = guides.lire(langue, nom_guide[nom])
+            img = f"{racine}assets/img/{langue}/{image}"
+            cartes += (f'<a class="vitrine" href="{nom_guide[nom]}.html"><span class="vitrine-image"><picture><source media="(prefers-color-scheme: dark)" srcset="{img}-nuit.webp">'
+                       f'<img src="{img}.webp" alt="" loading="lazy"></picture></span><strong>{html.escape(g["titre"])}</strong><span>{html.escape(g["resume"])}</span></a>')
+        corps = (f'<div class="entree-tete"><div class="conteneur"><h1>{t["question"]}</h1>{recherche(langue, racine, grande=True)}</div></div>\n'
+                 f'<div class="conteneur"><h2>{t["utiles"]}</h2>\n<div class="vitrines">{cartes}</div>\n<div class="doc-groupes">{menu(None)}</div></div>')
+        page = gabarit(langue, t["titre"], t["intro"], "", corps, f"{autre_dossier}/", racine, "", entree=True)
         with open(os.path.join(sortie, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)
-        print(f"{langue} : {len(pages)} pages + index → {dossier_sortie(langue)}/")
+        print(f"{langue} : {len(guides.PAIRES)} guides, {len(pages)} pages, entrée → {dossier_sortie(langue)}/")
 
         # Nouveautés (versions GitHub).
         if versions is not None:
             autre = f"{autre_dossier}/{NOUVEAUTES[TEXTES[langue]['autre_code']][0]}"
             source = f'<a href="{DEPOT}/releases">{nouveautes.TEXTES[langue]["toutes"]}</a>'
-            page = gabarit(langue, titre_nouv, description_nouv, menu(fichier_nouv), nouveautes.corps(versions, langue, textes_pr),
+            corps = nouveautes.corps(versions, langue, textes_pr)
+            index += fiches(titre_nouv, fichier_nouv, corps, 0.3, seulement=("3",))
+            page = gabarit(langue, titre_nouv, description_nouv, menu(fichier_nouv), corps,
                            autre, racine, source, fichier_nouv, nouveautes=True)
             with open(os.path.join(sortie, fichier_nouv), "w", encoding="utf-8") as f:
                 f.write(page)
             print(f"{langue} : {fichier_nouv} ({len(versions)} versions)")
+        with open(os.path.join(site, "assets", f"recherche-{langue}.json"), "w", encoding="utf-8") as f:
+            f.write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in index) + "\n]\n")
+        print(f"{langue} : recherche ({len(index)} titres)")
     plan_du_site(site)
 
 

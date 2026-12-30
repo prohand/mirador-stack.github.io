@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voir qui vous attaque, et le bloquer — Mirador</title>
+<meta name="description" content="La carte montre d&#x27;où viennent les attaques. En deux clics, vous savez ce qui était visé et vous pouvez bloquer le réseau.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/voir-les-attaques.html">
+<meta property="og:title" content="Voir qui vous attaque, et le bloquer — Mirador">
+<meta property="og:description" content="La carte montre d&#x27;où viennent les attaques. En deux clics, vous savez ce qui était visé et vous pouvez bloquer le réseau.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/fr/docs/voir-les-attaques.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/see-attacks.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/voir-les-attaques.html">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../../assets/recherche-fr.json" data-base="../../fr/docs/" data-rien="Rien trouvé. Essayez un mot plus court." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Chercher dans la documentation" placeholder="Chercher dans la documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Chercher dans la documentation" hidden></div></div>
+    <nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="../../docs/see-attacks.html" hreflang="en" lang="en">EN</a>
+        <a href="voir-les-attaques.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="../../fr/#fonctions">Fonctions</a><a href="../../fr/docs/installer.html">Installer</a><a href="../../fr/docs/" aria-current="page">Documentation</a><a href="../../fr/docs/nouveautes.html">Nouveautés</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Pages de la documentation">
+    <div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html" aria-current="page">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Pages de la documentation</summary><nav aria-label="Pages de la documentation"><div class="doc-groupe"><h2>Démarrer</h2><a href="installer.html">Installer le serveur</a><a href="ajouter-une-machine.html">Ajouter une machine</a><a href="recevoir-les-alertes.html">Recevoir les alertes</a></div>
+    <div class="doc-groupe"><h2>Au quotidien</h2><a href="voir-les-attaques.html" aria-current="page">Voir qui vous attaque</a><a href="suivre-les-sauvegardes.html">Suivre ses sauvegardes</a><a href="interface-web.html">Le tour de l&#x27;interface</a><a href="aide.html">L&#x27;aide, page par page</a></div>
+    <div class="doc-groupe"><h2>Les agents</h2><a href="agents.html">Tous les cas d&#x27;installation</a><a href="windows.html">Sous Windows</a><a href="freebsd.html">Sous FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
+    <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#lire-la-carte">Lire la carte</a>
+    <a href="#ouvrir-un-pays-puis-bloquer-un-réseau">Ouvrir un pays, puis bloquer un réseau</a>
+    <a href="#vérifier-ce-qui-a-été-arrêté">Vérifier ce qui a été arrêté</a></nav></details>
+  <main id="contenu" class="prose">
+<h1>Voir qui vous attaque, et le bloquer</h1>
+<p class="chapeau">La carte montre d'où viennent les attaques. En deux clics, vous savez ce qui était visé et vous pouvez bloquer le réseau.</p>
+<dl class="fiche"><div><dt>Dans Mirador</dt><dd>Cybersécurité › Attaques</dd></div><div><dt>Il vous faut</dt><dd>Un compte administrateur</dd></div><div><dt>Pour bloquer</dt><dd>La liste de blocage active</dd></div></dl>
+<h2 class="etape" id="lire-la-carte"><span class="no">1</span> Lire la carte</h2>
+<p>Un rond par pays, plus grand quand il y a plus d'adresses. L'Europe a son propre zoom, car les pays y sont serrés.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-attack-map-nuit.webp"><img src="../../assets/img/fr/guide-attack-map.webp" alt="Carte des attaques" width="1300" height="500" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:24.9%;top:12.3%">1</span><span class="repere" style="left:24.9%;top:39.9%">2</span><span class="repere" style="left:74%;top:6.5%">3</span></div></div><figcaption><ol class="legende"><li><span>Ces adresses ont atteint un service, comme SSH ou un site web. Ce sont elles qu'il faut regarder.</span></li><li><span>Celles-ci sont restées dehors, votre pare-feu a fait son travail.</span></li><li><span>Depuis hier, ou sur les 7 derniers jours.</span></li></ol></figcaption></figure>
+<h2 class="etape" id="ouvrir-un-pays-puis-bloquer-un-réseau"><span class="no">2</span> Ouvrir un pays, puis bloquer un réseau</h2>
+<p>Cliquez sur un rond. Le détail du pays s'affiche sous la carte.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-attack-country-nuit.webp"><img src="../../assets/img/fr/guide-attack-country.webp" alt="Détail d&#x27;un pays" width="920" height="215" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:57.6%;top:16%">1</span><span class="repere" style="left:70.7%;top:40.9%">2</span><span class="repere" style="left:87.7%;top:16%">3</span></div></div><figcaption><ol class="legende"><li><span>Le réseau d'où viennent les attaques, souvent un hébergeur.</span></li><li><span>« Bloquer » vous montre les adresses à cocher. Rien ne part tant que vous n'avez pas confirmé.</span></li><li><span>La machine qu'ils essaient d'atteindre.</span></li></ol></figcaption></figure>
+<blockquote>
+<p><strong>Seules les adresses déjà vues sont bloquées</strong></p>
+<p>Le reste du réseau peut encore essayer. Dès le lendemain, le bloc « Réseaux bloqués : la suite » vous dit s'il est revenu.</p>
+</blockquote>
+<h2 class="etape" id="vérifier-ce-qui-a-été-arrêté"><span class="no">3</span> Vérifier ce qui a été arrêté</h2>
+<p>Cliquez sur une adresse pour ouvrir sa fiche. Vous y voyez quel pare-feu l'a arrêtée, et pourquoi.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-address-nuit.webp"><img src="../../assets/img/fr/guide-address.webp" alt="Fiche d&#x27;une adresse" width="1300" height="330" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:29.6%;top:27.3%">1</span><span class="repere" style="left:49.4%;top:27.3%">2</span><span class="repere" style="left:66.4%;top:27.3%">3</span></div></div><figcaption><ol class="legende"><li><span>Le port qu'elle cherchait, ou le protocole quand il n'y a pas de port.</span></li><li><span>La règle du pare-feu qui l'a bloquée.</span></li><li><span>Combien de fois elle a essayé.</span></li></ol></figcaption></figure>
+
+<h2 class="et-apres">Et après ?</h2>
+<div class="suite"><a href="suivre-les-sauvegardes.html"><strong>Suivre ses sauvegardes</strong><span>Au cas où quelqu'un finirait par entrer</span></a><a href="aide.html#cybersécurité"><strong>Tout sur la cybersécurité</strong><span>Machines à corriger, accès, départs</span></a></div>
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack.github.io/blob/main/guides/fr/voir-les-attaques.md">Modifier ce guide sur GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="Sur cette page">
+    <p class="doc-titre-page">Sur cette page</p>
+    <a href="#lire-la-carte">Lire la carte</a>
+    <a href="#ouvrir-un-pays-puis-bloquer-un-réseau">Ouvrir un pays, puis bloquer un réseau</a>
+    <a href="#vérifier-ce-qui-a-été-arrêté">Vérifier ce qui a été arrêté</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../../fr/"><img src="../../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>La supervision de vos machines Linux, Windows et FreeBSD, sur votre propre serveur. Logiciel libre.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../../fr/#fonctions">Fonctions</a></li><li><a href="../../fr/#agents">Agents</a></li><li><a href="../../fr/#securite">Sécurité</a></li><li><a href="../../fr/#dimensionnement">Dimensionnement</a></li><li><a href="../../fr/#apparences">Apparences</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../../fr/docs/installer.html">Installer le serveur</a></li><li><a href="../../fr/docs/ajouter-une-machine.html">Ajouter une machine</a></li><li><a href="../../fr/docs/recevoir-les-alertes.html">Recevoir les alertes</a></li><li><a href="../../fr/docs/interface-web.html">Interface web</a></li></ul></div>
+      <div>
+        <h2>Projet</h2>
+        <ul>
+          <li><a href="../../fr/docs/nouveautes.html">Nouveautés</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Code source</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Versions</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Logiciel libre sous licence GNU GPL v3 ou ultérieure.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

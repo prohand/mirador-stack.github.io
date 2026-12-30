@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mirador-server web interface — mirador-stack</title>
+<title>mirador-server web interface — Mirador</title>
 <meta name="description" content="Tour of the interface: overview, machines, alerts, logs, dashboards, settings.">
 <link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html">
-<meta property="og:title" content="mirador-server web interface — mirador-stack">
+<meta property="og:title" content="mirador-server web interface — Mirador">
 <meta property="og:description" content="Tour of the interface: overview, machines, alerts, logs, dashboards, settings.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html">
@@ -15,8 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/web-interface.html">
 <link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/interface-web.html">
@@ -26,46 +26,32 @@
 <a class="saut" href="#contenu">Skip to content</a>
 <header class="entete">
   <div class="conteneur">
-    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-    <nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a class="toujours" href="../docs/" aria-current="page">Docs</a><a class="toujours" href="../docs/whats-new.html">What's new</a></nav>
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
     <div class="droite">
       <div class="langues" role="group" aria-label="Language / Langue">
         <a href="web-interface.html" hreflang="en" lang="en" aria-current="true">EN</a>
         <a href="../fr/docs/interface-web.html" hreflang="fr" lang="fr">FR</a>
       </div>
       <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../#agents">Agents</a><a href="../#security">Security</a><a href="../#sizing">Sizing</a><a href="../#start">Get started</a><a href="../docs/" aria-current="page">Docs</a><a class="toujours" href="../docs/whats-new.html">What's new</a></nav></details>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
     </div>
   </div>
 </header>
 <div class="conteneur doc">
   <nav class="doc-menu" aria-label="Documentation pages">
-    <a class="doc-menu-titre" href="./">Documentation</a>
-    <a href="quickstart.html">Quick start</a>
-    <a href="agents.html">Installing agents</a>
-    <a href="windows.html">Windows agent</a>
-    <a href="freebsd.html">FreeBSD agent</a>
-    <a href="web-interface.html" aria-current="page">mirador-server web interface</a>
-    <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server from the command line</a>
-    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
-    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
-    <a href="distribution.html">Official build or your own build</a>
-    <a href="translation.html">Translation (French / English)</a>
-    <a href="whats-new.html">What's new</a>
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html" aria-current="page">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
   </nav>
-  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><a href="quickstart.html">Quick start</a>
-    <a href="agents.html">Installing agents</a>
-    <a href="windows.html">Windows agent</a>
-    <a href="freebsd.html">FreeBSD agent</a>
-    <a href="web-interface.html" aria-current="page">mirador-server web interface</a>
-    <a href="help.html">Detailed interface help</a>
-    <a href="server-administration.html">Administering mirador-server from the command line</a>
-    <a href="backup-restore.html">Backing up and restoring mirador-server</a>
-    <a href="reverse-proxy.html">mirador-server behind a reverse proxy</a>
-    <a href="distribution.html">Official build or your own build</a>
-    <a href="translation.html">Translation (French / English)</a>
-    <a href="whats-new.html">What's new</a></nav></details>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html" aria-current="page">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#1-first-administrator">1. First administrator</a>
     <a href="#2-nginx-console-vhost">2. nginx (console vhost)</a>
@@ -159,7 +145,7 @@ server {
 <li><code>MIRADOR_PROXY</code> (startup file) = gateway of the <code>obs</code> network
 (<code>docker network inspect obs --format '{{(index .IPAM.Config 0).Gateway}}'</code>);
 otherwise all clients seem to come from nginx (lockout shared by all).</li>
-<li>With <code>MIRADOR_PROXY</code> (and without TLS done by mirador), the interface
+<li>With <code>MIRADOR_PROXY</code> (and without TLS done by Mirador), the interface
 only answers nginx and the machine itself (healthcheck): another
 container on the <code>obs</code> network gets &quot;403 accès direct refusé&quot; (direct
 access refused). If the whole interface answers 403, <code>MIRADOR_PROXY</code> is
@@ -280,51 +266,51 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Containers</td>
-<td>all Docker containers of the fleet, problems first (counter in the menu); CPU and memory every second while the page is open (SPEC § 526); machine and status filters; &quot;Logs&quot; button; &quot;Since&quot; and the package list need an up-to-date agent (SPEC § 42)</td>
+<td>all Docker containers of the fleet, problems first (counter in the menu); CPU and memory every second while the page is open; machine and status filters; &quot;Logs&quot; button; &quot;Since&quot; and the package list need an up-to-date agent</td>
 </tr>
 <tr>
 <td>Databases</td>
-<td>PostgreSQL, MySQL, MariaDB, MongoDB, Redis and Valkey read through their exporter: state, connections, memory, replicas, last export (SPEC § 430 and 431); graphs; SQLite and DuckDB found by the agent: size, growth, last write (SPEC § 427); help to monitor a database. In the menu as soon as there is one (SPEC § 406, <a href="help.html#databases">help</a>)</td>
+<td>PostgreSQL, MySQL, MariaDB, MongoDB, Redis and Valkey read through their exporter: state, connections, memory, replicas, last export; graphs; SQLite and DuckDB found by the agent: size, growth, last write; help to monitor a database. In the menu as soon as there is one (<a href="help.html#databases">help</a>)</td>
 </tr>
 <tr>
 <td>Power consumption</td>
-<td>watts from UPSes and management cards, kWh and cost per month, 30-day curve; price per kWh and UPS power to be set. In the menu as soon as a device reports its consumption (SPEC § 433, <a href="help.html#consommation">help</a>)</td>
+<td>watts from UPSes and management cards, kWh and cost per month, 30-day curve; price per kWh and UPS power to be set. In the menu as soon as a device reports its consumption (<a href="help.html#consommation">help</a>)</td>
 </tr>
 <tr>
 <td>Backups</td>
-<td>every backup, only here (no longer on the Scheduled tasks page, SPEC § 452), whatever the source: Proxmox VE and Backup Server, systemd timers and containers (restic, borg, pg_dump…, recognised by name), ping URL (Healthchecks.io and Uptime Kuma format: <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, size <code>octets=</code> and file count <code>fichiers=</code>), checked files, Windows Server Backup and Veeam Agent (Windows agent). &quot;With problems&quot; filter, per site, timeline (one dot per run over 24 h, 7 or 30 days: successful, failed, late, and those of the coming days; SPEC § 417), detected backups to follow, machines with no backup at all (&quot;Do not monitor&quot;), PBS datastore space (S3 cache recognised) with their latest verification and cleanup, latest copy per VM or machine (when, where, how many copies), restore tests to record, with a reminder (SPEC § 279), weekly report that can be turned off, &quot;Add a backup&quot; guide per tool. &quot;Backup&quot; setting (automatic / yes / no) in each task's settings. Module can be turned off (Settings › Features). mirador never starts nor restores anything (SPEC § 236)</td>
+<td>every backup, only here (no longer on the Scheduled tasks page), whatever the source: Proxmox VE and Backup Server, systemd timers and containers (restic, borg, pg_dump…, recognised by name), ping URL (Healthchecks.io and Uptime Kuma format: <code>/start</code>, <code>/fail</code>, <code>/&lt;code&gt;</code>, size <code>octets=</code> and file count <code>fichiers=</code>), checked files, Windows Server Backup and Veeam Agent (Windows agent). &quot;With problems&quot; filter, per site, timeline (one dot per run over 24 h, 7 or 30 days: successful, failed, late, and those of the coming days), detected backups to follow, machines with no backup at all (&quot;Do not monitor&quot;), PBS datastore space (S3 cache recognised) with their latest verification and cleanup, latest copy per VM or machine (when, where, how many copies), restore tests to record, with a reminder, weekly report that can be turned off, &quot;Add a backup&quot; guide per tool. &quot;Backup&quot; setting (automatic / yes / no) in each task's settings. Module can be turned off (Settings › Features). Mirador never starts nor restores anything</td>
 </tr>
 <tr>
 <td>Domains</td>
-<td>under Probes: &quot;To do&quot; with the DNS record to copy; expiry, registrar and lock, certificate, DNS servers, email of each name; changes over 30 days (DNS, registry, website addresses); certificates to check (off by default); &quot;Read again now&quot;. One page per domain (<code>/domains/&lt;domain&gt;</code>): websites and subdomains, SPF / DKIM / DMARC, encryption, allowed authorities (CAA), notes (SPEC § 393 to 395, 403 and 470, <a href="help.html#domains">help</a>)</td>
+<td>under Probes: &quot;To do&quot; with the DNS record to copy; expiry, registrar and lock, certificate, DNS servers, email of each name; changes over 30 days (DNS, registry, website addresses); certificates to check (off by default); &quot;Read again now&quot;. One page per domain (<code>/domains/&lt;domain&gt;</code>): websites and subdomains, SPF / DKIM / DMARC, encryption, allowed authorities (CAA), notes (<a href="help.html#domains">help</a>)</td>
 </tr>
 <tr>
 <td>CrowdSec</td>
-<td>administrators, once a CrowdSec is set: attacks seen, bans, alerts, search, metrics (SPEC § 504 and 505, <a href="help.html#crowdsec">help</a>)</td>
+<td>administrators, once a CrowdSec is set: attacks seen, bans, alerts, search, metrics (<a href="help.html#crowdsec">help</a>)</td>
 </tr>
 <tr>
 <td>Tunnels</td>
-<td>administrators, once a Pangolin server is set: tunnel state of each site, Newt version, traffic (SPEC § 411, <a href="help.html#tunnels">help</a>)</td>
+<td>administrators, once a Pangolin server is set: tunnel state of each site, Newt version, traffic (<a href="help.html#tunnels">help</a>)</td>
 </tr>
 <tr>
 <td>CrowdSec</td>
-<td>administrators, once it is set up: alerts and bans of your CrowdSec, banning and unbanning, allowlists (SPEC § 504, <a href="help.html#crowdsec">help</a>)</td>
+<td>administrators, once it is set up: alerts and bans of your CrowdSec, banning and unbanning, allowlists (<a href="help.html#crowdsec">help</a>)</td>
 </tr>
 <tr>
 <td>Mail</td>
-<td>administrators, once a mailcow or Stalwart server is set: messages (overview, logs, antispam and security of each one), queue, quarantine, protection, mailboxes, DMARC reports, status; never the content of a message (SPEC § 375 to 413, <a href="help.html#messagerie">help</a>)</td>
+<td>administrators, once a mailcow or Stalwart server is set: messages (overview, logs, antispam and security of each one), queue, quarantine, protection, mailboxes, DMARC reports, status; never the content of a message (<a href="help.html#messagerie">help</a>)</td>
 </tr>
 <tr>
 <td>Cybersecurity</td>
-<td>administrators; &quot;To handle&quot; by severity, topic or machine, with the age of each item and what was settled; Machines (security check-up, score out of 100), Access (SSH keys, logins), People (who opens what, departures), Attacks, Seen from the Internet, Timeline, Monthly report to print (SPEC § 396 to 405, 511 to 514, <a href="help.html#cybersecurity">help</a>)</td>
+<td>administrators; &quot;To handle&quot; by severity, topic or machine, with the age of each item and what was settled; Machines (security check-up, score out of 100), Access (SSH keys, logins), People (who opens what, departures), Attacks, Seen from the Internet, Timeline, Monthly report to print (<a href="help.html#cybersecurity">help</a>)</td>
 </tr>
 <tr>
 <td>Alerts</td>
-<td>current, open for 7 days or more shown apart (SPEC § 281), history, details, acknowledgement, one-click silence (or prefilled &quot;Other duration…&quot;, &quot;Recurring maintenance…&quot;); silences, maintenance windows, inhibitions, dependencies, editable after adding, target picked from lists (alert, machines, one label) with a preview of the affected alerts, duration or end date (SPEC § 215); sent messages; site outages (summary of data catch-up, SPEC § 39). When all machines of a site go silent at the same time: a single &quot;Site X unreachable&quot; message and a banner. Silences and maintenance page: <strong>monthly calendar</strong> (recurring maintenance windows unfolded, silences)</td>
+<td>current, open for 7 days or more shown apart, history, details, acknowledgement, one-click silence (or prefilled &quot;Other duration…&quot;, &quot;Recurring maintenance…&quot;); silences, maintenance windows, inhibitions, dependencies, editable after adding, target picked from lists (alert, machines, one label) with a preview of the affected alerts, duration or end date; sent messages; site outages (summary of data catch-up). When all machines of a site go silent at the same time: a single &quot;Site X unreachable&quot; message and a banner. Silences and maintenance page: <strong>monthly calendar</strong> (recurring maintenance windows unfolded, silences)</td>
 </tr>
 <tr>
 <td>Rules</td>
-<td>list by group (collapsed, except those with an alert or an error), search and filters (alerting, disabled, in error, with excluded machines); templates, form, test over 24 h or 7 days, compared with the saved rule (SPEC § 428); <strong>excluded machines</strong> of a rule, or a whole group / site that follows the fleet (&quot;Exclude…&quot; button, or &quot;Stop alerting for this machine&quot; on an alert: no end date, also for template rules); YAML Import / export and Changes tabs (audit log filtered on the rules)</td>
+<td>list by group (collapsed, except those with an alert or an error), search and filters (alerting, disabled, in error, with excluded machines); templates, form, test over 24 h or 7 days, compared with the saved rule; <strong>excluded machines</strong> of a rule, or a whole group / site that follows the fleet (&quot;Exclude…&quot; button, or &quot;Stop alerting for this machine&quot; on an alert: no end date, also for template rules); YAML Import / export and Changes tabs (audit log filtered on the rules)</td>
 </tr>
 <tr>
 <td>Logs</td>
@@ -336,15 +322,15 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>Blocked flows</td>
-<td>in the menu, under Network (SPEC § 452): flows blocked by the firewalls, live, on a world map and on &quot;My network&quot;; block list (<a href="server-administration.html">details</a>)</td>
+<td>in the menu, under Network: flows blocked by the firewalls, live, on a world map and on &quot;My network&quot;; block list (<a href="server-administration.html">details</a>)</td>
 </tr>
 <tr>
 <td>Wall display</td>
-<td><code>/wall</code> (menu, under Dashboards): for a wall display, same banner as the overview, machines to look at first, gauges, alert text in the tiles, Full screen button; fits the screen even with hundreds of machines; <code>/wall?site=…</code> for a single site (SPEC § 235)</td>
+<td><code>/wall</code> (menu, under Dashboards): for a wall display, same banner as the overview, machines to look at first, gauges, alert text in the tiles, Full screen button; fits the screen even with hundreds of machines; <code>/wall?site=…</code> for a single site</td>
 </tr>
 <tr>
 <td>Settings</td>
-<td>features (everything that can be turned on or off: modules, IPAM, GeoIP, vulnerabilities of updates, Explorer, status page, single sign-on, mail, tunnels; what leaves the server is stated), notifications, (Olvid), retention, mirador backup, sites / types / configuration groups, access (users, security, single sign-on, audit: SPEC § 452), interface (time zone, language, addresses, appearance), export / import; same names and same order in the tabs and the cards. At the bottom, &quot;Elsewhere in mirador&quot;: the settings stored with what they relate to (agent configuration and updates in Machines, silences in Alerts, users, security, audit)</td>
+<td>features (everything that can be turned on or off: modules, IPAM, GeoIP, vulnerabilities of updates, Explorer, status page, single sign-on, mail, tunnels; what leaves the server is stated), notifications, (Olvid), retention, Mirador backup, sites / types / configuration groups, access (users, security, single sign-on, audit), interface (time zone, language, addresses, appearance), export / import; same names and same order in the tabs and the cards. At the bottom, &quot;Elsewhere in Mirador&quot;: the settings stored with what they relate to (agent configuration and updates in Machines, silences in Alerts, users, security, audit)</td>
 </tr>
 <tr>
 <td>Agent configuration</td>
@@ -352,43 +338,43 @@ sessions (they are in memory).</p>
 </tr>
 <tr>
 <td>System updates</td>
-<td>tab in Machines: pending packages (apt, dnf, zypper) read by the agents; by machine or by package, &quot;Pending since&quot;, command to copy (mirador installs nothing); orange badge = machines with security updates (SPEC § 233)</td>
+<td>tab in Machines: pending packages (apt, dnf, zypper) read by the agents; by machine or by package, &quot;Pending since&quot;, command to copy (Mirador installs nothing); orange badge = machines with security updates</td>
 </tr>
 <tr>
 <td>Inventory</td>
-<td>tab in Machines: vendor, model, type, BIOS, OS, CPU and clock sync (NTP, server in use, SPEC § 426) of each machine, search, CSV export; warranty and end of support, module can be turned off (SPEC § 280) (<a href="help.html#inventaire">help</a>)</td>
+<td>tab in Machines: vendor, model, type, BIOS, OS, CPU and clock sync (NTP, server in use) of each machine, search, CSV export; warranty and end of support, module can be turned off (<a href="help.html#inventaire">help</a>)</td>
 </tr>
 <tr>
 <td>Disks, VM sizing, Deadlines</td>
-<td>tabs in Machines › Inventory: health of every disk, <code>smartctl</code> commands to copy (SPEC § 491, <a href="help.html#disques">help</a>); VMs too large or too small (SPEC § 492, <a href="help.html#taille-des-vm">help</a>); every end date in the fleet (SPEC § 494, <a href="help.html#echeances">help</a>)</td>
+<td>tabs in Machines › Inventory: health of every disk, <code>smartctl</code> commands to copy (<a href="help.html#disques">help</a>); VMs too large or too small (<a href="help.html#taille-des-vm">help</a>); every end date in the fleet (<a href="help.html#echeances">help</a>)</td>
 </tr>
 <tr>
 <td>Compare, Off-site, Work log</td>
-<td>tab in Machines › Inventory: two machines side by side (SPEC § 499, <a href="help.html#comparer">help</a>); tab in Backups: what has no copy elsewhere (SPEC § 497, <a href="help.html#hors-site">help</a>); a machine's page › Activity: what you did on it (SPEC § 498, <a href="help.html#carnet">help</a>)</td>
+<td>tab in Machines › Inventory: two machines side by side (<a href="help.html#comparer">help</a>); tab in Backups: what has no copy elsewhere (<a href="help.html#hors-site">help</a>); a machine's page › Activity: what you did on it (<a href="help.html#carnet">help</a>)</td>
 </tr>
 <tr>
 <td>Contracts and licences, If it goes down, Recovery</td>
-<td>bottom of the Deadlines page: what you write by hand, with an alert before the date (SPEC § 500, <a href="help.html#echeances">help</a>); button on a machine's page: what goes down with it (SPEC § 501, <a href="help.html#si-elle-s-arrete">help</a>); tab in Machines › Inventory, administrators: in which order to switch everything back on, to download beforehand (SPEC § 502, <a href="help.html#dossier-de-reprise">help</a>)</td>
+<td>bottom of the Deadlines page: what you write by hand, with an alert before the date (<a href="help.html#echeances">help</a>); button on a machine's page: what goes down with it (<a href="help.html#si-elle-s-arrete">help</a>); tab in Machines › Inventory, administrators: in which order to switch everything back on, to download beforehand (<a href="help.html#dossier-de-reprise">help</a>)</td>
 </tr>
 <tr>
 <td>Space to reclaim</td>
-<td>tab in Containers: Docker images and volumes without a container, build cache, commands to copy (SPEC § 496, <a href="help.html#place-docker">help</a>)</td>
+<td>tab in Containers: Docker images and volumes without a container, build cache, commands to copy (<a href="help.html#place-docker">help</a>)</td>
 </tr>
 <tr>
 <td>Internet connection, Monthly report</td>
-<td>tab in Probes: losses and bad hours per site (SPEC § 493, <a href="help.html#connexion-internet">help</a>); Alerts › History: the fleet's month, to print (SPEC § 495, <a href="help.html#rapport-du-mois">help</a>)</td>
+<td>tab in Probes: losses and bad hours per site (<a href="help.html#connexion-internet">help</a>); Alerts › History: the fleet's month, to print (<a href="help.html#rapport-du-mois">help</a>)</td>
 </tr>
 <tr>
 <td>Users, Security, Audit</td>
-<td>Settings › Access (SPEC § 452): accounts, sessions, lockout, address list, audit log</td>
+<td>Settings › Access: accounts, sessions, lockout, address list, audit log</td>
 </tr>
 <tr>
 <td>Mirador health</td>
-<td>what keeps mirador running: server, collectors, agents, and what the server fetches from outside; &quot;to look at&quot; only when a failure lasts (SPEC § 270, 335 and 414)</td>
+<td>what keeps Mirador running: server, collectors, agents, and what the server fetches from outside; &quot;to look at&quot; only when a failure lasts</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Picking machines</strong> (SPEC § 216): the same picker everywhere (silences,
+<p><strong>Picking machines</strong>: the same picker everywhere (silences,
 maintenance windows, dependencies, Sites and groups, Excluded machines,
 Known SSH addresses, New rule). Type part of the name, filter by site or
 group, check; &quot;Check all&quot; takes the displayed results (50 at most);
@@ -413,7 +399,7 @@ The detailed help is in <a href="help.html"><code>help.md</code></a> (&quot;Lear
 <ol>
 <li>Settings › Notifications › Olvid › <strong>setup assistant</strong>
 (<a href="https://github.com/prohand/mirador-stack/blob/main/docs/olvid.md">olvid.md</a> § 0, French): start the daemon (<code>olvid</code>
-profile of the compose file), paste its admin key; mirador creates the
+profile of the compose file), paste its admin key; Mirador creates the
 bot and turns Olvid on. The &quot;Olvid&quot; tab only appears once Olvid is
 turned on.</li>
 <li>Settings › Olvid: in the Olvid app on the phone, <em>add a contact</em> and
@@ -434,7 +420,7 @@ try 5 min after startup). It must be able to reach
 <h2 id="9-editing-dashboards-admins">9. Editing dashboards (admins)</h2>
 <ul>
 <li><strong>Dashboards</strong> › &quot;Manage dashboards&quot;: create, duplicate, export (JSON),
-import (Grafana export or mirador dashboard), delete (2FA code).</li>
+import (Grafana export or Mirador dashboard), delete (2FA code).</li>
 <li>The 6 <strong>built-in</strong> dashboards are offered (at the bottom of the
 Dashboards page): &quot;Preview&quot; then &quot;Install&quot;. Once installed, they can be
 edited and deleted like the others; &quot;Restore the original&quot; puts back
@@ -463,7 +449,7 @@ changed in the meantime&quot;).</li>
 layout.</li>
 </ul>
 <h2 id="10-choosing-what-is-monitored-on-each-machine">10. Choosing what is monitored on each machine</h2>
-<p>On a machine's page, &quot;To monitor on this machine&quot; block (SPEC § 19).</p>
+<p>On a machine's page, &quot;To monitor on this machine&quot; block.</p>
 <ul>
 <li><strong>Detected, to review</strong>: what the agent found and is not monitored yet
 (fans, ZFS pools, software RAID, new services). Choose &quot;Monitor&quot;,
@@ -485,7 +471,7 @@ out until it is updated; the rest works.</li>
 <li>Removing &quot;SMART disks&quot;, &quot;Firewall&quot; or &quot;Certificates&quot; stops sending, not
 the machine's root helper. To stop it too: <code>MIRADOR_SMART=non</code>
 (or <code>MIRADOR_PAREFEU=non</code>) in <code>/etc/mirador-agent/agent.conf</code>.</li>
-<li><strong>Item by item</strong> (SPEC § 21, recent agent):
+<li><strong>Item by item</strong> (recent agent):
 <ul>
 <li>&quot;System: disks, interfaces, mounts&quot;: keep or remove a specific disk,
 network interface or mount point; &quot;Restore&quot; puts it back;</li>
@@ -561,7 +547,7 @@ back to an older agent. If a bound machine goes silent after a
 reinstall: &quot;Unbind&quot;, wait a minute, &quot;Bind&quot;.</li>
 </ul>
 <h2 id="13-on-a-phone-and-as-an-app">13. On a phone, and as an app</h2>
-<p>Install mirador on the home screen (nothing to install on the server):</p>
+<p>Install Mirador on the home screen (nothing to install on the server):</p>
 <ul>
 <li><strong>iPhone / iPad</strong> (Safari): Share › &quot;Add to Home Screen&quot;.</li>
 <li><strong>Android</strong> (Chrome): menu ⋮ › &quot;Install app&quot;.</li>
@@ -604,10 +590,10 @@ Everything is set in <strong>Settings › Single sign-on</strong> (2FA code aske
 <li>At the provider: create a &quot;confidential&quot; client (authorization code),
 with the <strong>redirect URI</strong> shown on the page
 (<code>https://YOUR-CONSOLE/login/oidc/callback</code>).</li>
-<li>In mirador: provider address (issuer, e.g.
+<li>In Mirador: provider address (issuer, e.g.
 <code>https://idp.example.com/realms/home</code>), client ID and secret, tick
 &quot;Enable&quot;. The interface address is entered only once, in Settings ›
-Interface (SPEC § 452): changing it asks for the 2FA code and changes the
+Interface: changing it asks for the 2FA code and changes the
 return address to declare.</li>
 <li>A button appears on the login page.</li>
 </ol>
@@ -629,7 +615,7 @@ the same name automatically. Never an admin account automatically.</li>
 <li><strong>New account</strong> (&quot;Create the account&quot; option): read-only role, or admin
 if the person is in the <strong>administrators group</strong>.</li>
 <li><strong>Required group</strong> (option): only its members get in.</li>
-<li><strong>2FA</strong>: mirador's is always asked of admins (sensitive actions); for
+<li><strong>2FA</strong>: Mirador's is always asked of admins (sensitive actions); for
 read-only accounts only if the option is ticked (otherwise, enable
 two-factor authentication at the provider).</li>
 <li>Password login stays available (fallback if the provider is down).</li>
@@ -660,41 +646,25 @@ two-factor authentication at the provider).</li>
   <div class="conteneur">
     <div class="pied">
       <div>
-        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="26" height="26"><span>mirador</span></a>
-        <p>Lightweight, self-hosted monitoring for Linux, Windows and FreeBSD. Free software.</p>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
       </div>
-      <div>
-        <h2>Product</h2>
-        <ul>
-          <li><a href="../#features">Features</a></li>
-          <li><a href="../#agents">Agents</a></li>
-          <li><a href="../#security">Security</a></li>
-          <li><a href="../#sizing">Sizing</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Documentation</h2>
-        <ul>
-          <li><a href="../docs/quickstart.html">Quick start</a></li>
-          <li><a href="../docs/agents.html">Installing agents</a></li>
-          <li><a href="../docs/web-interface.html">Web interface</a></li>
-          <li><a href="../docs/backup-restore.html">Backup and restore</a></li>
-        </ul>
-      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
       <div>
         <h2>Project</h2>
         <ul>
           <li><a href="../docs/whats-new.html">What's new</a></li>
           <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
           <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
-          <li><a href="https://github.com/prohand/mirador-stack/issues">Issues</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
           <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
         </ul>
       </div>
     </div>
-    <div class="mentions"><span>© mirador-stack · Free software under the GNU GPL v3 or later.</span></div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
   </div>
 </footer>
-<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mirador-langue',a.hreflang)}catch(e){}})});document.querySelectorAll('.menu-tel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

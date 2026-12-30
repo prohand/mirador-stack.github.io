@@ -1,27 +1,35 @@
-# Site de présentation de mirador-stack
+# Site de présentation de Mirador
 
-Site statique (HTML + CSS, aucune ressource externe) publié par
-GitHub Pages. Un seul petit script (`outils/commun.py`) : l'accueil anglais
-renvoie vers `/fr/` si le navigateur préfère le français ; un clic sur EN ou
-FR mémorise le choix (localStorage, aucun cookie).
+Site statique (HTML + CSS, aucune ressource externe) publié par GitHub Pages.
+Les pages marchent sans script. `assets/site.js` ajoute la recherche dans la
+documentation, le bouton « Copier » et la langue choisie (localStorage, aucun
+cookie) ; l'accueil anglais renvoie vers `/fr/` si le navigateur préfère le
+français.
 
 - `index.html` (anglais) et `fr/index.html` (français) : page d'accueil,
-  **générée** par `outils/construire-accueil.py` (textes dans `T["en"]` et `T["fr"]`) ;
-- `outils/commun.py` : en-tête, pied de page et libellés partagés par les deux scripts ;
-- `outils/scene.py` : l'image de l'accueil (le mirador et sa vallée), dessinée en
-  SVG dans la page ; ses couleurs, jour et nuit, sont les variables `--s-*` de
-  `assets/style.css` ;
-- `assets/style.css` : styles (clair ou sombre selon l'appareil) ;
-- `assets/fonts/` : Marcellus pour les titres, Inter pour le texte (licences SIL
-  OFL, voir `LICENCE-*.txt`) ;
+  **générée** par `outils/construire-accueil.py` (textes dans `T["en"]` et
+  `T["fr"]`, captures de la console dans `ECRANS`) ;
+- `guides/fr/`, `guides/en/` : les guides illustrés, en Markdown. C'est ici
+  qu'on les modifie. Les deux blocs en plus (captures à repères, terminaux)
+  sont expliqués en tête de `outils/guides.py` ;
+- `outils/commun.py` : en-tête, pied de page et libellés partagés ;
+- `assets/style.css` : styles (clair ou sombre selon l'appareil), la baie comprise ;
+- `assets/fonts/` : IBM Plex (Sans, Sans Condensed, Mono ; licence SIL OFL) ;
+- `assets/recherche-fr.json`, `recherche-en.json` : index de la recherche, **généré** ;
 - `assets/img/en/`, `assets/img/fr/` : captures de l'interface (WebP),
   prises sur une démo locale (4 conteneurs, données factices, jeton masqué) ;
   `nom.webp` le jour, `nom-nuit.webp` en mode sombre ; `theme-…-jour` et
   `theme-…-nuit` pour les huit apparences ;
-- `assets/img/og.png`, `og-fr.png` : image d'aperçu des liens partagés ;
+  `guide-….webp` : captures des guides ;
+- `assets/img/og.png`, `og-fr.png` : image d'aperçu des liens partagés, prise sur
+  l'accueil par `outils/image-partage.js` ;
 - `404.html` (page introuvable) et `sitemap.xml` (plan du site) : générés eux aussi ;
 - `docs/` (anglais) et `fr/docs/` (français) : la documentation, **générée**
-  depuis `docs/` du dépôt mirador-stack (ne pas modifier à la main).
+  depuis `docs/` du dépôt mirador-stack et depuis `guides/` (ne pas modifier à la main).
+
+Textes : une majuscule à chaque phrase et à chaque étiquette, « Mirador » avec
+sa majuscule (sauf dans `mirador-agent`, `mirador-server`, `mirador-stack`), et
+des phrases simples, comme on parlerait à un collègue.
 
 ## Modifier l'accueil
 
@@ -58,9 +66,16 @@ de la page). `_versions` ajoute à une version un résumé, ce qu'il faut mettre
 à jour (`maj`) et des captures (`assets/img/<langue>/<image>.webp` et
 `-nuit.webp`, 1000 × 667, prises sans le menu).
 
-Pages publiées et ordre du menu : liste `PAGES` en tête du script. Les
+Pages publiées : liste `PAGES` en tête du script ; menu rangé par besoin : `MENU`. Les
 guides propres à une installation (migration, Olvid, Pangolin) et le cahier
 des charges restent seulement dans le dépôt : leurs liens mènent à GitHub.
+
+## Refaire les captures des guides
+
+`outils/captures-guides.js` les prend sur la démo de mirador-stack et note la
+place des repères numérotés dans `outils/reperes.json`. Convertir ensuite les
+PNG en WebP dans `assets/img/<langue>/`, puis relancer `construire-docs.py`.
+Le nombre de repères et de textes doit être le même, sinon le script s'arrête.
 
 ## Publier
 

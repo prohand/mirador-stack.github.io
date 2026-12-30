@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a machine — Mirador</title>
+<meta name="description" content="Mirador writes the command, you paste it on the machine, then you give your approval. The first metrics arrive within a minute.">
+<link rel="canonical" href="https://prohand.github.io/mirador-stack.github.io/docs/add-a-machine.html">
+<meta property="og:title" content="Add a machine — Mirador">
+<meta property="og:description" content="Mirador writes the command, you paste it on the machine, then you give your approval. The first metrics arrive within a minute.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prohand.github.io/mirador-stack.github.io/docs/add-a-machine.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://prohand.github.io/mirador-stack.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://prohand.github.io/mirador-stack.github.io/docs/add-a-machine.html">
+<link rel="alternate" hreflang="fr" href="https://prohand.github.io/mirador-stack.github.io/fr/docs/ajouter-une-machine.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-doc">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+    <div class="recherche" data-index="../assets/recherche-en.json" data-base="../docs/" data-rien="Nothing found. Try a shorter word." hidden><input type="search" id="q-entete" role="combobox" aria-expanded="false" aria-controls="r-entete" aria-autocomplete="list" autocomplete="off" aria-label="Search the documentation" placeholder="Search the documentation"><kbd aria-hidden="true">/</kbd><div class="resultats" id="r-entete" role="listbox" aria-label="Search the documentation" hidden></div></div>
+    <nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <a href="add-a-machine.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="../fr/docs/ajouter-une-machine.html" hreflang="fr" lang="fr">FR</a>
+      </div>
+      <a class="bouton-gh" href="https://github.com/prohand/mirador-stack" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <details class="menu-tel"><summary>Menu</summary><nav aria-label="Main"><a href="../#features">Features</a><a href="../docs/install.html">Install</a><a href="../docs/" aria-current="page">Documentation</a><a href="../docs/whats-new.html">What's new</a></nav></details>
+    </div>
+  </div>
+</header>
+<div class="conteneur doc">
+  <nav class="doc-menu" aria-label="Documentation pages">
+    <div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html" aria-current="page">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div>
+  </nav>
+  <details class="doc-menu-tel"><summary>Documentation pages</summary><nav aria-label="Documentation pages"><div class="doc-groupe"><h2>Getting started</h2><a href="install.html">Install the server</a><a href="add-a-machine.html" aria-current="page">Add a machine</a><a href="get-alerts.html">Get the alerts</a></div>
+    <div class="doc-groupe"><h2>Day to day</h2><a href="see-attacks.html">See who is attacking you</a><a href="watch-backups.html">Watch your backups</a><a href="web-interface.html">Tour of the interface</a><a href="help.html">Help, page by page</a></div>
+    <div class="doc-groupe"><h2>Agents</h2><a href="agents.html">Every way to install</a><a href="windows.html">On Windows</a><a href="freebsd.html">On FreeBSD</a></div>
+    <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
+    <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
+  <div class="doc-centre">
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#create-the-command">Create the command</a>
+    <a href="#paste-it-on-the-machine">Paste it on the machine</a>
+    <a href="#give-your-approval">Give your approval</a></nav></details>
+  <main id="contenu" class="prose">
+<h1>Add a machine</h1>
+<p class="chapeau">Mirador writes the command, you paste it on the machine, then you give your approval. The first metrics arrive within a minute.</p>
+<dl class="fiche"><div><dt>In Mirador</dt><dd>Machines › Add a machine</dd></div><div><dt>On the machine</dt><dd>Root or administrator access</dd></div><div><dt>Network</dt><dd>A way out to port 9440</dd></div></dl>
+<h2 class="etape" id="create-the-command"><span class="no">1</span> Create the command</h2>
+<p>Give the machine a name and create the command. The site and the group can wait.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-add-machine-nuit.webp"><img src="../assets/img/en/guide-add-machine.webp" alt="Add a machine page" width="1000" height="575" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:33.4%;top:23.5%">1</span><span class="repere" style="left:18.5%;top:76.1%">2</span><span class="repere" style="left:44.4%;top:94.4%">3</span></div></div><figcaption><ol class="legende"><li><span>Keep this choice for a server, a VPS or a Raspberry Pi.</span></li><li><span>The name you will see everywhere in Mirador.</span></li><li><span>The command shows up here, with a token that works only once.</span></li></ol></figcaption></figure>
+<h2 class="etape" id="paste-it-on-the-machine"><span class="no">2</span> Paste it on the machine</h2>
+<p>The agent is downloaded from your own server, and the script checks its fingerprint before installing it. It opens no port: the agent always makes the call.</p>
+<div class="terminal onglets"><input type="radio" name="term1" id="term1-0" checked><label for="term1-0">Linux</label><div class="vue"><pre tabindex="0"><code><span class="cmd"><span class="p">$</span> <kbd>curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o mirador-agent-install.sh</kbd></span>
+<span class="cmd"><span class="p">$</span> <kbd>MIRADOR_JETON=mirador_enrol_… bash mirador-agent-install.sh --serveur https://mirador.example.org:9440</kbd></span>
+<span class="s">==&gt; Downloading mirador-agent (amd64) from https://mirador.example.org:9440</span>
+<span class="s">==&gt; systemd units</span>
+<span class="s">==&gt; Waiting for startup</span>
+
+<span class="s"> mirador-agent 0.55.1 installed on web01 (mirador-server mode)</span>
+
+<span class="s"> The agent is waiting for approval: in the mirador web interface, Machines page, approve 'web01'.</span></code></pre></div><input type="radio" name="term1" id="term1-1"><label for="term1-1">Windows</label><div class="vue"><pre tabindex="0"><code><span class="c"># In PowerShell, opened as administrator</span>
+<span class="cmd"><span class="p">&gt;</span> <kbd>$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing https://mirador.example.org:9440/api/agent/v1/install/windows -OutFile mirador-agent-install.ps1</kbd></span>
+<span class="cmd"><span class="p">&gt;</span> <kbd>$env:MIRADOR_JETON='mirador_enrol_…'; powershell -ExecutionPolicy Bypass -File .\mirador-agent-install.ps1 -Serveur https://mirador.example.org:9440</kbd></span></code></pre></div><input type="radio" name="term1" id="term1-2"><label for="term1-2">FreeBSD</label><div class="vue"><pre tabindex="0"><code><span class="c"># curl is required: pkg install curl</span>
+<span class="cmd"><span class="p">$</span> <kbd>curl -fsSL https://mirador.example.org:9440/api/agent/v1/install/freebsd -o mirador-agent-install-freebsd.sh</kbd></span>
+<span class="cmd"><span class="p">$</span> <kbd>env MIRADOR_JETON=mirador_enrol_… sh mirador-agent-install-freebsd.sh --serveur https://mirador.example.org:9440</kbd></span></code></pre></div><button type="button" class="copier" data-copie="Copied" hidden>Copy</button></div>
+<p>Three options that often help on Linux and FreeBSD:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--sans-logs</code></td>
+<td>Sends the metrics but not the logs</td>
+</tr>
+<tr>
+<td><code>--proxy URL</code></td>
+<td>Goes out through your proxy</td>
+</tr>
+<tr>
+<td><code>--ca FILE</code></td>
+<td>Accepts a certificate signed by your own authority</td>
+</tr>
+</tbody>
+</table>
+<h2 class="etape" id="give-your-approval"><span class="no">3</span> Give your approval</h2>
+<p>The machine asks to join. Check its name and address, then approve. Until you say so, it cannot send anything.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-approve-nuit.webp"><img src="../assets/img/en/guide-approve.webp" alt="Machines page, with a machine asking to join" width="1000" height="372" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:77%;top:88.2%">1</span></div></div><figcaption><ol class="legende"><li><span>Click here to check the request and accept it.</span></li></ol></figcaption></figure>
+<blockquote>
+<p><strong>The machine does not show up?</strong></p>
+<p>On the machine, <code>journalctl -u mirador-agent -n 40</code> shows what is stuck. It is almost always a closed way out to port 9440, or a certificate the machine does not know.</p>
+</blockquote>
+
+<h2 class="et-apres">What next?</h2>
+<div class="suite"><a href="get-alerts.html"><strong>Get the alerts</strong><span>Choose where the messages go</span></a><a href="agents.html#mass-installation"><strong>Install on a whole fleet</strong><span>Ansible, GPO, Intune</span></a></div>
+    <p class="doc-source"><a href="https://github.com/prohand/mirador-stack.github.io/blob/main/guides/en/add-a-machine.md">Edit this guide on GitHub</a></p>
+  </main>
+  </div>
+  <nav class="sommaire" aria-label="On this page">
+    <p class="doc-titre-page">On this page</p>
+    <a href="#create-the-command">Create the command</a>
+    <a href="#paste-it-on-the-machine">Paste it on the machine</a>
+    <a href="#give-your-approval">Give your approval</a>
+  </nav>
+</div>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="marque" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28"><span>Mirador</span></a>
+        <p>Monitoring for your Linux, Windows and FreeBSD machines, on your own server. Free software.</p>
+      </div>
+      <div><h2>Mirador</h2><ul><li><a href="../#features">Features</a></li><li><a href="../#agents">Agents</a></li><li><a href="../#security">Security</a></li><li><a href="../#sizing">Sizing</a></li><li><a href="../#appearances">Looks</a></li></ul></div>
+      <div><h2>Documentation</h2><ul><li><a href="../docs/install.html">Install the server</a></li><li><a href="../docs/add-a-machine.html">Add a machine</a></li><li><a href="../docs/get-alerts.html">Get the alerts</a></li><li><a href="../docs/web-interface.html">Web interface</a></li></ul></div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../docs/whats-new.html">What's new</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack">Source code</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/releases">Releases</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/issues">Report a problem</a></li>
+          <li><a href="https://github.com/prohand/mirador-stack/blob/main/LICENSE">Licence (GPL-3.0)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mentions">Free software under the GNU GPL v3 or later.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
