@@ -70,7 +70,7 @@
 <span class="cmd"><span class="p">$</span> <kbd>cd mirador-stack/deploy/demarrage-rapide</kbd></span>
 <span class="cmd"><span class="p">$</span> <kbd>cp .env.exemple .env</kbd></span></code></pre></div>
 <p>Then open two files in your editor. In <code>.env</code>, set the version to run and your time zone:</p>
-<div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:0.55.1</span>
+<div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_IMAGE=ghcr.io/prohand/mirador-server:0.55.2</span>
 <span class="s">TZ=Europe/London</span></code></pre></div>
 <p>In <code>server.conf</code>, change a single line, the one with your DNS name:</p>
 <div class="terminal"><pre tabindex="0"><code><span class="s">MIRADOR_TLS_AUTO=mirador.example.org</span></code></pre></div>
@@ -96,7 +96,7 @@
 <figure class="etroite"><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-first-account-nuit.webp"><img src="../assets/img/en/guide-first-account.webp" alt="First account form" width="600" height="523" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:82.8%;top:40.7%">1</span><span class="repere" style="left:82.8%;top:54.5%">2</span><span class="repere" style="left:82.8%;top:93.5%">3</span></div></div><figcaption><ol class="legende"><li><span>Paste the token from the log here.</span></li><li><span>Pick your name. The password needs at least 12 characters.</span></li><li><span>Once the account exists, you set up 2FA with your phone.</span></li></ol></figcaption></figure>
 <h2 class="etape" id="answer-the-assistant"><span class="no">5</span> Answer the assistant</h2>
 <p>It asks a few questions, then leaves you alone. You can change everything later in the settings.</p>
-<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-setup-nuit.webp"><img src="../assets/img/en/guide-setup.webp" alt="First start assistant" width="1000" height="488" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:26%;top:25.5%">1</span><span class="repere" style="left:20.1%;top:63.4%">2</span></div></div><figcaption><ol class="legende"><li><span>Your language, and your time zone so that the times are right.</span></li><li><span>The address you open in your browser, and the one the agents use, with port 9440.</span></li></ol></figcaption></figure>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-setup-nuit.webp"><img src="../assets/img/en/guide-setup.webp" alt="First start assistant" width="1000" height="488" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:26.3%;top:25.5%">1</span><span class="repere" style="left:20.4%;top:63.4%">2</span></div></div><figcaption><ol class="legende"><li><span>Your language, and your time zone so that the times are right.</span></li><li><span>The address you open in your browser, and the one the agents use, with port 9440.</span></li></ol></figcaption></figure>
 <p>Then tick what you really have: Docker, UPS units, web traffic… The rest disappears from the menus.</p>
 
 <h2 class="et-apres">What next?</h2>

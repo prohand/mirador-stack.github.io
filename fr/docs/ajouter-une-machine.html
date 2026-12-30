@@ -64,7 +64,7 @@
 <dl class="fiche"><div><dt>Dans Mirador</dt><dd>Machines › Ajouter une machine</dd></div><div><dt>Sur la machine</dt><dd>Un accès root ou administrateur</dd></div><div><dt>Réseau</dt><dd>Une sortie vers le port 9440</dd></div></dl>
 <h2 class="etape" id="créer-la-commande"><span class="no">1</span> Créer la commande</h2>
 <p>Donnez un nom à la machine et créez la commande. Le site et le groupe peuvent attendre.</p>
-<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-add-machine-nuit.webp"><img src="../../assets/img/fr/guide-add-machine.webp" alt="Page Ajouter une machine" width="1000" height="575" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:33.4%;top:23.5%">1</span><span class="repere" style="left:18.5%;top:76.1%">2</span><span class="repere" style="left:48.1%;top:94.4%">3</span></div></div><figcaption><ol class="legende"><li><span>Pour un serveur, un VPS ou un Raspberry, gardez ce choix.</span></li><li><span>Le nom que vous verrez partout dans Mirador.</span></li><li><span>La commande s'affiche ici, avec un jeton qui ne sert qu'une fois.</span></li></ol></figcaption></figure>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-add-machine-nuit.webp"><img src="../../assets/img/fr/guide-add-machine.webp" alt="Page Ajouter une machine" width="1000" height="551" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:33.4%;top:24.5%">1</span><span class="repere" style="left:18.5%;top:79.5%">2</span><span class="repere" style="left:32.3%;top:94.2%">3</span></div></div><figcaption><ol class="legende"><li><span>Pour un serveur, un VPS ou un Raspberry, gardez ce choix.</span></li><li><span>Le nom que vous verrez partout dans Mirador.</span></li><li><span>La commande s'affiche ici, avec un jeton qui ne sert qu'une fois.</span></li></ol></figcaption></figure>
 <h2 class="etape" id="la-coller-sur-la-machine"><span class="no">2</span> La coller sur la machine</h2>
 <p>L'agent se télécharge depuis votre serveur, et le script vérifie son empreinte avant de l'installer. Il n'ouvre aucun port : c'est toujours lui qui appelle.</p>
 <div class="terminal onglets"><input type="radio" name="term1" id="term1-0" checked><label for="term1-0">Linux</label><div class="vue"><pre tabindex="0"><code><span class="cmd"><span class="p">$</span> <kbd>curl -fsSL https://mirador.example.org:9440/api/agent/v1/install -o mirador-agent-install.sh</kbd></span>
@@ -73,9 +73,9 @@
 <span class="s">==&gt; Unités systemd</span>
 <span class="s">==&gt; Attente du démarrage</span>
 
-<span class="s"> mirador-agent 0.55.1 installé sur web01 (mode mirador-server)</span>
+<span class="s"> mirador-agent 0.55.2 installé sur web01 (mode mirador-server)</span>
 
-<span class="s"> L'agent attend son approbation : dans l'interface de mirador, page Machines, approuver « web01 ».</span></code></pre></div><input type="radio" name="term1" id="term1-1"><label for="term1-1">Windows</label><div class="vue"><pre tabindex="0"><code><span class="c"># Dans PowerShell, ouvert en administrateur</span>
+<span class="s"> L'agent attend son approbation : dans l'interface de Mirador, page Machines, approuver « web01 ».</span></code></pre></div><input type="radio" name="term1" id="term1-1"><label for="term1-1">Windows</label><div class="vue"><pre tabindex="0"><code><span class="c"># Dans PowerShell, ouvert en administrateur</span>
 <span class="cmd"><span class="p">&gt;</span> <kbd>$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing https://mirador.example.org:9440/api/agent/v1/install/windows -OutFile mirador-agent-install.ps1</kbd></span>
 <span class="cmd"><span class="p">&gt;</span> <kbd>$env:MIRADOR_JETON='mirador_enrol_…'; powershell -ExecutionPolicy Bypass -File .\mirador-agent-install.ps1 -Serveur https://mirador.example.org:9440</kbd></span></code></pre></div><input type="radio" name="term1" id="term1-2"><label for="term1-2">FreeBSD</label><div class="vue"><pre tabindex="0"><code><span class="c"># curl est nécessaire : pkg install curl</span>
 <span class="cmd"><span class="p">$</span> <kbd>curl -fsSL https://mirador.example.org:9440/api/agent/v1/install/freebsd -o mirador-agent-install-freebsd.sh</kbd></span>
@@ -105,7 +105,7 @@
 </table>
 <h2 class="etape" id="donner-votre-accord"><span class="no">3</span> Donner votre accord</h2>
 <p>La machine demande à entrer. Regardez son nom et son adresse, puis approuvez. Tant que vous n'avez rien dit, elle ne peut rien envoyer.</p>
-<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-approve-nuit.webp"><img src="../../assets/img/fr/guide-approve.webp" alt="Page Machines, avec une machine qui demande à entrer" width="1000" height="372" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:75.3%;top:88.2%">1</span></div></div><figcaption><ol class="legende"><li><span>Un clic ici pour vérifier la demande et l'accepter.</span></li></ol></figcaption></figure>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/guide-approve-nuit.webp"><img src="../../assets/img/fr/guide-approve.webp" alt="Page Machines, avec une machine qui demande à entrer" width="1000" height="372" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:75%;top:88.2%">1</span></div></div><figcaption><ol class="legende"><li><span>Un clic ici pour vérifier la demande et l'accepter.</span></li></ol></figcaption></figure>
 <blockquote>
 <p><strong>La machine n'apparaît pas ?</strong></p>
 <p>Sur la machine, <code>journalctl -u mirador-agent -n 40</code> montre ce qui bloque. C'est presque toujours une sortie fermée vers le port 9440, ou un certificat que la machine ne connaît pas.</p>
