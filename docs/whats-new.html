@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.58">0.58 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.59">0.59 releases</a>
+    <a href="#v0.58">0.58 releases</a>
     <a href="#v0.57">0.57 releases</a>
     <a href="#v0.56">0.56 releases</a>
     <a href="#v0.55">0.55 releases</a>
@@ -112,6 +113,28 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.59">0.59 releases</h2>
+<section class="version"><h3 id="v0.59.0">0.59.0 <small>December 31, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.59.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">You no longer lose what you typed, or your place on the page. Mirador also shows where post-quantum encryption is in place, and gets ready to change its signing key.</p>
+<p class="maj">Update the server, then the agents and the collectors. No install command to run again.</p>
+<ul class="changements">
+<li class="avec-points"><span>Clearer alert, events, databases and updates pages</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/303">#303</a><ul><li>Alert page: no more duplicate buttons or lines, and values placed in time (“at the start”, “highest”, “now”)</li><li>Events: settings changed one after another fit on one line you can unfold</li><li>Databases and agent updates: what needs your attention first, the rest folded away</li></ul></li>
+<li class="avec-points"><span>Clearer agent configuration</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/304">#304</a><ul><li>Settings are sorted into six topics to unfold. An empty field shows the value in use and where it comes from <a class="lien-aide" href="help-machines.html#collecte-machine" aria-label="Help : Settings are sorted into six topics to unfold. An empty fiel">Help&nbsp;›</a></li><li>Agent buffers: the size in MiB was always refused. This is fixed</li><li>Containers, incidents longer than a day, deadlines and consumption: shorter pages</li></ul></li>
+<li class="avec-points"><span>Backups, reports and forms</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/305">#305</a><ul><li>Backups: “Save”, “New address” and “Stop tracking” answered “Unknown action”. This is fixed</li><li>The monthly report and the weekly summary count every failed or late backup</li><li>A refused value no longer makes you type everything again: what you typed stays in the form</li></ul></li>
+<li class="avec-points"><span>Authors, dates and network map</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/306">#306</a><ul><li>Authors now simply show as “admin”, no longer “web:admin”</li><li>Network map on a phone: the whole drawing is visible when it opens</li><li>A site, type or group name that only differs by a capital letter is refused (“Cellar” and “cellar”)</li></ul></li>
+<li class="avec-points"><span>Expired sessions and read-only accounts</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/307">#307</a><ul><li>Session expired while you were typing: after signing in, you get the page back with what you had typed</li><li>“Read-only” account: settings can be read but the fields are locked, and the page says so</li></ul></li>
+<li class="avec-points"><span>Two people on the same record</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/308">#308</a><ul><li>If someone changed the record in the meantime, Mirador tells you before saving, and you choose what to keep</li><li>Account restricted to a site or a group: it can arrange its menu and its overview, and keep its log searches</li><li>Dashboards: a cell without data shows “—”, with the reason when you hover over it</li></ul></li>
+<li class="avec-points"><span>Exports, applications and server cut off</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/309">#309</a><ul><li>CSV exports of the audit log, CrowdSec, the inventory and messages now open properly in a spreadsheet, accents included. A script that reads these files needs a change: the separator is now “;”</li><li>Application: a deleted machine is shown as “Machine deleted”. Before, it stayed “OK”</li><li>Server unreachable when you save: the page and what you typed stay, with a “Try again” button</li></ul></li>
+<li class="avec-points"><span>You stay where you were</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/310">#310</a><ul><li>After an action, the page comes back to where you were, with the same sections open</li><li>Searching no longer reloads the page in Rules, Machines, Probes, Audit, IPAM and Items</li><li>A thin bar at the top of the screen shows that the next page is on its way</li></ul></li>
+<li class="avec-points"><span>Post-quantum encryption: see where it is in place</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/311">#311</a><ul><li>Sites monitored over HTTPS: “post-quantum: yes” or “no” <a class="lien-aide" href="help-network-probes.html#post-quantique" aria-label="Help : Sites monitored over HTTPS">Help&nbsp;›</a></li><li>Agents: the state of their link with the server is on the machine page and in Mirador health <a class="lien-aide" href="help-network-probes.html#post-quantique" aria-label="Help : Agents">Help&nbsp;›</a></li></ul></li>
+<li class="avec-points"><span>Longer keys, as NIST asks before the end of 2027</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/312">#312</a><ul><li>Cybersecurity: one item lists the SSH keys to replace before the end of 2027, with the machines they open. It is for information</li><li>Collector syslog: its certificate moves to a 384-bit key by itself, without interruption</li></ul></li>
+<li class="avec-points"><span>Updates: getting the next signing key ready</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/316">#316</a><ul><li>During 2027, the key that signs the versions will be replaced by a stronger one, also meant to withstand quantum computers. Machines will switch to it by themselves, with an update <a class="lien-aide" href="help-interface.html#nouvelle-cle" aria-label="Help : During 2027, the key that signs the versions will be replace">Help&nbsp;›</a></li><li>Agent updates: how many machines have the new key, and the others grouped by reason, with what to do <a class="lien-aide" href="help-interface.html#nouvelle-cle" aria-label="Help : Agent updates">Help&nbsp;›</a></li><li>Nothing to do for now: 0.59.0 is still signed with the current key</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/agent-settings.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/agent-settings-nuit.webp"><img src="../assets/img/en/agent-settings.webp" alt="Agent configuration: six topics to unfold, with the number of settings made" loading="lazy" width="1000" height="667"></picture></a><figcaption>Agent configuration: six topics to unfold, with the number of settings made</figcaption></figure>
+<figure><a href="../assets/img/en/new-key.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/new-key-nuit.webp"><img src="../assets/img/en/new-key.webp" alt="Agent updates: the machines that don&#x27;t have the new key yet, grouped by reason" loading="lazy" width="1000" height="667"></picture></a><figcaption>Agent updates: the machines that don&#x27;t have the new key yet, grouped by reason</figcaption></figure>
+</div></div></section>
 <h2 id="v0.58">0.58 releases</h2>
 <section class="version"><h3 id="v0.58.0">0.58.0 <small>December 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.58.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1066,6 +1089,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.59">0.59 releases</a>
     <a href="#v0.58">0.58 releases</a>
     <a href="#v0.57">0.57 releases</a>
     <a href="#v0.56">0.56 releases</a>

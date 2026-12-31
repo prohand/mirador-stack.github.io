@@ -58,6 +58,7 @@
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#1-official-build">1. Official build</a>
     <a href="#2a-your-github-fork">2a. Your GitHub fork</a>
     <a href="#2b-without-github">2b. Without GitHub</a>
+    <a href="#2c-the-new-signing-key">2c. The new signing key</a>
     <a href="#what-never-changes">What never changes</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="official-build-or-your-own-build">Official build or your own build</h1>
@@ -148,6 +149,30 @@ dist/mirador-release-linux-amd64 signer -cle cle-mirador.json -version 1.2.3 -ar
 manually” and upload the binary with its manifest.</p>
 <p>The image you just built contains the agent of the same version. New machines install it straight from your server,
 without going through GitHub.</p>
+<p><a id="nouvelle-cle"></a></p>
+<h2 id="2c-the-new-signing-key">2c. The new signing key</h2>
+<p>During 2027, the current key (Ed25519) will be replaced by a double key, ECDSA P-384 and ML-DSA, which also resists a
+future quantum computer. With the official versions, you have nothing to create: follow <a href="help-interface.html#nouvelle-cle">the help</a>.
+If you sign your own versions, first create the key on your workstation:</p>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 cle-double
+</code></pre>
+<p>You get <code>cle-mirador-double.json</code>, encrypted with a passphrase, and <code>cle-mirador-double.publique.txt</code>, the public key.
+Keep a copy of the first one and of the passphrase somewhere other than that workstation.</p>
+<p><strong>With GitHub</strong>, add two secrets to the <code>signature</code> environment, next to the first two:</p>
+<ul>
+<li><code>MIRADOR_CLE_DOUBLE</code>, with the whole content of <code>cle-mirador-double.json</code>.</li>
+<li><code>MIRADOR_PHRASE_DOUBLE</code>, with its passphrase.</li>
+</ul>
+<p>From the next version on, the CI signs both ways and adds <code>mirador-nouvelle-cle.json</code> to the Release. Without these
+secrets, nothing changes.</p>
+<p><strong>Without GitHub</strong>, add the new signatures after <code>signer</code>, then have the current key announce the new one, once:</p>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 signer-double -cle cle-mirador-double.json \
+  dist/mirador-agent-linux-amd64.manifeste.json dist/mirador-agent-linux-amd64
+</code></pre>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 annoncer-cle -cle cle-mirador.json cle-mirador-double.publique.txt
+</code></pre>
+<p>Then paste <code>mirador-nouvelle-cle.json</code> in the interface. Once your machines have this key, always sign both ways: they
+refuse a version signed with the old key only.</p>
 <h2 id="what-never-changes">What never changes</h2>
 <p>In all three cases, two rules protect your machines:</p>
 <ul>
@@ -164,6 +189,7 @@ without going through GitHub.</p>
     <a href="#1-official-build">1. Official build</a>
     <a href="#2a-your-github-fork">2a. Your GitHub fork</a>
     <a href="#2b-without-github">2b. Without GitHub</a>
+    <a href="#2c-the-new-signing-key">2c. The new signing key</a>
     <a href="#what-never-changes">What never changes</a>
   </nav>
 </div>

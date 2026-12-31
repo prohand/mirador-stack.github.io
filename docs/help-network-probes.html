@@ -62,6 +62,7 @@
     <a href="#edit-rename-pause" class="sous">Edit, rename, pause</a>
     <a href="#get-warned" class="sous">Get warned</a>
     <a href="#read-the-state-and-the-chart" class="sous">Read the state and the chart</a>
+    <a href="#post-quantum-connection-yes-or-no" class="sous">Post-quantum connection: yes or no</a>
     <a href="#follow-a-lot-of-probes" class="sous">Follow a lot of probes</a>
     <a href="#allow-ping-on-a-collector" class="sous">Allow ping on a collector</a>
     <a href="#update-an-old-collector" class="sous">Update an old collector</a>
@@ -176,6 +177,20 @@ page says “Late (due around …)”.</p>
 the state of the collector: it may be stopped, or cut off from the network.</p>
 <p>On the “Response time” chart of the probe's page, hover to read a value, drag to zoom, double-click to go back. The
 slow threshold is written under the title, and drawn in red when it's close to the measurements.</p>
+<p><a id="post-quantique"></a></p>
+<h3 id="post-quantum-connection-yes-or-no">Post-quantum connection: yes or no</h3>
+<p>Someone can record an encrypted exchange today and read it years from now with a quantum computer. A <strong>post-quantum</strong>
+key exchange (<code>X25519MLKEM768</code>) prevents this. Mirador shows where it is in place:</p>
+<ul>
+<li><strong>sites followed by an HTTPS probe</strong>: “post-quantum: yes” or “no”, on the Probes page and on the page of the probe;</li>
+<li><strong>agents and collectors</strong>: on the machine page, under “Machine details”;</li>
+<li><strong>all the agents at once</strong>: on the Mirador health page, “post-quantum” counter and “Connection” column.</li>
+</ul>
+<p>There is nothing to turn on in Mirador: the agent and the server choose it by themselves. “Classical” or “no” is not a
+failure, the exchange is still encrypted. It means that the web server or proxy on the other side is too old, or that its
+list of key exchanges was shortened by hand. “Unknown”: the agent needs an update.</p>
+<p>Fix it before the end of 2027: <a href="https://csrc.nist.gov/projects/crypto-transitions">NIST</a> asks everyone to leave elliptic
+curves smaller than 384 bits by then, the ones most classical exchanges use.</p>
 <h3 id="follow-a-lot-of-probes">Follow a lot of probes</h3>
 <p>Mirador accepts 1,000 probes at most. Above 30, the Probes page groups them by machine, or by target address for
 those without a machine. Groups with a problem are open and come first, the others are folded (“Show the N probes”).</p>
@@ -427,6 +442,7 @@ the menu. Your settings are kept.</p>
     <a href="#edit-rename-pause" class="sous">Edit, rename, pause</a>
     <a href="#get-warned" class="sous">Get warned</a>
     <a href="#read-the-state-and-the-chart" class="sous">Read the state and the chart</a>
+    <a href="#post-quantum-connection-yes-or-no" class="sous">Post-quantum connection: yes or no</a>
     <a href="#follow-a-lot-of-probes" class="sous">Follow a lot of probes</a>
     <a href="#allow-ping-on-a-collector" class="sous">Allow ping on a collector</a>
     <a href="#update-an-old-collector" class="sous">Update an old collector</a>

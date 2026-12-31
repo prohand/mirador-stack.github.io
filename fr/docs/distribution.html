@@ -58,6 +58,7 @@
   <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#1-version-officielle">1. Version officielle</a>
     <a href="#2a-votre-fork-github">2a. Votre fork GitHub</a>
     <a href="#2b-sans-github">2b. Sans GitHub</a>
+    <a href="#2c-la-nouvelle-clé-de-signature">2c. La nouvelle clé de signature</a>
     <a href="#ce-qui-ne-change-pas">Ce qui ne change pas</a></nav></details>
   <main id="contenu" class="prose">
 <h1 id="version-officielle-ou-votre-propre-version">Version officielle ou votre propre version</h1>
@@ -151,6 +152,31 @@ ensuite « Publier une version à la main » et envoyez le programme avec son 
 <a href="administration-serveur.html#sans-github-%C3%A0-la-main">Administration de mirador-server en ligne de commande</a>.</p>
 <p>L'image que vous venez de construire contient l'agent de la même version. Les nouvelles machines l'installent
 directement depuis votre serveur, sans passer par GitHub.</p>
+<p><a id="nouvelle-cle"></a></p>
+<h2 id="2c-la-nouvelle-clé-de-signature">2c. La nouvelle clé de signature</h2>
+<p>La clé actuelle (Ed25519) sera remplacée courant 2027 par une clé double, ECDSA P-384 et ML-DSA, qui résiste aussi à
+un futur ordinateur quantique. Avec les versions officielles, vous n'avez rien à créer : suivez
+<a href="aide-interface.html#nouvelle-cle">l'aide</a>. Si vous signez vous-même vos versions, créez d'abord la clé sur votre poste :</p>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 cle-double
+</code></pre>
+<p>Vous obtenez <code>cle-mirador-double.json</code>, chiffré par une phrase de passe, et <code>cle-mirador-double.publique.txt</code>, la clé
+publique. Gardez une copie du premier et de la phrase ailleurs que sur ce poste.</p>
+<p><strong>Avec GitHub</strong>, ajoutez deux secrets à l'environnement <code>signature</code>, à côté des deux premiers :</p>
+<ul>
+<li><code>MIRADOR_CLE_DOUBLE</code>, avec tout le contenu de <code>cle-mirador-double.json</code>.</li>
+<li><code>MIRADOR_PHRASE_DOUBLE</code>, avec sa phrase de passe.</li>
+</ul>
+<p>Dès la version suivante, la CI signe des deux façons et joint <code>mirador-nouvelle-cle.json</code> à la Release. Sans ces
+secrets, rien ne change.</p>
+<p><strong>Sans GitHub</strong>, ajoutez les nouvelles signatures après <code>signer</code>, puis faites annoncer la nouvelle clé par l'actuelle,
+une seule fois :</p>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 signer-double -cle cle-mirador-double.json \
+  dist/mirador-agent-linux-amd64.manifeste.json dist/mirador-agent-linux-amd64
+</code></pre>
+<pre><code class="language-bash">dist/mirador-release-linux-amd64 annoncer-cle -cle cle-mirador.json cle-mirador-double.publique.txt
+</code></pre>
+<p>Collez ensuite <code>mirador-nouvelle-cle.json</code> dans l'interface. Une fois cette clé sur vos machines, signez toujours des
+deux façons : elles refusent une version signée avec l'ancienne clé seulement.</p>
 <h2 id="ce-qui-ne-change-pas">Ce qui ne change pas</h2>
 <p>Dans les trois cas, deux règles protègent vos machines :</p>
 <ul>
@@ -167,6 +193,7 @@ directement depuis votre serveur, sans passer par GitHub.</p>
     <a href="#1-version-officielle">1. Version officielle</a>
     <a href="#2a-votre-fork-github">2a. Votre fork GitHub</a>
     <a href="#2b-sans-github">2b. Sans GitHub</a>
+    <a href="#2c-la-nouvelle-clé-de-signature">2c. La nouvelle clé de signature</a>
     <a href="#ce-qui-ne-change-pas">Ce qui ne change pas</a>
   </nav>
 </div>

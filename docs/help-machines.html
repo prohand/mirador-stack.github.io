@@ -142,7 +142,7 @@ The reason is written on the machine; if it's an alert, click it to open it.</p>
 <h2 id="what-is-collected-on-a-machine">What is collected on a machine</h2>
 <p>You choose what the agent sends. “System” always includes CPU and memory. Virtual disks (loop, ram, dm-…), internal
 interfaces (docker, veth, lo…) and system mounts don't appear in the list; you set these exclusions in Machines ›
-Agents › Agent configuration.</p>
+Agents › Agent configuration, “Disks and network left out”.</p>
 <p>“Remove” stops a metric from being sent, and with it the alerts that depend on it. The history already received stays.</p>
 <p>The agent applies your choices the next time it asks for them, within 5 min. All it receives is a list of settings,
 never a command to run. Every change is written to the audit log.</p>

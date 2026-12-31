@@ -188,10 +188,10 @@ EOF
 <h3 id="copie-par-sftp">Copie par SFTP</h3>
 <ul>
 <li><code>empreinte_hote</code> est <strong>obligatoire</strong>. Pour l'obtenir, lancez sur le serveur SFTP
-<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. Si l'empreinte ne correspond pas, Mirador refuse la connexion :
+<code>ssh-keygen -lf /etc/ssh/ssh_host_ecdsa_key.pub</code>. Si l'empreinte ne correspond pas, Mirador refuse la connexion :
 c'est ce qui le protège d'un faux serveur.</li>
 <li>Pour <code>cle_ssh</code>, créez une clé réservée à cet usage, sans phrase de passe
-(<code>ssh-keygen -t ed25519 -N &quot;&quot; -f mirador-sauvegarde</code>), et ne l'autorisez que sur le compte de sauvegarde.</li>
+(<code>ssh-keygen -t ecdsa -b 384 -N &quot;&quot; -f mirador-sauvegarde</code>), et ne l'autorisez que sur le compte de sauvegarde.</li>
 <li>Le nombre d'archives gardées (<code>conserver</code>) vaut aussi pour le serveur SFTP.</li>
 </ul>
 <p>Après l'envoi, Mirador compare la taille du fichier avec celle de l'archive locale avant de lui donner son nom

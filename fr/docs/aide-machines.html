@@ -111,7 +111,8 @@ reste dans l'historique de bash.</p>
 </tbody>
 </table>
 <p>Les mesures et les logs se règlent ensuite pour une machine, un groupe ou tout le parc, dans Machines › Agents ›
-Configuration des agents. Cherchez « Métriques de la machine », « Logs du journal » et « Logs Docker ».</p>
+Configuration des agents. « Métriques de la machine » est dans « Ce qui est relevé », « Logs du journal » et « Logs
+Docker » sont dans « Logs ». Un champ vide montre en gris la valeur utilisée et, dessous, d'où elle vient.</p>
 <p><a id="machines-en-attente"></a></p>
 <h2 id="machines-en-attente-dapprobation">Machines en attente d'approbation</h2>
 <p>Une nouvelle machine ne peut rien envoyer tant que vous ne l'avez pas approuvée. Les demandes sont en haut de la page
@@ -144,7 +145,7 @@ ou que la mise à jour de son agent a échoué. Vous retrouvez le même nombre d
 <h2 id="ce-qui-est-relevé-sur-une-machine">Ce qui est relevé sur une machine</h2>
 <p>Vous choisissez ce que l'agent envoie. « Système » comprend toujours le processeur et la mémoire. Les disques virtuels
 (loop, ram, dm-…), les interfaces internes (docker, veth, lo…) et les montages système n'apparaissent pas dans la
-liste ; ces exclusions se règlent dans Machines › Agents › Configuration des agents.</p>
+liste ; ces exclusions se règlent dans Machines › Agents › Configuration des agents, « Disques et réseau laissés de côté ».</p>
 <p>« Retirer » arrête l'envoi d'une mesure, et donc les alertes qui en dépendent. L'historique déjà reçu reste.</p>
 <p>L'agent applique vos choix à sa prochaine demande, dans les 5 min. Il reçoit seulement une liste de réglages, jamais
 une commande à exécuter. Chaque changement est inscrit dans le journal d'audit.</p>
