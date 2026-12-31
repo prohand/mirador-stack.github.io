@@ -62,6 +62,7 @@
     <a href="#conservation-des-données">Conservation des données</a>
     <a href="#disque-du-serveur-mirador-plein">Disque du serveur Mirador plein</a>
     <a href="#clé-publique-de-signature">Clé publique de signature</a>
+    <a href="#nouvelle-clé-de-signature">Nouvelle clé de signature</a>
     <a href="#requêtes-dun-panneau">Requêtes d'un panneau</a>
     <a href="#page-de-statut-publique">Page de statut publique</a>
     <a href="#domotique--lire-létat-de-mirador">Domotique : lire l'état de Mirador</a>
@@ -145,6 +146,62 @@ lancée sur votre poste, affiche la clé <strong>publique</strong> à coller ici
 <p>Changer la clé dans l'interface <strong>ne change donc rien</strong> sur les machines déjà installées. Pour elles, relancez le
 script avec <code>--cle-publique</code>. Vous pouvez enregistrer deux clés au plus, l'actuelle et la suivante, ce qui permet de
 passer de l'une à l'autre.</p>
+<p><a id="nouvelle-cle"></a></p>
+<h2 id="nouvelle-clé-de-signature">Nouvelle clé de signature</h2>
+<p>La clé actuelle (Ed25519) sera remplacée courant 2027 par une clé double, ECDSA P-384 et ML-DSA. Les machines y passent
+seules, sans relancer le script :</p>
+<ol>
+<li>Prenez le fichier <code>mirador-nouvelle-cle.json</code> dans la version sur GitHub. Il y est dès que cette version est signée des
+deux façons, et ce n'est pas un secret. Si vous signez vous-même vos versions, la page
+<a href="distribution.html#nouvelle-cle">Version officielle ou votre propre version</a> dit comment le créer.</li>
+<li>Collez son contenu ici. Le serveur vérifie qu'il est signé par la clé actuelle, et ne peut pas en fabriquer un.</li>
+</ol>
+<p>Rien ne change avant la première version signée des deux façons. Chaque machine prend alors la nouvelle clé avec cette
+version. Ensuite, elle exige les deux nouvelles signatures et refuse une version signée avec l'ancienne clé seulement.</p>
+<p>Le script d'installation suit les mêmes règles : relancé sur une machine sans mise à jour automatique, il pose la nouvelle
+clé. Il vérifie la signature P-384 ; il lui faut OpenSSL 3.5 pour vérifier aussi ML-DSA.</p>
+<p>La page montre combien de machines ont la nouvelle clé. Les autres sont rangées par raison :</p>
+<table>
+<thead>
+<tr>
+<th>Raison</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mise à jour en échec</td>
+<td>Lisez la raison dans la liste des machines, corrigez, puis « Réessayer ».</td>
+</tr>
+<tr>
+<td>Autre nouvelle clé</td>
+<td>Relancez le script d'installation sur la machine avec <code>--cle-publique</code>.</td>
+</tr>
+<tr>
+<td>Sans contact depuis plus de 24 h</td>
+<td>Remettez la machine en marche : la clé arrive ensuite avec une mise à jour.</td>
+</tr>
+<tr>
+<td>Mises à jour automatiques coupées</td>
+<td>Relancez le script d'installation sur la machine.</td>
+</tr>
+<tr>
+<td>Agent trop ancien</td>
+<td>Rien, s'il se met à jour seul : il prend la clé à la version suivante. Sinon, relancez le script.</td>
+</tr>
+<tr>
+<td>En attente</td>
+<td>Rien : la clé arrive avec la prochaine version signée par elle.</td>
+</tr>
+<tr>
+<td>Mise à jour du serveur</td>
+<td>Relancez <code>installer-maj-serveur.sh</code> sur le serveur, une fois une version signée par la nouvelle clé publiée.</td>
+</tr>
+</tbody>
+</table>
+<p>Les agents Windows et FreeBSD ne sont pas concernés : leurs versions ne sont pas signées.</p>
+<p>« Retirer » arrête la transmission. Les machines qui ont déjà la nouvelle clé la gardent. Pour qu'une machine l'oublie,
+retirez d'abord la clé ici, puis relancez le script sur la machine avec <code>--cle-publique</code>.</p>
 <p><a id="panneau-requetes"></a><a id="tableaux--requêtes-dun-panneau"></a></p>
 <h2 id="requêtes-dun-panneau">Requêtes d'un panneau</h2>
 <p>Un panneau de tableau de bord accepte 12 requêtes au plus. Les lignes vides sont ignorées, et chaque enregistrement
@@ -250,6 +307,7 @@ machine, onglet Activité, dans « Erreurs de l'agent ». Une alerte part apr�
     <a href="#conservation-des-données">Conservation des données</a>
     <a href="#disque-du-serveur-mirador-plein">Disque du serveur Mirador plein</a>
     <a href="#clé-publique-de-signature">Clé publique de signature</a>
+    <a href="#nouvelle-clé-de-signature">Nouvelle clé de signature</a>
     <a href="#requêtes-dun-panneau">Requêtes d'un panneau</a>
     <a href="#page-de-statut-publique">Page de statut publique</a>
     <a href="#domotique--lire-létat-de-mirador">Domotique : lire l'état de Mirador</a>

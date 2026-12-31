@@ -404,7 +404,8 @@ avec les commandes à copier. <a href="aide-vm-conteneurs-bases.html#place-docke
 <h4 id="applications">Applications</h4>
 <p>Une application regroupe ce qui fait marcher un même service : machines, conteneurs, sondes. Vous voyez son état d'un
 coup d'œil : en panne si un élément marqué « clé » a un problème, dégradée si c'en est un autre. Mirador en propose à
-partir de vos conteneurs ; vous pouvez aussi composer les vôtres.</p>
+partir de vos conteneurs ; vous pouvez aussi composer les vôtres. Une machine supprimée de Mirador rend l'application
+dégradée tant que vous ne l'en retirez pas, avec « Modifier ».</p>
 <h4 id="bases-de-données">Bases de données</h4>
 <p>La page apparaît dès que Mirador suit une base. PostgreSQL, MySQL, MariaDB, MongoDB, Redis et Valkey sont lus par leur
 exporteur : état, connexions, mémoire, copies, dernier export et courbes. L'agent trouve lui-même les fichiers SQLite
@@ -529,7 +530,8 @@ réservées aux administrateurs.</li>
 à jour des agents dans Machines, silences dans Alertes, éléments et étiquettes.</p>
 <h4 id="santé-de-mirador">Santé de Mirador</h4>
 <p>Cette page surveille Mirador lui-même : le serveur, les collecteurs, les agents, et ce que le serveur va chercher
-dehors. Un service n'y est marqué à regarder que si la panne dure.</p>
+dehors. Un service n'y est marqué à regarder que si la panne dure. « Par machine » dit aussi si la liaison de chaque agent
+est <a href="aide-reseau-sondes.html#post-quantique">post-quantique</a>.</p>
 <h3 id="choisir-des-machines-dans-un-formulaire">Choisir des machines dans un formulaire</h3>
 <p>Silences, maintenances, dépendances, sites et groupes, machines exclues, adresses SSH connues, nouvelle règle :
 partout, le même sélecteur sert à choisir des machines. Tapez une partie du nom, filtrez par site ou par groupe, puis

@@ -395,7 +395,8 @@ commands to copy. <a href="help-vms-containers-databases.html#place-docker">Help
 <h4 id="applications">Applications</h4>
 <p>An application groups what keeps one service running: machines, containers, probes. You see its state at a glance:
 down if an item marked as key has a problem, degraded if it's another one. Mirador suggests some based on your
-containers; you can also build your own.</p>
+containers; you can also build your own. A machine deleted from Mirador
+makes the application degraded until you remove it from there, with “Edit”.</p>
 <h4 id="databases">Databases</h4>
 <p>The page appears as soon as Mirador monitors a database. PostgreSQL, MySQL, MariaDB, MongoDB, Redis and Valkey are
 read through their exporter: state, connections, memory, replicas, last export and graphs. The agent finds SQLite and
@@ -511,7 +512,8 @@ the audit log replaces with “•••” the mailboxes, IP addresses and acco
 updates in Machines, silences in Alerts, items and labels.</p>
 <h4 id="mirador-health">Mirador health</h4>
 <p>This page watches Mirador itself: the server, the collectors, the agents, and what the server fetches from outside. A
-service is only marked as needing attention if the failure lasts.</p>
+service is only marked as needing attention if the failure lasts. “Per machine” also says whether each agent's connection
+is <a href="help-network-probes.html#post-quantique">post-quantum</a>.</p>
 <h3 id="pick-machines-in-a-form">Pick machines in a form</h3>
 <p>Silences, maintenance windows, dependencies, sites and groups, excluded machines, known SSH addresses, new rule: the
 same picker is used everywhere to choose machines. Type part of the name, filter by site or group, then tick.</p>

@@ -250,7 +250,7 @@ MSI. It's <strong>added</strong> to the ones the system already knows. Only an a
 <p><strong>During installation</strong>, fill in “HTTP(S) proxy” in the options of <em>Machines › Add a machine</em>. The proxy is added to the
 commands shown, download included: <code>--proxy</code> on Linux and for the collector, <code>-Proxy</code> with PowerShell, <code>PROXY=</code> with the
 MSI, <code>MIRADOR_PROXY=</code> in the GPO file. It's then kept in <code>agent.conf</code> (<code>MIRADOR_PROXY</code>).</p>
-<p><strong>Later on</strong>, change it in <em>Machines › Agent configuration</em>, field “HTTP(S) proxy to this server”, for all machines, a
+<p><strong>Later on</strong>, change it in <em>Machines › Agent configuration</em>, “Sending to the server”, field “HTTP(S) proxy to this server”, for all machines, a
 group or a single machine. A typo never cuts a machine off: if the server stays unreachable through this proxy for
 5 minutes, the agent goes back to its local setting and writes it to its log.</p>
 <table>

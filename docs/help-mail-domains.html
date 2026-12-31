@@ -133,7 +133,7 @@ logs, kept for 7 days.</p>
 the first read: mailcow no longer had its log lines.</p>
 <p>With mailcow, duplicate messages or messages without a subject have no Message-ID. In mailcow, write
 <code>always_add_missing_headers = yes</code> in <code>data/conf/postfix/extra.cf</code>, then restart Postfix.</p>
-<p>“Export (CSV)” gives you the messages that match the chosen filters, 10,000 at most.</p>
+<p>“Export (CSV)” gives you the messages that match the chosen filters, 10,000 at most (“;” separator).</p>
 <h3 id="read-the-charts">Read the charts</h3>
 <p>Over 24 hours, 7 or 30 days, the charts show messages, junk and rejected messages, rejected passwords, delivery time, the
 queue, the fullest mailboxes and your main correspondents. Messages rejected before the spam analysis aren't included.

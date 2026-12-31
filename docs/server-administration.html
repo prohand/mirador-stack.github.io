@@ -528,6 +528,8 @@ secrets, its CI publishes an unsigned agent.</p>
 <pre><code class="language-bash">docker exec -i mirador-server /mirador-server -config /etc/mirador/server.conf \
   publier &quot;$(cat mirador-agent-linux-amd64.manifeste.json)&quot; - &lt; mirador-agent-linux-amd64
 </code></pre>
+<p>With the new key, add the <code>.signatures.json</code> file: in the interface, in its own field; in the command,
+<code>&quot;$(cat mirador-agent-linux-amd64.signatures.json)&quot;</code> after the dash.</p>
 </li>
 </ol>
 <h3 id="root-helper">Root helper</h3>
@@ -646,6 +648,9 @@ service, which a hacked interface must not be able to hijack.</p>
 in <code>/var/lib/mirador-maj-serveur/avant-VERSION-DATE/</code>.</p>
 <p>If the VPS restarts in the middle of an update, the service picks it up at startup. It keeps the new version if it starts,
 otherwise it goes back to the old one. If your service is too old for this, run <code>installer-maj-serveur.sh</code> again once.</p>
+<p>When a version is signed with the <a href="help-interface.html#nouvelle-cle">new key</a>, run <code>installer-maj-serveur.sh</code> again once, with the
+version in service and the current public key. The script finds the new key in the version, checks that the current key
+announces it, then adds it to <code>/etc/mirador-maj-serveur.conf</code>. Later server updates must be signed with it.</p>
 <p>To turn this feature off, put <code>MIRADOR_MAJ_DEMANDE=non</code> in <code>server.conf</code>, or run
 <code>systemctl disable --now mirador-maj-serveur.path</code>.</p>
 <h2 id="backups">Backups</h2>

@@ -208,8 +208,10 @@ over 7 days. The “Block” button is there too.</p>
 it from a security alert, the page of a machine or the page of an address.</p>
 <p><strong>Failed logins to Mirador</strong> are listed by address, over 7 days. The name that was typed isn't kept.</p>
 <h3 id="watch-accounts-and-ssh-keys">Watch accounts and SSH keys</h3>
-<p>In the Access tab, a table shows which <strong>SSH key</strong> opens which machines. Give each key a name so you recognise it. The
-agent and its root helper must be up to date. Mirador also reads the files set by <code>AuthorizedKeysFile</code>. If other keys may
+<p>In the Access tab, a table shows which <strong>SSH key</strong> opens which machines. Give each key a name so you recognise it.
+“To replace before the end of 2027”: Ed25519 or 256-bit ECDSA key, which
+<a href="https://csrc.nist.gov/projects/crypto-transitions">NIST</a> asks everyone to stop using after that date. For a new key:
+<code>ssh-keygen -t ecdsa -b 384</code>. The agent and its root helper must be up to date. Mirador also reads the files set by <code>AuthorizedKeysFile</code>. If other keys may
 open a machine (program, SSH certificates, <code>Match</code>), it's listed below the table.</p>
 <p>If the keys of a machine aren't watched, the root service isn't allowed to read the home directories. Run the agent's
 install command again on that machine.</p>
