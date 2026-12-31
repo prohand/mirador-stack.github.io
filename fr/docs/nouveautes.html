@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.57">Versions 0.57</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.58">Versions 0.58</a>
+    <a href="#v0.57">Versions 0.57</a>
     <a href="#v0.56">Versions 0.56</a>
     <a href="#v0.55">Versions 0.55</a>
     <a href="#v0.54">Versions 0.54</a>
@@ -111,6 +112,20 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.58">Versions 0.58</h2>
+<section class="version"><h3 id="v0.58.0">0.58.0 <small>30 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.58.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Six pages plus courtes et plus claires : règles d&#x27;alerte, silences, journal d&#x27;audit, disponibilité, santé de Mirador et dossier de reprise. Ce qui demande votre attention est en haut, ce qui va bien est replié.</p>
+<p class="maj">Mettre à jour le serveur seulement : les agents ne changent pas.</p>
+<ul class="changements">
+<li class="avec-points"><span>Page Règles plus claire</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/300">#300</a><ul><li>Les règles à regarder sont en haut, puis les vôtres, celles de Mirador et celles des modèles <a class="lien-aide" href="aide-alertes.html#page-regles" aria-label="Aide : Les règles à regarder sont en haut, puis les vôtres, celles ">Aide&nbsp;›</a></li><li>Une colonne « 7 jours » montre les règles qui sonnent souvent</li><li>La page d&#x27;une règle montre son état, ses dernières alertes et un bouton pour la désactiver</li><li>Les noms des règles sont plus faciles à lire, dans les pages et dans les messages</li></ul></li>
+<li class="avec-points"><span>Nouvelle règle plus simple, et modèles mieux rangés</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/301">#301</a><ul><li>Nouvelle règle : vous choisissez d&#x27;abord quoi surveiller, puis un seul formulaire s&#x27;ouvre</li><li>Une règle remplacée par un modèle le dit, avec le nombre de machines</li><li>Modèles de surveillance : ceux qui servent chez vous passent en premier</li><li>Trois règles qui avaient le même nom qu&#x27;une autre ont maintenant le leur</li></ul></li>
+<li class="avec-points"><span>Silences, audit, disponibilité, santé et reprise plus clairs</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/302">#302</a><ul><li>Silences : une règle de silence est maintenant une phrase, par exemple « Quand « Agent muet » est en cours, Mirador fait taire les avertissements et les infos de la même machine »</li><li>Journal d&#x27;audit : une phrase pour chaque action, et le nom des sondes ou des applications changées</li><li>Disponibilité : les éléments sans arrêt sont repliés quand il y en a plus de dix. L&#x27;objectif se change par « ⋯ »</li><li>Santé de Mirador : les services qui vont bien sont repliés, avec leur nombre</li><li>Dossier de reprise : l&#x27;étape d&#x27;une machine se change par « ⋯ »</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/rules.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/rules-nuit.webp"><img src="../../assets/img/fr/rules.webp" alt="Règles : ce qui est à regarder d&#x27;abord, puis les règles rangées par sujet" loading="lazy" width="1000" height="667"></picture></a><figcaption>Règles : ce qui est à regarder d&#x27;abord, puis les règles rangées par sujet</figcaption></figure>
+<figure><a href="../../assets/img/fr/audit.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/audit-nuit.webp"><img src="../../assets/img/fr/audit.webp" alt="Journal d&#x27;audit : chaque action écrite en une phrase, avec ce qui a changé" loading="lazy" width="1000" height="667"></picture></a><figcaption>Journal d&#x27;audit : chaque action écrite en une phrase, avec ce qui a changé</figcaption></figure>
+</div></div></section>
 <h2 id="v0.57">Versions 0.57</h2>
 <section class="version"><h3 id="v0.57.0">0.57.0 <small>30 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.57.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1051,6 +1066,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.58">Versions 0.58</a>
     <a href="#v0.57">Versions 0.57</a>
     <a href="#v0.56">Versions 0.56</a>
     <a href="#v0.55">Versions 0.55</a>

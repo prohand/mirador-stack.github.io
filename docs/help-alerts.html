@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#find-the-logs-behind-an-alert">Find the logs behind an alert</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#rules-page">Rules page</a>
+    <a href="#find-the-logs-behind-an-alert">Find the logs behind an alert</a>
     <a href="#processor-taken-by-the-hosting-provider-alert">“Processor taken by the hosting provider” alert</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
@@ -69,6 +70,51 @@
 <h1 id="alerts-and-notifications">Alerts and notifications</h1>
 <p>This chapter has two parts. The first helps you understand an alert and follow it up; the second covers who gets the
 messages, through which channel and with what wording.</p>
+<p></p>
+<h2 id="rules-page">Rules page</h2>
+<p>Configuration › Rules sorts your alert rules into several parts.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Needs attention</td>
+<td>Groups with an ongoing alert, an error, or a rule that no longer gets its metrics</td>
+</tr>
+<tr>
+<td>My rules</td>
+<td>The ones you created or imported</td>
+</tr>
+<tr>
+<td>Supplied by Mirador</td>
+<td>The ones Mirador sets up by itself</td>
+</tr>
+<tr>
+<td>Set by the templates</td>
+<td>The ones from monitoring templates (Linux, Docker, NAS…)</td>
+</tr>
+<tr>
+<td>Nothing to monitor here for now</td>
+<td>Groups without any metric, such as UPS rules if you have none</td>
+</tr>
+</tbody>
+</table>
+<p><strong>&quot;7 days&quot; column.</strong> It counts the alerts of the last 7 days, including the ones still ongoing. Click the number to see
+them. A rule that fires often probably has a threshold set too low.</p>
+<p><strong>&quot;Metric not found&quot;.</strong> One of your rules waits for a metric Mirador does not receive, so it will never fire. The name may
+be misspelled, or the rule comes from an older monitoring tool. Fix it or delete it.</p>
+<p><strong>Page of a rule.</strong> The top of the page tells whether it is firing now, where it comes from and its latest alerts. You can
+also disable it there. A rule set by a template is changed in that template.</p>
+<p><strong>&quot;Replaced by the template ZFS (2 machines)&quot;.</strong> The template has its own rule for the same problem. On those machines only the
+template's rule fires; elsewhere, the supplied rule still applies. You are therefore not alerted twice.</p>
+<p><strong>New rule.</strong> First choose what you want to monitor (CPU, memory, disk, service…), then fill in the form. &quot;Custom&quot; opens the
+full form, with the PromQL expression.</p>
+<p><strong>Changes.</strong> This tab opens the audit log on the rules: who created, changed or disabled what, with the old and new values.
+The search accepts both the displayed name and the technical name.</p>
 <p><a id="alert-see-the-original-logs"></a></p>
 <h2 id="find-the-logs-behind-an-alert">Find the logs behind an alert</h2>
 <p>When an alert comes from the logs, its page has a “Logs that triggered the alert” link. It opens the Logs page with
@@ -249,6 +295,7 @@ metrics are called <code>mirador_check_ok</code>, <code>mirador_check_duree_seco
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#rules-page">Rules page</a>
     <a href="#find-the-logs-behind-an-alert">Find the logs behind an alert</a>
     <a href="#processor-taken-by-the-hosting-provider-alert">“Processor taken by the hosting provider” alert</a>
     <a href="#log-alerts">Log alerts</a>

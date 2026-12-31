@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.57">0.57 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.58">0.58 releases</a>
+    <a href="#v0.57">0.57 releases</a>
     <a href="#v0.56">0.56 releases</a>
     <a href="#v0.55">0.55 releases</a>
     <a href="#v0.54">0.54 releases</a>
@@ -111,6 +112,20 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.58">0.58 releases</h2>
+<section class="version"><h3 id="v0.58.0">0.58.0 <small>December 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.58.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Six pages are now shorter and clearer: alert rules, silences, audit log, uptime, Mirador health and recovery file. What needs your attention comes first, and what is fine is folded away.</p>
+<p class="maj">Update the server only: the agents don&#x27;t change.</p>
+<ul class="changements">
+<li class="avec-points"><span>Clearer Rules page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/300">#300</a><ul><li>Rules that need attention are at the top, then yours, those supplied by Mirador and those from templates <a class="lien-aide" href="help-alerts.html#rules-page" aria-label="Help : Rules that need attention are at the top, then yours, those ">Help&nbsp;›</a></li><li>A “7 days” column shows the rules that fire often</li><li>The page of a rule shows its status, its latest alerts and a button to disable it</li><li>Rule names are easier to read, on the pages and in the messages</li></ul></li>
+<li class="avec-points"><span>Simpler new rule, and better sorted templates</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/301">#301</a><ul><li>New rule: you first choose what to monitor, then a single form opens</li><li>A rule replaced by a template says so, with the number of machines</li><li>Monitoring templates: the ones you use come first</li><li>Three rules that shared a name with another one now have their own</li></ul></li>
+<li class="avec-points"><span>Clearer silences, audit log, uptime, health and recovery</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/302">#302</a><ul><li>Silences: a silence rule is now a sentence, such as “While “Silent agent” is firing, Mirador mutes warnings and infos of the same machine”</li><li>Audit log: one sentence for each action, with the names of the probes or applications that changed</li><li>Uptime: items without downtime are folded away when there are more than ten. The target is changed with “⋯”</li><li>Mirador health: services that are fine are folded away, with their number</li><li>Recovery file: the step of a machine is changed with “⋯”</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/rules.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/rules-nuit.webp"><img src="../assets/img/en/rules.webp" alt="Rules: what needs attention first, then the rules sorted by topic" loading="lazy" width="1000" height="667"></picture></a><figcaption>Rules: what needs attention first, then the rules sorted by topic</figcaption></figure>
+<figure><a href="../assets/img/en/audit.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/audit-nuit.webp"><img src="../assets/img/en/audit.webp" alt="Audit log: each action written as a sentence, with what changed" loading="lazy" width="1000" height="667"></picture></a><figcaption>Audit log: each action written as a sentence, with what changed</figcaption></figure>
+</div></div></section>
 <h2 id="v0.57">0.57 releases</h2>
 <section class="version"><h3 id="v0.57.0">0.57.0 <small>December 30, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.57.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1051,6 +1066,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.58">0.58 releases</a>
     <a href="#v0.57">0.57 releases</a>
     <a href="#v0.56">0.56 releases</a>
     <a href="#v0.55">0.55 releases</a>
