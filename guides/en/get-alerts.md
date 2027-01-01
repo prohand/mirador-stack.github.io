@@ -16,6 +16,8 @@ Working on the machine? One hour of silence for all its alerts.
 What already happened, with the times.
 ```
 
+An alert goes off too early? Open it and click “Settings”. You change its threshold for that machine, its group or the whole fleet.
+
 ## Choose where the messages go
 
 One channel is enough to start with. Telegram is the quickest to set up, and you can add a second one that takes over if the first goes down.

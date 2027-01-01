@@ -1,7 +1,7 @@
 ---
 titre: Connect CrowdSec
 resume: Already running CrowdSec? Mirador shows its alerts and bans, and lets you ban or unban without opening a terminal.
-fiche: In Mirador | Settings › Features › CrowdSec
+fiche: In Mirador | Integrations › CrowdSec
 fiche: You need | A running CrowdSec, and access to its machine
 suite: see-attacks.html | See who is attacking you | The map, all sources together
 suite: help-cybersecurity.html#crowdsec | Help on CrowdSec | Search, metrics, several servers
@@ -23,7 +23,7 @@ docker exec crowdsec cscli machines add mirador --password 'YOUR-PASSWORD' -f /d
 
 ## Give Mirador the address
 
-Open Settings › Features and click CrowdSec. If you have several, add them one by one, ten at most.
+Open Integrations and click CrowdSec. If you have several, add them one by one, ten at most.
 
 ```capture guide-crowdsec-setup | CrowdSec page, Settings tab
 The address of CrowdSec's API, usually on port 8080. Tick “Private network” if it is on your network or in Docker.
@@ -35,7 +35,7 @@ If both run in Docker on the same machine, put them on the same Docker network a
 
 ## See what is going on
 
-The CrowdSec page is now in the menu, under Network.
+CrowdSec is now a tab of the Cybersecurity page.
 
 ```capture guide-crowdsec | CrowdSec overview
 Today's figure, compared with the day before.

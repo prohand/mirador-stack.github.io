@@ -87,7 +87,7 @@ groupe, vous avez la date de la dernière sauvegarde complète et le nombre d'in
 15 minutes. Un groupe porte le commentaire que vous lui avez donné dans PBS. Sans commentaire, il prend le nom de la VM, si
 un nœud Proxmox VE du parc la connaît.</p>
 <p>L'alerte <em>SauvegardePBSAncienne</em> part quand un groupe n'a pas de sauvegarde complète depuis 36 heures. Si vous sauvegardez
-une fois par semaine, allongez ce seuil dans Règles. Au-delà de 8 jours, le groupe est considéré comme abandonné (VM
+une fois par semaine, mettez 180 heures avec « Régler », sur la page de l'alerte. Au-delà de 8 jours, le groupe est considéré comme abandonné (VM
 supprimée, par exemple) et l'alerte s'arrête.</p>
 <p>Les tâches de PBS (nettoyage, vérification, élagage, synchronisation) sont sur la page Tâches planifiées. « syncjob A → B »
 est une copie entre deux datastores du même PBS, et « serveur/A ↔ B » une copie avec un autre PBS.</p>

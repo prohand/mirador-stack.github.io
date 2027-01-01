@@ -59,6 +59,7 @@
     <a href="#pages-à-jour-toutes-seules">Pages à jour toutes seules</a>
     <a href="#mode-administration">Mode administration</a>
     <a href="#adresses-autorisées">Adresses autorisées</a>
+    <a href="#exporter-et-importer-la-configuration">Exporter et importer la configuration</a>
     <a href="#conservation-des-données">Conservation des données</a>
     <a href="#disque-du-serveur-mirador-plein">Disque du serveur Mirador plein</a>
     <a href="#clé-publique-de-signature">Clé publique de signature</a>
@@ -72,8 +73,14 @@
 <p>Ce chapitre explique comment l'interface se comporte au quotidien, et ce que font les réglages de Mirador lui-même :
 sécurité, durée de conservation, clé de signature, page de statut.</p>
 <h2 id="menu-de-gauche">Menu de gauche</h2>
-<p>Quatre pages restent toujours visibles : Vue d'ensemble, Alertes, Logs et Cybersécurité. Les autres sont rangées dans
-quatre groupes à déplier : Infrastructure, Réseau, Analyse et Configuration.</p>
+<p>Cinq pages restent toujours visibles : Vue d'ensemble, Alertes, Logs, Cybersécurité et Tableaux. Les autres sont rangées dans
+trois groupes à déplier : Infrastructure, Réseau et Configuration.</p>
+<p>Certaines pages sont des onglets d'une autre :</p>
+<ul>
+<li><strong>Cybersécurité</strong> réunit les points de sécurité, les flux bloqués et CrowdSec.</li>
+<li><strong>Logs</strong> contient aussi « Explorer les mesures », si vous avez activé Explorer dans Réglages › Fonctions.</li>
+<li><strong>Tableaux</strong> a un bouton « Écran mural ». Sur une courbe d'un tableau, le menu « ⋯ » propose « Ouvrir dans Explorer ».</li>
+</ul>
 <p>Un clic sur le nom d'un groupe l'ouvre ou le ferme, et ce choix est gardé dans votre navigateur. Le groupe de la page
 que vous regardez s'ouvre tout seul. Quand un groupe est fermé, sa pastille additionne les compteurs de ses pages ;
 survolez-la pour voir le détail.</p>
@@ -113,6 +120,22 @@ adresses passent. Sinon, écrivez des adresses ou des préfixes séparés par de
 <code>192.168.1.0/24, 2001:db8::/32</code>.</p>
 <p>Après un changement, un bandeau en haut de la page vous demande de le <strong>confirmer dans les 2 minutes</strong>. Sans
 confirmation, l'ancienne liste revient : une erreur de saisie ne peut donc pas vous enfermer dehors.</p>
+<p><a id="export-configuration"></a></p>
+<h2 id="exporter-et-importer-la-configuration">Exporter et importer la configuration</h2>
+<p>Réglages › Export / import donne un fichier YAML avec vos réglages : règles, notifications, conservation, sécurité,
+sauvegarde, configuration des agents, machines, modèles et seuils, silences, domaines et interface. Il sert à garder une
+trace, à comparer, ou à reprendre une partie sur un autre serveur.</p>
+<p>À l'import, vous cochez les parties à appliquer. Mirador donne ensuite le résultat ligne par ligne. Importer deux fois le
+même fichier ne double rien.</p>
+<p><strong>Modèles et seuils.</strong> Cette partie contient les modèles appliqués à chaque machine et à chaque groupe, les seuils, les
+services attendus et vos modèles personnels. Ceux du fichier remplacent ceux du serveur ; les autres restent. Une machine
+que le serveur ne connaît pas est signalée et laissée de côté.</p>
+<p><strong>Mots de passe et clés.</strong> « Exporter sans les secrets » les remplace par <code>***</code>. Une adresse à tester qui contient un
+jeton est toujours coupée avant le jeton. À l'import sur le même serveur, elle reprend son jeton. Sur un autre serveur,
+elle est signalée : saisissez-la dans l'interface. Un fichier exporté avec la version 0.59.0 ou avant peut encore contenir
+ce jeton dans la partie « config_agents ».</p>
+<p><strong>Ce qui n'est pas dedans</strong> : comptes, sondes, tableaux, applications, IPAM, schéma réseau et intégrations. Pour changer
+de serveur, utilisez une <a href="sauvegarde-restauration.html">sauvegarde</a>, qui contient tout cela.</p>
 <p><a id="conservation-plafonds"></a></p>
 <h2 id="conservation-des-données">Conservation des données</h2>
 <p>Vous choisissez ici combien de temps Mirador garde chaque type de données. Une durée s'écrit <code>7d</code>, <code>30d</code>, <code>720h</code> ou
@@ -304,6 +327,7 @@ machine, onglet Activité, dans « Erreurs de l'agent ». Une alerte part apr�
     <a href="#pages-à-jour-toutes-seules">Pages à jour toutes seules</a>
     <a href="#mode-administration">Mode administration</a>
     <a href="#adresses-autorisées">Adresses autorisées</a>
+    <a href="#exporter-et-importer-la-configuration">Exporter et importer la configuration</a>
     <a href="#conservation-des-données">Conservation des données</a>
     <a href="#disque-du-serveur-mirador-plein">Disque du serveur Mirador plein</a>
     <a href="#clé-publique-de-signature">Clé publique de signature</a>

@@ -340,7 +340,7 @@ measurements are still there.</p>
 <p></p>
 <h2 id="crowdsec">CrowdSec</h2>
 <p>If you use CrowdSec, Mirador shows its alerts and bans, and lets you ban or unban an address. The page replaces CrowdSec
-Web UI: overview, bans, alert details, allowlists and CSV exports. Once connected, it's in the menu › Network ›
+Web UI: overview, bans, alert details, allowlists and CSV exports. Once connected, it's in Cybersecurity ›
 CrowdSec, for administrators.</p>
 <p>The data is read again every 15 s while the page is open, and every minute the rest of the time. You'll also find
 CrowdSec on the page of an IP address, in Cybersecurity (Attacks and Timeline), in Blocked flows and on the “Mirador
@@ -352,7 +352,7 @@ health” page.</p>
 <p>Keep <code>-f /dev/null</code>: without it, the command overwrites the credentials of the local CrowdSec. If CrowdSec runs in a
 container, put <code>docker exec crowdsec</code> in front of the same command. A bouncer key isn't enough, because it can't read
 alerts.</p>
-<p>Then open Settings › Features, or Integrations, and enter the address of CrowdSec's local API (usually port 8080):</p>
+<p>Then open Integrations › CrowdSec and enter the address of CrowdSec's local API (usually port 8080):</p>
 <ul>
 <li><strong>Same machine, with Docker</strong>: put both containers on the same Docker network, enter <code>http://crowdsec:8080</code> and tick
 “Private network”.</li>
@@ -473,9 +473,9 @@ machine that reads logs, 20 at most in total.</p>
 <h3 id="history-and-turning-it-off">History and turning it off</h3>
 <p>Mirador keeps the alerts for 90 days, and their details for 30 days, in <code>crowdsec.db</code>. This file isn't in the backups:
 after a restore, Mirador reads again what CrowdSec still has.</p>
-<p>To stop following CrowdSec, click “Disable CrowdSec” in the page's Settings tab, or go through Settings › Features.
-Mirador then reads nothing, sends no alerts, and the page leaves the menu. The connection and the history are kept, and
-CrowdSec itself keeps running. To turn it back on, go to Settings › Features.</p>
+<p>To stop following CrowdSec, click “Turn off” in the page's Settings tab (Integrations › CrowdSec › “Set up”). Mirador
+then reads nothing, sends no alerts, and the tab disappears. The connection and the history are kept, and CrowdSec itself
+keeps running. To turn it back on, click “Turn on” in Integrations.</p>
 <h3 id="remove-crowdsec-web-ui">Remove CrowdSec Web UI</h3>
 <p>Once the Mirador page suits you, stop the CrowdSec Web UI container, then delete its account. Its name is in
 <code>cscli machines list</code>:</p>

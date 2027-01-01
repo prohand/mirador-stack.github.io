@@ -284,7 +284,7 @@ docker exec mirador-server /mirador-server -config /etc/mirador/server.conf util
 trusted devices.</p>
 <p><a id="6-pages"></a></p>
 <h2 id="the-pages-of-the-menu">The pages of the menu</h2>
-<p>The pages are listed here in menu order: four that are always visible, then four groups you can unfold. Some only
+<p>The pages are listed here in menu order: five that are always visible, then three groups you can unfold. Some only
 appear once you've turned on the feature or set up the server they need, and others are for administrators only; it's
 stated when that's the case. Everyone can <a href="help-interface.html#left-menu">rearrange their own menu</a>.</p>
 <h3 id="always-visible">Always visible</h3>
@@ -303,7 +303,7 @@ with items <a href="#choose-what-is-monitored-on-each-machine">to review</a>.</l
 <h4 id="alerts">Alerts</h4>
 <p>The page shows current alerts, with those open for 7 days or more kept apart. From an alert, you can acknowledge it to
 say you're on it, set a silence in one click, or open a prefilled form for another duration or a recurring maintenance
-window.</p>
+window. “Set up” changes its threshold, for the machine, its group or the whole fleet.</p>
 <p>The <strong>Silences and maintenance</strong> tab groups silences, maintenance windows, inhibitions and dependencies. You pick the
 target from lists (alert, machines, label), for a duration or until a date, and a preview shows the alerts affected.
 Everything can be edited later. A calendar shows the month's silences and maintenance windows. An inhibition is
@@ -322,12 +322,30 @@ and program.</p>
 details. Addresses, numbers, keys, HTTP codes and errors are coloured; untick “Colors” for plain text.</li>
 <li><strong>Docker</strong>: the level of a line is guessed from the message (<code>level=error</code>, <code>[warn]</code>, <code>ERROR</code>…). The “stderr” mark
 doesn't appear on an info, notice or debug line.</li>
+<li><strong>“Explore metrics”</strong>: for administrators, when the feature is on, this tab plots any PromQL query without creating a
+dashboard. On a dashboard chart, the “⋯” menu opens it with the query already filled in.</li>
 </ul>
 <h4 id="cybersecurity">Cybersecurity</h4>
-<p>This page, for administrators only, opens on “To handle”: what needs action, sorted by severity, topic or machine,
-with the age of each item and what has been settled. The other tabs give each machine's security check-up with its
+<p>This entry has three tabs: Security points, Blocked flows and CrowdSec. A read-only account only sees Blocked flows.</p>
+<p><strong>Security points</strong> opens on “To handle”: what needs action, sorted by severity, topic or machine, with the age of each
+item and what has been settled. The other parts give each machine's security check-up with its
 score out of 100, SSH keys and logins, who has access to what and departures, attacks, what can be seen from the
 Internet, the timeline, and a monthly report to print. <a href="help-cybersecurity.html#cybersecurity">Help</a></p>
+<h5>Blocked flows</h5>
+<p>These are the packets stopped by your firewalls: live, on a world map, and on “My network”, which shows where they
+come from, what blocks them and what they're aimed at. The <a href="server-administration.html">block list</a> is managed in the
+same place.</p>
+<h5>CrowdSec</h5>
+<p>Once your CrowdSec is set up, administrators see its attacks, alerts, bans, metrics and allowlists, with a search. You
+can also ban and unban an address from this page. <a href="help-cybersecurity.html#crowdsec">Help</a></p>
+<h4 id="dashboards">Dashboards</h4>
+<p>Graphs are arranged by topic, and each dashboard can be filtered by site, machine and period. Mirador ships dashboards
+for Linux servers, Proxmox, OPNsense, Synology, UniFi, certificates, databases, containers and UPSes. You can
+<a href="#edit-dashboards">edit them and create your own</a>.</p>
+<h5>Wall display</h5>
+<p>The “Wall display” button of the Dashboards page, or the address <code>/wall</code>, opens a page made for a screen on the wall:
+the overview's banner, the machines that need attention first, gauges, and alert text in the tiles. Everything fits on
+the screen, even with hundreds of machines. A button switches to full screen, and <code>/wall?site=…</code> shows a single site.</p>
 <h3 id="infrastructure">Infrastructure</h3>
 <h4 id="machines">Machines</h4>
 <p>This is the list of your machines, and where you add new ones. The install command contains a token, which you can tie
@@ -454,13 +472,6 @@ traffic. <a href="help-network-probes.html#tunnels">Help</a></p>
 <h4 id="bandwidth">Bandwidth</h4>
 <p>The page shows which machines are using the most network right now, with one value per second when live, or over a
 past period. Star a machine to follow it even when it isn't among the top ones.</p>
-<h4 id="blocked-flows">Blocked flows</h4>
-<p>These are the packets stopped by your firewalls: live, on a world map, and on “My network”, which shows where they
-come from, what blocks them and what they're aimed at. The <a href="server-administration.html">block list</a> is managed in the
-same place.</p>
-<h4 id="crowdsec">CrowdSec</h4>
-<p>Once your CrowdSec is set up, administrators see its attacks, alerts, bans, metrics and allowlists, with a search. You
-can also ban and unban an address from this page. <a href="help-cybersecurity.html#crowdsec">Help</a></p>
 <h4 id="web-traffic">Web traffic</h4>
 <p>This page requires turning the feature on in Settings › Features. The agent then reads the access logs of your web
 servers, and you see requests, errors, response times and volumes per site. <a href="help-web-traffic.html#trafic-web">Help</a></p>
@@ -471,17 +482,6 @@ in Settings › IPAM. The page points out unknown devices, conflicts and subnets
 <h4 id="network-map">Network map</h4>
 <p>Mirador draws your network from what it already knows: subnets, machines, hypervisors, containers and switch ports.
 Click an item for its details. <a href="help-network-probes.html#schema-reseau">Help</a></p>
-<h3 id="analysis">Analysis</h3>
-<h4 id="dashboards">Dashboards</h4>
-<p>Graphs are arranged by topic, and each dashboard can be filtered by site, machine and period. Mirador ships dashboards
-for Linux servers, Proxmox, OPNsense, Synology, UniFi, certificates, databases, containers and UPSes. You can
-<a href="#edit-dashboards">edit them and create your own</a>.</p>
-<h4 id="explorer">Explorer</h4>
-<p>For administrators, when the feature is on: plot any PromQL query without creating a dashboard.</p>
-<h4 id="wall-display">Wall display</h4>
-<p><code>/wall</code> is made for a screen on the wall: the overview's banner, the machines that need attention first, gauges, and
-alert text in the tiles. Everything fits on the screen, even with hundreds of machines. A button switches to full
-screen, and <code>/wall?site=…</code> shows a single site.</p>
 <h3 id="configuration">Configuration</h3>
 <h4 id="rules">Rules</h4>
 <p>Rules decide when an alert fires. They're arranged by group; only the groups with an alert or an error are open.
@@ -497,19 +497,20 @@ This works for template rules too.</li>
 <h4 id="integrations">Integrations</h4>
 <p>Administrators find here everything Mirador reads and every channel it uses to notify you. An integration that is
 failing turns red. It's also a good starting point for adding a device or a service.</p>
+<p>Mail, tunnels and CrowdSec are turned on, set up and turned off here: “Open” leads to the page, “Set up” to its settings
+and its switch. A service that is off keeps its settings and offers “Turn on”.</p>
 <h4 id="settings">Settings</h4>
+<p>The page fits in six cards, with one line per page and the gist of its state.</p>
 <ul>
-<li><strong>Features</strong>: everything that can be turned on or off, including the optional pages, the status page, single
-sign-on, mail, tunnels and CrowdSec. For each feature, the page states what leaves the server.</li>
-<li><strong>Alerts and sending</strong>: notifications, status page, and Olvid if it's turned on.</li>
-<li><strong>Data</strong>: retention, Mirador's own backup, configuration export and import.</li>
+<li><strong>Features</strong>: what can be turned on or off (optional pages, IPAM, web traffic). For each feature, the page states what
+leaves the server.</li>
+<li><strong>Alerts and sending</strong>: notifications, status page, home automation, silences and maintenance, and Olvid if it's on.</li>
+<li><strong>Data</strong>: retention, Mirador's own backup, <a href="help-interface.html#export-configuration">configuration export and import</a>.</li>
 <li><strong>Server</strong>: server update, certificates, and the interface itself (time zone, language, addresses, appearance).</li>
 <li><strong>Access</strong>: users, security (sessions, lockout, address list), single sign-on, audit log. For a read-only account,
 the audit log replaces with “•••” the mailboxes, IP addresses and accounts that come from administrator-only pages.</li>
-<li><strong>Inventory</strong>: sites, types and configuration groups, IPAM, web traffic.</li>
+<li><strong>Inventory</strong>: sites, types and groups, items and labels, agent configuration and updates.</li>
 </ul>
-<p>At the bottom, “Elsewhere in Mirador” leads to the settings kept with what they relate to: agent configuration and
-updates in Machines, silences in Alerts, items and labels.</p>
 <h4 id="mirador-health">Mirador health</h4>
 <p>This page watches Mirador itself: the server, the collectors, the agents, and what the server fetches from outside. A
 service is only marked as needing attention if the failure lasts. “Per machine” also says whether each agent's connection

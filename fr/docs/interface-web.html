@@ -291,7 +291,7 @@ docker exec mirador-server /mirador-server -config /etc/mirador/server.conf util
 celles des appareils de confiance.</p>
 <p><a id="6-pages"></a></p>
 <h2 id="les-pages-du-menu">Les pages du menu</h2>
-<p>Les pages sont présentées ici dans l'ordre du menu : quatre toujours visibles, puis quatre groupes à déplier.
+<p>Les pages sont présentées ici dans l'ordre du menu : cinq toujours visibles, puis trois groupes à déplier.
 Certaines n'apparaissent que si vous avez activé la fonction ou réglé le serveur concerné, et d'autres sont réservées
 aux administrateurs ; c'est alors précisé. Chacun peut <a href="aide-interface.html#menu-de-gauche">réordonner son menu</a>.</p>
 <h3 id="toujours-visibles">Toujours visibles</h3>
@@ -311,7 +311,8 @@ ou celles qui ont des éléments <a href="#choisir-ce-qui-est-surveill%C3%A9-sur
 <h4 id="alertes">Alertes</h4>
 <p>La page montre les alertes en cours, avec à part celles qui sont ouvertes depuis 7 jours ou plus. Depuis une alerte,
 vous pouvez l'acquitter pour dire que vous vous en occupez, poser un silence en un clic, ou ouvrir le formulaire déjà
-rempli pour une autre durée ou une maintenance récurrente.</p>
+rempli pour une autre durée ou une maintenance récurrente. « Régler » change son seuil, pour la machine, son groupe ou
+tout le parc.</p>
 <p>L'onglet <strong>Silences et maintenances</strong> regroupe les silences, les maintenances, les inhibitions et les dépendances.
 Vous choisissez la cible dans des listes (alerte, machines, étiquette), pour une durée ou jusqu'à une date, et un
 aperçu montre les alertes touchées. Tout se modifie après coup. Un calendrier affiche les silences et les maintenances
@@ -331,12 +332,33 @@ est mis en forme dans le détail. Adresses, nombres, clés, codes HTTP et erreur
 « Coloration » pour le texte brut.</li>
 <li><strong>Docker</strong> : le niveau d'une ligne est deviné d'après le message (<code>level=error</code>, <code>[warn]</code>, <code>ERROR</code>…). La mention
 « stderr » n'apparaît pas sur une ligne info, notice ou debug.</li>
+<li><strong>« Explorer les mesures »</strong> : pour les administrateurs, quand la fonction est activée, cet onglet trace une requête
+PromQL libre sans créer de tableau. Sur une courbe d'un tableau, le menu « ⋯ » l'ouvre avec la requête déjà remplie.</li>
 </ul>
 <h4 id="cybersécurité">Cybersécurité</h4>
-<p>Réservée aux administrateurs, cette page commence par « À traiter » : ce qui demande une action, rangé par gravité,
-sujet ou machine, avec l'âge de chaque point et ce qui a été réglé. Les autres onglets donnent le bilan de sécurité de
-chaque machine avec sa note sur 100, les clés SSH et les connexions, qui a accès à quoi et les départs, les attaques,
-ce qui se voit d'Internet, la chronologie, et un rapport du mois à imprimer. <a href="aide.html#cybers%C3%A9curit%C3%A9">Aide</a></p>
+<p>Cette entrée a trois onglets : Points de sécurité, Flux bloqués et CrowdSec. Un compte « Lecture seule » n'y voit que
+Flux bloqués.</p>
+<p><strong>Points de sécurité</strong> commence par « À traiter » : ce qui demande une action, rangé par gravité, sujet ou machine,
+avec l'âge de chaque point et ce qui a été réglé. Les autres parties donnent le bilan de sécurité de chaque machine
+avec sa note sur 100, les clés SSH et les connexions, qui a accès à quoi et les départs, les attaques, ce qui se voit
+d'Internet, la chronologie, et un rapport du mois à imprimer. <a href="aide.html#cybers%C3%A9curit%C3%A9">Aide</a></p>
+<h5>Flux bloqués</h5>
+<p>Ce sont les paquets arrêtés par vos pare-feu : en direct, sur une carte du monde, et sur « Mon réseau », qui montre
+d'où ils viennent, qui les bloque et ce qu'ils visent. La <a href="administration-serveur.html">liste de blocage</a> se gère au
+même endroit.</p>
+<h5>CrowdSec</h5>
+<p>Dès que votre CrowdSec est réglé, les administrateurs voient ses attaques, ses alertes, ses bannissements, ses mesures
+et ses listes blanches, avec une recherche. Vous pouvez aussi bannir et débannir une adresse depuis cette page.
+<a href="aide-cybersecurite.html#crowdsec">Aide</a></p>
+<h4 id="tableaux">Tableaux</h4>
+<p>Les graphiques sont rangés par sujet, et chaque tableau se filtre par site, par machine et par période. Mirador en
+fournit pour les serveurs Linux, Proxmox, OPNsense, Synology, UniFi, les certificats, les bases de données, les
+conteneurs et les onduleurs. Vous pouvez <a href="#modifier-les-tableaux">les modifier et créer les vôtres</a>.</p>
+<h5>Écran mural</h5>
+<p>Le bouton « Écran mural » de la page Tableaux, ou l'adresse <code>/wall</code>, ouvre une page faite pour un écran au mur : le
+bandeau de la vue d'ensemble, les machines à regarder en tête, des jauges, et le texte des alertes dans les tuiles.
+Tout tient à l'écran, même avec des centaines de machines. Un bouton passe en plein écran, et <code>/wall?site=…</code> se limite
+à un site.</p>
 <h3 id="infrastructure">Infrastructure</h3>
 <h4 id="machines">Machines</h4>
 <p>C'est la liste de vos machines, et l'endroit où vous en ajoutez. La commande d'installation contient un jeton, auquel
@@ -467,14 +489,6 @@ Newt et le trafic. <a href="aide-reseau-sondes.html#tunnels">Aide</a></p>
 <h4 id="bande-passante">Bande passante</h4>
 <p>La page montre quelles machines consomment le plus de réseau en ce moment, avec une valeur par seconde en direct, ou
 sur une période passée. Marquez une machine d'une étoile pour la suivre même quand elle n'est pas parmi les premières.</p>
-<h4 id="flux-bloqués">Flux bloqués</h4>
-<p>Ce sont les paquets arrêtés par vos pare-feu : en direct, sur une carte du monde, et sur « Mon réseau », qui montre
-d'où ils viennent, qui les bloque et ce qu'ils visent. La <a href="administration-serveur.html">liste de blocage</a> se gère au
-même endroit.</p>
-<h4 id="crowdsec">CrowdSec</h4>
-<p>Dès que votre CrowdSec est réglé, les administrateurs voient ses attaques, ses alertes, ses bannissements, ses mesures
-et ses listes blanches, avec une recherche. Vous pouvez aussi bannir et débannir une adresse depuis cette page.
-<a href="aide-cybersecurite.html#crowdsec">Aide</a></p>
 <h4 id="trafic-web">Trafic web</h4>
 <p>Cette page demande d'activer la fonction dans Réglages › Fonctions. L'agent lit alors les journaux d'accès de vos
 serveurs web, et vous voyez par site les requêtes, les erreurs, les temps de réponse et les volumes.
@@ -486,17 +500,6 @@ presque pleins. <a href="aide-reseau-sondes.html#ipam">Aide</a></p>
 <h4 id="schéma-réseau">Schéma réseau</h4>
 <p>Mirador dessine votre réseau avec ce qu'il connaît déjà : sous-réseaux, machines, hyperviseurs, conteneurs et ports de
 switch. Cliquez sur un élément pour son détail. <a href="aide-reseau-sondes.html#schema-reseau">Aide</a></p>
-<h3 id="analyse">Analyse</h3>
-<h4 id="tableaux">Tableaux</h4>
-<p>Les graphiques sont rangés par sujet, et chaque tableau se filtre par site, par machine et par période. Mirador en
-fournit pour les serveurs Linux, Proxmox, OPNsense, Synology, UniFi, les certificats, les bases de données, les
-conteneurs et les onduleurs. Vous pouvez <a href="#modifier-les-tableaux">les modifier et créer les vôtres</a>.</p>
-<h4 id="explorer">Explorer</h4>
-<p>Pour les administrateurs, quand la fonction est activée : tracez une requête PromQL libre sans créer de tableau.</p>
-<h4 id="écran-mural">Écran mural</h4>
-<p><code>/wall</code> est fait pour un écran au mur : le bandeau de la vue d'ensemble, les machines à regarder en tête, des jauges,
-et le texte des alertes dans les tuiles. Tout tient à l'écran, même avec des centaines de machines. Un bouton passe en
-plein écran, et <code>/wall?site=…</code> se limite à un site.</p>
 <h3 id="configuration">Configuration</h3>
 <h4 id="règles">Règles</h4>
 <p>Les règles décident quand une alerte se déclenche. Elles sont rangées par groupe ; seuls les groupes qui ont une
@@ -513,25 +516,26 @@ plus alerter pour… » sur une alerte. Cela marche aussi pour les règles des 
 <h4 id="intégrations">Intégrations</h4>
 <p>Les administrateurs trouvent ici tout ce que Mirador relève et tous les canaux par lesquels il prévient. Une
 intégration en erreur passe en rouge. C'est aussi un bon point de départ pour ajouter un appareil ou un service.</p>
+<p>La messagerie, les tunnels et CrowdSec s'allument, se règlent et s'éteignent ici : « Ouvrir » mène à la page, « Régler »
+à ses réglages et à l'interrupteur. Un service éteint garde ses réglages et propose « Allumer ».</p>
 <h4 id="réglages">Réglages</h4>
+<p>La page tient en six cartes, avec une ligne par page et l'essentiel de son état.</p>
 <ul>
-<li><strong>Fonctions</strong> : tout ce qui s'active ou se coupe, dont les pages facultatives, la page de statut, la connexion
-unique, la messagerie, les tunnels et CrowdSec. Ce qui sort du serveur est écrit pour chaque fonction.</li>
-<li><strong>Alertes et envois</strong> : notifications, page de statut, et Olvid s'il est activé.</li>
-<li><strong>Données</strong> : conservation, sauvegarde de Mirador, export et import de la configuration.</li>
+<li><strong>Fonctions</strong> : ce qui s'active ou se coupe (pages facultatives, IPAM, trafic web). Ce qui sort du serveur est écrit
+pour chaque fonction.</li>
+<li><strong>Alertes et envois</strong> : notifications, page de statut, domotique, silences et maintenances, et Olvid s'il est activé.</li>
+<li><strong>Données</strong> : conservation, sauvegarde de Mirador, <a href="aide-interface.html#export-configuration">export et import de la configuration</a>.</li>
 <li><strong>Serveur</strong> : mise à jour du serveur, certificats, et l'interface elle-même (fuseau horaire, langue, adresses,
 apparence).</li>
 <li><strong>Accès</strong> : utilisateurs, sécurité (sessions, verrouillage, liste d'adresses), connexion unique, journal d'audit.
 Pour un compte « lecture », l'audit remplace par « ••• » les boîtes, adresses IP et comptes venus des pages
 réservées aux administrateurs.</li>
-<li><strong>Inventaire</strong> : sites, types et groupes de configuration, IPAM, trafic web.</li>
+<li><strong>Inventaire</strong> : sites, types et groupes, éléments et étiquettes, configuration et mises à jour des agents.</li>
 </ul>
-<p>En bas de page, « Ailleurs dans Mirador » mène aux réglages rangés avec ce qu'ils concernent : configuration et mises
-à jour des agents dans Machines, silences dans Alertes, éléments et étiquettes.</p>
 <h4 id="santé-de-mirador">Santé de Mirador</h4>
 <p>Cette page surveille Mirador lui-même : le serveur, les collecteurs, les agents, et ce que le serveur va chercher
-dehors. Un service n'y est marqué à regarder que si la panne dure. « Par machine » dit aussi si la liaison de chaque agent
-est <a href="aide-reseau-sondes.html#post-quantique">post-quantique</a>.</p>
+dehors. Un service n'y est marqué à regarder que si la panne dure. « Par machine » dit aussi si la liaison de chaque
+agent est <a href="aide-reseau-sondes.html#post-quantique">post-quantique</a>.</p>
 <h3 id="choisir-des-machines-dans-un-formulaire">Choisir des machines dans un formulaire</h3>
 <p>Silences, maintenances, dépendances, sites et groupes, machines exclues, adresses SSH connues, nouvelle règle :
 partout, le même sélecteur sert à choisir des machines. Tapez une partie du nom, filtrez par site ou par groupe, puis

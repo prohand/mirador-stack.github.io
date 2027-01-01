@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.59">0.59 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.60">0.60 releases</a>
+    <a href="#v0.59">0.59 releases</a>
     <a href="#v0.58">0.58 releases</a>
     <a href="#v0.57">0.57 releases</a>
     <a href="#v0.56">0.56 releases</a>
@@ -113,6 +114,28 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.60">0.60 releases</h2>
+<section class="version"><h3 id="v0.60.0">0.60.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.60.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">A shorter menu, a “Settings” button to change a threshold from the alert itself, and pages that are easier to read on a phone.</p>
+<p class="maj">Update the server, then the collector. No hurry for the agents.</p>
+<ul class="changements">
+<li><span>Sign-in: attempts sent at the same time no longer get one extra try before the lockout</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/317">#317</a></li>
+<li><span>English interface: nine error messages were still in French</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/318">#318</a></li>
+<li class="avec-points"><span>Simpler menu, Settings and Integrations</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/319">#319</a><ul><li>Cybersecurity brings together security points, blocked flows and CrowdSec</li><li>Settings: 6 cards instead of 17</li><li>Mail, Tunnels and CrowdSec are turned on and set up in Integrations, no longer in Settings › Features</li><li>Your bookmarks and your custom menu are kept</li></ul></li>
+<li class="avec-points"><span>Change a threshold from the alert</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/320">#320</a><ul><li>“Settings” button on an active alert: you see the threshold, change it, then choose the machine, its group or the whole fleet <a class="lien-aide" href="help-alerts.html#rules-page" aria-label="Help : “Settings” button on an active alert">Help&nbsp;›</a></li><li>“Back to the original value” cancels your setting</li></ul></li>
+<li class="avec-points"><span>More thresholds to set, and a fuller export</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/322">#322</a><ul><li>OPNsense, Synology NAS and UniFi: their thresholds can be set, like those of machines <a class="lien-aide" href="help-alerts.html#rules-page" aria-label="Help : OPNsense, Synology NAS and UniFi">Help&nbsp;›</a></li><li>36 more alerts use the same box: backup too old, mails waiting, domain about to expire… <a class="lien-aide" href="help-alerts.html#rules-page" aria-label="Help : 36 more alerts use the same box">Help&nbsp;›</a></li><li>The configuration export includes templates and thresholds <a class="lien-aide" href="help-interface.html#export-configuration" aria-label="Help : The configuration export includes templates and thresholds">Help&nbsp;›</a></li><li>An address to test is cut before its token. A file exported with an older version may still contain it <a class="lien-aide" href="help-interface.html#export-configuration" aria-label="Help : An address to test is cut before its token. A file exported ">Help&nbsp;›</a></li></ul></li>
+<li class="avec-points"><span>Tokens better hidden</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/323">#323</a><ul><li>An address to test may contain a token. It no longer shows in dashboards, the audit log, templates viewed with a read-only account and template files</li><li>Collector: a failing exporter no longer writes its full address to the logs. If one of your addresses contains a key, change it</li></ul></li>
+<li class="avec-points"><span>A more consistent look</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/324">#324</a><ul><li>Probes: those that are fine fit on one line, those with a problem keep the details</li><li>The figures at the top of each page look the same everywhere, with a status light</li><li>Machines: all cards have the same width</li></ul></li>
+<li class="avec-points"><span>Search and buttons, the same everywhere</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/325">#325</a><ul><li>Inventory and System updates: the search follows your typing</li><li>“Read again now” is the same button in Domains, Mail, Tunnels and CrowdSec</li><li>Tunnels: a button to add a server, at the top of the page</li></ul></li>
+<li class="avec-points"><span>The same units everywhere</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/326">#326</a><ul><li>kB, MB and GB everywhere, with 1 kB = 1024 bytes. In Bandwidth, the volumes shown drop by 2 to 9%: the measurement itself does not change</li><li>The list changes as soon as you pick a filter, without clicking “Filter”</li><li>Rules: each group says how many alerts are active</li></ul></li>
+<li class="avec-points"><span>Problems that went unnoticed</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/327">#327</a><ul><li>Network map: IPv6 address conflicts are counted too</li><li>Mail: the Status tab reports stopped containers, reverse names and certificates to fix</li><li>Machine page: the Probes block says how many are failing, even when folded</li></ul></li>
+<li class="avec-points"><span>Recovery codes and pages on a phone</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/328">#328</a><ul><li>Interface security: if the only administrator has no recovery code left, Mirador tells you. Before, the line stayed green</li><li>Phone: shorter monthly reports, and Deadlines filters on one row</li><li>Outages: columns without any measurement are no longer shown</li><li>Libraries updated, no known vulnerability</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/set-threshold.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/set-threshold-nuit.webp"><img src="../assets/img/en/set-threshold.webp" alt="“Settings”, on an alert page: the new threshold, and who it applies to" loading="lazy" width="1000" height="667"></picture></a><figcaption>“Settings”, on an alert page: the new threshold, and who it applies to</figcaption></figure>
+<figure><a href="../assets/img/en/settings.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/settings-nuit.webp"><img src="../assets/img/en/settings.webp" alt="Settings: six cards, one line per page, and what is left to do" loading="lazy" width="1000" height="667"></picture></a><figcaption>Settings: six cards, one line per page, and what is left to do</figcaption></figure>
+</div></div></section>
 <h2 id="v0.59">0.59 releases</h2>
 <section class="version"><h3 id="v0.59.0">0.59.0 <small>December 31, 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.59.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1089,6 +1112,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.60">0.60 releases</a>
     <a href="#v0.59">0.59 releases</a>
     <a href="#v0.58">0.58 releases</a>
     <a href="#v0.57">0.57 releases</a>

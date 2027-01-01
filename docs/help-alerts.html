@@ -109,6 +109,18 @@ them. A rule that fires often probably has a threshold set too low.</p>
 be misspelled, or the rule comes from an older monitoring tool. Fix it or delete it.</p>
 <p><strong>Page of a rule.</strong> The top of the page tells whether it is firing now, where it comes from and its latest alerts. You can
 also disable it there. A rule set by a template is changed in that template.</p>
+<p><strong>Change a threshold from the alert.</strong> On the page of an ongoing alert, click “Set up”. Enter the new threshold, then
+choose who it is for: the machine, its group or the whole fleet. Machines and groups that already have their own value
+keep it. “Back to the original value” cancels your setting. The change applies within a minute. Thresholds for the whole
+fleet are on the Templates page.</p>
+<p>This also works for OPNsense, the Synology NAS and UniFi devices: processor, memory, disk, temperatures, packet loss…</p>
+<p>An alert supplied by Mirador without a template (mail queue, backup too old, domain about to expire…) has the same box.
+Its threshold then applies to the whole fleet. If you rewrote the rule's expression, “Set up” opens the rule.</p>
+<p><strong>Size of the OPNsense state table.</strong> The “state table almost full” alert compares with 605,600 states. Your firewall may
+have another size. Run this command on OPNsense and read the “states” line:</p>
+<pre><code class="language-bash">pfctl -sm
+</code></pre>
+<p>If the number is different, enter it on the Templates page › OPNsense, under “State table size”.</p>
 <p><strong>&quot;Replaced by the template ZFS (2 machines)&quot;.</strong> The template has its own rule for the same problem. On those machines only the
 template's rule fires; elsewhere, the supplied rule still applies. You are therefore not alerted twice.</p>
 <p><strong>New rule.</strong> First choose what you want to monitor (CPU, memory, disk, service…), then fill in the form. &quot;Custom&quot; opens the

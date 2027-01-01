@@ -16,6 +16,8 @@ Vous intervenez sur la machine ? Une heure de silence pour toutes ses alertes.
 Ce qui est déjà passé, avec les heures.
 ```
 
+Une alerte sonne trop tôt ? Ouvrez-la et cliquez sur « Régler ». Vous changez son seuil pour cette machine, pour son groupe ou pour tout le parc.
+
 ## Choisir où partent les messages
 
 Un seul canal suffit pour commencer. Telegram est le plus rapide à régler, et vous pouvez en ajouter un second qui prend le relais si le premier tombe.
