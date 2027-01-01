@@ -163,7 +163,8 @@ un futur ordinateur quantique. Avec les versions officielles, vous n'avez rien �
 publique. Gardez une copie du premier et de la phrase ailleurs que sur ce poste.</p>
 <p><strong>Avec GitHub</strong>, ajoutez deux secrets à l'environnement <code>signature</code>, à côté des deux premiers :</p>
 <ul>
-<li><code>MIRADOR_CLE_DOUBLE</code>, avec tout le contenu de <code>cle-mirador-double.json</code>.</li>
+<li><code>MIRADOR_CLE_DOUBLE</code>, avec tout le contenu de <code>cle-mirador-double.json</code> (il commence par une accolade), pas celui du
+fichier <code>.publique.txt</code>. Sinon, la publication s'arrête et le dit.</li>
 <li><code>MIRADOR_PHRASE_DOUBLE</code>, avec sa phrase de passe.</li>
 </ul>
 <p>Dès la version suivante, la CI signe des deux façons et joint <code>mirador-nouvelle-cle.json</code> à la Release. Sans ces

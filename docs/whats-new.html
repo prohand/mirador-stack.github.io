@@ -55,7 +55,9 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.61">0.61 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.63">0.63 releases</a>
+    <a href="#v0.62">0.62 releases</a>
+    <a href="#v0.61">0.61 releases</a>
     <a href="#v0.60">0.60 releases</a>
     <a href="#v0.59">0.59 releases</a>
     <a href="#v0.58">0.58 releases</a>
@@ -115,6 +117,29 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.63">0.63 releases</h2>
+<section class="version"><h3 id="v0.63.0">0.63.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.63.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Mirador points out the sites that Chrome will refuse on March 15, 2027, and the alert list now has a single button per row.</p>
+<p class="maj">Update the server, then the agents and the collector. Paste the new signing key before you update the agents, if you haven&#x27;t already: see the help.</p>
+<ul class="changements">
+<li class="avec-points"><span>Sites that Chrome will refuse, and the alert menu</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/332">#332</a><ul><li>HTTPS probes: sites whose certification authority has a P-256 key are pointed out. Chrome and Edge refuse them from March 15, 2027 <a class="lien-aide" href="help-network-probes.html#autorite-p256" aria-label="Help : HTTPS probes">Help&nbsp;›</a></li><li>Alert list: “Acknowledge” is in the “⋯” menu, next to the silence</li><li>New signing key: the page says to paste it before you update the agents <a class="lien-aide" href="help-interface.html#nouvelle-cle" aria-label="Help : New signing key">Help&nbsp;›</a></li><li>You sign your versions with GitHub: if the secret holds the wrong file, a message says which one to paste</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/chrome-p256.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/chrome-p256-nuit.webp"><img src="../assets/img/en/chrome-p256.webp" alt="Cybersecurity: the sites that Chrome will refuse, and what to do" loading="lazy" width="1000" height="667"></picture></a><figcaption>Cybersecurity: the sites that Chrome will refuse, and what to do</figcaption></figure>
+<figure><a href="../assets/img/en/alert-menu.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/alert-menu-nuit.webp"><img src="../assets/img/en/alert-menu.webp" alt="Alerts: “Acknowledge” and the silence in the same menu" loading="lazy" width="1000" height="667"></picture></a><figcaption>Alerts: “Acknowledge” and the silence in the same menu</figcaption></figure>
+</div></div></section>
+<h2 id="v0.62">0.62 releases</h2>
+<section class="version"><h3 id="v0.62.0">0.62.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.62.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">An alert about a past event closes with one click when it was you. First version also signed with the new key.</p>
+<p class="maj">Update the server, then paste the new signing key in “Agent updates”.</p>
+<ul class="changements">
+<li class="avec-points"><span>Alerts about a past event</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/331">#331</a><ul><li>Account, rights, sensitive file or system task changed: “It&#x27;s me” closes the alert and keeps your name <a class="lien-aide" href="help-alerts.html#alert-about-a-past-event" aria-label="Help : Account, rights, sensitive file or system task changed">Help&nbsp;›</a></li><li>Closing an incident also closes these alerts. A real failure keeps its own</li><li>The alert says when it will close by itself. If the same thing happens again, a new alert goes out</li><li>The logs of an incident can also be scrolled with the keyboard</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/alert-event.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/alert-event-nuit.webp"><img src="../assets/img/en/alert-event.webp" alt="Account changed: “It&#x27;s me” closes the alert, otherwise it closes by itself" loading="lazy" width="1000" height="667"></picture></a><figcaption>Account changed: “It&#x27;s me” closes the alert, otherwise it closes by itself</figcaption></figure>
+</div></div></section>
 <h2 id="v0.61">0.61 releases</h2>
 <section class="version"><h3 id="v0.61.0">0.61.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.61.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1132,6 +1157,8 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.63">0.63 releases</a>
+    <a href="#v0.62">0.62 releases</a>
     <a href="#v0.61">0.61 releases</a>
     <a href="#v0.60">0.60 releases</a>
     <a href="#v0.59">0.59 releases</a>

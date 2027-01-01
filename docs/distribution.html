@@ -160,7 +160,8 @@ If you sign your own versions, first create the key on your workstation:</p>
 Keep a copy of the first one and of the passphrase somewhere other than that workstation.</p>
 <p><strong>With GitHub</strong>, add two secrets to the <code>signature</code> environment, next to the first two:</p>
 <ul>
-<li><code>MIRADOR_CLE_DOUBLE</code>, with the whole content of <code>cle-mirador-double.json</code>.</li>
+<li><code>MIRADOR_CLE_DOUBLE</code>, with the whole content of <code>cle-mirador-double.json</code> (it starts with a brace), not the content of
+the <code>.publique.txt</code> file. Otherwise, publishing stops and says so.</li>
 <li><code>MIRADOR_PHRASE_DOUBLE</code>, with its passphrase.</li>
 </ul>
 <p>From the next version on, the CI signs both ways and adds <code>mirador-nouvelle-cle.json</code> to the Release. Without these

@@ -172,8 +172,12 @@ themselves, without running the script again:</p>
 <li>Get the <code>mirador-nouvelle-cle.json</code> file from the version on GitHub. It is there as soon as that version is signed both
 ways, and it is not a secret. If you sign your own versions,
 <a href="distribution.html#nouvelle-cle">Official build or your own build</a> explains how to create it.</li>
-<li>Paste its content here. The server checks that it is signed by the current key, and can't make one itself.</li>
+<li>Paste its content here, <strong>before you update the agents</strong>. The server checks that it is signed by the current key, and
+can't make one itself.</li>
+<li>Update the agents. Each machine takes the new key together with the version.</li>
 </ol>
+<p>If the agents were already up to date when you pasted the document, they stay “Pending” and take the key <strong>with the next
+version</strong>. There is nothing to do again and no hurry: the old key still works.</p>
 <p>Nothing changes before the first version signed both ways. Each machine then takes the new key with that version. From
 then on, it requires both new signatures and refuses a version signed with the old key only.</p>
 <p>The installation script follows the same rules: run again on a machine without automatic updates, it installs the new key.
@@ -209,7 +213,7 @@ It checks the P-384 signature; it needs OpenSSL 3.5 to check ML-DSA as well.</p>
 </tr>
 <tr>
 <td>Pending</td>
-<td>Nothing: the key comes with the next version signed by it.</td>
+<td>Nothing: the key comes with the next version signed by it, even if the agent is already up to date.</td>
 </tr>
 <tr>
 <td>Server update</td>
