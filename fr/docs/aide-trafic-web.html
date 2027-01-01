@@ -60,6 +60,7 @@
     <a href="#repérer-ce-qui-change" class="sous">Repérer ce qui change</a>
     <a href="#lire-les-courbes" class="sous">Lire les courbes</a>
     <a href="#comprendre-les-temps-de-réponse" class="sous">Comprendre les temps de réponse</a>
+    <a href="#savoir-si-cest-lapplication-ou-le-proxy" class="sous">Savoir si c'est l'application ou le proxy</a>
     <a href="#voir-chaque-requête-en-direct" class="sous">Voir chaque requête en direct</a>
     <a href="#garder-les-erreurs-5xx-pendant-24-h" class="sous">Garder les erreurs 5xx pendant 24 h</a>
     <a href="#bloquer-une-adresse" class="sous">Bloquer une adresse</a>
@@ -156,6 +157,48 @@ C'est écrit dessus, et une phrase sous la courbe nomme les machines concernées
 </ul>
 <p>Certaines durées ne sont pas comptées, car elles sont longues par nature : celle des WebSocket, celle des agents
 Mirador qui attendent leur configuration (40 s) et celle des pages de Mirador qui se mettent à jour toutes seules.</p>
+<h3 id="savoir-si-cest-lapplication-ou-le-proxy">Savoir si c'est l'application ou le proxy</h3>
+<p>Quand le journal le permet, Mirador dit d'où vient une lenteur ou une panne :</p>
+<ul>
+<li><strong>Sous le temps de réponse</strong>, la part du temps passée dans l'application. Elle est haute : chercher du côté de
+l'application. Elle est basse : regarder le proxy ou la connexion du visiteur.</li>
+<li><strong>Sous les erreurs 5xx</strong>, combien n'ont eu aucune réponse de l'application : elle est arrêtée, ou trop longue.</li>
+<li><strong>Dans Requêtes HTTP</strong>, la colonne « Réponse de » : application, proxy seul, ou pas de réponse.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Serveur</th>
+<th>Ce qu'il dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traefik en JSON</td>
+<td>Tout, sans rien régler</td>
+</tr>
+<tr>
+<td>nginx</td>
+<td>Tout, avec les deux champs <code>app</code> et <code>entete</code> du réglage conseillé plus bas</td>
+</tr>
+<tr>
+<td>HAProxy avec <code>option httplog</code></td>
+<td>Tout, sans rien régler</td>
+</tr>
+<tr>
+<td>Nginx Proxy Manager</td>
+<td>Qui a répondu, sans le temps</td>
+</tr>
+<tr>
+<td>Apache, Caddy</td>
+<td>Rien : leur journal ne le contient pas</td>
+</tr>
+</tbody>
+</table>
+<p>Traefik compte la réponse jusqu'à son dernier octet. Un visiteur avec une connexion lente, ou un gros fichier, fait donc
+monter la part de l'application.</p>
+<p><strong>30 jours.</strong> Cette période montre les courbes et les classements du mois. Elle n'est pas comparée au mois d'avant, qui
+n'est plus gardé.</p>
 <h3 id="voir-chaque-requête-en-direct">Voir chaque requête en direct</h3>
 <p>L'onglet <strong>Requêtes HTTP</strong> montre les requêtes une à une, la plus récente en haut. Les 1 000 dernières restent à
 l'écran. Le direct s'arrête tout seul après 15 min, ou 30 s après avoir quitté la page, et rien n'est gardé.</p>
@@ -171,7 +214,14 @@ l'écran. Le direct s'arrête tout seul après 15 min, ou 30 s après avoir quit
 </ul>
 <p>Cliquer sur une valeur du tableau l'ajoute aux filtres, et le ✕ d'une puce la retire. La page n'est pas rechargée :
 les lignes déjà à l'écran qui passent le filtre restent. Sur téléphone, la barre est repliée sous le bouton
-<strong>Filtres (n)</strong>.</p>
+<strong>Filtres (n)</strong>. Les chiffres en haut de <strong>Trafic</strong> ouvrent aussi cette page, déjà filtrée.</p>
+<p><strong>Tout sauf.</strong> Le bouton ⇄ d'une puce inverse le filtre : tout sauf cette valeur. Deux raccourcis sont prêts : « Sans
+les robots » et « Sans mon adresse ». Vous pouvez écarter 10 valeurs par champ.</p>
+<p><strong>Garder une recherche.</strong> Dans le menu « ★ Recherches », donnez un nom au filtre affiché. Il vous est propre, et vous
+pouvez en garder 30.</p>
+<p><strong>Le résumé.</strong> Au-dessus du tableau, un bloc résume les lignes affichées : erreurs, temps de réponse, et un point par
+requête selon l'heure et la durée. Cliquez sur un point pour voir sa ligne. En dessous, les sites, chemins et codes les
+plus présents servent à filtrer, ou à écarter avec ≠.</p>
 <p>Le filtre part aux agents, qui envoient toutes les requêtes correspondantes, dans la limite de 200 par seconde et
 par machine. Sur un site très chargé et sans filtre, vous ne voyez qu'un échantillon ; un message orange le dit.</p>
 <p><strong>Garder ou vider l'écran.</strong> « Pause » fige l'affichage, et les requêtes reçues entre-temps apparaissent à la
@@ -248,9 +298,11 @@ les lignes à copier.</p>
 <ul>
 <li>
 <p><strong>nginx</strong>, dans <code>http { }</code> :</p>
-<pre><code class="language-nginx">log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+<pre><code class="language-nginx">log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host app=&quot;$upstream_response_time&quot; entete=&quot;$upstream_header_time&quot;';
 access_log /var/log/nginx/access.log mirador;
 </code></pre>
+<p>Les deux derniers champs disent qui a répondu : l'application ou nginx seul. Un journal déjà réglé sans eux reste
+compris, il ne donne simplement pas cette information.</p>
 </li>
 <li>
 <p><strong>Apache</strong> :</p>
@@ -282,7 +334,7 @@ site.</p>
 fois. Il faut changer ses deux modèles, sur la machine de mailcow :</p>
 <pre><code class="language-bash">cd /opt/mailcow-dockerized/data/conf/nginx/templates
 grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
-    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host app=&quot;$upstream_response_time&quot; entete=&quot;$upstream_header_time&quot;';
 FIN
 sed -i -E 's#access_log +/var/log/nginx/access.log( +main)?;#access_log /var/log/nginx/access.log mirador;#' nginx.conf.j2 sites-default.conf.j2
 cd /opt/mailcow-dockerized &amp;&amp; docker compose restart nginx-mailcow
@@ -291,6 +343,12 @@ docker compose exec nginx-mailcow nginx -t
 <p>Videz ensuite le format personnalisé dans Mirador, si vous en aviez saisi un : ce format est reconnu d'office.</p>
 <p>Les serveurs internes de mailcow (ports 8081, 9081, 9082) sont compris. S'ils restent sans durée après un réglage
 plus ancien, relancez ces commandes.</p>
+<p>Réglage fait avant la version 0.61 ? Il continue de marcher. Pour savoir en plus qui a répondu, l'application ou nginx,
+ajoutez-lui les deux derniers champs :</p>
+<pre><code class="language-bash">cd /opt/mailcow-dockerized/data/conf/nginx/templates
+sed -i &quot;s#request_time \$host';#request_time \$host app=\&quot;\$upstream_response_time\&quot; entete=\&quot;\$upstream_header_time\&quot;';#&quot; nginx.conf.j2
+cd /opt/mailcow-dockerized &amp;&amp; docker compose restart nginx-mailcow
+</code></pre>
 <p><strong>Garder ce réglage après une mise à jour de mailcow.</strong> <code>update.sh</code> garde vos changements, sauf si mailcow a modifié
 les mêmes lignes. Pour ce cas, mailcow lance <code>post_update_hook.sh</code> à la fin de chaque mise à jour, si ce fichier
 existe.</p>
@@ -305,7 +363,7 @@ existe.</p>
 cd &quot;$(dirname &quot;$0&quot;)/data/conf/nginx/templates&quot; || exit 0
 avant=$(cat nginx.conf.j2 sites-default.conf.j2 | sha256sum)
 grep -q 'log_format mirador' nginx.conf.j2 || sed -i '/^http {/r /dev/stdin' nginx.conf.j2 &lt;&lt;'FIN'
-    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host';
+    log_format mirador '$remote_addr - $remote_user [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot; $request_time $host app=&quot;$upstream_response_time&quot; entete=&quot;$upstream_header_time&quot;';
 FIN
 # Format absent : ne rien changer, sinon nginx ne démarrerait plus.
 grep -q 'log_format mirador' nginx.conf.j2 || exit 0
@@ -392,6 +450,7 @@ curl -s http://127.0.0.1/nginx_status
     <a href="#repérer-ce-qui-change" class="sous">Repérer ce qui change</a>
     <a href="#lire-les-courbes" class="sous">Lire les courbes</a>
     <a href="#comprendre-les-temps-de-réponse" class="sous">Comprendre les temps de réponse</a>
+    <a href="#savoir-si-cest-lapplication-ou-le-proxy" class="sous">Savoir si c'est l'application ou le proxy</a>
     <a href="#voir-chaque-requête-en-direct" class="sous">Voir chaque requête en direct</a>
     <a href="#garder-les-erreurs-5xx-pendant-24-h" class="sous">Garder les erreurs 5xx pendant 24 h</a>
     <a href="#bloquer-une-adresse" class="sous">Bloquer une adresse</a>
