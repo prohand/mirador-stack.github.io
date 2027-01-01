@@ -32,6 +32,8 @@ The machine they are trying to reach.
 >
 > The rest of the network can still try. From the next day, the “Blocked networks: what came next” block tells you whether it came back.
 
+A blocked address no longer needs you: its “Web attacks” alerts close. If it still gets through 20 minutes later, the alert “Blocked address still getting through” tells you on which machine, and what to check.
+
 ## Check what was stopped
 
 Click an address to open its page. You can see which firewall stopped it, and why.

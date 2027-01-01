@@ -192,6 +192,13 @@ journal de sécurité.</p>
 <p>Pour les <strong>attaques web</strong>, il faut activer « Trafic web » (Réglages › Fonctions) et avoir un agent à jour. Seul le chemin
 demandé est envoyé à Mirador, jamais les paramètres. La page de l'alerte montre les pages demandées et la réponse du
 site. « À regarder » veut dire qu'une page a répondu.</p>
+<p><strong>Adresse bloquée.</strong> Dès qu'une adresse est bloquée, par la liste de blocage ou par CrowdSec, ses alertes « Attaques web »
+et « Connexions Windows ratées » se ferment. Mirador ne compte plus ce qu'elle a fait avant.</p>
+<p>Si elle arrive encore 20 min après, une autre alerte part : « Adresse bloquée qui passe encore ». Regardez alors :</p>
+<ul>
+<li>si la machine lit la liste de blocage (Flux bloqués › Liste de blocage), ou si CrowdSec y a un « bouncer » ;</li>
+<li>si le site est derrière Cloudflare ou un tunnel. Le pare-feu ne voit pas la vraie adresse : bloquez-la là-bas.</li>
+</ul>
 <p>Les <strong>adresses malveillantes connues</strong> s'activent dans Réglages › Fonctions. Le serveur télécharge alors des listes
 publiques une fois par jour. Il n'envoie aucune adresse. Autorisez-le à joindre :</p>
 <ul>
