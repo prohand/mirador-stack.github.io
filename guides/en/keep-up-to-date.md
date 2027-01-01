@@ -21,7 +21,7 @@ Mirador doesn't run anything on your machines. You copy the command and run it w
 
 ## The Mirador server
 
-Always start with the server, the agents come after. In Settings › Server, a new version is offered as soon as it is published.
+Always start with the server, the agents come after. In Settings › Server update, a new version is offered as soon as it is published.
 
 ```capture guide-server-update | Server update page
 The code is asked for every time, even in admin mode.

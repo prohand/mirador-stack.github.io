@@ -86,7 +86,7 @@ last complete backup and the number of snapshots.</p>
 named after the comment you gave it in PBS. Without a comment, it takes the name of the VM, if a Proxmox VE node of the
 fleet knows it.</p>
 <p>The <em>SauvegardePBSAncienne</em> alert is sent when a group has had no complete backup for 36 hours. If you back up once a week,
-raise this threshold in Rules. After 8 days the group is considered abandoned (a deleted VM, for example) and the alert
+set 180 hours with “Set up”, on the alert's page. After 8 days the group is considered abandoned (a deleted VM, for example) and the alert
 stops.</p>
 <p>PBS tasks (garbage collection, verify, prune, sync) are on the Scheduled tasks page. “syncjob A → B” is a copy between two
 datastores of the same PBS, and “server/A ↔ B” is a copy with another PBS.</p>

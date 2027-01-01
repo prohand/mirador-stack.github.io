@@ -109,6 +109,20 @@ chiffre pour les voir. Une règle qui sonne souvent a sans doute un seuil trop b
 est peut-être mal écrit, ou la règle vient d'une ancienne supervision. Corrigez-la ou supprimez-la.</p>
 <p><strong>Page d'une règle.</strong> Le haut de la page dit si elle sonne en ce moment, d'où elle vient et ses dernières alertes. C'est
 aussi là qu'on la désactive. Une règle posée par un modèle se règle dans ce modèle.</p>
+<p><strong>Changer un seuil depuis l'alerte.</strong> Sur la page d'une alerte en cours, cliquez sur « Régler ». Entrez le nouveau seuil,
+puis choisissez pour qui : la machine, son groupe ou tout le parc. Les machines et les groupes qui ont déjà leur propre
+valeur la gardent. « Revenir à la valeur d'origine » annule votre réglage. Le changement est pris en compte sous une
+minute. Les seuils de tout le parc se retrouvent dans la page Modèles.</p>
+<p>Cela marche aussi pour OPNsense, le NAS Synology et les équipements UniFi : processeur, mémoire, disque, températures,
+pertes de paquets…</p>
+<p>Une alerte fournie par Mirador sans modèle (file d'attente des mails, sauvegarde trop ancienne, domaine qui expire…) a la
+même case. Son seuil vaut alors pour tout le parc. Si vous avez réécrit l'expression de la règle, « Régler » ouvre la
+règle.</p>
+<p><strong>Taille de la table d'états d'OPNsense.</strong> L'alerte « table d'états presque pleine » compare avec 605 600 états. Votre
+pare-feu a peut-être une autre taille. Lancez cette commande sur OPNsense et lisez la ligne « states » :</p>
+<pre><code class="language-bash">pfctl -sm
+</code></pre>
+<p>Si le nombre est différent, écrivez-le dans la page Modèles › OPNsense, à « Taille de la table d'états ».</p>
 <p><strong>« Remplacée par le modèle ZFS (2 machines) ».</strong> Le modèle a sa propre règle pour le même problème. Sur ces machines, seule
 celle du modèle sonne ; ailleurs, la règle fournie sert encore. Vous n'êtes donc pas alerté deux fois.</p>
 <p><strong>Nouvelle règle.</strong> Choisissez d'abord ce que vous voulez surveiller (CPU, mémoire, disque, service…), puis remplissez le

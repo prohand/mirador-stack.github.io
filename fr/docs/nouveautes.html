@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.59">Versions 0.59</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.60">Versions 0.60</a>
+    <a href="#v0.59">Versions 0.59</a>
     <a href="#v0.58">Versions 0.58</a>
     <a href="#v0.57">Versions 0.57</a>
     <a href="#v0.56">Versions 0.56</a>
@@ -113,6 +114,28 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.60">Versions 0.60</h2>
+<section class="version"><h3 id="v0.60.0">0.60.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.60.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Un menu plus court, un bouton « Régler » pour changer un seuil depuis l&#x27;alerte, et des pages plus faciles à lire au téléphone.</p>
+<p class="maj">Mettre à jour le serveur, puis le collecteur. Pour les agents, rien ne presse.</p>
+<ul class="changements">
+<li><span>Connexion : des essais lancés en même temps ne donnent plus un essai de plus avant le blocage</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/317">#317</a></li>
+<li><span>Interface en anglais : neuf messages d&#x27;erreur étaient encore en français</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/318">#318</a></li>
+<li class="avec-points"><span>Menu, Réglages et Intégrations plus simples</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/319">#319</a><ul><li>Cybersécurité réunit les points de sécurité, les flux bloqués et CrowdSec</li><li>Réglages : 6 cartes au lieu de 17</li><li>Messagerie, Tunnels et CrowdSec s&#x27;allument et se règlent dans Intégrations, plus dans Réglages › Fonctions</li><li>Vos favoris et votre menu personnalisé sont gardés</li></ul></li>
+<li class="avec-points"><span>Changer un seuil depuis l&#x27;alerte</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/320">#320</a><ul><li>Bouton « Régler » sur une alerte en cours : vous voyez le seuil, vous le changez, puis vous choisissez la machine, son groupe ou tout le parc <a class="lien-aide" href="aide-alertes.html#page-regles" aria-label="Aide : Bouton « Régler » sur une alerte en cours">Aide&nbsp;›</a></li><li>« Revenir à la valeur d&#x27;origine » annule votre réglage</li></ul></li>
+<li class="avec-points"><span>Plus de seuils à régler, et un export plus complet</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/322">#322</a><ul><li>OPNsense, NAS Synology et UniFi : leurs seuils se règlent, comme ceux des machines <a class="lien-aide" href="aide-alertes.html#page-regles" aria-label="Aide : OPNsense, NAS Synology et UniFi">Aide&nbsp;›</a></li><li>36 alertes de plus se règlent avec la même case : sauvegarde trop ancienne, mails en attente, domaine qui expire… <a class="lien-aide" href="aide-alertes.html#page-regles" aria-label="Aide : 36 alertes de plus se règlent avec la même case">Aide&nbsp;›</a></li><li>L&#x27;export de la configuration contient les modèles et les seuils <a class="lien-aide" href="aide-interface.html#export-configuration" aria-label="Aide : L&#x27;export de la configuration contient les modèles et les seu">Aide&nbsp;›</a></li><li>Une adresse à tester y est coupée avant son jeton. Un fichier exporté avec une version plus ancienne peut encore le contenir <a class="lien-aide" href="aide-interface.html#export-configuration" aria-label="Aide : Une adresse à tester y est coupée avant son jeton. Un fichie">Aide&nbsp;›</a></li></ul></li>
+<li class="avec-points"><span>Jetons mieux cachés</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/323">#323</a><ul><li>Une adresse à tester peut contenir un jeton. Il n&#x27;apparaît plus dans les tableaux, le journal d&#x27;audit, les modèles vus en lecture seule et les fichiers de modèle</li><li>Collecteur : un exporteur en panne n&#x27;écrit plus son adresse entière dans les logs. Si une de vos adresses contient une clé, changez-la</li></ul></li>
+<li class="avec-points"><span>Une présentation plus régulière</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/324">#324</a><ul><li>Sondes : celles qui vont bien tiennent sur une ligne, celles qui ont un problème gardent le détail</li><li>Les chiffres en haut de page ont la même forme partout, avec un voyant</li><li>Machines : les cartes ont toutes la même largeur</li></ul></li>
+<li class="avec-points"><span>Recherche et boutons pareils partout</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/325">#325</a><ul><li>Inventaire et Mises à jour système : la recherche suit votre saisie</li><li>« Relire maintenant » est le même bouton sur Domaines, Messagerie, Tunnels et CrowdSec</li><li>Tunnels : un bouton pour ajouter un serveur, en haut de la page</li></ul></li>
+<li class="avec-points"><span>Les mêmes unités partout</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/326">#326</a><ul><li>Ko, Mo et Go partout, avec 1 Ko = 1024 octets. Dans Bande passante, les volumes affichés baissent de 2 à 9 % : la mesure, elle, ne change pas</li><li>La liste change dès que vous choisissez un filtre, sans cliquer sur « Filtrer »</li><li>Règles : chaque groupe dit combien d&#x27;alertes sont en cours</li></ul></li>
+<li class="avec-points"><span>Des problèmes qui passaient inaperçus</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/327">#327</a><ul><li>Schéma réseau : les conflits d&#x27;adresses IPv6 sont comptés aussi</li><li>Messagerie : l&#x27;onglet État signale les conteneurs arrêtés, les noms inverses et les certificats à corriger</li><li>Fiche d&#x27;une machine : le bloc Sondes, même replié, dit combien sont en échec</li></ul></li>
+<li class="avec-points"><span>Codes de secours et pages au téléphone</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/328">#328</a><ul><li>Sécurité de l&#x27;interface : si le seul administrateur n&#x27;a plus de code de secours, Mirador le signale. Avant, la ligne restait en vert</li><li>Téléphone : rapports du mois plus courts, et filtres des Échéances sur une seule rangée</li><li>Coupures : les colonnes sans aucune mesure ne sont plus affichées</li><li>Bibliothèques mises à jour, aucune faille connue</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/set-threshold.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/set-threshold-nuit.webp"><img src="../../assets/img/fr/set-threshold.webp" alt="« Régler », sur la page d&#x27;une alerte : le nouveau seuil, et pour qui il vaut" loading="lazy" width="1000" height="667"></picture></a><figcaption>« Régler », sur la page d&#x27;une alerte : le nouveau seuil, et pour qui il vaut</figcaption></figure>
+<figure><a href="../../assets/img/fr/settings.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/settings-nuit.webp"><img src="../../assets/img/fr/settings.webp" alt="Réglages : six cartes, une ligne par page, et ce qui reste à faire" loading="lazy" width="1000" height="667"></picture></a><figcaption>Réglages : six cartes, une ligne par page, et ce qui reste à faire</figcaption></figure>
+</div></div></section>
 <h2 id="v0.59">Versions 0.59</h2>
 <section class="version"><h3 id="v0.59.0">0.59.0 <small>31 décembre 2026<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.59.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1089,6 +1112,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.60">Versions 0.60</a>
     <a href="#v0.59">Versions 0.59</a>
     <a href="#v0.58">Versions 0.58</a>
     <a href="#v0.57">Versions 0.57</a>

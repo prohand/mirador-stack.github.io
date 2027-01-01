@@ -1,7 +1,7 @@
 ---
 titre: Brancher CrowdSec
 resume: Vous avez déjà CrowdSec ? Mirador montre ses alertes et ses bannissements, et vous laisse bannir ou débannir sans ouvrir un terminal.
-fiche: Dans Mirador | Réglages › Fonctions › CrowdSec
+fiche: Dans Mirador | Intégrations › CrowdSec
 fiche: Il vous faut | Un CrowdSec qui tourne, et un accès à sa machine
 suite: voir-les-attaques.html | Voir qui vous attaque | La carte, toutes sources réunies
 suite: aide-cybersecurite.html#crowdsec | L'aide de CrowdSec | La recherche, les mesures, plusieurs serveurs
@@ -23,7 +23,7 @@ docker exec crowdsec cscli machines add mirador --password 'VOTRE-MOT-DE-PASSE' 
 
 ## Donner l'adresse à Mirador
 
-Ouvrez Réglages › Fonctions et cliquez sur CrowdSec. Si vous en avez plusieurs, ajoutez-les un par un, dix au plus.
+Ouvrez Intégrations et cliquez sur CrowdSec. Si vous en avez plusieurs, ajoutez-les un par un, dix au plus.
 
 ```capture guide-crowdsec-setup | Page CrowdSec, onglet Réglages
 L'adresse de l'API de CrowdSec, sur le port 8080 en général. Cochez « Réseau privé » si elle est sur votre réseau ou dans Docker.
@@ -35,7 +35,7 @@ Si les deux tournent dans Docker sur la même machine, mettez-les sur le même r
 
 ## Regarder ce qui se passe
 
-La page CrowdSec est maintenant dans le menu, sous Réseau.
+CrowdSec est maintenant un onglet de la page Cybersécurité.
 
 ```capture guide-crowdsec | CrowdSec, vue d'ensemble
 Le chiffre du jour, comparé à la veille.

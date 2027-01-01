@@ -81,6 +81,8 @@ Interface › Message language”. This is French by default.</li>
 <p>The French text is written as it is in the templates and in the code, and it is the <strong>key</strong> used to find its
 translation. The English catalog is in <code>internal/i18n/en/*.json</code>, in the form <code>{&quot;texte français&quot;: &quot;English text&quot;}</code>. A
 text that has no translation is shown in French, so a page is never empty.</p>
+<p>There is one file per subject: <code>alertes.json</code>, <code>machines.json</code>, <code>messagerie.json</code>… A text used in several places goes in
+<code>commun.json</code>. Each text is written in one file only, except those of the scripts (<code>js.json</code>).</p>
 <h2 id="writing-a-text">Writing a text</h2>
 <p>How you write it depends on where it is:</p>
 <table>

@@ -409,8 +409,8 @@ server that copies the address of the real one can't be told apart from it.</p>
 <p>Mirador can follow your Pangolin servers and warn you when the tunnel to a site goes down. The <strong>Network › Tunnels</strong>
 page shows one line per site: open or down, Newt version, traffic. You can follow five servers at most.</p>
 <h3 id="add-a-server">Add a server</h3>
-<p>The page only appears in the menu once a server is set up. For the first one, go through <strong>Settings › Features</strong> or
-<strong>Integrations</strong>.</p>
+<p>The page only appears in the menu once a server is set up. For the first one, go through
+<strong>Integrations › Pangolin</strong>.</p>
 <ol>
 <li>If you host Pangolin yourself, turn on its integration API in <code>config.yml</code>:
 <code>flags: enable_integration_api: true</code>.</li>
@@ -427,8 +427,9 @@ nothing.</p>
 <p>If Mirador itself sits behind this Pangolin and the whole server goes down, it still warns you, because its messages
 go out without passing through Pangolin. Its page, though, can no longer be reached from outside.</p>
 <h3 id="turn-the-feature-off">Turn the feature off</h3>
-<p>Untick it in <strong>Settings › Features</strong>, as for mail. Nothing is read any more, no alert goes out and the page leaves
-the menu. Your settings are kept.</p>
+<p>Click “Turn off” at the bottom of the page. Nothing is read any more, no alert goes out and the page leaves the menu. Your
+settings are kept. To turn it back on, click “Turn on” in <strong>Integrations</strong>. Mail is turned off the same way, in Mail ›
+Settings.</p>
 
     <p class="doc-source"><a href="https://github.com/prohand/mirador-stack/blob/main/docs/en/help.md">Source of this page on GitHub</a></p>
   </main>

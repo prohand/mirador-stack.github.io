@@ -59,6 +59,7 @@
     <a href="#pages-that-update-by-themselves">Pages that update by themselves</a>
     <a href="#admin-mode">Admin mode</a>
     <a href="#allowed-addresses">Allowed addresses</a>
+    <a href="#export-and-import-the-configuration">Export and import the configuration</a>
     <a href="#data-retention">Data retention</a>
     <a href="#mirador-server-disk-full">Mirador server disk full</a>
     <a href="#public-signing-key">Public signing key</a>
@@ -72,8 +73,14 @@
 <p>This chapter explains how the interface behaves day to day, and what Mirador's own settings do: security, data
 retention, signing key, status page.</p>
 <h2 id="left-menu">Left menu</h2>
-<p>Four pages are always visible: Overview, Alerts, Logs and Cybersecurity. The others sit in four groups you can unfold:
-Infrastructure, Network, Analysis and Configuration.</p>
+<p>Five pages are always visible: Overview, Alerts, Logs, Cybersecurity and Dashboards. The others sit in three groups you
+can unfold: Infrastructure, Network and Configuration.</p>
+<p>Some pages are tabs of another one:</p>
+<ul>
+<li><strong>Cybersecurity</strong> brings together security points, blocked flows and CrowdSec.</li>
+<li><strong>Logs</strong> also has “Explore metrics”, if you turned Explorer on in Settings › Features.</li>
+<li><strong>Dashboards</strong> has a “Wall display” button. On a dashboard chart, the “⋯” menu offers “Open in Explorer”.</li>
+</ul>
 <p>Click a group's name to open or close it; your browser remembers the choice. The group of the page you're looking at
 opens by itself. When a group is closed, its badge adds up the counters of its pages. Hover over it for the details.</p>
 <p>“Edit the menu” lets you change the order of the pages inside a group, or hide some of them. “Default” restores the
@@ -110,6 +117,22 @@ it ends, and “Leave” ends it right away.</p>
 addresses or prefixes separated by commas, for example <code>192.168.1.0/24, 2001:db8::/32</code>.</p>
 <p>After a change, a banner at the top of the page asks you to <strong>confirm it within 2 minutes</strong>. If you don't, the old
 list comes back, so a typo can't lock you out.</p>
+<p><a id="export-configuration"></a></p>
+<h2 id="export-and-import-the-configuration">Export and import the configuration</h2>
+<p>Settings › Export / import gives a YAML file with your settings: rules, notifications, retention, security, backup, agent
+configuration, machines, templates and thresholds, silences, domains and interface. Use it to keep a record, to compare,
+or to bring a part over to another server.</p>
+<p>When importing, you tick the parts to apply. Mirador then gives the result line by line. Importing the same file twice
+doesn't duplicate anything.</p>
+<p><strong>Templates and thresholds.</strong> This part holds the templates applied to each machine and group, the thresholds, the
+expected services and your custom templates. Those in the file replace the server's; the others stay. A machine the server
+doesn't know is reported and left aside.</p>
+<p><strong>Passwords and keys.</strong> “Export without secrets” replaces them with <code>***</code>. An address to test that contains a
+token is always cut before the token. When you import on the same server, it gets its token back. On another server, it
+is reported: enter it in the interface. A file exported with version 0.59.0 or earlier may still contain this token in
+the “config_agents” part.</p>
+<p><strong>What isn't in it</strong>: accounts, probes, dashboards, applications, IPAM, network diagram and integrations. To move to
+another server, use a <a href="backup-restore.html">backup</a>, which includes all of it.</p>
 <p><a id="conservation-plafonds"></a></p>
 <h2 id="data-retention">Data retention</h2>
 <p>This is where you choose how long Mirador keeps each type of data. Write a duration as <code>7d</code>, <code>30d</code>, <code>720h</code> or <code>1y</code>. It
@@ -298,6 +321,7 @@ tab, under “Agent errors”. An alert goes out after three unexpected stops in
     <a href="#pages-that-update-by-themselves">Pages that update by themselves</a>
     <a href="#admin-mode">Admin mode</a>
     <a href="#allowed-addresses">Allowed addresses</a>
+    <a href="#export-and-import-the-configuration">Export and import the configuration</a>
     <a href="#data-retention">Data retention</a>
     <a href="#mirador-server-disk-full">Mirador server disk full</a>
     <a href="#public-signing-key">Public signing key</a>

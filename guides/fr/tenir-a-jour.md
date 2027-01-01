@@ -21,7 +21,7 @@ Mirador ne lance rien sur vos machines. Vous copiez la commande et vous l'exécu
 
 ## Le serveur Mirador
 
-Commencez toujours par le serveur, les agents passent après. Dans Réglages › Serveur, la nouvelle version est proposée dès qu'elle est publiée.
+Commencez toujours par le serveur, les agents passent après. Dans Réglages › Mise à jour du serveur, la nouvelle version est proposée dès qu'elle est publiée.
 
 ```capture guide-server-update | Page Mise à jour du serveur
 Le code est demandé à chaque fois, même en mode administration.
