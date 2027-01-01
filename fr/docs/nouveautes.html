@@ -55,7 +55,9 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.61">Versions 0.61</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.63">Versions 0.63</a>
+    <a href="#v0.62">Versions 0.62</a>
+    <a href="#v0.61">Versions 0.61</a>
     <a href="#v0.60">Versions 0.60</a>
     <a href="#v0.59">Versions 0.59</a>
     <a href="#v0.58">Versions 0.58</a>
@@ -115,6 +117,29 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.63">Versions 0.63</h2>
+<section class="version"><h3 id="v0.63.0">0.63.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.63.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Mirador signale les sites que Chrome refusera le 15 mars 2027, et la liste des alertes n&#x27;a plus qu&#x27;un bouton par ligne.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents et le collecteur. Coller la nouvelle clé de signature avant les agents, si ce n&#x27;est pas déjà fait : voir l&#x27;aide.</p>
+<ul class="changements">
+<li class="avec-points"><span>Sites que Chrome refusera, et menu des alertes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/332">#332</a><ul><li>Sondes HTTPS : les sites dont l&#x27;autorité de certification a une clé P-256 sont signalés. Chrome et Edge les refusent à partir du 15 mars 2027 <a class="lien-aide" href="aide-reseau-sondes.html#autorite-p256" aria-label="Aide : Sondes HTTPS">Aide&nbsp;›</a></li><li>Liste des alertes : « Acquitter » est dans le menu « ⋯ », avec le silence</li><li>Nouvelle clé de signature : la page dit de la coller avant de mettre les agents à jour <a class="lien-aide" href="aide-interface.html#nouvelle-cle" aria-label="Aide : Nouvelle clé de signature">Aide&nbsp;›</a></li><li>Vous signez vos versions avec GitHub : si le mauvais fichier est dans le secret, un message dit lequel coller</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/chrome-p256.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/chrome-p256-nuit.webp"><img src="../../assets/img/fr/chrome-p256.webp" alt="Cybersécurité : les sites que Chrome refusera, et quoi faire" loading="lazy" width="1000" height="667"></picture></a><figcaption>Cybersécurité : les sites que Chrome refusera, et quoi faire</figcaption></figure>
+<figure><a href="../../assets/img/fr/alert-menu.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/alert-menu-nuit.webp"><img src="../../assets/img/fr/alert-menu.webp" alt="Alertes : « Acquitter » et le silence dans le même menu" loading="lazy" width="1000" height="667"></picture></a><figcaption>Alertes : « Acquitter » et le silence dans le même menu</figcaption></figure>
+</div></div></section>
+<h2 id="v0.62">Versions 0.62</h2>
+<section class="version"><h3 id="v0.62.0">0.62.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.62.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Une alerte sur un événement passé se ferme d&#x27;un clic quand c&#x27;était vous. Première version signée aussi avec la nouvelle clé.</p>
+<p class="maj">Mettre à jour le serveur, puis coller la nouvelle clé de signature dans « Mises à jour des agents ».</p>
+<ul class="changements">
+<li class="avec-points"><span>Alertes d&#x27;un événement passé</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/331">#331</a><ul><li>Compte, droits, fichier sensible ou tâche système modifiés : « C&#x27;est moi » ferme l&#x27;alerte et garde votre nom <a class="lien-aide" href="aide-alertes.html#alerte-dun-événement-passé" aria-label="Aide : Compte, droits, fichier sensible ou tâche système modifiés">Aide&nbsp;›</a></li><li>Clore un incident ferme aussi ces alertes. Une vraie panne garde la sienne</li><li>L&#x27;alerte dit à quelle heure elle se fermera seule. Si la même chose se reproduit, une nouvelle alerte part</li><li>Les logs d&#x27;un incident défilent aussi au clavier</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/alert-event.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/alert-event-nuit.webp"><img src="../../assets/img/fr/alert-event.webp" alt="Compte modifié : « C&#x27;est moi » ferme l&#x27;alerte, sinon elle se ferme seule" loading="lazy" width="1000" height="667"></picture></a><figcaption>Compte modifié : « C&#x27;est moi » ferme l&#x27;alerte, sinon elle se ferme seule</figcaption></figure>
+</div></div></section>
 <h2 id="v0.61">Versions 0.61</h2>
 <section class="version"><h3 id="v0.61.0">0.61.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.61.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1132,6 +1157,8 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.63">Versions 0.63</a>
+    <a href="#v0.62">Versions 0.62</a>
     <a href="#v0.61">Versions 0.61</a>
     <a href="#v0.60">Versions 0.60</a>
     <a href="#v0.59">Versions 0.59</a>

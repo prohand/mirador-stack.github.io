@@ -11,7 +11,7 @@ suite: administration-serveur.html | Les silences en ligne de commande | Pour vo
 Ouvrez la page Alertes. Tout ce qui est là vous aurait été envoyé. Si une alerte ne vous sert à rien, c'est le bon moment pour la régler.
 
 ```capture guide-alerts | Page Alertes, rangée par machine
-Vous vous en occupez ? Un clic, et Mirador arrête de vous la rappeler pendant la durée choisie.
+Vous vous en occupez ? Ouvrez ce menu et choisissez une durée en face d'« Acquitter » : Mirador arrête de vous la rappeler.
 Vous intervenez sur la machine ? Une heure de silence pour toutes ses alertes.
 Ce qui est déjà passé, avec les heures.
 ```

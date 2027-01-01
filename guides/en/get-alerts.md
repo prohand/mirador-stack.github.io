@@ -11,7 +11,7 @@ suite: server-administration.html | Silences from the command line | For your ma
 Open the Alerts page. Everything there would have been sent to you. If an alert is no use to you, now is the time to adjust it.
 
 ```capture guide-alerts | Alerts page, grouped by machine
-You are on it? One click, and Mirador stops reminding you for as long as you choose.
+You are on it? Open this menu and pick a duration next to “Acknowledge”: Mirador stops reminding you.
 Working on the machine? One hour of silence for all its alerts.
 What already happened, with the times.
 ```

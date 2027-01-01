@@ -177,8 +177,12 @@ seules, sans relancer le script :</p>
 <li>Prenez le fichier <code>mirador-nouvelle-cle.json</code> dans la version sur GitHub. Il y est dès que cette version est signée des
 deux façons, et ce n'est pas un secret. Si vous signez vous-même vos versions, la page
 <a href="distribution.html#nouvelle-cle">Version officielle ou votre propre version</a> dit comment le créer.</li>
-<li>Collez son contenu ici. Le serveur vérifie qu'il est signé par la clé actuelle, et ne peut pas en fabriquer un.</li>
+<li>Collez son contenu ici, <strong>avant de mettre les agents à jour</strong>. Le serveur vérifie qu'il est signé par la clé actuelle,
+et ne peut pas en fabriquer un.</li>
+<li>Mettez les agents à jour. Chaque machine prend la nouvelle clé en même temps que la version.</li>
 </ol>
+<p>Agents déjà à jour quand vous collez le document : ils restent « En attente » et prennent la clé <strong>à la version
+suivante</strong>. Il n'y a rien à refaire, et rien ne presse : l'ancienne clé marche encore.</p>
 <p>Rien ne change avant la première version signée des deux façons. Chaque machine prend alors la nouvelle clé avec cette
 version. Ensuite, elle exige les deux nouvelles signatures et refuse une version signée avec l'ancienne clé seulement.</p>
 <p>Le script d'installation suit les mêmes règles : relancé sur une machine sans mise à jour automatique, il pose la nouvelle
@@ -214,7 +218,7 @@ clé. Il vérifie la signature P-384 ; il lui faut OpenSSL 3.5 pour vérifier a
 </tr>
 <tr>
 <td>En attente</td>
-<td>Rien : la clé arrive avec la prochaine version signée par elle.</td>
+<td>Rien : la clé arrive avec la prochaine version signée par elle, même si l'agent est déjà à jour.</td>
 </tr>
 <tr>
 <td>Mise à jour du serveur</td>

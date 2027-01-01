@@ -32,7 +32,7 @@ const VUES = {
   'guide-channels': { url: '/settings/notifications', de: ['main h2', 'État', 'Status'], a: ['main summary, main h3, main strong, main b', 'Mail', 'Email'], bas: 70,
     reperes: [[['main summary, main h3, main strong, main b', 'Telegram', 'Telegram'], 'd'], [['main button, main summary, main a', "Activer l'envoi", 'Enable sending'], 'g']] },
   'guide-alerts': { url: '/alerts', de: 'main h1', haut: 470,
-    reperes: [[['main button, main summary', 'Acquitter ▾', 'Acknowledge ▾'], 'h'], [['main button, main summary', 'Silence 1 h', 'Silence 1 h'], 'h'], [['main nav a, main a, main button', 'Historique', 'History'], 'd']] },
+    reperes: [['main .actions-alerte .menu-carte > summary', 'g'], [['main button, main summary', 'Silence 1 h', 'Silence 1 h'], 'h'], [['main nav a, main a, main button', 'Historique', 'History'], 'd']] },
   'guide-attack-map': { url: '/cybersecurity?vue=adresses&pays=DE', de: ['main h2', "D'où viennent les attaques", 'Where attacks come from'], haut: 500, larg: 1300,
     reperes: [['main a.ca-passees', 'h'], ['main a.ca-arretees', 'h'], [['main .segment a', 'Depuis hier', 'Since yesterday'], 'g']] },
   'guide-attack-country': { url: '/cybersecurity?vue=adresses&pays=DE', de: ['main button, main a, main summary', 'Voir les adresses', 'See the addresses'], haut: 215, marge: 60, larg: 1300, cadreDe: 'main .ca-detail',

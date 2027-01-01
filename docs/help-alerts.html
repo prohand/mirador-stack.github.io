@@ -60,6 +60,7 @@
     <a href="#processor-taken-by-the-hosting-provider-alert">“Processor taken by the hosting provider” alert</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
+    <a href="#alert-about-a-past-event">Alert about a past event</a>
     <a href="#phone-and-browser-notifications">Phone and browser notifications</a>
     <a href="#recipients-per-site-or-group">Recipients per site or group</a>
     <a href="#message-templates">Message templates</a>
@@ -161,8 +162,15 @@ the value, in the <code>%steal</code> column.</li>
 <p>The “Log alerts” page is where you pause, edit or delete them. You can have 30 at most.</p>
 <h2 id="incident-follow-up">Incident follow-up</h2>
 <p>An incident's page lets you say where you stand: “I'm on it”, “Close” or “Reopen”, with a note if you need one.</p>
-<p>Closing an incident doesn't stop the alert. If the problem goes on, the alert stays on the Alerts page. And if a new
-alert lands in a closed incident, the incident reopens.</p>
+<p>Closing an incident closes its alerts about a past event: account, rights, sensitive file, system task. A problem that is
+still there keeps its alert on the Alerts page. And if a new alert arrives in a closed incident, it reopens.</p>
+<h2 id="alert-about-a-past-event">Alert about a past event</h2>
+<p>An account created or a sensitive file changed is not an outage. The alert stays for a day so you can see it, then closes
+by itself: the page tells you when.</p>
+<p>If it was you, click “It's me”. The alert closes at once and your name is kept. In the list, this button is in the “⋯”
+menu. If the same thing happens again, a new alert is sent.</p>
+<p>This button exists for a changed account, administrator rights given, a sensitive file changed, a system task changed and
+a new file with root rights.</p>
 <p>After a day, the timeline turns into a list: the first events, then the last ones. The rest is further down, under
 “Everything that happened”.</p>
 <p><a id="application"></a><a id="notifications-app-push"></a></p>
@@ -314,6 +322,7 @@ metrics are called <code>mirador_check_ok</code>, <code>mirador_check_duree_seco
     <a href="#processor-taken-by-the-hosting-provider-alert">“Processor taken by the hosting provider” alert</a>
     <a href="#log-alerts">Log alerts</a>
     <a href="#incident-follow-up">Incident follow-up</a>
+    <a href="#alert-about-a-past-event">Alert about a past event</a>
     <a href="#phone-and-browser-notifications">Phone and browser notifications</a>
     <a href="#recipients-per-site-or-group">Recipients per site or group</a>
     <a href="#message-templates">Message templates</a>
