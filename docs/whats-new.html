@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.60">0.60 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.61">0.61 releases</a>
+    <a href="#v0.60">0.60 releases</a>
     <a href="#v0.59">0.59 releases</a>
     <a href="#v0.58">0.58 releases</a>
     <a href="#v0.57">0.57 releases</a>
@@ -114,6 +115,18 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.61">0.61 releases</h2>
+<section class="version"><h3 id="v0.61.0">0.61.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.61.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Web traffic tells whether a slow answer comes from the application or from the proxy. The HTTP requests page sums up what it shows and keeps your searches.</p>
+<p class="maj">Update the server, then the agents on your web servers. With nginx, add two fields to the log format: see the help.</p>
+<ul class="changements">
+<li class="avec-points"><span>Web traffic: where the slowness comes from</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/330">#330</a><ul><li>Slow answer or 5xx error: Mirador tells whether it comes from the application or the proxy, when the log allows it. Traefik in JSON and HAProxy already give it <a class="lien-aide" href="help-web-traffic.html#understand-response-times" aria-label="Help : Slow answer or 5xx error">Help&nbsp;›</a></li><li>The figures at the top of the page open with one click: you see the requests behind them</li><li>A 30-day period for the charts and the rankings</li><li>HTTP requests: a summary above the table, with the errors, the response times and one dot per request <a class="lien-aide" href="help-web-traffic.html#see-every-request-live" aria-label="Help : HTTP requests">Help&nbsp;›</a></li><li>Filters: “everything except” a value, “Without bots”, “Without my address”, and your saved searches</li><li>Safari: the HTTP requests page no longer freezes</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/web-slow.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/web-slow-nuit.webp"><img src="../assets/img/en/web-slow.webp" alt="Web traffic: the sites to look at, and whether the application causes the slowness or the failure" loading="lazy" width="1000" height="667"></picture></a><figcaption>Web traffic: the sites to look at, and whether the application causes the slowness or the failure</figcaption></figure>
+<figure><a href="../assets/img/en/web-summary.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/web-summary-nuit.webp"><img src="../assets/img/en/web-summary.webp" alt="HTTP requests: a summary of the requests shown, with one dot per request" loading="lazy" width="1000" height="667"></picture></a><figcaption>HTTP requests: a summary of the requests shown, with one dot per request</figcaption></figure>
+</div></div></section>
 <h2 id="v0.60">0.60 releases</h2>
 <section class="version"><h3 id="v0.60.1">0.60.1 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.60.1">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1119,6 +1132,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.61">0.61 releases</a>
     <a href="#v0.60">0.60 releases</a>
     <a href="#v0.59">0.59 releases</a>
     <a href="#v0.58">0.58 releases</a>

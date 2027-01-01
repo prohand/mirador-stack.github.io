@@ -15,7 +15,9 @@ jobs:
   navigateurs:
     name: Navigateurs
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Environ 3 minutes d'habitude. WebKit demande 139 Mo de paquets Ubuntu : quand
+    # leur serveur est lent, l'installation seule prend déjà 15 minutes.
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:

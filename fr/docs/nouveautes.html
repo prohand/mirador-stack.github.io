@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.60">Versions 0.60</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.61">Versions 0.61</a>
+    <a href="#v0.60">Versions 0.60</a>
     <a href="#v0.59">Versions 0.59</a>
     <a href="#v0.58">Versions 0.58</a>
     <a href="#v0.57">Versions 0.57</a>
@@ -114,6 +115,18 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.61">Versions 0.61</h2>
+<section class="version"><h3 id="v0.61.0">0.61.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.61.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Trafic web dit si une lenteur vient de l&#x27;application ou du proxy. La page Requêtes HTTP résume ce qu&#x27;elle affiche et garde vos recherches.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents des serveurs web. Avec nginx, ajouter deux champs au format du journal : voir l&#x27;aide.</p>
+<ul class="changements">
+<li class="avec-points"><span>Trafic web : d&#x27;où vient la lenteur</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/330">#330</a><ul><li>Lenteur ou erreur 5xx : Mirador dit si elle vient de l&#x27;application ou du proxy, quand le journal le permet. Traefik en JSON et HAProxy le donnent déjà <a class="lien-aide" href="aide-trafic-web.html#comprendre-les-temps-de-réponse" aria-label="Aide : Lenteur ou erreur 5xx">Aide&nbsp;›</a></li><li>Les chiffres en haut de la page s&#x27;ouvrent d&#x27;un clic : vous voyez les requêtes concernées</li><li>Une période de 30 jours pour les courbes et les classements</li><li>Requêtes HTTP : un résumé au-dessus du tableau, avec les erreurs, les temps de réponse et un point par requête <a class="lien-aide" href="aide-trafic-web.html#voir-chaque-requête-en-direct" aria-label="Aide : Requêtes HTTP">Aide&nbsp;›</a></li><li>Filtres : « tout sauf » une valeur, « Sans les robots », « Sans mon adresse », et vos recherches gardées</li><li>Safari : la page Requêtes HTTP ne se fige plus</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/web-slow.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/web-slow-nuit.webp"><img src="../../assets/img/fr/web-slow.webp" alt="Trafic web : les sites à regarder, et si la lenteur ou la panne vient de l&#x27;application" loading="lazy" width="1000" height="667"></picture></a><figcaption>Trafic web : les sites à regarder, et si la lenteur ou la panne vient de l&#x27;application</figcaption></figure>
+<figure><a href="../../assets/img/fr/web-summary.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/web-summary-nuit.webp"><img src="../../assets/img/fr/web-summary.webp" alt="Requêtes HTTP : le résumé des requêtes affichées, avec un point par requête" loading="lazy" width="1000" height="667"></picture></a><figcaption>Requêtes HTTP : le résumé des requêtes affichées, avec un point par requête</figcaption></figure>
+</div></div></section>
 <h2 id="v0.60">Versions 0.60</h2>
 <section class="version"><h3 id="v0.60.1">0.60.1 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.60.1">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1119,6 +1132,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.61">Versions 0.61</a>
     <a href="#v0.60">Versions 0.60</a>
     <a href="#v0.59">Versions 0.59</a>
     <a href="#v0.58">Versions 0.58</a>
