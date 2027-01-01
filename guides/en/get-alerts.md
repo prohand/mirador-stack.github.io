@@ -16,7 +16,7 @@ Working on the machine? One hour of silence for all its alerts.
 What already happened, with the times.
 ```
 
-An alert goes off too early? Open it and click “Settings”. You change its threshold for that machine, its group or the whole fleet.
+An alert goes off too early? Open it and click “Set up”. You change its threshold for that machine, its group or the whole fleet.
 
 ## Choose where the messages go
 
