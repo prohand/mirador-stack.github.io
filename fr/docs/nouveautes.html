@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.63">Versions 0.63</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.64">Versions 0.64</a>
+    <a href="#v0.63">Versions 0.63</a>
     <a href="#v0.62">Versions 0.62</a>
     <a href="#v0.61">Versions 0.61</a>
     <a href="#v0.60">Versions 0.60</a>
@@ -117,6 +118,18 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.64">Versions 0.64</h2>
+<section class="version"><h3 id="v0.64.0">0.64.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.64.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Bloquer une adresse ferme ses alertes. Si elle passe encore, Mirador vous prévient.</p>
+<p class="maj">Mettre à jour le serveur seulement.</p>
+<ul class="changements">
+<li class="avec-points"><span>Adresse bloquée, et page Règles</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/333">#333</a><ul><li>Adresse bloquée par la liste de blocage ou par CrowdSec : ses alertes « Attaques web » et « Connexions Windows ratées » se ferment</li><li>Nouvelle alerte « Adresse bloquée qui passe encore », à partir de 20 min après le blocage. Elle signale une machine qui ne lit pas la liste, ou un site derrière Cloudflare ou un tunnel <a class="lien-aide" href="aide-cybersecurite.html#repérer-les-attaques-web-et-les-adresses-malveillantes" aria-label="Aide : Nouvelle alerte « Adresse bloquée qui passe encore », à part">Aide&nbsp;›</a></li><li>Page Règles : « Générales » pour tout le parc, « Par type de machine » pour celles qui se règlent dans un modèle <a class="lien-aide" href="aide-alertes.html#page-regles" aria-label="Aide : Page Règles">Aide&nbsp;›</a></li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/blocked-still.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/blocked-still-nuit.webp"><img src="../../assets/img/fr/blocked-still.webp" alt="Alerte : une adresse bloquée qui passe encore" loading="lazy" width="1000" height="667"></picture></a><figcaption>Alerte : une adresse bloquée qui passe encore</figcaption></figure>
+<figure><a href="../../assets/img/fr/rules-types.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/rules-types-nuit.webp"><img src="../../assets/img/fr/rules-types.webp" alt="Règles : générales, puis par type de machine" loading="lazy" width="1000" height="667"></picture></a><figcaption>Règles : générales, puis par type de machine</figcaption></figure>
+</div></div></section>
 <h2 id="v0.63">Versions 0.63</h2>
 <section class="version"><h3 id="v0.63.0">0.63.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.63.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1157,6 +1170,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.64">Versions 0.64</a>
     <a href="#v0.63">Versions 0.63</a>
     <a href="#v0.62">Versions 0.62</a>
     <a href="#v0.61">Versions 0.61</a>

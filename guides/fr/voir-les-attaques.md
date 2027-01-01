@@ -32,6 +32,8 @@ La machine qu'ils essaient d'atteindre.
 >
 > Le reste du réseau peut encore essayer. Dès le lendemain, le bloc « Réseaux bloqués : la suite » vous dit s'il est revenu.
 
+Une adresse bloquée n'a plus besoin de vous : ses alertes « Attaques web » se ferment. Si elle passe encore 20 minutes plus tard, l'alerte « Adresse bloquée qui passe encore » vous dit sur quelle machine, et quoi vérifier.
+
 ## Vérifier ce qui a été arrêté
 
 Cliquez sur une adresse pour ouvrir sa fiche. Vous y voyez quel pare-feu l'a arrêtée, et pourquoi.

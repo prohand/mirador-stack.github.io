@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.63">0.63 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.64">0.64 releases</a>
+    <a href="#v0.63">0.63 releases</a>
     <a href="#v0.62">0.62 releases</a>
     <a href="#v0.61">0.61 releases</a>
     <a href="#v0.60">0.60 releases</a>
@@ -117,6 +118,18 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.64">0.64 releases</h2>
+<section class="version"><h3 id="v0.64.0">0.64.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.64.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Blocking an address closes its alerts. If it still gets through, Mirador tells you.</p>
+<p class="maj">Update the server only.</p>
+<ul class="changements">
+<li class="avec-points"><span>Blocked address, and the Rules page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/333">#333</a><ul><li>Address blocked by the blocklist or by CrowdSec: its “Web attacks” and “Failed Windows logins” alerts close</li><li>New alert “Blocked address still getting through”, from 20 min after the block. It points out a machine that does not read the list, or a site behind Cloudflare or a tunnel <a class="lien-aide" href="help-cybersecurity.html#spot-web-attacks-and-malicious-addresses" aria-label="Help : New alert “Blocked address still getting through”, from 20 m">Help&nbsp;›</a></li><li>Rules page: “General” for all machines, “By type of machine” for those set in a template <a class="lien-aide" href="help-alerts.html#rules-page" aria-label="Help : Rules page">Help&nbsp;›</a></li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/blocked-still.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/blocked-still-nuit.webp"><img src="../assets/img/en/blocked-still.webp" alt="Alert: a blocked address still getting through" loading="lazy" width="1000" height="667"></picture></a><figcaption>Alert: a blocked address still getting through</figcaption></figure>
+<figure><a href="../assets/img/en/rules-types.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/rules-types-nuit.webp"><img src="../assets/img/en/rules-types.webp" alt="Rules: general, then by type of machine" loading="lazy" width="1000" height="667"></picture></a><figcaption>Rules: general, then by type of machine</figcaption></figure>
+</div></div></section>
 <h2 id="v0.63">0.63 releases</h2>
 <section class="version"><h3 id="v0.63.0">0.63.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.63.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1157,6 +1170,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.64">0.64 releases</a>
     <a href="#v0.63">0.63 releases</a>
     <a href="#v0.62">0.62 releases</a>
     <a href="#v0.61">0.61 releases</a>

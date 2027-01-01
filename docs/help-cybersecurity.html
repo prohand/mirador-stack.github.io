@@ -190,6 +190,13 @@ the agent's install command again once: it gives the agent the right to read the
 <p>For <strong>web attacks</strong>, turn on “Web traffic” (Settings › Features) and use an up-to-date agent. Only the requested path is
 sent to Mirador, never the parameters. The alert page shows the requested pages and the site's answer. “To check” means
 that a page did answer.</p>
+<p><strong>Blocked address.</strong> As soon as an address is blocked, by the blocklist or by CrowdSec, its “Web attacks” and “Failed
+Windows logins” alerts close. Mirador no longer counts what it did before.</p>
+<p>If it still gets in 20 min later, another alert is sent: “Blocked address still getting through”. Then check:</p>
+<ul>
+<li>whether the machine reads the blocklist (Blocked flows › Blocklist), or whether CrowdSec has a “bouncer” there;</li>
+<li>whether the site is behind Cloudflare or a tunnel. The firewall does not see the real address: block it there.</li>
+</ul>
 <p><strong>Known malicious addresses</strong> are turned on in Settings › Features. The server then downloads public lists once a day. It
 sends no address. Allow it to reach:</p>
 <ul>
