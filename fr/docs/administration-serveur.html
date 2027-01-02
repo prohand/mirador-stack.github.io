@@ -648,7 +648,8 @@ déplacé. Les notes de la Release donnent l'adresse exacte, épinglée sur le c
 nécessaire (Debian 12, Ubuntu 22.04 ou plus récents). Ensuite, il :</p>
 <ul>
 <li>Crée <code>maj/</code> (écrit par le serveur, propriétaire 65532) et <code>maj-etat/</code> (à root).</li>
-<li>Écrit <code>/etc/mirador-maj-serveur.conf</code> et ajoute <code>MIRADOR_VERSION</code> et <code>MIRADOR_IMAGE</code> au <code>.env</code>.</li>
+<li>Écrit <code>/etc/mirador-maj-serveur.conf</code> et ajoute <code>MIRADOR_VERSION</code> et <code>MIRADOR_IMAGE</code> au <code>.env</code>. Relancé depuis un
+autre dossier, il garde ce fichier et y change seulement le dossier du compose.</li>
 <li>Écrit lui-même les unités systemd, sans rien télécharger pour elles, et active <code>mirador-maj-serveur.path</code>.</li>
 <li>Contrôle le tout.</li>
 </ul>
@@ -754,6 +755,8 @@ MS dependances
 MS dependance groupe:vms pve1                 # les VM dépendent de Proxmox
 MS dependance-supprimer 1
 </code></pre>
+<p>Deux machines ne peuvent pas dépendre l'une de l'autre, même par l'intermédiaire d'une troisième : Mirador refuse. Et si
+des règles plus anciennes faisaient taire deux alertes l'une par l'autre, les deux partent.</p>
 <h3 id="conteneurs-en-boucle-dune-même-panne">Conteneurs en boucle d'une même panne</h3>
 <p>Quand plusieurs conteneurs redémarrent en boucle pour la même raison, vous recevez une seule alerte, sur la cause. Mirador
 lit seul les dépendances Compose (<code>depends_on</code>). Écrivez les autres dans Alertes › Silences et dépendances, bloc

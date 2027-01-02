@@ -19,7 +19,7 @@ français.
 - `assets/img/en/`, `assets/img/fr/` : captures de l'interface (WebP),
   prises sur une démo locale (4 conteneurs, données factices, jeton masqué) ;
   `nom.webp` le jour, `nom-nuit.webp` en mode sombre ; `theme-…-jour` et
-  `theme-…-nuit` pour les huit apparences ;
+  `theme-…-nuit` pour les neuf apparences ;
   `guide-….webp` : captures des guides ;
 - `assets/img/og.png`, `og-fr.png` : image d'aperçu des liens partagés, prise sur
   l'accueil par `outils/image-partage.js` ;

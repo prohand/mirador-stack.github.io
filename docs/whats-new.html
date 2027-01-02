@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.64">0.64 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.65">0.65 releases</a>
+    <a href="#v0.64">0.64 releases</a>
     <a href="#v0.63">0.63 releases</a>
     <a href="#v0.62">0.62 releases</a>
     <a href="#v0.61">0.61 releases</a>
@@ -118,6 +119,17 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.65">0.65 releases</h2>
+<section class="version"><h3 id="v0.65.0">0.65.0 <small>January 2, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.65.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Restarting the server no longer deletes old measurements. A full review fixes more than a hundred bugs, and there is a new theme.</p>
+<p class="maj">Update the server, then the agents and the collector. Reinstall the mirador-blocage script if you use it. Don&#x27;t restart the server before updating: the old version would delete measurements.</p>
+<ul class="changements">
+<li class="avec-points"><span>Full review and a new theme</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/334">#334</a><ul><li>Restarting the server no longer deletes measurements kept longer than the default periods <a class="lien-aide" href="help-interface.html#data-retention" aria-label="Help : Restarting the server no longer deletes measurements kept lo">Help&nbsp;›</a></li><li>Logs are kept when the retention setting can&#x27;t be read. Before, the default periods applied</li><li>Linux: uninstalling the agent now runs to the end</li><li>New “Leazone” theme, with its own chart colors: My account › Appearance</li><li>Status page: “Unknown state” when Mirador has no recent measurement, instead of a false green</li><li>A notification channel that refuses every message is reported as down. A message that is too long is split between two alerts</li><li>Backups: two machines with the same short name are no longer mixed up. Some may show as “without backup”</li><li>mirador-blocage keeps its list when a proxy sends back an empty answer. Its script has to be reinstalled</li><li>About a hundred other fixes: agent, alerts, settings, logs and pages</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/leazone-charts.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/leazone-charts-nuit.webp"><img src="../assets/img/en/leazone-charts.webp" alt="“Leazone” theme: the charts of a machine" loading="lazy" width="1000" height="667"></picture></a><figcaption>“Leazone” theme: the charts of a machine</figcaption></figure>
+</div></div></section>
 <h2 id="v0.64">0.64 releases</h2>
 <section class="version"><h3 id="v0.64.0">0.64.0 <small>January 1, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.64.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1170,6 +1182,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.65">0.65 releases</a>
     <a href="#v0.64">0.64 releases</a>
     <a href="#v0.63">0.63 releases</a>
     <a href="#v0.62">0.62 releases</a>

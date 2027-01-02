@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.64">Versions 0.64</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.65">Versions 0.65</a>
+    <a href="#v0.64">Versions 0.64</a>
     <a href="#v0.63">Versions 0.63</a>
     <a href="#v0.62">Versions 0.62</a>
     <a href="#v0.61">Versions 0.61</a>
@@ -118,6 +119,17 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.65">Versions 0.65</h2>
+<section class="version"><h3 id="v0.65.0">0.65.0 <small>2 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.65.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Redémarrer le serveur n&#x27;efface plus les anciennes mesures. Une revue complète corrige plus de cent défauts, et un nouveau thème arrive.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents et le collecteur. Réinstaller le script mirador-blocage s&#x27;il est utilisé. Ne pas redémarrer le serveur avant : l&#x27;ancienne version effacerait des mesures.</p>
+<ul class="changements">
+<li class="avec-points"><span>Revue complète et nouveau thème</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/334">#334</a><ul><li>Redémarrer le serveur n&#x27;efface plus les mesures gardées plus longtemps que les durées d&#x27;origine <a class="lien-aide" href="aide-interface.html#conservation-des-données" aria-label="Aide : Redémarrer le serveur n&#x27;efface plus les mesures gardées plus">Aide&nbsp;›</a></li><li>Logs gardés si le réglage de conservation est illisible. Avant, les durées d&#x27;origine s&#x27;appliquaient</li><li>Linux : la désinstallation de l&#x27;agent va jusqu&#x27;au bout</li><li>Nouveau thème « Leazone », avec ses couleurs de graphiques : Mon compte › Apparence</li><li>Page de statut : « État inconnu » quand Mirador n&#x27;a plus de mesure, au lieu d&#x27;un faux vert <a class="lien-aide" href="aide-interface.html#page-de-statut-publique" aria-label="Aide : Page de statut">Aide&nbsp;›</a></li><li>Canal de notification qui refuse tous les messages : signalé en panne. Un message trop long est coupé entre deux alertes</li><li>Sauvegardes : deux machines au même nom court ne sont plus confondues. Certaines peuvent apparaître « sans sauvegarde »</li><li>mirador-blocage garde sa liste quand un proxy renvoie une réponse vide. Son script est à réinstaller <a class="lien-aide" href="aide-trafic-web.html#gérer-la-liste-de-blocage" aria-label="Aide : mirador-blocage garde sa liste quand un proxy renvoie une ré">Aide&nbsp;›</a></li><li>Une centaine d&#x27;autres corrections : agent, alertes, réglages, logs et pages</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/leazone-charts.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/leazone-charts-nuit.webp"><img src="../../assets/img/fr/leazone-charts.webp" alt="Thème « Leazone » : les graphiques d&#x27;une machine" loading="lazy" width="1000" height="667"></picture></a><figcaption>Thème « Leazone » : les graphiques d&#x27;une machine</figcaption></figure>
+</div></div></section>
 <h2 id="v0.64">Versions 0.64</h2>
 <section class="version"><h3 id="v0.64.0">0.64.0 <small>1 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.64.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1170,6 +1182,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.65">Versions 0.65</a>
     <a href="#v0.64">Versions 0.64</a>
     <a href="#v0.63">Versions 0.63</a>
     <a href="#v0.62">Versions 0.62</a>
