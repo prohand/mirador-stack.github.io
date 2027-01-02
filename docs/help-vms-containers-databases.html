@@ -318,6 +318,8 @@ the file type.</p>
 machines without a root helper, those whose helper is too old or lacks a permission, and the command to run again.</li>
 <li><strong>It is in an LXC or Incus container</strong>: install an agent inside, because the host's agent doesn't look into them.</li>
 </ul>
+<p>Small databases that come with the system (firmware, packages…) are kept apart, in “System databases” under the table: one
+line per file, with the number of machines.</p>
 <p>Encrypted databases aren't found, and browser databases are left out on purpose. Only the 30 largest databases of each
 machine are kept.</p>
 <p>Two alerts are ready:</p>
