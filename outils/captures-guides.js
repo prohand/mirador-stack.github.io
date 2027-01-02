@@ -41,6 +41,11 @@ const VUES = {
     reperes: [[['#pare-feu th', 'Port ou protocole', 'Port or protocol'], 'd'], [['#pare-feu th', 'Règle', 'Rule'], 'd'], [['#pare-feu th', 'Paquets bloqués', 'Blocked packets'], 'g']] },
   'guide-backups': { url: '/backups', de: 'main h1', haut: 705,
     reperes: [[['main small', 'À regarder', 'Needs attention'], 'd'], ['main a.btn-erreur', 'd'], [['main a', 'nas-backup', 'nas-backup'], 'd']] },
+  'guide-backups-detected': { url: '/backups', de: '#proposees', a: ['#proposees button', 'Suivre la sélection', 'Track the selection'], bas: 24,
+    avant: () => { const d = document.querySelector('#proposees'); d.open = true; [...d.querySelectorAll('tbody input[type=checkbox]')].slice(1, 4).forEach(c => c.click());
+      // Liste courte, pour voir le bouton sous les lignes.
+      [...d.querySelectorAll('tbody tr')].slice(5).forEach(l => l.remove()); [...d.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'sticky').forEach(e => { e.style.position = 'static'; }); },
+    reperes: [['#proposees tbody tr:nth-child(2) input[type=checkbox]', 'g'], [['#proposees button', 'Suivre la sélection', 'Track the selection'], 'd'], [['#proposees tbody tr:nth-child(3) summary', 'Suivre', 'Track'], 'g']] },
   'guide-coverage': { url: '/backups#couverture', de: ['main a, main button', 'Couverture', 'Coverage'], haut: 420,
     reperes: [[['main a, main button', 'Couverture', 'Coverage'], 'h'], [['main summary, main button', 'Que faire ▾', 'What to do ▾'], 'g']] },
   'guide-probe-add': { url: '/probes?quoi=http', de: 'main h1', a: ['main button', 'Ajouter la sonde', 'Add the probe'], marge: 6, bas: 16,

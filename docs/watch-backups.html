@@ -56,6 +56,7 @@
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
   <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#see-what-failed">See what failed</a>
+    <a href="#track-what-mirador-found">Track what Mirador found</a>
     <a href="#find-what-is-not-backed-up">Find what is not backed up</a>
     <a href="#add-a-tool-mirador-does-not-know">Add a tool Mirador does not know</a></nav></details>
   <main id="contenu" class="prose">
@@ -64,12 +65,17 @@
 <dl class="fiche"><div><dt>In Mirador</dt><dd>Infrastructure › Backups</dd></div><div><dt>Recognised</dt><dd>Proxmox, restic, borg, Veeam…</dd></div></dl>
 <h2 class="etape" id="see-what-failed"><span class="no">1</span> See what failed</h2>
 <p>Problems come first. One line per backup, whatever the tool.</p>
-<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-backups-nuit.webp"><img src="../assets/img/en/guide-backups.webp" alt="Backups page" width="1000" height="705" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:18.9%;top:18.1%">1</span><span class="repere" style="left:89.4%;top:71.4%">2</span><span class="repere" style="left:14.3%;top:80.5%">3</span></div></div><figcaption><ol class="legende"><li><span>How many to look at this morning. If it says zero, you can move on.</span></li><li><span>The error message from the tool, without digging through its logs.</span></li><li><span>The backup should have run, and nothing was heard from it.</span></li></ol></figcaption></figure>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-backups-nuit.webp"><img src="../assets/img/en/guide-backups.webp" alt="Backups page" width="1000" height="705" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:18.9%;top:19.3%">1</span><span class="repere" style="left:88.1%;top:69.8%">2</span><span class="repere" style="left:14.3%;top:83.5%">3</span></div></div><figcaption><ol class="legende"><li><span>How many to look at this morning. If it says zero, you can move on.</span></li><li><span>The error message from the tool, without digging through its logs.</span></li><li><span>The backup should have run, and nothing was heard from it.</span></li></ol></figcaption></figure>
 <p>Mirador also looks at the duration and the size. A 2 GB backup instead of 6 may have “succeeded”, but it deserves a look.</p>
-<h2 class="etape" id="find-what-is-not-backed-up"><span class="no">2</span> Find what is not backed up</h2>
+<p>Click the small squares of a backup: you see its last runs, and why one of them is orange.</p>
+<h2 class="etape" id="track-what-mirador-found"><span class="no">2</span> Track what Mirador found</h2>
+<p>At the bottom of the page, Mirador offers the backups it recognised. Until you track them, they never alert.</p>
+<figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-backups-detected-nuit.webp"><img src="../assets/img/en/guide-backups-detected.webp" alt="Detected backups" width="1000" height="690" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:2.4%;top:47.7%">1</span><span class="repere" style="left:29.1%;top:94.5%">2</span><span class="repere" style="left:82.1%;top:57%">3</span></div></div><figcaption><ol class="legende"><li><span>Tick the ones that matter to you.</span></li><li><span>“Track the selection”: Mirador then expects them every day, with a 2-hour margin.</span></li><li><span>One backup is different, once a week for example? “Track” sets how often it is expected.</span></li></ol></figcaption></figure>
+<p>A Proxmox backup sent to your Proxmox Backup Server is seen on both sides. Mirador then puts the second one under “Already covered”.</p>
+<h2 class="etape" id="find-what-is-not-backed-up"><span class="no">3</span> Find what is not backed up</h2>
 <p>This is often where the bad surprises hide: the VM added in a hurry on a Friday, and never put in a backup job.</p>
 <figure><div class="cadre"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/guide-coverage-nuit.webp"><img src="../assets/img/en/guide-coverage.webp" alt="Coverage tab" width="1000" height="420" loading="lazy"></picture><div aria-hidden="true"><span class="repere" style="left:36.2%;top:3.1%">1</span><span class="repere" style="left:83.9%;top:55.7%">2</span></div></div><figcaption><ol class="legende"><li><span>The Coverage tab lists the VMs and machines without any known backup.</span></li><li><span>This machine does not need one? Say so here, with the reason, and it leaves the list.</span></li></ol></figcaption></figure>
-<h2 class="etape" id="add-a-tool-mirador-does-not-know"><span class="no">3</span> Add a tool Mirador does not know</h2>
+<h2 class="etape" id="add-a-tool-mirador-does-not-know"><span class="no">4</span> Add a tool Mirador does not know</h2>
 <p>Click “Add a backup”. Mirador gives you a secret address, which your script calls when it is done. It works like Healthchecks.io.</p>
 <div class="terminal"><button type="button" class="copier" data-copie="Copied" hidden>Copy</button><pre tabindex="0"><code><span class="cmd"><span class="p">$</span> <kbd>if ./my-backup.sh; then curl -fsS "$ADDRESS"; else curl -fsS "$ADDRESS/fail"; fi</kbd></span></code></pre></div>
 <p>No call at the expected time? Mirador counts the backup as late, and tells you.</p>
@@ -86,6 +92,7 @@
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
     <a href="#see-what-failed">See what failed</a>
+    <a href="#track-what-mirador-found">Track what Mirador found</a>
     <a href="#find-what-is-not-backed-up">Find what is not backed up</a>
     <a href="#add-a-tool-mirador-does-not-know">Add a tool Mirador does not know</a>
   </nav>

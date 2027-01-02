@@ -18,6 +18,20 @@ La sauvegarde aurait dû tourner, et elle n'a pas donné de nouvelles.
 
 Mirador regarde aussi la durée et la taille. Une sauvegarde de 2 Go au lieu de 6 a peut-être « réussi », mais elle mérite un coup d'œil.
 
+Cliquez sur les petits carrés d'une sauvegarde : vous voyez ses dernières exécutions, et pourquoi l'une d'elles est orange.
+
+## Suivre ce que Mirador a trouvé
+
+En bas de la page, Mirador propose les sauvegardes qu'il a reconnues. Tant que vous ne les suivez pas, elles ne préviennent de rien.
+
+```capture guide-backups-detected | Sauvegardes détectées
+Cochez celles qui comptent pour vous.
+« Suivre la sélection » : Mirador les attend alors chaque jour, avec 2 heures de marge.
+Une sauvegarde à part, une fois par semaine par exemple ? « Suivre » règle sa fréquence.
+```
+
+Une sauvegarde Proxmox envoyée à votre Proxmox Backup Server est vue des deux côtés. Mirador range alors la deuxième dans « Déjà couvertes ».
+
 ## Trouver ce qui n'est pas sauvegardé
 
 C'est souvent là que se cachent les mauvaises surprises : la VM ajoutée en vitesse un vendredi, et jamais mise dans un travail de sauvegarde.

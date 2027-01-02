@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.67">Versions 0.67</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.68">Versions 0.68</a>
+    <a href="#v0.67">Versions 0.67</a>
     <a href="#v0.66">Versions 0.66</a>
     <a href="#v0.65">Versions 0.65</a>
     <a href="#v0.64">Versions 0.64</a>
@@ -121,6 +122,19 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.68">Versions 0.68</h2>
+<section class="version"><h3 id="v0.68.0">0.68.0 <small>2 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.68.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Une relecture complète du code : 40 défauts corrigés, dont trois graves. La page Sauvegardes range les doublons et montre ce qui a vraiment été envoyé.</p>
+<p class="maj">Mettre à jour le serveur, les agents et le collecteur. Relancer le script mirador-blocage là où il n&#x27;est pas encore en version 6. Recharger une fois les écrans muraux et les pages de statut déjà ouverts.</p>
+<ul class="changements">
+<li class="avec-points"><span>Relecture complète</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/341">#341</a><ul><li>Disque plein : après un redémarrage, le serveur démarre quand même et les alertes partent</li><li>Un mail piégé envoyé à la boîte des rapports DMARC ne remplit plus la mémoire</li><li>Avec des centaines de machines, les pages Tâches, Conteneurs et la fiche d&#x27;une machine s&#x27;ouvrent plus vite</li><li>Alertes : un canal qui ne répond pas ne retarde plus les autres</li><li>Une mise à jour de la page ne fait plus perdre un code 2FA, une recherche ou un texte sélectionné</li><li>mirador-blocage : une machine bloquée ne peut plus rien ouvrir, et ses connexions en cours sont coupées. Ce que votre serveur demande lui-même passe toujours <a class="lien-aide" href="aide-trafic-web.html#gérer-la-liste-de-blocage" aria-label="Aide : mirador-blocage">Aide&nbsp;›</a></li><li>Serveur arrêté net pendant une mise à jour de sa base : il redémarre toujours</li></ul></li>
+<li class="avec-points"><span>Page Sauvegardes</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/342">#342</a><ul><li>Une copie vue par Proxmox VE et par Proxmox Backup Server n&#x27;est plus proposée deux fois</li><li>Les VM supprimées de Proxmox ne sont plus proposées <a class="lien-aide" href="aide-sauvegardes.html#sauvegardes-detectees" aria-label="Aide : Les VM supprimées de Proxmox ne sont plus proposées">Aide&nbsp;›</a></li><li>Taille : ce qui a été envoyé, puis la taille totale, pour chaque VM</li><li>Un clic sur les carrés de l&#x27;historique donne la date, la durée et la raison d&#x27;un carré orange</li><li>Plusieurs sauvegardes se suivent d&#x27;un coup, avec des cases à cocher</li><li>L&#x27;alerte « Taille en baisse » ne part plus à tort pour les VM envoyées vers Proxmox Backup Server</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/backups-sizes.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/backups-sizes-nuit.webp"><img src="../../assets/img/fr/backups-sizes.webp" alt="Détail d&#x27;une sauvegarde : l&#x27;échec en premier, puis ce que chaque VM a envoyé" loading="lazy" width="1000" height="667"></picture></a><figcaption>Détail d&#x27;une sauvegarde : l&#x27;échec en premier, puis ce que chaque VM a envoyé</figcaption></figure>
+<figure><a href="../../assets/img/fr/backups-detected.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/backups-detected-nuit.webp"><img src="../../assets/img/fr/backups-detected.webp" alt="Sauvegardes détectées : en cocher plusieurs et les suivre d&#x27;un coup" loading="lazy" width="1000" height="667"></picture></a><figcaption>Sauvegardes détectées : en cocher plusieurs et les suivre d&#x27;un coup</figcaption></figure>
+</div></div></section>
 <h2 id="v0.67">Versions 0.67</h2>
 <section class="version"><h3 id="v0.67.1">0.67.1 <small>2 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.67.1">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1218,6 +1232,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.68">Versions 0.68</a>
     <a href="#v0.67">Versions 0.67</a>
     <a href="#v0.66">Versions 0.66</a>
     <a href="#v0.65">Versions 0.65</a>
