@@ -276,7 +276,9 @@ réglages de la liste. Leurs adresses sont relues chaque jour, par une sortie HT
 <p>Un script installé sur chaque VPS relit la liste toutes les 15 min, sur l'adresse des agents (<strong>Réglages ›
 Interface</strong>, adresse d'ingestion). Vous n'avez rien à ouvrir sur l'interface.</p>
 <p>Si Mirador ne répond pas, le script fait cinq essais en deux minutes environ, puis le service <code>mirador-blocage</code> se
-met en échec. L'ancienne liste reste en place.</p>
+met en échec. L'ancienne liste reste en place. C'est pareil si un proxy répond à la place de Mirador : page de
+connexion, redirection ou réponse vide. Un script venu de Mirador 0.64.0 ou plus ancien prend encore une réponse
+vide pour une liste vide : réinstallez-le si un proxy peut répondre ainsi.</p>
 <p>« Qui lit la liste » donne la dernière lecture et le nombre de paquets bloqués par chaque VPS. Une alerte part quand
 un lecteur habituel ne lit plus. La mention « ancien script » vous dit de le mettre à jour sur ce VPS.</p>
 <h3 id="lire-les-chiffres-de-la-liste">Lire les chiffres de la liste</h3>

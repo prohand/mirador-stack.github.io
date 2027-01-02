@@ -633,7 +633,8 @@ notes give the exact address, pinned to the commit (<code>…/mirador-stack/&lt;
 OpenSSL 3 is required (Debian 12, Ubuntu 22.04 or newer). After that, it:</p>
 <ul>
 <li>Creates <code>maj/</code> (written by the server, owner 65532) and <code>maj-etat/</code> (owned by root).</li>
-<li>Writes <code>/etc/mirador-maj-serveur.conf</code> and adds <code>MIRADOR_VERSION</code> and <code>MIRADOR_IMAGE</code> to the <code>.env</code>.</li>
+<li>Writes <code>/etc/mirador-maj-serveur.conf</code> and adds <code>MIRADOR_VERSION</code> and <code>MIRADOR_IMAGE</code> to the <code>.env</code>. Run again from
+another folder, it keeps this file and only changes the compose folder in it.</li>
 <li>Writes the systemd units itself, without downloading anything for them, and enables <code>mirador-maj-serveur.path</code>.</li>
 <li>Checks everything.</li>
 </ul>
@@ -736,6 +737,8 @@ MS dependances
 MS dependance groupe:vms pve1                 # the VMs depend on Proxmox
 MS dependance-supprimer 1
 </code></pre>
+<p>Two machines cannot depend on each other, even through a third one: Mirador refuses. And if older rules made two alerts
+silence each other, both are sent.</p>
 <h3 id="containers-looping-on-the-same-failure">Containers looping on the same failure</h3>
 <p>When several containers keep restarting for the same reason, you get a single alert, on the cause. Mirador reads Compose
 dependencies (<code>depends_on</code>) by itself. Write the others in Alerts › Silences and dependencies, “Container dependencies” block,
