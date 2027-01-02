@@ -275,7 +275,15 @@ ingestion address). You don't have to open anything on the interface.</p>
 reports a failure. The previous list stays in place. The same goes when a proxy answers instead of Mirador: sign-in
 page, redirect or empty reply. A script from Mirador 0.64.0 or older still takes an empty reply for an empty list: reinstall
 it if a proxy can answer that way.</p>
-<p>“Who reads the list” gives the last read and the number of packets blocked by each VPS. An alert goes out when a
+<p><strong>Updating the script.</strong> From version 6, it updates itself on the VPSs where the agent is installed:</p>
+<ul>
+<li>The new version comes with the agent, whose signature has been checked. It never comes from the server.</li>
+<li>The script tries it before replacing itself. If the trial fails, it keeps its version and goes on blocking.</li>
+<li>Allow up to an hour after the agent update.</li>
+</ul>
+<p>An older script has to be reinstalled one last time: <strong>How to use it</strong>, at the bottom of the page. Without the agent, or if
+automatic updates of the agent or the root helper are off on that VPS, you still reinstall it by hand.</p>
+<p>“Who reads the list” gives the last read and the number of packets blocked by each VPS, along with the script version. An alert goes out when a
 usual reader stops reading. “old script” tells you to update it on that VPS.</p>
 <h3 id="read-the-blocklist-figures">Read the blocklist figures</h3>
 <ul>

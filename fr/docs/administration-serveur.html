@@ -549,6 +549,8 @@ automatiques sont activées, il se met à jour seul à partir de la version sign
 lui-même la signature avec la clé de <code>/etc/mirador-agent/cles-publiques.txt</code>.</p>
 <p>Pour l'interdire sur une machine, mettez <code>MIRADOR_MAJ_RACINE=non</code> dans <code>/etc/mirador-agent/agent.conf</code>, ou installez avec
 <code>--sans-maj-racine</code>. Il ne change alors que si vous relancez le script d'installation.</p>
+<p>Si le script <code>mirador-blocage</code> est installé sur la machine, l'assistant root pose aussi sa nouvelle version dans
+<code>/usr/local/lib/mirador-agent</code>. Le script la prend à sa lecture suivante. <code>MIRADOR_MAJ_RACINE=non</code> l'interdit aussi.</p>
 <h3 id="changer-de-clé">Changer de clé</h3>
 <ol>
 <li>Réglez les <strong>deux</strong> clés dans l'interface, l'actuelle et la nouvelle.</li>
