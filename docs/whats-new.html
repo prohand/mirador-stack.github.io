@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.67">0.67 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.68">0.68 releases</a>
+    <a href="#v0.67">0.67 releases</a>
     <a href="#v0.66">0.66 releases</a>
     <a href="#v0.65">0.65 releases</a>
     <a href="#v0.64">0.64 releases</a>
@@ -121,6 +122,19 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.68">0.68 releases</h2>
+<section class="version"><h3 id="v0.68.0">0.68.0 <small>January 2, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.68.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">A full code review: 40 defects fixed, three of them serious. The Backups page puts duplicates aside and shows what was really sent.</p>
+<p class="maj">Update the server, the agents and the collector. Reinstall the mirador-blocage script where it is not on version 6 yet. Reload once any wall screen or status page already open.</p>
+<ul class="changements">
+<li class="avec-points"><span>Full review</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/341">#341</a><ul><li>Full disk: after a restart, the server still starts and the alerts go out</li><li>A booby-trapped email sent to the DMARC reports mailbox no longer fills the memory</li><li>With hundreds of machines, the Tasks and Containers pages and a machine&#x27;s page open faster</li><li>Alerts: a channel that does not answer no longer delays the others</li><li>A page refresh no longer loses a 2FA code, a search or selected text</li><li>mirador-blocage: a blocked machine can no longer open anything, and its current connections are cut. What your server asks for itself still gets through <a class="lien-aide" href="help-web-traffic.html#manage-the-blocklist" aria-label="Help : mirador-blocage">Help&nbsp;›</a></li><li>Server killed while updating its database: it always starts again</li></ul></li>
+<li class="avec-points"><span>Backups page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/342">#342</a><ul><li>A copy seen by both Proxmox VE and Proxmox Backup Server is no longer offered twice</li><li>VMs deleted from Proxmox are no longer offered <a class="lien-aide" href="help-backups.html#detected-backups" aria-label="Help : VMs deleted from Proxmox are no longer offered">Help&nbsp;›</a></li><li>Size: what was sent, then the total size, for each VM</li><li>Click the history squares to see the date, the duration and the reason for an orange one</li><li>Several backups can be tracked in one go, with tick boxes</li><li>The “Size dropped” alert no longer fires by mistake for VMs sent to Proxmox Backup Server</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/backups-sizes.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/backups-sizes-nuit.webp"><img src="../assets/img/en/backups-sizes.webp" alt="Backup details: the failure first, then what each VM sent" loading="lazy" width="1000" height="667"></picture></a><figcaption>Backup details: the failure first, then what each VM sent</figcaption></figure>
+<figure><a href="../assets/img/en/backups-detected.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/backups-detected-nuit.webp"><img src="../assets/img/en/backups-detected.webp" alt="Detected backups: tick several and track them in one go" loading="lazy" width="1000" height="667"></picture></a><figcaption>Detected backups: tick several and track them in one go</figcaption></figure>
+</div></div></section>
 <h2 id="v0.67">0.67 releases</h2>
 <section class="version"><h3 id="v0.67.1">0.67.1 <small>January 2, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.67.1">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1218,6 +1232,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.68">0.68 releases</a>
     <a href="#v0.67">0.67 releases</a>
     <a href="#v0.66">0.66 releases</a>
     <a href="#v0.65">0.65 releases</a>

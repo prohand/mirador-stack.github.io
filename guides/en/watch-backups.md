@@ -18,6 +18,20 @@ The backup should have run, and nothing was heard from it.
 
 Mirador also looks at the duration and the size. A 2 GB backup instead of 6 may have “succeeded”, but it deserves a look.
 
+Click the small squares of a backup: you see its last runs, and why one of them is orange.
+
+## Track what Mirador found
+
+At the bottom of the page, Mirador offers the backups it recognised. Until you track them, they never alert.
+
+```capture guide-backups-detected | Detected backups
+Tick the ones that matter to you.
+“Track the selection”: Mirador then expects them every day, with a 2-hour margin.
+One backup is different, once a week for example? “Track” sets how often it is expected.
+```
+
+A Proxmox backup sent to your Proxmox Backup Server is seen on both sides. Mirador then puts the second one under “Already covered”.
+
 ## Find what is not backed up
 
 This is often where the bad surprises hide: the VM added in a hurry on a Friday, and never put in a backup job.

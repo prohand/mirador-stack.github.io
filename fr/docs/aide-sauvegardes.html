@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#copie-hors-du-site">Copie hors du site</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#suivre-les-sauvegardes-détectées">Suivre les sauvegardes détectées</a>
+    <a href="#copie-hors-du-site">Copie hors du site</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#veeam-et-commvault">Veeam et Commvault</a>
     <a href="#ajouter-un-serveur" class="sous">Ajouter un serveur</a>
@@ -67,6 +68,20 @@
 <h1 id="les-sauvegardes-et-la-reprise">Les sauvegardes et la reprise</h1>
 <p>Ce chapitre explique d'où viennent les sauvegardes que Mirador affiche et comment savoir si une copie existe ailleurs. Il
 vous aide aussi à préparer l'arrêt d'une machine, ou celui de tout le site.</p>
+<p><a id="sauvegardes-detectees"></a></p>
+<h2 id="suivre-les-sauvegardes-détectées">Suivre les sauvegardes détectées</h2>
+<p>Mirador reconnaît vos sauvegardes tout seul et les propose en bas de la page Sauvegardes. Tant que vous ne les suivez pas,
+elles ne préviennent de rien. « Suivre » règle la fréquence attendue et la marge. Pour aller plus vite, cochez-en plusieurs
+puis « Suivre la sélection » : elles sont alors attendues chaque jour, avec 2 heures de marge. « Ignorer » est dans « ⋯ ».</p>
+<ul>
+<li><strong>Déjà couvertes</strong> : une sauvegarde Proxmox vers votre PBS est vue deux fois, par Proxmox VE et par PBS. Si vous suivez celle
+de Proxmox VE, les copies reçues par PBS pendant ce temps sont rangées à part. Une copie PBS en échec reste proposée si
+Proxmox la dit réussie.</li>
+<li><strong>VM supprimées</strong> : une VM absente de Proxmox, sans sauvegarde depuis 36 heures, n'est plus proposée.</li>
+</ul>
+<p>La colonne Taille montre ce qui a été envoyé, puis la taille totale des VM : « 8,7 Go / 69,6 Go ». Il faut pour cela un agent à
+jour sur vos nœuds Proxmox VE. Cliquez sur les petits carrés pour voir la date, la durée et la raison de chacun : orange veut
+dire bien plus long que d'habitude.</p>
 <p><a id="hors-site"></a></p>
 <h2 id="copie-hors-du-site">Copie hors du site</h2>
 <p>L'onglet Sauvegardes › <strong>Hors du site</strong> dit, pour chaque VM ou machine, si une copie existe ailleurs et de quand elle date.
@@ -220,6 +235,7 @@ passe.</p>
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#suivre-les-sauvegardes-détectées">Suivre les sauvegardes détectées</a>
     <a href="#copie-hors-du-site">Copie hors du site</a>
     <a href="#proxmox-backup-server">Proxmox Backup Server</a>
     <a href="#veeam-et-commvault">Veeam et Commvault</a>

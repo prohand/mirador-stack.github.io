@@ -777,6 +777,16 @@ been failing without a break for 3 min, <code>/sante</code> answers 503 with the
 waiting for it (HetrixTools or another) then warns you.</p>
 <p>The agents get a 503 too. They keep their data and send it again after the repair. Three series track these failures:
 <code>mirador_ecritures_echec_total{base}</code>, <code>mirador_logs_lignes_perdues_total</code> and <code>mirador_logs_blocs_abimes_total</code>.</p>
+<p><strong>Disk full at restart</strong>: Mirador still starts with the rules it already has, and alerts are sent. Nothing is saved while
+space is missing. Free some space, then restart the container.</p>
+<h3 id="if-the-servers-clock-is-wrong">If the server's clock is wrong</h3>
+<p>A forward jump of more than one hour is treated as doubtful. Mirador keeps the previous time, deletes nothing and sends you a
+message. It takes the new time when at least two machines report it, or when none reports the old one for 30 min.</p>
+<ul>
+<li>Check the server's time with <code>timedatectl</code>, then turn synchronization back on.</li>
+<li>If all your machines follow the same wrong time server, the wrong time may be accepted. Nothing is deleted for 24 h, and a
+message warns you if metrics are dated in the future: restore the last backup made before that.</li>
+</ul>
 <h2 id="notification-channels">Notification channels</h2>
 <p>A channel is where the messages go: Telegram, ntfy, email… You can set everything in Settings › Notifications. On the command
 line, the example below sets up Telegram and the heartbeat.</p>
