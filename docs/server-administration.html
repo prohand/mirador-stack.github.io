@@ -538,6 +538,8 @@ updates itself from the signed and confirmed version of the agent. It checks the
 <code>/etc/mirador-agent/cles-publiques.txt</code>.</p>
 <p>To forbid this on a machine, put <code>MIRADOR_MAJ_RACINE=non</code> in <code>/etc/mirador-agent/agent.conf</code>, or install with
 <code>--sans-maj-racine</code>. The helper then only changes when you run the install script again.</p>
+<p>If the <code>mirador-blocage</code> script is installed on the machine, the root helper also puts its new version in
+<code>/usr/local/lib/mirador-agent</code>. The script takes it at its next read. <code>MIRADOR_MAJ_RACINE=non</code> forbids this too.</p>
 <h3 id="changing-the-key">Changing the key</h3>
 <ol>
 <li>Set <strong>both</strong> keys in the interface, the current one and the new one.</li>

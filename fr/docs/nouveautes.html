@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Administrer Mirador</h2><a href="demarrage-rapide.html">L&#x27;installation en détail</a><a href="administration-serveur.html">Les commandes du serveur</a><a href="sauvegarde-restauration.html">Sauvegarder et restaurer</a><a href="proxy-inverse.html">Derrière un proxy inverse</a></div>
     <div class="doc-groupe"><h2>Le projet</h2><a href="distribution.html">Version officielle ou la vôtre</a><a href="traduction.html">Traduire l&#x27;interface</a><a href="nouveautes.html" aria-current="page">Nouveautés</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.65">Versions 0.65</a>
+  <details class="sommaire-repli"><summary>Sur cette page</summary><nav aria-label="Sur cette page"><a href="#v0.66">Versions 0.66</a>
+    <a href="#v0.65">Versions 0.65</a>
     <a href="#v0.64">Versions 0.64</a>
     <a href="#v0.63">Versions 0.63</a>
     <a href="#v0.62">Versions 0.62</a>
@@ -119,6 +120,20 @@
   <main id="contenu" class="prose">
 <h1>Nouveautés</h1>
 <p class="doux">Ce qui change à chaque version publiée, de la plus récente à la plus ancienne. Mettre à jour : <em>Réglages › Mise à jour du serveur</em>, puis <em>Mises à jour des agents</em>.</p>
+<h2 id="v0.66">Versions 0.66</h2>
+<section class="version"><h3 id="v0.66.0">0.66.0 <small>2 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.66.0">Fichiers et notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Les pages s&#x27;ouvrent vite même avec des centaines de machines. Le script mirador-blocage se met à jour seul.</p>
+<p class="maj">Mettre à jour le serveur, puis les agents. Relancer ensuite le script mirador-blocage une dernière fois s&#x27;il est utilisé. Au premier démarrage, le serveur regroupe les anciennes mesures en arrière-plan.</p>
+<ul class="changements">
+<li class="avec-points"><span>mirador-blocage se met à jour seul</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/335">#335</a><ul><li>Le script arrive avec l&#x27;agent signé. Il essaie la nouvelle version avant de se remplacer, et garde l&#x27;ancienne si l&#x27;essai échoue <a class="lien-aide" href="aide-trafic-web.html#gérer-la-liste-de-blocage" aria-label="Aide : Le script arrive avec l&#x27;agent signé. Il essaie la nouvelle v">Aide&nbsp;›</a></li><li>« Qui lit la liste » donne la version du script de chaque serveur</li><li>Supprimer un groupe supprime aussi ses maintenances, ses dépendances, ses réglages d&#x27;agent et ses modèles. La liste s&#x27;affiche avant de confirmer</li></ul></li>
+<li class="avec-points"><span>Grand parc, fiche d&#x27;une adresse et page d&#x27;une alerte</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/336">#336</a><ul><li>Essai avec 300 machines et 400 VM : « Taille des VM » s&#x27;ouvre en 1,7 s au lieu de 25 s, « Disques » en 0,13 s au lieu de 2,6 s</li><li>Les mesures sont regroupées en fichiers plus gros : plus d&#x27;un tiers de place en moins sur le disque dans cet essai</li><li>Fiche d&#x27;une adresse IP au téléphone : boutons rangés, et la date de fin du blocage toujours visible</li><li>Page d&#x27;une alerte : les actions sur une ligne, les liens sur la suivante, chacun une seule fois</li></ul></li>
+<li class="avec-points"><span>Listes au téléphone et légendes des graphiques</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/337">#337</a><ul><li>Légendes des graphiques : le nom du conteneur, de la VM ou de la machine est toujours écrit</li><li>Requêtes HTTP, CrowdSec et Flux bloqués au téléphone : la liste commence plus haut</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../../assets/img/fr/blocklist-readers.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/blocklist-readers-nuit.webp"><img src="../../assets/img/fr/blocklist-readers.webp" alt="Liste de blocage : la version du script de chaque serveur, et celui qui est à relancer" loading="lazy" width="1000" height="667"></picture></a><figcaption>Liste de blocage : la version du script de chaque serveur, et celui qui est à relancer</figcaption></figure>
+<figure><a href="../../assets/img/fr/alert-page.webp" title="voir en grand"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fr/alert-page-nuit.webp"><img src="../../assets/img/fr/alert-page.webp" alt="Page d&#x27;une alerte : les actions sur une ligne, les liens sur la suivante" loading="lazy" width="1000" height="667"></picture></a><figcaption>Page d&#x27;une alerte : les actions sur une ligne, les liens sur la suivante</figcaption></figure>
+</div></div></section>
 <h2 id="v0.65">Versions 0.65</h2>
 <section class="version"><h3 id="v0.65.0">0.65.0 <small>2 janvier 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.65.0">Fichiers et notes</a></small></h3>
 <div class="version-corps">
@@ -1182,6 +1197,7 @@
   </div>
   <nav class="sommaire" aria-label="Sur cette page">
     <p class="doc-titre-page">Sur cette page</p>
+    <a href="#v0.66">Versions 0.66</a>
     <a href="#v0.65">Versions 0.65</a>
     <a href="#v0.64">Versions 0.64</a>
     <a href="#v0.63">Versions 0.63</a>

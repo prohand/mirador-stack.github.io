@@ -55,7 +55,8 @@
     <div class="doc-groupe"><h2>Running Mirador</h2><a href="quickstart.html">Installation in detail</a><a href="server-administration.html">Server commands</a><a href="backup-restore.html">Back up and restore</a><a href="reverse-proxy.html">Behind a reverse proxy</a></div>
     <div class="doc-groupe"><h2>The project</h2><a href="distribution.html">Official build or your own</a><a href="translation.html">Translating the interface</a><a href="whats-new.html" aria-current="page">What&#x27;s new</a></div></nav></details>
   <div class="doc-centre">
-  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.65">0.65 releases</a>
+  <details class="sommaire-repli"><summary>On this page</summary><nav aria-label="On this page"><a href="#v0.66">0.66 releases</a>
+    <a href="#v0.65">0.65 releases</a>
     <a href="#v0.64">0.64 releases</a>
     <a href="#v0.63">0.63 releases</a>
     <a href="#v0.62">0.62 releases</a>
@@ -119,6 +120,20 @@
   <main id="contenu" class="prose">
 <h1>What's new</h1>
 <p class="doux">What changes in each published release, newest first. To update: <em>Settings › Server update</em>, then <em>Agent updates</em>.</p>
+<h2 id="v0.66">0.66 releases</h2>
+<section class="version"><h3 id="v0.66.0">0.66.0 <small>January 2, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.66.0">Files and notes</a></small></h3>
+<div class="version-corps">
+<p class="resume">Pages open fast even with hundreds of machines. The mirador-blocage script updates itself.</p>
+<p class="maj">Update the server, then the agents. Then reinstall the mirador-blocage script one last time if you use it. On its first start, the server groups the old measurements in the background.</p>
+<ul class="changements">
+<li class="avec-points"><span>mirador-blocage updates itself</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/335">#335</a><ul><li>The script comes with the signed agent. It tries the new version before replacing itself, and keeps the old one if the try fails <a class="lien-aide" href="help-web-traffic.html#manage-the-blocklist" aria-label="Help : The script comes with the signed agent. It tries the new ver">Help&nbsp;›</a></li><li>“Who reads the list” gives the script version of each server</li><li>Deleting a group also deletes its maintenance windows, its dependencies, its agent settings and its templates. The list is shown before you confirm</li></ul></li>
+<li class="avec-points"><span>Large fleets, address details and the alert page</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/336">#336</a><ul><li>Test with 300 machines and 400 VMs: “VM sizing” opens in 1.7 s instead of 25 s, “Disks” in 0.13 s instead of 2.6 s</li><li>Measurements are grouped into larger files: over a third less disk space in this test</li><li>Address details on a phone: tidier buttons, and the end date of the block is always visible</li><li>Alert page: actions on one row, links on the next, each of them only once</li></ul></li>
+<li class="avec-points"><span>Lists on a phone and chart legends</span> <a class="numero-pr" href="https://github.com/prohand/mirador-stack/pull/337">#337</a><ul><li>Chart legends: the name of the container, VM or machine is always shown</li><li>HTTP requests, CrowdSec and Blocked flows on a phone: the list starts higher up</li></ul></li>
+</ul>
+<div class="captures">
+<figure><a href="../assets/img/en/blocklist-readers.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/blocklist-readers-nuit.webp"><img src="../assets/img/en/blocklist-readers.webp" alt="Blocklist: the script version of each server, and the one to reinstall" loading="lazy" width="1000" height="667"></picture></a><figcaption>Blocklist: the script version of each server, and the one to reinstall</figcaption></figure>
+<figure><a href="../assets/img/en/alert-page.webp" title="enlarge"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/alert-page-nuit.webp"><img src="../assets/img/en/alert-page.webp" alt="Alert page: actions on one row, links on the next" loading="lazy" width="1000" height="667"></picture></a><figcaption>Alert page: actions on one row, links on the next</figcaption></figure>
+</div></div></section>
 <h2 id="v0.65">0.65 releases</h2>
 <section class="version"><h3 id="v0.65.0">0.65.0 <small>January 2, 2027<br><a href="https://github.com/prohand/mirador-stack/releases/tag/v0.65.0">Files and notes</a></small></h3>
 <div class="version-corps">
@@ -1182,6 +1197,7 @@
   </div>
   <nav class="sommaire" aria-label="On this page">
     <p class="doc-titre-page">On this page</p>
+    <a href="#v0.66">0.66 releases</a>
     <a href="#v0.65">0.65 releases</a>
     <a href="#v0.64">0.64 releases</a>
     <a href="#v0.63">0.63 releases</a>
